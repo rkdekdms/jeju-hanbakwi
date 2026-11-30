@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 const NAV = [
+  { href: "/tamra#brewery", label: TAMRA.breweryNav },
   { href: "/tamra#know", label: TAMRA.knowTitle },
   { href: "/tamra#find", label: TAMRA.findTitle },
   { href: "/tamra#visit", label: TAMRA.visitTitle },

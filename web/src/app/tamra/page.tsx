@@ -1,8 +1,10 @@
-// 탐라아라길 첫 화면: 큰 사진 자리 → 알기(술 도감) → 찾기(양조장) → 경험하기.
-// 지금은 임시 데이터(lib/drinks.ts)를 씁니다. 서버가 생기면 hooks → lib/api.ts 로 바꿉니다.
+// 탐라아라길 첫 화면: 큰 사진 자리 → 양조장 소개 → 알기(술 도감) → 찾기(양조장) → 경험하기.
+// 지금은 임시 데이터(lib/drinks.ts, lib/brewery.ts)를 씁니다. 서버가 생기면 hooks → lib/api.ts 로 바꿉니다.
+import { BrewerySection } from "@/components/tamra/BrewerySection";
 import { DrinkGuide } from "@/components/tamra/DrinkGuide";
 import { sectionHead, sectionTitle } from "@/components/tamra/ui";
 import { TAMRA } from "@/lib/brand";
+import { COMPANY, FLOWER_SPIRITS, PAIRING_SPIRITS } from "@/lib/brewery";
 import { DRINKS } from "@/lib/drinks";
 
 const EXPERIENCES = [
@@ -28,6 +30,8 @@ export default function TamraPage() {
         <p className="mt-3 text-sm text-ash">{TAMRA.heroPhoto}</p>
       </section>
 
+      <BrewerySection />
+
       <section id="know" className="scroll-mt-6 space-y-10">
         <div className={sectionHead}>
           <div className="space-y-2">
@@ -49,8 +53,22 @@ export default function TamraPage() {
             <p className="text-ash">{TAMRA.findLead}</p>
           </div>
         </div>
-        {/* 확인하지 않은 양조장 이름을 지어 넣지 않으려고, 지금은 안내만 보여 줍니다. */}
-        <p className="rounded-soft border border-night-line px-6 py-12 text-center text-ash">{TAMRA.findEmpty}</p>
+        {/* 영상으로 확인된 탐라아라길 양조장만 올립니다. 다른 양조장은 이름을 지어 넣지 않습니다. */}
+        <ul className="border-t border-night-line">
+          <li>
+            <a href="#brewery" className="flex flex-wrap items-center justify-between gap-4 border-b border-night-line py-6 hover:text-amber">
+              <span className="space-y-1">
+                <span className="block text-sm tracking-widest text-amber">{COMPANY.where}</span>
+                <span className="block font-serif text-2xl">{COMPANY.name}</span>
+                <span className="block text-ash">
+                  {FLOWER_SPIRITS.map((f) => f.name).join(" · ")} · {PAIRING_SPIRITS.join(" · ")}
+                </span>
+              </span>
+              <span className="text-sm text-amber">{TAMRA.findMore} →</span>
+            </a>
+          </li>
+        </ul>
+        <p className="text-sm text-ash">{TAMRA.findOthers}</p>
       </section>
 
       <section id="visit" className="scroll-mt-6 space-y-4">
