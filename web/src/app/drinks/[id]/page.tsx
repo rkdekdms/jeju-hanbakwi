@@ -27,7 +27,7 @@ export default async function DrinkPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-xl space-y-8">
-      <Link href="/tamra#know" className="inline-flex min-h-11 items-center gap-1 text-sm text-ash hover:text-ivory">
+      <Link href="/#know" className="inline-flex min-h-11 items-center gap-1 text-sm text-ash hover:text-ivory">
         <ChevronLeft size={18} aria-hidden="true" />
         {TAMRA.back}
       </Link>
@@ -52,7 +52,7 @@ export default async function DrinkPage({ params }: Props) {
       <FoodChips foods={drink.foods} />
 
       <Link
-        href="/tamra#find"
+        href="/#find"
         className="flex min-h-13 items-center justify-center rounded-soft bg-amber font-medium text-night hover:opacity-90"
       >
         {TAMRA.toBrewery}

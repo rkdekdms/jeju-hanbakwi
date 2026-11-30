@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 // 교재용으로 설정을 최소로 유지합니다.
 const nextConfig: NextConfig = {
   // Tailwind CSS v4 를 Turbopack 에서 처리하는 설정 (create-next-app 이 만들어 준 그대로)
+  // 예전 주소(/tamra …)로 들어와도 새 주소로 보냅니다. 탐라아라길이 사이트 첫 화면(/)이 되었기 때문입니다.
+  async redirects() {
+    return [
+      { source: "/tamra", destination: "/", permanent: true },
+      { source: "/tamra/drinks/:id", destination: "/drinks/:id", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

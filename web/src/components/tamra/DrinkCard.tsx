@@ -16,7 +16,7 @@ export function DrinkCard({ drink }: { drink: Drink }) {
         <p className="text-sm tracking-widest text-amber">{drink.kind}</p>
         <h3 className="font-serif text-2xl font-semibold">
           {/* 카드 전체 대신 이름에 링크를 걸어, 화면 읽기 프로그램이 링크를 한 번만 읽게 합니다. */}
-          <Link href={`/tamra/drinks/${drink.id}`} className="hover:underline">
+          <Link href={`/drinks/${drink.id}`} className="hover:underline">
             {drink.name}
           </Link>
         </h3>

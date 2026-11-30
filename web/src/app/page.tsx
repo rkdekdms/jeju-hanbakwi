@@ -1,4 +1,4 @@
-// 탐라아라길 첫 화면: 큰 사진 자리 → 양조장 소개 → 알기(술 도감) → 찾기(양조장) → 경험하기.
+// 첫 화면(/): 큰 사진 자리 → 양조장 소개 → 알기(술 도감) → 찾기(양조장) → 경험하기.
 // 지금은 임시 데이터(lib/drinks.ts, lib/brewery.ts)를 씁니다. 서버가 생기면 hooks → lib/api.ts 로 바꿉니다.
 import { BrewerySection } from "@/components/tamra/BrewerySection";
 import { DrinkGuide } from "@/components/tamra/DrinkGuide";
