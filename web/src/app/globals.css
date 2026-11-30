@@ -14,11 +14,24 @@
   --color-sand: #faf7f2; /* 페이지 바탕 */
   --color-surface: #ffffff; /* 카드 바탕 */
 
+  /* 탐라아라길(술 이야기) 화면 전용: 어두운 바탕 + 아이보리 글자 + 감귤빛 하나 */
+  --color-night: #14120f; /* 페이지 바탕 */
+  --color-night-card: #1c1915; /* 카드 바탕 */
+  --color-night-raised: #24201b; /* 그림·사진 자리 바탕 */
+  --color-night-line: #3a342c; /* 구분선 */
+  --color-ivory: #efe9dd; /* 본문 글자 */
+  --color-ivory-muted: #c9c1b2; /* 설명 글자 */
+  --color-ash: #a39c8e; /* 보조 글자 */
+  --color-amber: #d98a4e; /* 강조(감귤빛) */
+
   --radius-card: 16px;
+  --radius-soft: 4px; /* 탐라아라길 카드·사진 모서리 */
   --radius-pill: 999px;
 
   --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI",
     "Noto Sans KR", "Malgun Gothic", sans-serif;
+  /* 탐라아라길 제목용 명조. 불러오지 못하면 시스템 명조로 대체됩니다. */
+  --font-serif: var(--font-noto-serif), "Noto Serif KR", "Batang", serif;
 }
 
 body {
