@@ -33,6 +33,11 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.local.example
+!.env.example
+
+# 상품 사진(더술닷컴)은 저작권이 양조장에 있어 내 PC 에서 학습용으로만 씁니다. 공개 저장소에 올리지 않습니다.
+# 받는 방법: api/tools/fetch_product_photos.py
+/public/images/products/
 
 # vercel
 .vercel

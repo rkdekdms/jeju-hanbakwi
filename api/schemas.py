@@ -1,6 +1,10 @@
 """주고받는 자료의 모양. docs/api.md 와 같아야 합니다."""
 
+from enum import Enum
+
 from pydantic import BaseModel, Field
+
+from constants import SOOL_GROUPS
 
 
 class Spot(BaseModel):
@@ -31,3 +35,42 @@ class Meta(BaseModel):
     themes: list[str]
     areas: list[str]
     categories: list[str]
+
+
+# ---------- 내 과제(탐라아라길): 제주의 술 ----------
+
+# 갈래 이름만 받도록 constants.SOOL_GROUPS 로 고르기 목록을 만듭니다. 다른 값이 오면 FastAPI 가 422 를 돌려줍니다.
+SoolGroup = Enum("SoolGroup", {g: g for g in SOOL_GROUPS}, type=str)
+
+
+class Sool(BaseModel):
+    id: str
+    name: str
+    kind: str                      # 원본 주종 그대로 (예: "탁주(고도)")
+    abv: float | None = None       # 도수(%)
+    volume_ml: int | None = None
+    intro: str = ""
+    feature: str = ""
+    brewery: str
+    address: str = ""
+    homepage: str = ""
+    awards: list[str] = []
+    lat: float | None = None               # 양조장 좌표 (주소를 바꾼 값)
+    lng: float | None = None
+    location_precision: str = ""           # 건물 · 도로 · 동네
+    image_url: str | None = None           # 웹의 상품 사진 경로 (파일이 없을 수 있음)
+    image_source_url: str | None = None    # 사진 출처 쪽 주소
+
+
+class SoolSource(BaseModel):
+    name: str
+    url: str
+    version: str
+    license: str
+    picked: str
+
+
+class SoolList(BaseModel):
+    items: list[Sool]
+    total: int
+    source: SoolSource

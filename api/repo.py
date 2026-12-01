@@ -6,6 +6,8 @@
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
   list_spots(page, size) → (목록, 전체 개수)
   get_spot(spot_id) → 한 곳 또는 None
+  list_sools(group) → 술 목록 (group 이 None 이면 전부)
+  get_sool(sool_id) → 술 하나 또는 None
 """
 
 from functools import lru_cache
@@ -37,6 +39,23 @@ class SupabaseRepo:
 
     def get_spot(self, spot_id: int):
         result = self.db.table("spots").select("*").eq("id", spot_id).limit(1).execute()
+        return result.data[0] if result.data else None
+
+    # ---------- 제주의 술 (내 과제) ----------
+    SOOL_COLUMNS = (
+        "id,name,kind,abv,volume_ml,intro,feature,brewery,address,homepage,awards,"
+        "lat,lng,location_precision,image_url,image_source_url"
+    )
+
+    def list_sools(self, group: str | None = None):
+        """술을 화면 순서(sort_order)대로 돌려줍니다. group 은 주종의 앞글자로 찾습니다("탁주" → 탁주(고도)·탁주(저도))."""
+        query = self.db.table("sools").select(self.SOOL_COLUMNS)
+        if group:
+            query = query.like("kind", f"{group}%")
+        return query.order("sort_order").execute().data
+
+    def get_sool(self, sool_id: str):
+        result = self.db.table("sools").select(self.SOOL_COLUMNS).eq("id", sool_id).limit(1).execute()
         return result.data[0] if result.data else None
 
 

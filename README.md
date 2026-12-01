@@ -1,6 +1,6 @@
 # 제주 한 바퀴
 
-> **내 과제 브랜치(my-jeju)입니다.** 웹은 탐라아라길 화면이고, `step-2` 의 서버 첫 API(`api/`) · DB 테이블(`supabase/`) · 로컬 연습용 DB(`dev/`, Docker)를 합쳤습니다. 웹은 아직 서버와 연결하지 않았습니다(3일차). 완성본은 main 브랜치.
+> **내 과제 브랜치(my-jeju)입니다.** 웹은 탐라아라길 화면이고, `step-2` 의 서버 첫 API(`api/`) · DB 테이블(`supabase/`) · 로컬 연습용 DB(`dev/`, Docker)를 합쳤습니다. 첫 화면은 제주 양조장 지도이고, 지도와 '제주의 술'(공공데이터 제주 40건)은 서버 `GET /sools` 에서 받습니다(DB `sools` 테이블). 술 도감 · 양조장 소개는 아직 임시 데이터입니다. 완성본은 main 브랜치.
 
 취향에 맞는 제주 관광지를 찾아보는 여행 서비스. 수업에서 한 걸음씩 따라 만들어 보는 샘플입니다.
 
@@ -33,6 +33,36 @@ docker compose -f dev/docker-compose.yml down -v    # 데이터까지 지우고 
 ```powershell
 Get-Content supabase/seed_step2.sql -Raw | docker compose -f dev/docker-compose.yml exec -T db psql -U postgres -d postgres
 ```
+
+제주의 술 40건(내 과제) 넣기 — 새로 만든 DB 에는 자동으로 들어갑니다. 이미 켜 둔 DB 에는 한 번 실행합니다:
+
+```powershell
+Get-Content supabase/migrations/003_sools.sql -Raw | docker compose -f dev/docker-compose.yml exec -T db psql -U postgres -d postgres
+Get-Content supabase/seed_sools.sql -Raw | docker compose -f dev/docker-compose.yml exec -T db psql -U postgres -d postgres
+docker compose -f dev/docker-compose.yml restart rest     # 새 테이블을 알아보게 합니다
+```
+
+이미 켜 둔 DB 에 좌표 · 사진 칸(004)을 더할 때:
+
+```powershell
+Get-Content supabase/migrations/004_sool_location_photo.sql -Raw | docker compose -f dev/docker-compose.yml exec -T db psql -U postgres -d postgres
+```
+
+상품 사진(학습용, git 에 없음)은 PC 마다 한 번 받습니다. 없으면 화면은 갈래 사진으로 대신합니다:
+
+```powershell
+api\.venv\Scripts\python.exe api/tools/fetch_product_photos.py
+```
+
+받은 사진의 배경을 지워(누끼) 투명 PNG 로 바꿉니다. AI 모델 라이브러리가 커서 서버와 다른 가상환경에 설치하고, 처음 실행할 때 모델(약 180MB)을 한 번 내려받습니다. 끝나면 CSV 의 사진 파일 이름이 `.png` 로 바뀌므로 아래 줄대로 `seed_sools.sql` 을 다시 만들어 넣으세요. 모델이 잘못 지운 사진은 `cut_product_backgrounds.py` 의 `FIXES` 표에 한 줄 더해 고칩니다:
+
+```powershell
+py -3.12 -m venv api/tools/.venv
+api\tools\.venv\Scripts\python.exe -m pip install -r api/tools/requirements-photo.txt
+api\tools\.venv\Scripts\python.exe api/tools/cut_product_backgrounds.py
+```
+
+술 데이터를 고치려면 `supabase/data/jeju-sool-public.csv` 를 고친 뒤 `api\.venv\Scripts\python.exe api/tools/make_sool_seed.py` 로 `seed_sools.sql` 을 다시 만들고 위 두 번째 줄을 실행합니다.
 
 ### 2. 서버 (api)
 

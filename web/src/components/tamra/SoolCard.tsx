@@ -1,19 +1,50 @@
-// 공공데이터 술 카드 한 장: 갈래 사진 → 주종 · 이름 · 도수 → 양조장 → 소개(세 줄) → 자세히(펼치기).
-// 사진은 상품 사진이 아니라 갈래(탁주 · 약주 …)를 보여 주는 무료 사진이라, 사진 위에 그렇게 적어 둡니다.
+"use client";
+// 공공데이터 술 카드 한 장: 상품 사진 → 주종 · 이름 · 도수 → 양조장 → 소개(세 줄) → 자세히(펼치기).
+// 상품 사진(더술닷컴)은 배경을 지운 투명 PNG(api/tools/cut_product_backgrounds.py)라 카드 위에 병만 놓입니다.
+// 저작권 때문에 git 에 없고 각자 PC 에만 있습니다. 파일이 없어 못 불러오면
+// 갈래(탁주 · 약주 …)를 보여 주는 무료 사진으로 바꾸고, 사진 위에 "상품 사진 아님"이라고 적습니다.
 import Image from "next/image";
+import { useState } from "react";
 import { TAMRA } from "@/lib/brand";
 import { cityOf, formatSpec, photoOf, type Sool } from "@/lib/sool";
 
+const SIZES = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
+
 export function SoolCard({ sool }: { sool: Sool }) {
+  const [productFailed, setProductFailed] = useState(false);
+  const showProduct = sool.image_url !== null && !productFailed;
   const photo = photoOf(sool);
-  const spec = formatSpec(sool.abv, sool.volumeMl);
+  const spec = formatSpec(sool.abv, sool.volume_ml);
 
   return (
     <article className="flex flex-col overflow-hidden rounded-soft border border-night-line bg-night-card">
-      <div className="relative h-44 bg-night-raised">
-        <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover opacity-80" />
-        <span className="absolute bottom-3 left-3 rounded-pill bg-night/80 px-3 py-1 text-xs text-ivory-muted">{TAMRA.soolPhotoNote}</span>
-      </div>
+      {showProduct ? (
+        <div className="tamra-bottle-stage relative h-64">
+          <Image
+            src={sool.image_url!}
+            alt={`${sool.name} 상품 사진`}
+            fill
+            sizes={SIZES}
+            className="object-contain px-4 pt-5 pb-10"
+            onError={() => setProductFailed(true)}
+          />
+          {sool.image_source_url && (
+            <a
+              href={sool.image_source_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute bottom-3 left-3 rounded-pill bg-night/80 px-3 py-1 text-xs text-ivory-muted hover:text-amber"
+            >
+              {TAMRA.productPhotoCredit}
+            </a>
+          )}
+        </div>
+      ) : (
+        <div className="relative h-64 bg-night-raised">
+          <Image src={photo.src} alt={photo.alt} fill sizes={SIZES} className="object-cover opacity-80" />
+          <span className="absolute bottom-3 left-3 rounded-pill bg-night/80 px-3 py-1 text-xs text-ivory-muted">{TAMRA.soolPhotoNote}</span>
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col gap-3 p-6">
         <p className="text-sm tracking-widest text-amber">

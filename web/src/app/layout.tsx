@@ -25,9 +25,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#14120F" };
 
 const NAV = [
+  { href: "/#map", label: TAMRA.mapNav },
   { href: "/#brewery", label: TAMRA.breweryNav },
   { href: "/#know", label: TAMRA.knowTitle },
-  { href: "/#find", label: TAMRA.findTitle },
   { href: "/#visit", label: TAMRA.visitTitle },
 ];
 

@@ -52,7 +52,7 @@ export default async function DrinkPage({ params }: Props) {
       <FoodChips foods={drink.foods} />
 
       <Link
-        href="/#find"
+        href="/#map"
         className="flex min-h-13 items-center justify-center rounded-soft bg-amber font-medium text-night hover:opacity-90"
       >
         {TAMRA.toBrewery}

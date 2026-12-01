@@ -201,8 +201,17 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 |---|---|---|---|
 | 서버 `/health` · `/spots` | ✅ pytest 5건 | ✅ uvicorn :8000 | ✅ `/health` → ok, `/spots` → 12건 (Docker DB) |
 | 로컬 DB (Docker Desktop: postgres · postgrest · nginx) | — | ✅ `docker compose -f dev/docker-compose.yml up -d` | ✅ 테이블 자동 생성, `seed_step2.sql` 12건 |
-| 웹과 서버 연결 | ⏳ | ⏳ | ⏳ 3일차. 웹은 아직 임시 데이터(json)를 씀 |
-| 제주의 술 20 · 술 도감을 서버로 옮기기 | ⏳ | ⏳ | ⏳ 테이블·API 가 아직 없음 |
+| 제주의 술 → DB `sools` 테이블(`003_sools.sql`) · `seed_sools.sql`(공공데이터에서 정제한 `supabase/data/jeju-sool-public.csv` 40건에서 `api/tools/make_sool_seed.py` 로 생성, 다시 넣으면 표를 비우고 새로 채움) | ✅ 20~100건·id 중복 없음·갈래·제주 주소·수상 나누기·seed 최신 여부 5건 | ✅ Docker DB 에 40건(jeju-001 ~ jeju-040), 새 DB 는 compose 가 자동으로 넣음 | ✅ PostgREST `/rest/v1/sools` 응답 |
+| 서버 `GET /sools` · `GET /sools/{id}` (`docs/api.md` 먼저 고침) | ✅ 목록·탁주(고도+저도)·빈 갈래·틀린 갈래 422·null 유지·404 6건 | ✅ uvicorn :8000 + Docker DB | ✅ 전체 40 · 탁주 3 · 없는 술 404 · 맥주 422 · 원본에 없는 용량은 null |
+| 웹 '제주의 술' 을 서버에서 받기 (`lib/api.ts` → `hooks/useSools.ts` → `SoolList`) | ✅ 거르기·도수 글·시 찾기·사진 (웹 테스트 23건) | ✅ 브라우저가 :8000/sools 호출 200 | ✅ 카드 40장 · 칩 수(탁주 3 · 약주 8 · 증류주 17 · 과실주 4 · 리큐르 8) · 출처는 서버 값 · 가로 넘침 없음 |
+| 서버가 꺼졌을 때 | — | ✅ 서버를 끄고 새로고침 | ✅ "서버에 연결할 수 없어요" + 다시 불러오기, 다른 칸은 그대로. 서버를 켜고 다시 불러오기 → 카드가 다시 나옴 (20건일 때 확인) |
+| 첫 화면을 양조장 지도로 (Leaflet + OpenStreetMap, 핀 = 양조장, 숫자 = 술 개수) · 예전 문구("제주 땅이 빚은 술 / 좁쌀, 감귤…")와 '찾기' 칸 뺌 | ✅ 양조장 묶기 · 이름 줄이기 · 양조장으로 거르기 | ✅ | ✅ 첫 화면에 지도, 핀 16개 · 갈래 칩을 누르면 핀도 바뀜 · 핀 → "이 양조장 술만 보기" → 왕지케 7장 · 휴대폰 375px 가로 넘침 없음 |
+| 양조장 좌표 (`api/tools/geocode_breweries.py`, OpenStreetMap Nominatim) → CSV 위도 · 경도 · 좌표정확도 → DB (`004_sool_location_photo.sql`) → `/sools` | ✅ 40건 모두 제주 안 좌표 · 정확도 값 | ✅ | ⏳ 16곳 중 2곳만 건물 수준, 나머지는 길 · 마을 수준의 대략 위치(지도에 "대략 위치" 안내). 정확히 하려면 카카오 · 브이월드 같은 국내 주소 검색(키 필요)이 필요 |
+| 상품 사진 40장 (더술닷컴, `api/tools/fetch_product_photos.py`) · 카드에 출처 링크 | ✅ 사진 경로 · 출처 주소 모양 | ✅ | ✅ 40장 표시. 사진 파일을 치우면 갈래 사진 + "상품 사진 아님"으로 바뀜. ⚠️ 저작권이 양조장에 있어 **git 에 올리지 않음**(web/.gitignore). 배포하려면 양조장 허락 필요 |
+| 상품 사진 배경 지우기(누끼) — `api/tools/cut_product_backgrounds.py` (rembg `isnet-general-use`, 별도 가상환경) → 투명 PNG · 원본은 `products/original/` · 카드의 흰 상자 대신 은은한 빛 + 그림자 | ✅ 사진 경로가 모두 `.png` (서버 18건) · 웹 lint · 타입 · 테스트 28건 · 빌드 | ✅ 40장 변환, 다시 실행해도 같은 결과. seed 다시 넣고 `/sools` 40건 모두 `.png` | ✅ 40장을 자홍 바탕에 놓고 눈으로 확인 → 모델이 틀린 2장(012 투명 유리병, 028 흰 상표)은 `FIXES` 표로 고침. 화면에서 카드 40장 모두 누끼 사진 · 깨진 사진 0. 028 왼쪽에 옅은 얼룩이 조금 남음 |
+| 술 도감(5장) · 양조장 소개를 서버로 옮기기 | ⏳ | ⏳ | ⏳ 아직 임시 데이터(lib/drinks.ts, lib/brewery.ts) |
+| 원본 값 확인: '제주 가파도 청보리' 도수 0.2, 양조장 이름 표기 제각각(예: 술도가 제주바당 / 술도가제주바당) | — | — | ⏳ 원본 그대로 둠. CSV 의 확인메모 칸에 표시 |
+| 배포 환경(진짜 Supabase)에 `sools` 넣기 | ⏳ | ⏳ | ⏳ 로컬 Docker DB 로만 확인. Supabase SQL Editor 에 003 → seed_sools 실행 필요 |
 
 ## 확인하다 찾아 고친 것
 

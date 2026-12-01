@@ -1,5 +1,33 @@
 import { describe, expect, it } from "vitest";
-import { SOOLS, SOOL_GROUPS, cityOf, filterByGroup, formatSpec, groupOf, photoOf } from "./sool";
+import {
+  SOOL_GROUPS,
+  breweriesOf,
+  cityOf,
+  filterByBrewery,
+  filterByGroup,
+  formatSpec,
+  groupOf,
+  photoOf,
+  shortBreweryName,
+  type Sool,
+} from "./sool";
+
+// 테스트 안에 직접 적은 술. 진짜 데이터 40건은 서버(DB)에 있고, 그 검사는 api/tests/test_sool_data.py 가 맡습니다.
+function sool(id: string, kind: string, address = "제주 제주시", extra: Partial<Sool> = {}): Sool {
+  return {
+    id, name: id, kind, abv: null, volume_ml: null, intro: "", feature: "", brewery: "양조장", address, homepage: "", awards: [],
+    lat: null, lng: null, location_precision: "", image_url: null, image_source_url: null, ...extra,
+  };
+}
+
+const SAMPLE: Sool[] = [
+  sool("a", "탁주(고도)"),
+  sool("b", "탁주(저도)"),
+  sool("c", "약주"),
+  sool("d", "증류주", "제주특별자치도 서귀포시"),
+  sool("e", "과실주"),
+  sool("f", "리큐르"),
+];
 
 describe("groupOf", () => {
   it("원본 주종을 큰 갈래로 묶는다", () => {
@@ -15,13 +43,15 @@ describe("groupOf", () => {
 
 describe("filterByGroup", () => {
   it("고르지 않으면 전부", () => {
-    expect(filterByGroup(SOOLS, null)).toHaveLength(SOOLS.length);
+    expect(filterByGroup(SAMPLE, null)).toHaveLength(SAMPLE.length);
   });
 
-  it("탁주를 고르면 탁주만 남는다", () => {
-    const kinds = filterByGroup(SOOLS, "탁주").map((s) => s.kind);
-    expect(kinds.length).toBeGreaterThan(0);
-    expect(kinds.every((k) => k.startsWith("탁주"))).toBe(true);
+  it("탁주를 고르면 고도 · 저도가 함께 남는다", () => {
+    expect(filterByGroup(SAMPLE, "탁주").map((s) => s.id)).toEqual(["a", "b"]);
+  });
+
+  it("맞는 술이 없으면 빈 목록", () => {
+    expect(filterByGroup([], "약주")).toEqual([]);
   });
 });
 
@@ -44,26 +74,52 @@ describe("cityOf", () => {
   });
 });
 
-describe("공공데이터 20개", () => {
-  it("20개이고 id 가 겹치지 않는다", () => {
-    expect(SOOLS).toHaveLength(20);
-    expect(new Set(SOOLS.map((s) => s.id)).size).toBe(20);
-  });
-
-  it("모든 술이 다섯 갈래 중 하나에 들고, 갈래마다 한 개 이상 있다", () => {
-    for (const s of SOOLS) expect(groupOf(s.kind)).not.toBeNull();
-    for (const g of SOOL_GROUPS) expect(filterByGroup(SOOLS, g).length).toBeGreaterThan(0);
-  });
-
-  it("모든 술이 제주시나 서귀포시 양조장이다", () => {
-    for (const s of SOOLS) expect(cityOf(s.address)).not.toBe("");
-  });
-
-  it("모든 술에 사진과 출처가 있다", () => {
-    for (const s of SOOLS) {
-      const p = photoOf(s);
+describe("photoOf", () => {
+  it("갈래마다 사진과 출처가 있다", () => {
+    for (const g of SOOL_GROUPS) {
+      const p = photoOf(SAMPLE.find((s) => groupOf(s.kind) === g)!);
       expect(p.src).toMatch(/^\/images\/sool\//);
       expect(p.page).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
     }
+  });
+
+  it("모르는 주종이면 약주(항아리) 사진", () => {
+    expect(photoOf(sool("x", "맥주")).src).toBe("/images/sool/yakju.jpg");
+  });
+});
+
+describe("shortBreweryName", () => {
+  it("회사 형태를 뗀다", () => {
+    expect(shortBreweryName("농업회사법인 주식회사 시트러스")).toBe("시트러스");
+    expect(shortBreweryName("㈜시트러스")).toBe("시트러스");
+    expect(shortBreweryName("농업회사법인 (주)덕두도가")).toBe("덕두도가");
+  });
+
+  it("다 떼면 빈 글이 되는 이름은 그대로", () => {
+    expect(shortBreweryName("주식회사")).toBe("주식회사");
+  });
+});
+
+describe("breweriesOf", () => {
+  const a = sool("a", "약주", "", { brewery: "㈜시트러스", lat: 33.3, lng: 126.6 });
+  const b = sool("b", "과실주", "", { brewery: "시트러스", lat: 33.3, lng: 126.6 });
+  const c = sool("c", "증류주", "", { brewery: "토향", lat: 33.4, lng: 126.2 });
+  const noPlace = sool("d", "약주");
+
+  it("같은 좌표의 술을 한 핀으로 묶고, 가장 짧은 이름을 쓴다", () => {
+    const pins = breweriesOf([a, b, c]);
+    expect(pins).toHaveLength(2);
+    expect(pins[0].name).toBe("시트러스");
+    expect(pins[0].sools.map((s) => s.id)).toEqual(["a", "b"]);
+  });
+
+  it("좌표가 없는 술은 뺀다", () => {
+    expect(breweriesOf([noPlace])).toEqual([]);
+  });
+
+  it("핀으로 거르면 그 양조장 술만 남는다", () => {
+    const [citrus] = breweriesOf([a, b, c]);
+    expect(filterByBrewery([a, b, c], citrus).map((s) => s.id)).toEqual(["a", "b"]);
+    expect(filterByBrewery([a, b, c], null)).toHaveLength(3);
   });
 });

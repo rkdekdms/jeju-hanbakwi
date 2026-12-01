@@ -35,6 +35,38 @@
 - `category`: 관광지 · 문화시설 · 축제 · 레포츠 · 쇼핑 · 음식점
 - `area`: 제주시 · 서귀포시 · 동부 · 서부
 
+### Sool (제주의 술 — 내 과제 탐라아라길)
+
+공공데이터 「한국농수산식품유통공사_전통주정보」에서 고른 제주 양조장의 술입니다. 글은 원본 그대로입니다.
+
+```json
+{
+  "id": "jeju-002",
+  "name": "귀감",
+  "kind": "증류주",
+  "abv": 25,
+  "volume_ml": 350,
+  "intro": "제품 소개 글",
+  "feature": "특징 · 어울리는 음식",
+  "brewery": "시트러스",
+  "address": "제주특별자치도 서귀포시 남원읍 신례천로46",
+  "homepage": "https://…",
+  "awards": ["2023 몽드셀렉션 금상"],
+  "lat": 33.299411,
+  "lng": 126.625653,
+  "location_precision": "동네",
+  "image_url": "/images/products/jeju-002.png",
+  "image_source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000503"
+}
+```
+
+- `id` 는 주소에 쓰는 글자입니다(`jeju-001` ~ `jeju-040`, CSV 의 번호).
+- `kind` 는 원본 주종 그대로입니다: 탁주(고도) · 탁주(저도) · 약주 · 증류주 · 과실주 · 리큐르
+- `abv`(도수 %), `volume_ml`(용량)은 원본에 없으면 `null`. `intro` · `feature` · `homepage` 는 없으면 `""`.
+- `lat` · `lng` 는 양조장 주소를 OpenStreetMap 으로 바꾼 좌표입니다(못 찾으면 `null`). `location_precision` 은 `"건물"`(그 건물) · `"도로"` · `"동네"`(마을 · 길 수준의 대략 위치) · `""`(없음). 지도에는 "대략 위치"라고 함께 보여 줍니다.
+- `image_url` 은 **웹이 가진 상품 사진의 경로**입니다(`web/public/images/products/`). 저작권 때문에 사진 파일은 git 에 없고 각자 PC 에 받아 둡니다(`api/tools/fetch_product_photos.py`). 파일이 없으면 화면은 갈래 사진으로 대신합니다. `null` 일 수 있습니다.
+- `image_source_url` 은 사진 출처(더술닷컴 상품 쪽). 사진을 보여 줄 때 출처 링크로 함께 보여 줍니다. `null` 일 수 있습니다.
+
 ### Itinerary (일정)
 
 ```json
@@ -62,6 +94,8 @@
 | GET | `/meta` | - | 화면에서 쓰는 선택지 |
 | GET | `/spots` | - | 관광지 목록 |
 | GET | `/spots/{id}` | - | 관광지 한 곳 (없으면 404) |
+| GET | `/sools` | - | 제주의 술 목록 (내 과제) |
+| GET | `/sools/{id}` | - | 술 하나 (없으면 404) |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
 | GET | `/me` | 필요 | 로그인한 사용자 |
@@ -115,6 +149,28 @@
 ```json
 { "items": [ Spot, ... ], "total": 42, "page": 1, "size": 20 }
 ```
+
+### GET /sools
+
+쿼리(선택):
+
+| 이름 | 예 | 뜻 |
+|---|---|---|
+| `group` | `탁주` | 큰 갈래 하나(탁주 · 약주 · 증류주 · 과실주 · 리큐르). `탁주` 는 탁주(고도)·탁주(저도)를 함께 돌려줍니다. 그 밖의 값은 `422` |
+
+응답: 술 전부를 한 번에 돌려줍니다(40건이라 쪽을 나누지 않습니다). `source` 는 화면 아래에 보여 줄 데이터 출처입니다.
+
+```json
+{
+  "items": [ Sool, ... ],
+  "total": 40,
+  "source": { "name": "한국농수산식품유통공사_전통주정보", "url": "https://www.data.go.kr/data/15048755/fileData.do", "version": "…", "license": "…", "picked": "…" }
+}
+```
+
+### GET /sools/{id}
+
+술 하나(`Sool`). 없으면 `404`.
 
 ### GET /weather
 

@@ -54,3 +54,44 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* 탐라아라길 지도 핀(components/tamra/BreweryMap.tsx). 숫자 = 그 양조장의 술 개수 */
+.tamra-pin {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-amber);
+  border: 2px solid var(--color-night);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
+}
+.tamra-pin span {
+  transform: rotate(45deg);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-night);
+}
+.tamra-pin.is-selected {
+  background: var(--color-ivory);
+  outline: 3px solid var(--color-amber);
+}
+.tamra-popup-btn {
+  margin-top: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-night);
+  color: var(--color-ivory);
+  font-size: 12px;
+}
+
+/* 누끼 상품 사진 자리: 네모 상자 대신 카드 바탕에 은은한 빛만 깔아, 어두운 병(검은 병 · 갈색 병)도 묻히지 않게 합니다. */
+.tamra-bottle-stage {
+  background: radial-gradient(ellipse 55% 60% at 50% 55%, color-mix(in srgb, var(--color-ivory) 14%, transparent), transparent 72%);
+}
+.tamra-bottle-stage img {
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.55));
+}

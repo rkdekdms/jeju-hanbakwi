@@ -1,0 +1,3 @@
+# 상품 사진 배경 지우기(cut_product_backgrounds.py) 전용. 서버(api) 가상환경과 따로 설치합니다.
+rembg[cpu]>=2.0
+pillow>=11

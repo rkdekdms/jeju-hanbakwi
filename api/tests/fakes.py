@@ -38,9 +38,42 @@ SPOTS = [
 ]
 
 
+def make_sool(sool_id: str, name: str, kind: str, abv: float | None, volume_ml: int | None) -> dict:
+    """필드는 schemas.Sool 과 같습니다."""
+    return {
+        "id": sool_id,
+        "name": name,
+        "kind": kind,
+        "abv": abv,
+        "volume_ml": volume_ml,
+        "intro": f"{name} 소개 글입니다.",
+        "feature": "",
+        "brewery": "테스트 양조장",
+        "address": "제주 제주시",
+        "homepage": "",
+        "awards": [],
+        "lat": 33.5,
+        "lng": 126.5,
+        "location_precision": "동네",
+        "image_url": None,
+        "image_source_url": None,
+    }
+
+
+# 테스트 안에 직접 적은 술 5건 (갈래마다 하나 이상, 탁주는 고도·저도 둘)
+SOOLS = [
+    make_sool("takju-high", "탁주 고도", "탁주(고도)", 12, 330),
+    make_sool("takju-low", "탁주 저도", "탁주(저도)", 6, 750),
+    make_sool("omegi", "오메기술", "약주", 13, 375),
+    make_sool("gosori", "고소리술", "증류주", 40, None),
+    make_sool("gyul-wine", "감귤 과실주", "과실주", None, None),
+]
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
+        self.sools = [dict(sool) for sool in SOOLS]
 
     def list_spots(self, page=1, size=20):
         start = (page - 1) * size
@@ -48,3 +81,11 @@ class FakeRepo:
 
     def get_spot(self, spot_id):
         return next((s for s in self.spots if s["id"] == spot_id), None)
+
+    def list_sools(self, group=None):
+        if group is None:
+            return self.sools
+        return [s for s in self.sools if s["kind"].startswith(group)]
+
+    def get_sool(self, sool_id):
+        return next((s for s in self.sools if s["id"] == sool_id), None)
