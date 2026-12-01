@@ -38,6 +38,20 @@ export function pickNote(pick: SoolPick): string {
   return pick.by === "ai" ? `AI 추천 · ${pick.reason}` : pick.reason;
 }
 
+/** 취향 추천 (GET /sools/taste). 세 질문의 답과, 서버가 돌려주는 추천. */
+export type Strength = "light" | "medium" | "strong";
+export type Taste = "sweet" | "sour" | "bitter" | "clean";
+export type Scent = "citrus" | "grain" | "herb" | "any";
+export type TasteAnswers = { strength: Strength; taste: Taste; scent: Scent };
+export type SoolTastePick = { sool: Sool; score: number; reasons: string[] };
+export type SoolTasteResult = { items: SoolTastePick[]; total: number };
+
+/** 답을 고르는 중인 상태(아직 안 고른 질문은 없음). 세 개를 다 골랐을 때만 완성된 답을 돌려줍니다. */
+export function completeAnswers(picked: Partial<TasteAnswers>): TasteAnswers | null {
+  const { strength, taste, scent } = picked;
+  return strength && taste && scent ? { strength, taste, scent } : null;
+}
+
 /** 서버가 받는 음식 이름 길이(docs/api.md). 넘으면 서버가 422 를 돌려주므로 화면에서 먼저 자릅니다. */
 export const MAX_FOOD_LENGTH = 30;
 

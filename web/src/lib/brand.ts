@@ -16,7 +16,9 @@ export const TAMRA = {
   productPhotoCredit: "사진 · 더술닷컴",
   officialPhotoCredit: (credit: string) => `사진 · ${credit}`,
   placePhotoCredit: (credit: string, license: string) => `사진 · ${credit} · ${license}`,
-  pairingNav: "음식으로 찾기",
+  pairingNav: "추천",
+  recommendTitle: "제주 술 추천",
+  recommendLead: "먹을 음식으로, 또는 내 취향으로 어울리는 제주 술을 골라 드립니다.",
   pairingTitle: "음식으로 찾기",
   pairingLead: "음식 이름을 넣으면 AI 와 공공데이터 소개 글로 어울리는 제주 술을 골라 드립니다.",
   pairingLabel: "음식 이름",
@@ -30,6 +32,47 @@ export const TAMRA = {
   pairingNote: "직접 언급 = 소개 글에 그 음식이 나온 술 · 그 밖에는 같은 갈래(해산물, 돼지고기 …)의 음식이 소개 글에 나온 술입니다.",
   pairingNoteAi:
     "AI 추천 = AI 가 술 40가지의 소개 글을 읽고 고른 술(설명은 AI 가 쓴 글이라 틀릴 수 있어요) · 그 뒤는 소개 글에 그 음식이나 같은 갈래 음식이 나온 술입니다.",
+  // 취향 추천(이름은 아직 정하지 않아 임시로 둡니다. 여기만 바꾸면 화면이 바뀝니다)
+  tasteTitle: "나에게 맞는 제주 술",
+  tasteLead: "세 가지만 고르면, 공공데이터 소개 글을 읽고 내 취향에 맞는 술을 골라 드립니다.",
+  tasteQuestions: [
+    {
+      key: "strength" as const,
+      question: "술을 얼마나 즐기세요?",
+      options: [
+        { value: "light", label: "가볍게", hint: "13도 아래" },
+        { value: "medium", label: "적당히", hint: "13~25도" },
+        { value: "strong", label: "진하게", hint: "25도 이상" },
+      ],
+    },
+    {
+      key: "taste" as const,
+      question: "어떤 맛을 좋아하세요?",
+      options: [
+        { value: "sweet", label: "달콤한", hint: "단맛 · 꿀" },
+        { value: "sour", label: "새콤상큼한", hint: "산미 · 상쾌" },
+        { value: "bitter", label: "쌉쌀묵직한", hint: "진한 · 깊은" },
+        { value: "clean", label: "깔끔담백한", hint: "부드러운 목넘김" },
+      ],
+    },
+    {
+      key: "scent" as const,
+      question: "끌리는 재료나 향은?",
+      options: [
+        { value: "citrus", label: "감귤 · 과일", hint: "" },
+        { value: "grain", label: "곡물 · 누룩", hint: "좁쌀 · 쌀 · 메밀" },
+        { value: "herb", label: "꽃 · 약초", hint: "동백 · 약재 · 커피" },
+        { value: "any", label: "상관없어요", hint: "" },
+      ],
+    },
+  ],
+  tasteButton: "추천 받기",
+  tasteReset: "다시 고르기",
+  tasteNeedAll: "세 가지를 모두 고르면 추천을 받을 수 있어요.",
+  tasteLoading: "취향에 맞는 술을 고르는 중이에요…",
+  tasteEmpty: "고른 취향에 맞는 술을 찾지 못했어요. 다른 답으로 골라 보세요.",
+  tasteResult: (total: number) => `내 취향에 맞는 제주 술 ${total}가지`,
+  tasteNote: "도수 범위 · 소개 글에 나온 맛 낱말 · 재료로 점수를 매겨 높은 술부터 보여 줍니다.",
   visitTitle: "경험하기",
   visitLead: "제주에서 실제로 운영 중인 술 빚기 · 증류 체험",
   visitCount: (items: number, places: number) => `체험 ${items}가지 · ${places}곳`,

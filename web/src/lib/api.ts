@@ -1,6 +1,6 @@
 // 서버(FastAPI)와 통하는 유일한 문입니다.
 // 화면은 fetch 를 직접 부르지 않고 여기 함수만 씁니다. 주소·응답 모양은 docs/api.md 를 따릅니다.
-import type { Sool, SoolList, SoolPairing } from "./sool";
+import type { Sool, SoolList, SoolPairing, SoolTasteResult, TasteAnswers } from "./sool";
 
 // 서버 주소. web/.env.local 의 NEXT_PUBLIC_API_URL 로 바꿀 수 있고, 비어 있으면 로컬 서버를 씁니다.
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
@@ -45,6 +45,12 @@ export function getSools(): Promise<SoolList> {
 /** 음식에 어울리는 술 (GET /sools/pairing?food=). 음식 이름은 normalizeFood 로 다듬어서 넘깁니다. */
 export function getPairing(food: string): Promise<SoolPairing> {
   return request<SoolPairing>(`/sools/pairing?food=${encodeURIComponent(food)}`);
+}
+
+/** 취향으로 고른 술 (GET /sools/taste?strength=&taste=&scent=) */
+export function getTaste(answers: TasteAnswers): Promise<SoolTasteResult> {
+  const query = new URLSearchParams(answers).toString();
+  return request<SoolTasteResult>(`/sools/taste?${query}`);
 }
 
 /** 술 하나 (GET /sools/{id}). 없으면 ApiError(404). */

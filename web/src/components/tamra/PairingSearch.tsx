@@ -1,5 +1,5 @@
 "use client";
-// 음식으로 찾기 화면(/pairing)의 본문: 음식 이름 입력(또는 예시 칩) → 서버 추천 → 이유와 함께 술 카드.
+// 추천 화면(/pairing)의 위쪽, 음식으로 찾기: 음식 이름 입력(또는 예시 칩) → 서버 추천 → 이유와 함께 술 카드.
 // 고르는 일은 서버(AI 추천 + services/sool_pairing.py 규칙)가 하고, 화면은 받은 순서 그대로 보여 줍니다.
 // 아직 안 찾음 · 찾는 중 · 결과 없음 · 오류(서버 꺼짐)를 모두 따로 보여 줍니다.
 import { useState, type FormEvent } from "react";
@@ -7,7 +7,7 @@ import { usePairing } from "@/hooks/usePairing";
 import { TAMRA } from "@/lib/brand";
 import { MAX_FOOD_LENGTH, normalizeFood, pickNote } from "@/lib/sool";
 import { SoolCard } from "./SoolCard";
-import { nightChip, sectionHead, sectionTitle } from "./ui";
+import { nightChip, sectionHead } from "./ui";
 
 const notice = "rounded-soft border border-night-line px-6 py-12 text-center text-ash";
 
@@ -29,10 +29,9 @@ export function PairingSearch() {
     <section aria-labelledby="pairing-title" className="space-y-8">
       <div className={sectionHead}>
         <div className="space-y-2">
-          {/* 따로 있는 화면(/pairing)의 제목이라 h1 입니다. */}
-          <h1 id="pairing-title" className={sectionTitle}>
+          <h2 id="pairing-title" className="font-serif text-3xl font-normal md:text-4xl">
             {TAMRA.pairingTitle}
-          </h1>
+          </h2>
           <p className="text-ash">{TAMRA.pairingLead}</p>
         </div>
       </div>

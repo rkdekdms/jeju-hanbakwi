@@ -89,3 +89,14 @@ class SoolPairing(BaseModel):
     families: list[str]            # 음식이 속한 갈래 (예: ["해산물"])
     items: list[SoolPick]
     total: int
+
+
+class SoolTastePick(BaseModel):
+    sool: Sool
+    score: int
+    reasons: list[str]             # 점수를 받은 까닭(화면에 그대로 보여 줌)
+
+
+class SoolTasteResult(BaseModel):
+    items: list[SoolTastePick]     # 점수가 높은 술부터 5가지까지
+    total: int

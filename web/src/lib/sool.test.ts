@@ -9,6 +9,7 @@ import {
   groupOf,
   MAX_FOOD_LENGTH,
   normalizeFood,
+  completeAnswers,
   pickNote,
   photoOf,
   shortBreweryName,
@@ -146,5 +147,16 @@ describe("pickNote", () => {
   });
   it("규칙으로 고른 술은 이유만 보여 줍니다", () => {
     expect(pickNote({ sool, score: 2, by: "rule", reason: "직접 언급: 삼겹살" })).toBe("직접 언급: 삼겹살");
+  });
+});
+
+describe("completeAnswers", () => {
+  it("세 질문을 다 골라야 답이 완성됩니다", () => {
+    expect(completeAnswers({ strength: "light", taste: "sweet" })).toBeNull();
+    expect(completeAnswers({ strength: "light", taste: "sweet", scent: "any" })).toEqual({
+      strength: "light",
+      taste: "sweet",
+      scent: "any",
+    });
   });
 });
