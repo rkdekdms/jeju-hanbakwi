@@ -31,8 +31,12 @@ export const TAMRA = {
   breweryNotice:
     "도수 · 원료 · 산지 · 판매처 · 방문과 체험은 회사에 확인한 뒤 더합니다. 꽃 피는 때는 대략의 시기입니다.",
   visitTitle: "경험하기",
-  visitLead: "마시는 체험보다, 보고 고르고 만드는 체험",
-  visitNotice: "운영 시간·요금은 각 기관의 공식 안내를 확인해 주세요.",
+  visitLead: "제주에서 실제로 운영 중인 술 빚기 · 증류 체험",
+  visitCount: (items: number, places: number) => `체험 ${items}가지 · ${places}곳`,
+  visitChecked: (date: string) => `공식 안내 확인 ${date}`,
+  visitSource: "공식 안내 보기 →",
+  visitNotice:
+    "요금 · 시간 · 운영 여부는 바뀔 수 있습니다. 가기 전에 각 곳의 공식 안내나 전화로 꼭 확인하고 예약하세요. 양조장 견학은 첫 화면의 지도에서 찾을 수 있습니다.",
   soolPhotoNote: "갈래 사진 · 상품 사진 아님",
   soolNoIntro: "원본 데이터에 소개 글이 없습니다.",
   soolAwards: "수상",
