@@ -40,8 +40,6 @@ export const TAMRA = {
   soolEmpty: "이 갈래의 술은 아직 목록에 없어요.",
   soolLoading: "제주의 술을 불러오는 중이에요…",
   soolRetry: "다시 불러오기",
-  footerTitle: "이 화면은 술을 권하지 않습니다.",
-  footerBody: "술에 담긴 제주의 재료와 사람을 소개합니다.",
   ageQuestion: "만 19세 이상이신가요?",
   ageBody: "이 사이트는 술을 다룹니다. 만 19세 이상만 볼 수 있습니다.",
   ageYes: "네, 만 19세 이상입니다",

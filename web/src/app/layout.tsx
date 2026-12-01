@@ -24,14 +24,15 @@ export const metadata: Metadata = {
 // 휴대폰 주소창 색을 어두운 바탕(night)에 맞춥니다.
 export const viewport: Viewport = { themeColor: "#14120F" };
 
+// 지도 · 양조장은 첫 화면의 칸으로 가고, 음식으로 찾기 · 경험하기는 따로 있는 화면으로 갑니다.
 const NAV = [
   { href: "/#map", label: TAMRA.mapNav },
-  { href: "/#pairing", label: TAMRA.pairingNav },
   { href: "/#brewery", label: TAMRA.breweryNav },
-  { href: "/#visit", label: TAMRA.visitTitle },
+  { href: "/pairing", label: TAMRA.pairingNav },
+  { href: "/visit", label: TAMRA.visitTitle },
 ];
 
-// 사이트 전체 틀: (나이 확인) → 학습용 표시 → 머리글(이름 + 메뉴) → 본문 → 음주 안내.
+// 사이트 전체 틀: (나이 확인) → 학습용 표시 → 머리글(이름 + 메뉴) → 본문.
 // 나이 확인을 맨 바깥 틀에 두어서, 어느 주소로 들어와도 먼저 묻습니다.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -60,12 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </nav>
           </header>
 
-          <main className="mx-auto w-full max-w-6xl px-4">{children}</main>
-
-          <footer className="mx-auto max-w-6xl space-y-3 px-4 pb-16 pt-28">
-            <p className="font-serif text-lg">{TAMRA.footerTitle}</p>
-            <p className="text-sm leading-relaxed text-ash">{TAMRA.footerBody}</p>
-          </footer>
+          <main className="mx-auto w-full max-w-6xl px-4 pb-28">{children}</main>
         </AgeGate>
       </body>
     </html>
