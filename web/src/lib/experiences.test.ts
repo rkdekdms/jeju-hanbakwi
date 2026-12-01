@@ -10,13 +10,11 @@ describe("EXPERIENCES", () => {
     }
   });
 
-  it("모든 체험에 사진과 출처(저작자 · 라이선스 · 원본 링크)가 있다", () => {
+  it("모든 체험 사진은 그 양조장 술의 누끼 사진(.png)이고 출처 링크가 있다", () => {
     for (const e of EXPERIENCES) {
-      expect(e.photo.src, e.title).toMatch(/^\/images\//);
+      expect(e.photo.src, e.title).toMatch(/^\/images\/products\/jeju-\d{3}\.png$/);
       expect(e.photo.alt, e.title).not.toBe("");
-      expect(e.photo.credit, e.title).not.toBe("");
-      expect(e.photo.license, e.title).not.toBe("");
-      expect(e.photo.page, e.title).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+      expect(e.photo.page, e.title).toMatch(/^https:\/\/thesool\.com\//);
     }
   });
 

@@ -26,9 +26,17 @@ export type SoolSource = { name: string; url: string; version: string; license: 
 
 export type SoolList = { items: Sool[]; total: number; source: SoolSource };
 
-/** 음식 궁합 추천 (GET /sools/pairing). score 2 = 소개 글에 그 음식이 나옴, 1 = 같은 음식 갈래 */
-export type SoolPick = { sool: Sool; score: number; reason: string };
-export type SoolPairing = { food: string; families: string[]; items: SoolPick[]; total: number };
+/**
+ * 음식 궁합 추천 (GET /sools/pairing). score 3 = AI 추천, 2 = 소개 글에 그 음식이 나옴, 1 = 같은 음식 갈래.
+ * by = 누가 골랐나("ai" | "rule"), mode = 이번 결과에 AI 추천이 들어갔는지.
+ */
+export type SoolPick = { sool: Sool; score: number; by: "ai" | "rule"; reason: string };
+export type SoolPairing = { food: string; mode: "ai" | "rule"; families: string[]; items: SoolPick[]; total: number };
+
+/** 카드에 붙일 이유 글. AI 가 고른 술은 앞에 "AI 추천"을 붙여 사람이 쓴 글과 구별합니다. */
+export function pickNote(pick: SoolPick): string {
+  return pick.by === "ai" ? `AI 추천 · ${pick.reason}` : pick.reason;
+}
 
 /** 서버가 받는 음식 이름 길이(docs/api.md). 넘으면 서버가 422 를 돌려주므로 화면에서 먼저 자릅니다. */
 export const MAX_FOOD_LENGTH = 30;

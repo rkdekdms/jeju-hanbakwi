@@ -2,7 +2,10 @@
 // 각 곳의 공식 안내 페이지(제주도청 성읍마을 · 양조장 홈페이지)에 적힌 그대로 옮겼고, 확인한 날을 함께 적습니다.
 // 요금 · 시간은 바뀔 수 있어 화면에 "확인한 날"과 원문 링크를 꼭 보여 줍니다. 서버로 옮기기 전까지 여기서 고칩니다.
 
-/** 체험 카드 사진. 그 체험을 보여 주는 무료 사진(위키미디어 공용)이며 그 업체의 사진은 아닙니다. */
+/**
+ * 체험 카드 사진: 그 체험을 하는 양조장이 실제로 빚는 술의 누끼 상품 사진(더술닷컴).
+ * 상품 사진은 저작권이 양조장에 있어 git 에 없고 각자 PC 에만 있습니다(api/tools/fetch_product_photos.py → cut_product_backgrounds.py).
+ */
 export type ExperiencePhoto = { src: string; alt: string; credit: string; license: string; page: string };
 
 export type Experience = {
@@ -35,11 +38,11 @@ export const EXPERIENCES: Experience[] = [
     address: "",
     source: "https://www.jeju.go.kr/seongeup/program/info.htm",
     photo: {
-      src: "/images/visit/omegi.jpg",
-      alt: "오메기술을 빚으려고 좁쌀 반죽으로 만든 오메기떡을 가마솥에 삶는 모습",
-      credit: "Republic of Korea",
-      license: "CC BY-SA 2.0",
-      page: "https://commons.wikimedia.org/wiki/File:Omegi-tteok_preparation.jpg",
+      src: "/images/products/jeju-001.png",
+      alt: "성읍민속마을 오메기술 (성읍 술다끄는집의 오메기술)",
+      credit: "더술닷컴",
+      license: "상품 사진",
+      page: "https://thesool.com/front/find/M000000082/view.do?productId=PR00000337",
     },
   },
   {
@@ -54,11 +57,11 @@ export const EXPERIENCES: Experience[] = [
     address: "",
     source: "https://www.jeju.go.kr/seongeup/program/info.htm",
     photo: {
-      src: "/images/visit/seongeup.jpg",
-      alt: "남쪽 성문 위에서 내려다본 성읍민속마을의 초가지붕들",
-      credit: "Trainholic",
-      license: "CC BY-SA 4.0",
-      page: "https://commons.wikimedia.org/wiki/File:Seongeup_Historic_Village.jpg",
+      src: "/images/products/jeju-011.png",
+      alt: "제주술익는집 고소리술 (표선 제주고소리술익는집의 고소리술)",
+      credit: "더술닷컴",
+      license: "상품 사진",
+      page: "https://thesool.com/front/find/M000000082/view.do?productId=PR00000560",
     },
   },
   {
@@ -73,11 +76,11 @@ export const EXPERIENCES: Experience[] = [
     address: "서귀포시 일주서로 1262",
     source: "https://www.jejugottbatt.com/classinfo",
     photo: {
-      src: "/images/visit/still.jpg",
-      alt: "증류소에 나란히 선 구리 증류기",
-      credit: "Cmyk4317",
-      license: "CC BY-SA 4.0",
-      page: "https://commons.wikimedia.org/wiki/File:Copper_Pot_Stills.jpg",
+      src: "/images/products/jeju-026.png",
+      alt: "제주곶밭 제주메밀 맑은술 (제주곶밭이 빚는 술)",
+      credit: "더술닷컴",
+      license: "상품 사진",
+      page: "https://thesool.com/front/find/M000000082/view.do?productId=PR00001393",
     },
   },
   {
@@ -92,11 +95,11 @@ export const EXPERIENCES: Experience[] = [
     address: "서귀포시 일주서로 1262",
     source: "https://www.jejugottbatt.com/classinfo",
     photo: {
-      src: "/images/sool/fruit.jpg",
-      alt: "그릇에 담긴 귤",
-      credit: "Daderot",
-      license: "CC0",
-      page: "https://commons.wikimedia.org/wiki/File:Tangerines_-_Massachusetts_-_DSC02904.jpg",
+      src: "/images/products/jeju-027.png",
+      alt: "패치배치 만다린 (제주곶밭의 감귤 막걸리)",
+      credit: "더술닷컴",
+      license: "상품 사진",
+      page: "https://thesool.com/front/find/M000000082/view.do?productId=PR00000929",
     },
   },
   {
@@ -111,11 +114,11 @@ export const EXPERIENCES: Experience[] = [
     address: "제주시 애월읍 애원로 283",
     source: "http://www.jejusaemju.co.kr/experience",
     photo: {
-      src: "/images/sool/takju.jpg",
-      alt: "나무 탁자 위 잔에 담긴 뽀얀 발효 술",
-      credit: "jinho kim",
-      license: "CC0",
-      page: "https://commons.wikimedia.org/wiki/File:Makgeolli_4.jpg",
+      src: "/images/products/jeju-029.png",
+      alt: "고소리술 (제주샘주가 빚는 술, 칵테일 체험에 씀)",
+      credit: "더술닷컴",
+      license: "상품 사진",
+      page: "https://thesool.com/front/find/M000000082/view.do?productId=PR00000998",
     },
   },
 ];

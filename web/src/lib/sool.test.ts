@@ -9,6 +9,7 @@ import {
   groupOf,
   MAX_FOOD_LENGTH,
   normalizeFood,
+  pickNote,
   photoOf,
   shortBreweryName,
   type Sool,
@@ -135,5 +136,15 @@ describe("normalizeFood", () => {
   });
   it("서버가 받는 30자까지만 남깁니다", () => {
     expect(normalizeFood("가".repeat(40))).toHaveLength(MAX_FOOD_LENGTH);
+  });
+});
+
+describe("pickNote", () => {
+  const sool = {} as Sool;
+  it("AI 가 고른 술은 'AI 추천'을 앞에 붙입니다", () => {
+    expect(pickNote({ sool, score: 3, by: "ai", reason: "감귤 향이 산뜻해요" })).toBe("AI 추천 · 감귤 향이 산뜻해요");
+  });
+  it("규칙으로 고른 술은 이유만 보여 줍니다", () => {
+    expect(pickNote({ sool, score: 2, by: "rule", reason: "직접 언급: 삼겹살" })).toBe("직접 언급: 삼겹살");
   });
 });

@@ -5,7 +5,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from constants import SOOL_SOURCE
 from repo import get_repo
 from schemas import Sool, SoolGroup, SoolList, SoolPairing
-from services.sool_pairing import MAX_FOOD_LENGTH, recommend
+from services.sool_pairing import MAX_FOOD_LENGTH
+from services.sool_pairing_ai import recommend_with_ai
 
 router = APIRouter(tags=["제주의 술"])
 
@@ -20,7 +21,7 @@ def list_sools(group: SoolGroup | None = None, repo=Depends(get_repo)):
 @router.get("/sools/pairing", response_model=SoolPairing)
 def pair_sools(food: str = Query(max_length=MAX_FOOD_LENGTH, pattern=r"\S"), repo=Depends(get_repo)):
     # pattern: 빈칸만 있는 값은 422 로 돌려보냅니다.
-    return recommend(food, repo.list_sools(group=None))
+    return recommend_with_ai(food, repo.list_sools(group=None))
 
 
 @router.get("/sools/{sool_id}", response_model=Sool)

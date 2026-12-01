@@ -1,11 +1,11 @@
 "use client";
 // 음식으로 찾기 화면(/pairing)의 본문: 음식 이름 입력(또는 예시 칩) → 서버 추천 → 이유와 함께 술 카드.
-// 고르는 규칙은 서버(services/sool_pairing.py)에 있고, 화면은 받은 순서 그대로 보여 줍니다.
+// 고르는 일은 서버(AI 추천 + services/sool_pairing.py 규칙)가 하고, 화면은 받은 순서 그대로 보여 줍니다.
 // 아직 안 찾음 · 찾는 중 · 결과 없음 · 오류(서버 꺼짐)를 모두 따로 보여 줍니다.
 import { useState, type FormEvent } from "react";
 import { usePairing } from "@/hooks/usePairing";
 import { TAMRA } from "@/lib/brand";
-import { MAX_FOOD_LENGTH, normalizeFood } from "@/lib/sool";
+import { MAX_FOOD_LENGTH, normalizeFood, pickNote } from "@/lib/sool";
 import { SoolCard } from "./SoolCard";
 import { nightChip, sectionHead, sectionTitle } from "./ui";
 
@@ -93,11 +93,11 @@ export function PairingSearch() {
           <div className="space-y-6">
             <div className="space-y-1">
               <p className="font-serif text-xl text-amber">{TAMRA.pairingResult(state.data.food, state.data.total)}</p>
-              <p className="text-sm text-ash">{TAMRA.pairingNote}</p>
+              <p className="text-sm text-ash">{state.data.mode === "ai" ? TAMRA.pairingNoteAi : TAMRA.pairingNote}</p>
             </div>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {state.data.items.map((pickItem) => (
-                <SoolCard key={pickItem.sool.id} sool={pickItem.sool} note={pickItem.reason} />
+                <SoolCard key={pickItem.sool.id} sool={pickItem.sool} note={pickNote(pickItem)} />
               ))}
             </div>
           </div>

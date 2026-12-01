@@ -78,12 +78,14 @@ class SoolList(BaseModel):
 
 class SoolPick(BaseModel):
     sool: Sool
-    score: int                     # 2 = 특징에 음식이 그대로 나옴, 1 = 같은 음식 갈래
+    score: int                     # 3 = AI 추천, 2 = 특징에 음식이 그대로 나옴, 1 = 같은 음식 갈래
+    by: str                        # 누가 골랐나: "ai" 또는 "rule"
     reason: str                    # 화면에 그대로 보여 줄 이유 문장
 
 
 class SoolPairing(BaseModel):
     food: str
+    mode: str                      # "ai" = AI 추천이 들어감, "rule" = 규칙으로만 고름
     families: list[str]            # 음식이 속한 갈래 (예: ["해산물"])
     items: list[SoolPick]
     total: int

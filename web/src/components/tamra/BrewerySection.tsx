@@ -1,17 +1,19 @@
-// 탐라아라길 양조장 소개: 이름의 뜻 · 걸어온 길 → 꽃술 3종(꽃 피는 달) → 출처.
+// 홈(/)의 본문: 탐라아라길 양조장 소개 — 이름의 뜻 · 걸어온 길 → 꽃술 3종(꽃 피는 달) → 출처.
 // 영상에 나온 것만 보여 줍니다. 맛 막대나 도수처럼 확인하지 않은 값은 일부러 넣지 않습니다.
 import { COMPANY, FLOWER_SPIRITS, formatMonths } from "@/lib/brewery";
 import { TAMRA } from "@/lib/brand";
-import { sectionHead, sectionTitle } from "./ui";
+import { sectionHead } from "./ui";
 
 export function BrewerySection() {
   return (
-    <section id="brewery" aria-labelledby="brewery-title" className="scroll-mt-6 space-y-10">
+    <section aria-labelledby="brewery-title" className="space-y-10">
       <div className={sectionHead}>
         <div className="space-y-2">
-          <h2 id="brewery-title" className={sectionTitle}>
+          <p className="text-sm tracking-[0.2em] text-amber">{TAMRA.homeTagline}</p>
+          {/* 홈 화면의 제목이라 h1 입니다. */}
+          <h1 id="brewery-title" className="font-serif text-4xl font-normal leading-tight md:text-6xl">
             {COMPANY.name}
-          </h2>
+          </h1>
           <p className="text-ash">{COMPANY.where}</p>
         </div>
       </div>

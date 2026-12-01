@@ -17,17 +17,17 @@ const serif = Noto_Serif_KR({
 
 // 상세 화면의 탭 제목이 "고소리술 | 탐라아라길" 이 되도록 틀을 정합니다.
 export const metadata: Metadata = {
-  title: { default: `${TAMRA.name} - ${TAMRA.title}`, template: `%s | ${TAMRA.name}` },
-  description: TAMRA.lead,
+  title: { default: `${TAMRA.name} - ${TAMRA.homeTagline}`, template: `%s | ${TAMRA.name}` },
+  description: TAMRA.homeLead,
 };
 
 // 휴대폰 주소창 색을 어두운 바탕(night)에 맞춥니다.
 export const viewport: Viewport = { themeColor: "#14120F" };
 
-// 지도 · 양조장은 첫 화면의 칸으로 가고, 음식으로 찾기 · 경험하기는 따로 있는 화면으로 갑니다.
+// 홈(탐라아라길 소개) · 지도 · 음식으로 찾기 · 경험하기. 모두 따로 있는 화면입니다.
 const NAV = [
-  { href: "/#map", label: TAMRA.mapNav },
-  { href: "/#brewery", label: TAMRA.breweryNav },
+  { href: "/", label: TAMRA.homeNav },
+  { href: "/map", label: TAMRA.mapNav },
   { href: "/pairing", label: TAMRA.pairingNav },
   { href: "/visit", label: TAMRA.visitTitle },
 ];
