@@ -41,7 +41,10 @@ def ask_json(prompt: str, schema: dict) -> dict:
             json=body,
             timeout=TIMEOUT_SECONDS,
         )
-        res.raise_for_status()
+        if res.status_code != 200:
+            # 구글이 돌려준 오류 문장(키는 들어 있지 않음)을 남겨, 배포 로그만 보고도 원인을 알 수 있게 합니다.
+            reason = res.json().get("error", {}).get("message", "") if "json" in res.headers.get("content-type", "") else ""
+            raise AiError(f"HTTP {res.status_code} {reason[:160]}")
         text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
         return json.loads(text)
     except (httpx.HTTPError, KeyError, IndexError, ValueError) as error:
