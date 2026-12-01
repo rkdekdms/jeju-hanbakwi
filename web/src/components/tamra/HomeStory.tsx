@@ -1,133 +1,129 @@
-// 홈(/)의 본문: 탐라아라길 양조장 이야기.
-// 흐름: 큰 이름(첫 화면) → 이름에 담은 뜻 → 걸어온 길(번호 01 · 02 · 03) → 꽃술 3종(넓은 띠) → 둘러보기 → 출처.
-// 내용은 회사 과제 소개 영상에 나온 것만 씁니다(lib/brewery.ts). 확인하지 않은 도수 · 원료 · 판매처는 넣지 않습니다.
+// 홈(/): 제주 술의 역사 → 그 흐름을 잇는 탐라아라길 → 근거.
+// 꾸밈을 줄이고 글 · 여백 · 가는 선으로만 짭니다. 사진은 처음 한 장(오메기떡 삶기, 위키미디어 공용)만 씁니다.
+// 역사는 lib/history.ts(항목마다 출처), 탐라아라길은 lib/brewery.ts(회사 소개 영상)에서 읽습니다.
+import Image from "next/image";
 import Link from "next/link";
 import { COMPANY, FLOWER_SPIRITS, formatMonths } from "@/lib/brewery";
 import { TAMRA } from "@/lib/brand";
+import { JEJU_SOOL_HISTORY } from "@/lib/history";
 
-/** 칸 제목 위의 작은 영문 · 한글 머리말 */
-const eyebrow = "text-xs tracking-[0.35em] text-amber";
+const label = "text-xs tracking-[0.3em] text-ash";
 
 export function HomeStory() {
+  const sources = [...new Map(JEJU_SOOL_HISTORY.flatMap((e) => e.sources).map((s) => [s.url, s])).values()];
+
   return (
-    <div className="space-y-28 md:space-y-36">
-      {/* 1. 첫 화면: 이름을 크게. 꽃술 세 빛깔을 점으로 놓아 브랜드 색을 미리 보여 줍니다. */}
-      <section aria-labelledby="home-title" className="tamra-hero relative flex min-h-[70vh] flex-col items-center justify-center gap-6 rounded-soft px-6 py-20 text-center">
-        <p className={eyebrow}>{TAMRA.homeEyebrow}</p>
-        <h1 id="home-title" className="font-serif text-6xl font-normal tracking-[0.12em] md:text-8xl">
-          {TAMRA.name}
-        </h1>
-        <p className="font-serif text-2xl text-ivory-muted md:text-3xl">
-          탐라 <span className="text-amber">+</span> 아락
-        </p>
-        <div aria-hidden="true" className="flex gap-3 pt-4">
-          {FLOWER_SPIRITS.map((f) => (
-            <span key={f.name} className="h-2.5 w-2.5 rounded-pill" style={{ background: f.color }} />
-          ))}
+    <div className="space-y-32 break-keep pt-8 md:space-y-40 md:pt-16">
+      {/* 1. 첫머리: 왼쪽 큰 제목, 오른쪽 사진 한 장 */}
+      <section aria-labelledby="home-title" className="grid items-end gap-12 md:grid-cols-[1.1fr_1fr] md:gap-20">
+        <div className="space-y-8">
+          <p className={label}>{TAMRA.historyLabel}</p>
+          <h1 id="home-title" className="break-keep font-serif text-5xl font-normal leading-[1.25] lg:text-6xl">
+            {TAMRA.historyTitleTop}
+            <br />
+            <span className="text-amber">{TAMRA.historyTitleBottom}</span>
+          </h1>
+          <p className="max-w-md text-lg leading-relaxed text-ivory-muted">{TAMRA.historyLead}</p>
         </div>
-        <p className="max-w-md text-sm leading-relaxed text-ash">{TAMRA.homeLead}</p>
+        <figure className="space-y-3">
+          <div className="relative aspect-[4/5] overflow-hidden">
+            <Image src="/images/visit/omegi.jpg" alt={TAMRA.historyPhotoAlt} fill priority sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+          </div>
+          <figcaption className="text-xs text-ash">
+            {TAMRA.historyPhotoCaption} ·{" "}
+            <a href="https://commons.wikimedia.org/wiki/File:Omegi-tteok_preparation.jpg" target="_blank" rel="noopener noreferrer" className="hover:text-amber hover:underline">
+              Republic of Korea, CC BY-SA 2.0
+            </a>
+          </figcaption>
+        </figure>
       </section>
 
-      {/* 2. 이름에 담은 뜻: 가운데 정렬, 짧게 */}
-      <section aria-labelledby="name-title" className="mx-auto max-w-2xl space-y-8 text-center">
-        <p className={eyebrow}>BRAND STORY</p>
-        <h2 id="name-title" className="font-serif text-4xl font-normal md:text-5xl">
-          {TAMRA.homeNameTitle}
+      {/* 2. 연표: 왼쪽 때(크게), 오른쪽 제목 · 글. 항목 사이는 가는 선 하나 */}
+      <section aria-labelledby="timeline-title" className="space-y-12">
+        <h2 id="timeline-title" className={label}>
+          {TAMRA.timelineLabel}
         </h2>
-        <dl className="grid gap-6 sm:grid-cols-2">
-          {TAMRA.homeNameParts.map((part) => (
-            <div key={part.word} className="space-y-2 border-t border-night-line pt-6">
-              <dt className="font-serif text-3xl text-amber">{part.word}</dt>
-              <dd className="text-ivory-muted">{part.meaning}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="leading-relaxed text-ivory-muted">{COMPANY.nameStory}</p>
-      </section>
-
-      {/* 3. 걸어온 길: 큰 번호 + 짧은 문장 */}
-      <section aria-labelledby="history-title" className="space-y-10">
-        <div className="space-y-3 text-center">
-          <p className={eyebrow}>HISTORY</p>
-          <h2 id="history-title" className="font-serif text-4xl font-normal md:text-5xl">
-            {TAMRA.homeHistoryTitle}
-          </h2>
-        </div>
-        <ol className="grid gap-10 md:grid-cols-3">
-          {COMPANY.history.map((h, i) => (
-            <li key={h.when} className="space-y-3 border-t border-night-line pt-6">
-              <p className="font-serif text-5xl text-amber/80">{String(i + 1).padStart(2, "0")}</p>
-              <p className="text-sm tracking-widest text-amber">{h.when}</p>
-              <p className="leading-relaxed text-ivory-muted">{h.what}</p>
+        <ol>
+          {JEJU_SOOL_HISTORY.map((entry) => (
+            <li key={entry.when} className="grid gap-4 border-t border-night-line py-10 md:grid-cols-[14rem_1fr] md:gap-12">
+              <p className="font-serif text-3xl text-amber md:text-4xl">{entry.when}</p>
+              <div className="max-w-2xl space-y-3">
+                <h3 className="font-serif text-2xl font-normal">{entry.title}</h3>
+                <p className="leading-loose text-ivory-muted">{entry.body}</p>
+              </div>
             </li>
           ))}
         </ol>
       </section>
 
-      {/* 4. 꽃술 3종: 넓은 띠에 큰 빛깔 동그라미 */}
-      <section aria-labelledby="flower-title" className="space-y-10 rounded-soft bg-night-raised px-6 py-16 md:px-12">
-        <div className="space-y-3 text-center">
-          <p className={eyebrow}>FLOWER SPIRITS</p>
-          <h2 id="flower-title" className="font-serif text-4xl font-normal md:text-5xl">
-            {TAMRA.flowerTitle}
-          </h2>
-          <p className="text-ash">{TAMRA.homeFlowerLead}</p>
+      {/* 3. 그리고 탐라아라길: 이름의 뜻 · 걸어온 길 · 꽃술 3종 */}
+      <section aria-labelledby="tamra-title" className="space-y-16 border-t border-amber/60 pt-16">
+        <div className="grid gap-10 md:grid-cols-[14rem_1fr] md:gap-12">
+          <p className={label}>{TAMRA.tamraLabel}</p>
+          <div className="max-w-2xl space-y-6">
+            <h2 id="tamra-title" className="font-serif text-4xl font-normal md:text-5xl">
+              {COMPANY.name}
+            </h2>
+            <p className="text-lg leading-loose text-ivory-muted">
+              {COMPANY.nameStory} {TAMRA.tamraBridge}
+            </p>
+            <p className="text-sm text-ash">{COMPANY.where}</p>
+          </div>
         </div>
-        <ul className="grid gap-10 sm:grid-cols-3">
-          {FLOWER_SPIRITS.map((f) => (
-            <li key={f.name} className="flex flex-col items-center gap-4 text-center">
-              <span
-                aria-hidden="true"
-                className="h-24 w-24 rounded-pill shadow-[0_0_60px_-10px_currentColor]"
-                style={{ background: f.color, color: f.color }}
-              />
-              <p className="font-serif text-2xl">{f.name}</p>
-              <p className="text-sm text-ash">{f.flower} 피는 때</p>
-              {/* 달 묶음("5월 ~ 6월")이 중간에서 끊기지 않게, 묶음마다 줄바꿈을 막습니다. */}
-              <p className="text-ivory-muted">
-                {formatMonths(f.months)
-                  .split(" · ")
-                  .map((part, i) => (
-                    <span key={part} className="whitespace-nowrap">
-                      {i > 0 && " · "}
-                      {part}
-                    </span>
-                  ))}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
 
-      {/* 5. 둘러보기: 사이트의 다른 화면으로 */}
-      <section aria-labelledby="explore-title" className="space-y-10">
-        <div className="space-y-3 text-center">
-          <p className={eyebrow}>EXPLORE</p>
-          <h2 id="explore-title" className="font-serif text-4xl font-normal md:text-5xl">
-            {TAMRA.exploreTitle}
-          </h2>
+        <div className="grid gap-10 md:grid-cols-[14rem_1fr] md:gap-12">
+          <h3 className={label}>{TAMRA.homeHistoryTitle}</h3>
+          <ol className="max-w-2xl space-y-6">
+            {COMPANY.history.map((h) => (
+              <li key={h.when} className="grid grid-cols-[7rem_1fr] gap-4">
+                <span className="font-serif text-amber">{h.when}</span>
+                <span className="leading-relaxed text-ivory-muted">{h.what}</span>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ul className="grid gap-6 md:grid-cols-3">
-          {TAMRA.explore.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className="flex h-full flex-col gap-3 rounded-soft border border-night-line bg-night-card p-6 transition-colors hover:border-amber"
-              >
-                <span className="font-serif text-2xl">{item.title}</span>
-                <span className="leading-relaxed text-ivory-muted">{item.body}</span>
-                <span className="mt-auto pt-2 text-sm text-amber">바로 가기 →</span>
+
+        <div className="grid gap-10 md:grid-cols-[14rem_1fr] md:gap-12">
+          <h3 className={label}>{TAMRA.flowerTitle}</h3>
+          <ul className="grid max-w-2xl gap-8 sm:grid-cols-3">
+            {FLOWER_SPIRITS.map((f) => (
+              <li key={f.name} className="space-y-2 border-t pt-4" style={{ borderColor: f.color }}>
+                <p className="font-serif text-xl">{f.name}</p>
+                <p className="text-sm text-ash">
+                  {f.flower} 피는 때 · <span className="whitespace-nowrap">{formatMonths(f.months)}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="grid gap-10 md:grid-cols-[14rem_1fr] md:gap-12">
+          <span aria-hidden="true" />
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
+            {TAMRA.explore.map((item) => (
+              <Link key={item.href} href={item.href} className="border-b border-night-line pb-1 hover:border-amber hover:text-amber">
+                {item.title} →
               </Link>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* 6. 출처 · 안내 */}
-      <div className="space-y-2 border-t border-night-line pt-6 text-sm leading-relaxed text-ash">
+      {/* 4. 근거 */}
+      <footer className="space-y-3 border-t border-night-line pt-6 text-xs leading-relaxed text-ash">
+        <p>{TAMRA.historySourceNote}</p>
+        <ul className="space-y-1">
+          {sources.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-amber hover:underline">
+                {s.name}
+              </a>
+            </li>
+          ))}
+          <li>탐라아라길: {COMPANY.source}</li>
+        </ul>
         <p>{TAMRA.breweryNotice}</p>
-        <p>출처: {COMPANY.source}</p>
-      </div>
+      </footer>
     </div>
   );
 }
