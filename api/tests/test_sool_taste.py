@@ -28,11 +28,11 @@ def test_scent_word_two_and_any_zero():
     assert score_sool(s, Strength.strong, Taste.bitter, Scent.any)[0] == 0
 
 
-def test_sorted_by_score_zero_dropped_max_five():
+def test_sorted_by_score_zero_dropped_top_three():
     sools = [sool("zero", kind="탁주", text="")] + [sool(f"s{i}", kind="리큐르", abv=16, text="달콤") for i in range(7)]
     result = recommend_by_taste(sools, Strength.medium, Taste.sweet, Scent.any)
-    assert result["total"] == 5
-    assert [i["sool"]["id"] for i in result["items"]] == ["s0", "s1", "s2", "s3", "s4"]  # 같은 점수는 목록 순서
+    assert result["total"] == 3
+    assert [i["sool"]["id"] for i in result["items"]] == ["s0", "s1", "s2"]  # 같은 점수는 목록 순서
 
 
 def test_route_returns_items_with_reasons(client):

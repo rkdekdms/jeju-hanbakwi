@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 // 휴대폰 주소창 색을 어두운 바탕(night)에 맞춥니다.
 export const viewport: Viewport = { themeColor: "#14120F" };
 
-// 지도(첫 화면) · 음식으로 찾기 · 경험하기. 로고를 누르면 지도로 갑니다.
+// 지도(첫 화면) · 추천 · 경험하기. 로고를 누르면 지도로 갑니다.
 const NAV = [
   { href: "/", label: TAMRA.mapNav },
   { href: "/pairing", label: TAMRA.pairingNav },

@@ -1,6 +1,6 @@
 """음식으로 찾기에 AI 추천을 더합니다. (GET /sools/pairing)
 
-순서: AI 가 고른 술(3점) → 규칙(services/sool_pairing.py)이 고른 나머지 술(2 · 1점).
+순서: AI 가 고른 술(3점) → 규칙(services/sool_pairing.py)이 고른 나머지 술(2 · 1점). 합쳐서 3가지까지.
 AI 를 못 쓰면(키 없음 · 실패 · 시간 초과) 규칙 결과만 돌려주고 mode 를 "rule" 로 둡니다.
 
 지키는 것:
@@ -13,7 +13,8 @@ import logging
 from services import gemini
 from services.sool_pairing import recommend
 
-MAX_AI_PICKS = 5
+MAX_AI_PICKS = 3
+MAX_ITEMS = 3  # 화면에는 가장 잘 맞는 3가지만 보여 줍니다(AI 추천이 먼저, 남는 자리는 규칙 결과)
 MAX_REASON = 60
 FEATURE_PREVIEW = 120  # 특징 글이 길면 앞부분만 보냅니다(AI 에 보내는 글을 짧게)
 
@@ -84,5 +85,5 @@ def recommend_with_ai(food: str, sools: list[dict], ask=gemini.ask_json, enabled
             log.warning("AI 추천 실패, 규칙으로 돌아감: %s", error)
 
     chosen = {p["sool"]["id"] for p in picks}
-    items = picks + [item for item in rule_items if item["sool"]["id"] not in chosen]
+    items = (picks + [item for item in rule_items if item["sool"]["id"] not in chosen])[:MAX_ITEMS]
     return {**result, "mode": "ai" if picks else "rule", "items": items, "total": len(items)}

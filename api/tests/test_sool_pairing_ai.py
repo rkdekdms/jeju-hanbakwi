@@ -57,6 +57,17 @@ def test_without_key_ai_is_not_called():
     assert ask.calls == [] and result["mode"] == "rule"
 
 
+def test_at_most_three_items_ai_first():
+    sools = [{"id": f"s{i}", "name": f"술{i}", "kind": "약주", "abv": 13, "feature": "방어회, 전복", "intro": ""} for i in range(6)]
+    ask = fake_ask({"picks": [{"id": "s5", "reason": "AI 가 고름"}]})
+    result = recommend_with_ai("광어회", sools, ask=ask, enabled=on)
+    assert [i["sool"]["id"] for i in result["items"]] == ["s5", "s0", "s1"]
+    assert result["total"] == 3
+
+    rule_only = recommend_with_ai("광어회", sools, ask=ask, enabled=lambda: False)
+    assert rule_only["total"] == 3
+
+
 def test_long_reason_is_cut():
     ask = fake_ask({"picks": [{"id": "gosori", "reason": "가" * 200}]})
     item = recommend_with_ai("회", SOOLS, ask=ask, enabled=on)["items"][0]

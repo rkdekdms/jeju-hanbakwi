@@ -7,7 +7,7 @@
 
 from enum import Enum
 
-MAX_PICKS = 5
+MAX_PICKS = 3  # 가장 잘 맞는 3가지만
 
 
 class Strength(str, Enum):
@@ -102,7 +102,7 @@ def score_sool(sool: dict, strength: Strength, taste: Taste, scent: Scent) -> tu
 
 
 def recommend_by_taste(sools: list[dict], strength: Strength, taste: Taste, scent: Scent) -> dict:
-    """점수가 높은 술부터 5가지까지. 같은 점수는 목록 순서, 0점은 뺍니다."""
+    """점수가 높은 술부터 3가지까지. 같은 점수는 목록 순서, 0점은 뺍니다."""
     scored = []
     for order, sool in enumerate(sools):
         score, reasons = score_sool(sool, strength, taste, scent)

@@ -19,8 +19,8 @@ export const TAMRA = {
   pairingNav: "추천",
   recommendTitle: "제주 술 추천",
   recommendLead: "먹을 음식으로, 또는 내 취향으로 어울리는 제주 술을 골라 드립니다.",
-  pairingTitle: "음식으로 찾기",
-  pairingLead: "음식 이름을 넣으면 AI 와 공공데이터 소개 글로 어울리는 제주 술을 골라 드립니다.",
+  pairingTitle: "음식에 맞는 제주 술",
+  pairingLead: "음식 이름을 넣으면 공공데이터 소개 글을 읽고 가장 잘 어울리는 제주 술 3가지를 골라 드립니다.",
   pairingLabel: "음식 이름",
   pairingPlaceholder: "예: 삼겹살, 광어회, 치킨",
   pairingButton: "찾기",
@@ -34,7 +34,7 @@ export const TAMRA = {
     "AI 추천 = AI 가 술 40가지의 소개 글을 읽고 고른 술(설명은 AI 가 쓴 글이라 틀릴 수 있어요) · 그 뒤는 소개 글에 그 음식이나 같은 갈래 음식이 나온 술입니다.",
   // 취향 추천(이름은 아직 정하지 않아 임시로 둡니다. 여기만 바꾸면 화면이 바뀝니다)
   tasteTitle: "나에게 맞는 제주 술",
-  tasteLead: "세 가지만 고르면, 공공데이터 소개 글을 읽고 내 취향에 맞는 술을 골라 드립니다.",
+  tasteLead: "세 가지만 고르면, 공공데이터 소개 글을 읽고 내 취향에 가장 잘 맞는 술 3가지를 골라 드립니다.",
   tasteQuestions: [
     {
       key: "strength" as const,
@@ -72,7 +72,7 @@ export const TAMRA = {
   tasteLoading: "취향에 맞는 술을 고르는 중이에요…",
   tasteEmpty: "고른 취향에 맞는 술을 찾지 못했어요. 다른 답으로 골라 보세요.",
   tasteResult: (total: number) => `내 취향에 맞는 제주 술 ${total}가지`,
-  tasteNote: "도수 범위 · 소개 글에 나온 맛 낱말 · 재료로 점수를 매겨 높은 술부터 보여 줍니다.",
+  tasteNote: "도수 범위 · 소개 글에 나온 맛 낱말 · 재료로 점수를 매겨 가장 높은 3가지를 보여 줍니다.",
   visitTitle: "경험하기",
   visitLead: "제주에서 실제로 운영 중인 술 빚기 · 증류 체험",
   visitCount: (items: number, places: number) => `체험 ${items}가지 · ${places}곳`,
