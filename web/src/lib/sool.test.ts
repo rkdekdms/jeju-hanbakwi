@@ -9,6 +9,8 @@ import {
   groupOf,
   MAX_FOOD_LENGTH,
   normalizeFood,
+  nextShelfCount,
+  SHELF_STEP,
   completeAnswers,
   pickNote,
   photoOf,
@@ -158,5 +160,16 @@ describe("completeAnswers", () => {
       taste: "sweet",
       scent: "any",
     });
+  });
+});
+
+describe("nextShelfCount", () => {
+  it("한 번에 9개씩 늘립니다", () => {
+    expect(SHELF_STEP).toBe(9);
+    expect(nextShelfCount(9, 40)).toBe(18);
+  });
+  it("전체 수를 넘지 않습니다", () => {
+    expect(nextShelfCount(36, 40)).toBe(40);
+    expect(nextShelfCount(3, 3)).toBe(3);
   });
 });

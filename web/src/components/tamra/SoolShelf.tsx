@@ -1,0 +1,94 @@
+"use client";
+// 휴대폰용 술 진열장: 3열 작은 카드(누끼 사진 + 이름)를 9개씩 보여 주고, "더 보기"로 늘립니다.
+// 카드를 누르면 아래에서 올라오는 창에 자세한 카드(SoolCard)를 띄웁니다.
+// 넓은 화면(sm 이상)에서는 쓰지 않습니다 — SoolExplorer 가 큰 카드 3열을 그대로 보여 줍니다.
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { TAMRA } from "@/lib/brand";
+import { SHELF_STEP, nextShelfCount, photoOf, type Sool } from "@/lib/sool";
+import { SoolCard } from "./SoolCard";
+import { nightChip } from "./ui";
+
+export function SoolShelf({ sools }: { sools: Sool[] }) {
+  const [count, setCount] = useState(SHELF_STEP);
+  const [opened, setOpened] = useState<Sool | null>(null);
+  const visible = sools.slice(0, count);
+
+  return (
+    <div className="space-y-6">
+      <ul className="grid grid-cols-3 gap-x-2 gap-y-5">
+        {visible.map((sool) => (
+          <li key={sool.id}>
+            <MiniCard sool={sool} onOpen={() => setOpened(sool)} />
+          </li>
+        ))}
+      </ul>
+      {count < sools.length && (
+        <div className="text-center">
+          <button type="button" className={nightChip(false)} onClick={() => setCount((c) => nextShelfCount(c, sools.length))}>
+            {TAMRA.shelfMore(visible.length, sools.length)}
+          </button>
+        </div>
+      )}
+      {opened && <SoolSheet sool={opened} onClose={() => setOpened(null)} />}
+    </div>
+  );
+}
+
+function MiniCard({ sool, onOpen }: { sool: Sool; onOpen: () => void }) {
+  const [failed, setFailed] = useState(false);
+  const product = sool.image_url !== null && !failed;
+  const fallback = photoOf(sool);
+  return (
+    <button type="button" onClick={onOpen} className="group block w-full space-y-2 text-center">
+      <div className={`relative h-36 overflow-hidden rounded-soft ${product ? "tamra-bottle-stage" : "bg-night-raised"}`}>
+        {product ? (
+          <Image
+            src={sool.image_url!}
+            alt={`${sool.name} 상품 사진`}
+            fill
+            sizes="33vw"
+            className="object-contain px-2 pt-3 pb-4"
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          <Image src={fallback.src} alt={fallback.alt} fill sizes="33vw" className="object-cover opacity-80" />
+        )}
+      </div>
+      <p className="line-clamp-2 break-keep text-xs leading-snug group-active:text-amber">{sool.name}</p>
+    </button>
+  );
+}
+
+/** 아래에서 올라오는 창. 바깥(어두운 막)을 누르거나 Esc 를 누르면 닫힙니다. */
+function SoolSheet({ sool, onClose }: { sool: Sool; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden"; // 창이 열린 동안 뒤 화면이 같이 스크롤되지 않게
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = before;
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end bg-night/80" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={sool.name}
+        className="max-h-[88vh] w-full space-y-3 overflow-y-auto rounded-t-card bg-night p-4"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex justify-end">
+          <button type="button" className={nightChip(false)} onClick={onClose}>
+            {TAMRA.sheetClose}
+          </button>
+        </div>
+        <SoolCard sool={sool} />
+      </div>
+    </div>
+  );
+}

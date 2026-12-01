@@ -1,5 +1,5 @@
 "use client";
-// 첫 화면: 제목 · 숫자 → 갈래 칩 → 양조장 지도 → (고른 양조장 안내) → 술 카드 → 출처.
+// 첫 화면: 제목 · 숫자 → 갈래 칩 → 양조장 지도 → (고른 양조장 안내) → 술 카드(휴대폰은 3열 진열장) → 출처.
 // 데이터는 서버(GET /sools)에서 hooks/useSools.ts 로 받고, 거르기 · 양조장 묶기는 lib/sool.ts 의 순수 함수가 합니다.
 // 불러오는 중 · 오류(서버 꺼짐) · 결과 없음을 모두 따로 보여 줍니다.
 import dynamic from "next/dynamic";
@@ -17,6 +17,7 @@ import {
   type SoolList,
 } from "@/lib/sool";
 import { SoolCard } from "./SoolCard";
+import { SoolShelf } from "./SoolShelf";
 import { nightChip } from "./ui";
 
 // Leaflet 은 window 가 있어야 동작해서, 브라우저에서만 불러옵니다.
@@ -114,11 +115,18 @@ function Explorer({ data }: { data: SoolList }) {
       {shown.length === 0 ? (
         <p className={notice}>{TAMRA.soolEmpty}</p>
       ) : (
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((sool) => (
-            <SoolCard key={sool.id} sool={sool} />
-          ))}
-        </div>
+        <>
+          {/* 휴대폰: 3열 작은 카드 진열장(9개씩). 갈래 · 양조장을 바꾸면 key 가 바뀌어 처음 9개부터 다시 보여 줍니다. */}
+          <div className="sm:hidden">
+            <SoolShelf key={`${group ?? "all"}-${selected?.key ?? "all"}`} sools={shown} />
+          </div>
+          {/* 넓은 화면: 큰 카드 2~3열 */}
+          <div className="hidden gap-8 sm:grid sm:grid-cols-2 lg:grid-cols-3">
+            {shown.map((sool) => (
+              <SoolCard key={sool.id} sool={sool} />
+            ))}
+          </div>
+        </>
       )}
 
       <div className="space-y-2 border-t border-night-line pt-6 text-sm text-ash">

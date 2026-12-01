@@ -84,6 +84,8 @@ export const TAMRA = {
   soolNoIntro: "원본 데이터에 소개 글이 없습니다.",
   soolAwards: "수상",
   soolMore: "자세히 보기",
+  shelfMore: (shown: number, total: number) => `더 보기 (${shown} / ${total})`,
+  sheetClose: "닫기",
   soolEmpty: "이 갈래의 술은 아직 목록에 없어요.",
   soolLoading: "제주의 술을 불러오는 중이에요…",
   soolRetry: "다시 불러오기",

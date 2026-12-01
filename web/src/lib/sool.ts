@@ -183,3 +183,11 @@ export function filterByBrewery(sools: Sool[], pin: BreweryPin | null): Sool[] {
   const ids = new Set(pin.sools.map((s) => s.id));
   return sools.filter((s) => ids.has(s.id));
 }
+
+/** 휴대폰 진열장(3열)에서 처음 보여 줄 술 수와 "더 보기" 한 번에 늘릴 수. 3의 배수라 줄이 딱 맞습니다. */
+export const SHELF_STEP = 9;
+
+/** "더 보기"를 눌렀을 때 보여 줄 수. 전체 수를 넘지 않습니다. */
+export function nextShelfCount(current: number, total: number, step = SHELF_STEP): number {
+  return Math.min(current + step, total);
+}
