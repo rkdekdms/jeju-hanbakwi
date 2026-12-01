@@ -14,9 +14,9 @@ describe("EXPERIENCES", () => {
     const places = EXPERIENCES.filter((e) => e.photo.kind === "place");
     expect(places.length).toBeGreaterThan(0);
     for (const e of places) {
-      expect(e.photo.src, e.title).toMatch(/^\/images\/visit\//);
+      expect(e.photo.src, e.title).toMatch(/^\/images\/(visit|sool)\//);
       expect(e.photo.credit, e.title).not.toBe("");
-      expect(e.photo.license, e.title).toMatch(/^CC /);
+      expect(e.photo.license, e.title).toMatch(/^CC/);
       expect(e.photo.page, e.title).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
     }
   });

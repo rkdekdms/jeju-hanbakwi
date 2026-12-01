@@ -66,12 +66,14 @@
 | `S066.jpg` | 서귀포유채꽃축제 | Joycekim77 | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Canola_Flowers_Jeju_Island-_%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%9C%A0%EC%B1%84%EA%BD%83.jpg) |
 | `S067.jpg` | 제주레일바이크 | ProjectManhattan | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Rail_Bike.jpg) |
 
-## 내 과제 탐라아라길 — 경험하기 장소 사진 (2026-12-01)
+## 내 과제 탐라아라길 — 경험하기 카드 사진 (2026-12-01)
 
-경험하기(`/visit`) 카드 중 성읍민속마을 체험 2곳은 그 마을을 실제로 찍은 사진입니다. 카드의 사진 위에 저작자 · 라이선스와 원본 링크를 적습니다. 파일은 `web/public/images/visit/`(가로 1280px, 원본을 고치지 않고 크기만 줄임)에 있습니다.
-제주곶밭 · 제주샘주는 다시 써도 되는 장소 사진(CC · 공공누리 제1유형)을 찾지 못해, 그 양조장이 빚는 술의 누끼 상품 사진(더술닷컴)으로 대신합니다.
+경험하기(`/visit`) 카드 위의 사진은 그 체험을 보여 주는 무료 사진(위키미디어 공용)이며, 체험을 운영하는 업체의 사진이 아닙니다. 카드의 사진 위에 저작자 · 라이선스와 원본 링크를 적습니다. 파일은 `web/public/images/visit/`(가로 1280px, 원본을 고치지 않고 크기만 줄임)에 있고, 감귤 · 막걸리 사진은 갈래 사진(`web/public/images/sool/`)을 같이 씁니다.
 
 | 파일 | 체험 | 저작자 | 라이선스 | 원본 |
 |---|---|---|---|---|
-| `visit/seongeup-roofs.jpg` | 오메기술 빚기(성읍민속마을) | Korea.net / Korean Culture and Information Service (Jeon Han) | CC BY-SA 2.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_26_(15902884176).jpg) |
-| `visit/seongeup-house.jpg` | 고소리술 빚기(성읍민속마을, 고평오 고택) | Trainholic | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Go_Pyeong-o%27s_Historic_House_in_Seongeup_Village,_Jeju.jpg) |
+| `visit/omegi.jpg` | 오메기술 빚기 | Republic of Korea | CC BY-SA 2.0 | [보기](https://commons.wikimedia.org/wiki/File:Omegi-tteok_preparation.jpg) |
+| `visit/seongeup.jpg` | 고소리술 빚기(성읍민속마을) | Trainholic | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Seongeup_Historic_Village.jpg) |
+| `visit/still.jpg` | 진(GIN) 증류 클래스 | Cmyk4317 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Copper_Pot_Stills.jpg) |
+| `sool/fruit.jpg` | 감귤 막걸리 빚기 | Daderot | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Tangerines_-_Massachusetts_-_DSC02904.jpg) |
+| `sool/takju.jpg` | 쉰다리 · 고소리술 칵테일 체험 | jinho kim | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Makgeolli_4.jpg) |
