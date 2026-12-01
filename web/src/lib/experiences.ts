@@ -2,6 +2,9 @@
 // 각 곳의 공식 안내 페이지(제주도청 성읍마을 · 양조장 홈페이지)에 적힌 그대로 옮겼고, 확인한 날을 함께 적습니다.
 // 요금 · 시간은 바뀔 수 있어 화면에 "확인한 날"과 원문 링크를 꼭 보여 줍니다. 서버로 옮기기 전까지 여기서 고칩니다.
 
+/** 체험 카드 사진. 그 체험을 보여 주는 무료 사진(위키미디어 공용)이며 그 업체의 사진은 아닙니다. */
+export type ExperiencePhoto = { src: string; alt: string; credit: string; license: string; page: string };
+
 export type Experience = {
   title: string; // 체험 이름
   place: string; // 운영하는 곳
@@ -13,6 +16,7 @@ export type Experience = {
   contact: string; // 문의 전화(원문 그대로)
   address: string; // 주소. 원문에 없으면 ""
   source: string; // 원문(공식 안내) 주소
+  photo: ExperiencePhoto; // 카드 위 사진
 };
 
 /** 원문을 확인한 날. 바꾸면 화면의 "확인한 날"도 바뀝니다. */
@@ -30,6 +34,13 @@ export const EXPERIENCES: Experience[] = [
     contact: "010-6640-1559",
     address: "",
     source: "https://www.jeju.go.kr/seongeup/program/info.htm",
+    photo: {
+      src: "/images/visit/omegi.jpg",
+      alt: "오메기술을 빚으려고 좁쌀 반죽으로 만든 오메기떡을 가마솥에 삶는 모습",
+      credit: "Republic of Korea",
+      license: "CC BY-SA 2.0",
+      page: "https://commons.wikimedia.org/wiki/File:Omegi-tteok_preparation.jpg",
+    },
   },
   {
     title: "고소리술 빚기",
@@ -42,6 +53,13 @@ export const EXPERIENCES: Experience[] = [
     contact: "010-8664-3276",
     address: "",
     source: "https://www.jeju.go.kr/seongeup/program/info.htm",
+    photo: {
+      src: "/images/visit/seongeup.jpg",
+      alt: "남쪽 성문 위에서 내려다본 성읍민속마을의 초가지붕들",
+      credit: "Trainholic",
+      license: "CC BY-SA 4.0",
+      page: "https://commons.wikimedia.org/wiki/File:Seongeup_Historic_Village.jpg",
+    },
   },
   {
     title: "진(GIN) 증류 클래스",
@@ -54,6 +72,13 @@ export const EXPERIENCES: Experience[] = [
     contact: "064-739-1254",
     address: "서귀포시 일주서로 1262",
     source: "https://www.jejugottbatt.com/classinfo",
+    photo: {
+      src: "/images/visit/still.jpg",
+      alt: "증류소에 나란히 선 구리 증류기",
+      credit: "Cmyk4317",
+      license: "CC BY-SA 4.0",
+      page: "https://commons.wikimedia.org/wiki/File:Copper_Pot_Stills.jpg",
+    },
   },
   {
     title: "감귤 막걸리 빚기",
@@ -66,6 +91,13 @@ export const EXPERIENCES: Experience[] = [
     contact: "064-739-1254",
     address: "서귀포시 일주서로 1262",
     source: "https://www.jejugottbatt.com/classinfo",
+    photo: {
+      src: "/images/sool/fruit.jpg",
+      alt: "그릇에 담긴 귤",
+      credit: "Daderot",
+      license: "CC0",
+      page: "https://commons.wikimedia.org/wiki/File:Tangerines_-_Massachusetts_-_DSC02904.jpg",
+    },
   },
   {
     title: "쉰다리 · 고소리술 칵테일 체험",
@@ -78,6 +110,13 @@ export const EXPERIENCES: Experience[] = [
     contact: "064-799-4225",
     address: "제주시 애월읍 애원로 283",
     source: "http://www.jejusaemju.co.kr/experience",
+    photo: {
+      src: "/images/sool/takju.jpg",
+      alt: "나무 탁자 위 잔에 담긴 뽀얀 발효 술",
+      credit: "jinho kim",
+      license: "CC0",
+      page: "https://commons.wikimedia.org/wiki/File:Makgeolli_4.jpg",
+    },
   },
 ];
 

@@ -10,6 +10,16 @@ describe("EXPERIENCES", () => {
     }
   });
 
+  it("모든 체험에 사진과 출처(저작자 · 라이선스 · 원본 링크)가 있다", () => {
+    for (const e of EXPERIENCES) {
+      expect(e.photo.src, e.title).toMatch(/^\/images\//);
+      expect(e.photo.alt, e.title).not.toBe("");
+      expect(e.photo.credit, e.title).not.toBe("");
+      expect(e.photo.license, e.title).not.toBe("");
+      expect(e.photo.page, e.title).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+    }
+  });
+
   it("확인한 날은 YYYY-MM-DD", () => {
     expect(EXPERIENCES_CHECKED).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });

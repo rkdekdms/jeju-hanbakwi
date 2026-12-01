@@ -7,7 +7,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/tamra", destination: "/", permanent: true },
-      { source: "/tamra/drinks/:id", destination: "/drinks/:id", permanent: true },
+      // 술 도감(/drinks)은 지웠으므로 예전 도감 주소도 첫 화면으로 보냅니다.
+      { source: "/tamra/drinks/:id", destination: "/", permanent: true },
+      { source: "/drinks/:id", destination: "/", permanent: true },
     ];
   },
   turbopack: {

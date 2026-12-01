@@ -35,6 +35,7 @@ export const TAMRA = {
   visitCount: (items: number, places: number) => `체험 ${items}가지 · ${places}곳`,
   visitChecked: (date: string) => `공식 안내 확인 ${date}`,
   visitSource: "공식 안내 보기 →",
+  visitPhotoCredit: (credit: string, license: string) => `참고 사진 · ${credit} · ${license}`,
   visitNotice:
     "요금 · 시간 · 운영 여부는 바뀔 수 있습니다. 가기 전에 각 곳의 공식 안내나 전화로 꼭 확인하고 예약하세요. 양조장 견학은 첫 화면의 지도에서 찾을 수 있습니다.",
   soolPhotoNote: "갈래 사진 · 상품 사진 아님",
