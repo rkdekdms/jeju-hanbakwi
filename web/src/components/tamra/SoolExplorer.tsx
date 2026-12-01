@@ -1,5 +1,5 @@
 "use client";
-// 첫 화면: 제목 · 숫자 → 갈래 칩 → 양조장 지도 → (고른 양조장 안내) → 술 카드(휴대폰은 3열 진열장) → 출처.
+// 첫 화면: 제목 · 숫자 → 갈래 칩 → 양조장 지도 → (고른 양조장 안내) → 술 카드(휴대폰은 3열 진열장 9개씩, 넓은 화면은 큰 카드 6개씩) → 출처.
 // 데이터는 서버(GET /sools)에서 hooks/useSools.ts 로 받고, 거르기 · 양조장 묶기는 lib/sool.ts 의 순수 함수가 합니다.
 // 불러오는 중 · 오류(서버 꺼짐) · 결과 없음을 모두 따로 보여 줍니다.
 import dynamic from "next/dynamic";
@@ -16,7 +16,7 @@ import {
   type SoolGroup,
   type SoolList,
 } from "@/lib/sool";
-import { SoolCard } from "./SoolCard";
+import { SoolGrid } from "./SoolGrid";
 import { SoolShelf } from "./SoolShelf";
 import { nightChip } from "./ui";
 
@@ -120,11 +120,9 @@ function Explorer({ data }: { data: SoolList }) {
           <div className="sm:hidden">
             <SoolShelf key={`${group ?? "all"}-${selected?.key ?? "all"}`} sools={shown} />
           </div>
-          {/* 넓은 화면: 큰 카드 2~3열 */}
-          <div className="hidden gap-8 sm:grid sm:grid-cols-2 lg:grid-cols-3">
-            {shown.map((sool) => (
-              <SoolCard key={sool.id} sool={sool} />
-            ))}
+          {/* 넓은 화면: 큰 카드 2~3열(6개씩) */}
+          <div className="hidden sm:block">
+            <SoolGrid key={`${group ?? "all"}-${selected?.key ?? "all"}`} sools={shown} />
           </div>
         </>
       )}

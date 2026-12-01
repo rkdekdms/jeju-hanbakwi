@@ -11,6 +11,7 @@ import {
   normalizeFood,
   nextShelfCount,
   SHELF_STEP,
+  GRID_STEP,
   completeAnswers,
   pickNote,
   photoOf,
@@ -167,6 +168,9 @@ describe("nextShelfCount", () => {
   it("한 번에 9개씩 늘립니다", () => {
     expect(SHELF_STEP).toBe(9);
     expect(nextShelfCount(9, 40)).toBe(18);
+  });
+  it("넓은 화면은 6개씩 늘립니다", () => {
+    expect(nextShelfCount(GRID_STEP, 40, GRID_STEP)).toBe(12);
   });
   it("전체 수를 넘지 않습니다", () => {
     expect(nextShelfCount(36, 40)).toBe(40);
