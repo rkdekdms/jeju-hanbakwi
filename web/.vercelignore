@@ -1,7 +1,8 @@
-# Vercel 에 올리지 않을 것. 비밀 값 · 빌드 결과 · 상품 사진(저작권이 양조장에 있어 공개 배포하지 않음).
-# 상품 사진이 없으면 화면은 갈래 사진(위키미디어 공용)으로 대신합니다.
+# Vercel 에 올리지 않을 것. 비밀 값 · 빌드 결과 · 상품 사진 원본(누끼 전, 무겁고 화면에서 안 씀).
+# 누끼 상품 사진(public/images/products/*.png)은 git 에는 없지만, 내 PC 에서 `npx vercel deploy` 로 올릴 때 함께 올라갑니다.
+# 사진의 저작권은 양조장(더술닷컴 등록)에 있습니다. 학습용 배포이며, 카드마다 출처 링크를 붙였습니다.
 .env
 .env.local
 .next
 node_modules
-public/images/products
+public/images/products/original

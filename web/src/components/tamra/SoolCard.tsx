@@ -10,7 +10,8 @@ import { cityOf, formatSpec, photoOf, type Sool } from "@/lib/sool";
 
 const SIZES = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
 
-export function SoolCard({ sool }: { sool: Sool }) {
+// note: 음식으로 찾기에서 "왜 이 술인지"(서버가 준 이유)를 카드 위쪽에 보여 줄 때 씁니다.
+export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
   const [productFailed, setProductFailed] = useState(false);
   const showProduct = sool.image_url !== null && !productFailed;
   const photo = photoOf(sool);
@@ -47,6 +48,7 @@ export function SoolCard({ sool }: { sool: Sool }) {
       )}
 
       <div className="flex flex-1 flex-col gap-3 p-6">
+        {note && <p className="self-start rounded-pill border border-amber px-3 py-1 text-xs text-amber">{note}</p>}
         <p className="text-sm tracking-widest text-amber">
           {sool.kind}
           {spec && <span className="text-ash"> · {spec}</span>}

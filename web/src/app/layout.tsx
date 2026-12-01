@@ -26,8 +26,8 @@ export const viewport: Viewport = { themeColor: "#14120F" };
 
 const NAV = [
   { href: "/#map", label: TAMRA.mapNav },
+  { href: "/#pairing", label: TAMRA.pairingNav },
   { href: "/#brewery", label: TAMRA.breweryNav },
-  { href: "/#know", label: TAMRA.knowTitle },
   { href: "/#visit", label: TAMRA.visitTitle },
 ];
 

@@ -38,7 +38,7 @@ SPOTS = [
 ]
 
 
-def make_sool(sool_id: str, name: str, kind: str, abv: float | None, volume_ml: int | None) -> dict:
+def make_sool(sool_id: str, name: str, kind: str, abv: float | None, volume_ml: int | None, feature: str = "") -> dict:
     """필드는 schemas.Sool 과 같습니다."""
     return {
         "id": sool_id,
@@ -47,7 +47,7 @@ def make_sool(sool_id: str, name: str, kind: str, abv: float | None, volume_ml: 
         "abv": abv,
         "volume_ml": volume_ml,
         "intro": f"{name} 소개 글입니다.",
-        "feature": "",
+        "feature": feature,
         "brewery": "테스트 양조장",
         "address": "제주 제주시",
         "homepage": "",
@@ -64,9 +64,9 @@ def make_sool(sool_id: str, name: str, kind: str, abv: float | None, volume_ml: 
 SOOLS = [
     make_sool("takju-high", "탁주 고도", "탁주(고도)", 12, 330),
     make_sool("takju-low", "탁주 저도", "탁주(저도)", 6, 750),
-    make_sool("omegi", "오메기술", "약주", 13, 375),
-    make_sool("gosori", "고소리술", "증류주", 40, None),
-    make_sool("gyul-wine", "감귤 과실주", "과실주", None, None),
+    make_sool("omegi", "오메기술", "약주", 13, 375, "갈치조림, 흑돼지주물럭과 잘 어울린다."),
+    make_sool("gosori", "고소리술", "증류주", 40, None, "방어회, 전복 등 해산물"),
+    make_sool("gyul-wine", "감귤 과실주", "과실주", None, None, "삼겹살, 치즈"),
 ]
 
 

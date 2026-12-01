@@ -7,6 +7,8 @@ import {
   filterByGroup,
   formatSpec,
   groupOf,
+  MAX_FOOD_LENGTH,
+  normalizeFood,
   photoOf,
   shortBreweryName,
   type Sool,
@@ -121,5 +123,17 @@ describe("breweriesOf", () => {
     const [citrus] = breweriesOf([a, b, c]);
     expect(filterByBrewery([a, b, c], citrus).map((s) => s.id)).toEqual(["a", "b"]);
     expect(filterByBrewery([a, b, c], null)).toHaveLength(3);
+  });
+});
+
+describe("normalizeFood", () => {
+  it("앞뒤 빈칸을 지우고 가운데 빈칸은 하나로 줄입니다", () => {
+    expect(normalizeFood("  광어   회 ")).toBe("광어 회");
+  });
+  it("빈칸만 있으면 빈 값이라 찾지 않습니다", () => {
+    expect(normalizeFood("   ")).toBe("");
+  });
+  it("서버가 받는 30자까지만 남깁니다", () => {
+    expect(normalizeFood("가".repeat(40))).toHaveLength(MAX_FOOD_LENGTH);
   });
 });

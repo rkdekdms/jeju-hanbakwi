@@ -1,6 +1,6 @@
-// 탐라아라길 양조장 소개: 이름의 뜻 · 걸어온 길 → 꽃술 3종(꽃 피는 달) · 푸드페어링 4종 → 출처.
+// 탐라아라길 양조장 소개: 이름의 뜻 · 걸어온 길 → 꽃술 3종(꽃 피는 달) → 출처.
 // 영상에 나온 것만 보여 줍니다. 맛 막대나 도수처럼 확인하지 않은 값은 일부러 넣지 않습니다.
-import { COMPANY, FLOWER_SPIRITS, PAIRING_SPIRITS, formatMonths } from "@/lib/brewery";
+import { COMPANY, FLOWER_SPIRITS, formatMonths } from "@/lib/brewery";
 import { TAMRA } from "@/lib/brand";
 import { sectionHead, sectionTitle } from "./ui";
 
@@ -59,17 +59,6 @@ export function BrewerySection() {
                         ))}
                     </p>
                   </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="space-y-4">
-            <h3 className="font-serif text-2xl">{TAMRA.pairingTitle}</h3>
-            <ul className="flex flex-wrap gap-2">
-              {PAIRING_SPIRITS.map((name) => (
-                <li key={name} className="rounded-pill border border-night-line px-4 py-2">
-                  {name}
                 </li>
               ))}
             </ul>

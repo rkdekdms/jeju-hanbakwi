@@ -1,10 +1,9 @@
-// 첫 화면(/): 양조장 지도 + 제주의 술(서버 /sools) → 탐라아라길 양조장 소개 → 알기(술 도감) → 경험하기.
-// 지도 · 제주의 술은 서버(hooks/useSools → lib/api.ts)에서, 술 도감 · 양조장 소개는 아직 임시 데이터(lib/drinks.ts, lib/brewery.ts)에서 읽습니다.
+// 첫 화면(/): 양조장 지도 + 제주의 술(서버 /sools) → 음식으로 찾기(서버 /sools/pairing) → 탐라아라길 양조장 소개 → 경험하기.
+// 지도 · 제주의 술 · 음식으로 찾기는 서버(hooks → lib/api.ts)에서, 양조장 소개는 아직 임시 데이터(lib/brewery.ts)에서 읽습니다.
 import { BrewerySection } from "@/components/tamra/BrewerySection";
-import { DrinkGuide } from "@/components/tamra/DrinkGuide";
+import { PairingSearch } from "@/components/tamra/PairingSearch";
 import { sectionHead, sectionTitle } from "@/components/tamra/ui";
 import { TAMRA } from "@/lib/brand";
-import { DRINKS } from "@/lib/drinks";
 import { SoolExplorer } from "@/components/tamra/SoolExplorer";
 
 const EXPERIENCES = [
@@ -18,21 +17,9 @@ export default function TamraPage() {
     <div className="space-y-28">
       <SoolExplorer />
 
-      <BrewerySection />
+      <PairingSearch />
 
-      <section id="know" className="scroll-mt-6 space-y-10">
-        <div className={sectionHead}>
-          <div className="space-y-2">
-            <h2 className={sectionTitle}>{TAMRA.knowTitle}</h2>
-            <p className="text-ash">{TAMRA.knowLead}</p>
-          </div>
-          <p className="max-w-md text-sm text-ash">
-            그릇 모양 = 빚는 방식 · 동그라미 = 술 빛깔 · 막대 = 맛
-          </p>
-        </div>
-        <p className="text-sm text-ash">{TAMRA.exampleNotice}</p>
-        <DrinkGuide drinks={DRINKS} />
-      </section>
+      <BrewerySection />
 
       <section id="visit" className="scroll-mt-6 space-y-4">
         <div className={sectionHead}>

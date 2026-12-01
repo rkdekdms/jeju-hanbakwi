@@ -74,3 +74,16 @@ class SoolList(BaseModel):
     items: list[Sool]
     total: int
     source: SoolSource
+
+
+class SoolPick(BaseModel):
+    sool: Sool
+    score: int                     # 2 = 특징에 음식이 그대로 나옴, 1 = 같은 음식 갈래
+    reason: str                    # 화면에 그대로 보여 줄 이유 문장
+
+
+class SoolPairing(BaseModel):
+    food: str
+    families: list[str]            # 음식이 속한 갈래 (예: ["해산물"])
+    items: list[SoolPick]
+    total: int

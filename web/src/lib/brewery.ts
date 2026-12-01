@@ -28,9 +28,6 @@ export const FLOWER_SPIRITS: FlowerSpirit[] = [
   { name: "메밀꽃", flower: "메밀꽃", months: [5, 6, 9, 10], color: "#efe9dd" },
 ];
 
-/** 음식과 함께 즐기도록 만든 술 네 가지. 영상에는 이름만 나와서 이름만 둡니다. */
-export const PAIRING_SPIRITS = ["흑돈주", "어우야", "주작", "바다유"];
-
 /**
  * 피는 달 목록을 읽기 쉬운 글로 바꿉니다.
  * [12, 1, 2, 3] → "12월 ~ 3월", [5, 6, 9, 10] → "5월 ~ 6월 · 9월 ~ 10월", [7] → "7월"

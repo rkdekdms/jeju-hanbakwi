@@ -26,6 +26,21 @@ export type SoolSource = { name: string; url: string; version: string; license: 
 
 export type SoolList = { items: Sool[]; total: number; source: SoolSource };
 
+/** 음식 궁합 추천 (GET /sools/pairing). score 2 = 소개 글에 그 음식이 나옴, 1 = 같은 음식 갈래 */
+export type SoolPick = { sool: Sool; score: number; reason: string };
+export type SoolPairing = { food: string; families: string[]; items: SoolPick[]; total: number };
+
+/** 서버가 받는 음식 이름 길이(docs/api.md). 넘으면 서버가 422 를 돌려주므로 화면에서 먼저 자릅니다. */
+export const MAX_FOOD_LENGTH = 30;
+
+/**
+ * 입력한 음식 이름을 서버에 보낼 모양으로 다듬습니다. 앞뒤 빈칸을 지우고, 가운데 여러 빈칸은 하나로, 30자까지.
+ * 빈 값이면 "" — 화면은 이때 찾기를 하지 않습니다.
+ */
+export function normalizeFood(input: string): string {
+  return input.trim().replace(/\s+/g, " ").slice(0, MAX_FOOD_LENGTH).trim();
+}
+
 /** 칩에 쓰는 큰 갈래. 원본 주종 "탁주(고도)"·"탁주(저도)"는 둘 다 "탁주"로 묶습니다. */
 export const SOOL_GROUPS = ["탁주", "약주", "증류주", "과실주", "리큐르"] as const;
 export type SoolGroup = (typeof SOOL_GROUPS)[number];
