@@ -1,4 +1,4 @@
-// 첫 화면(/): 큰 사진 자리 → 양조장 소개 → 알기(술 도감) → 찾기(양조장) → 경험하기.
+// 첫 화면(/): 큰 사진 자리 → 양조장 소개 → 알기(술 도감) → 제주의 술 20(공공데이터) → 찾기(양조장) → 경험하기.
 // 지금은 임시 데이터(lib/drinks.ts, lib/brewery.ts)를 씁니다. 서버가 생기면 hooks → lib/api.ts 로 바꿉니다.
 import { BrewerySection } from "@/components/tamra/BrewerySection";
 import { DrinkGuide } from "@/components/tamra/DrinkGuide";
@@ -6,6 +6,8 @@ import { sectionHead, sectionTitle } from "@/components/tamra/ui";
 import { TAMRA } from "@/lib/brand";
 import { COMPANY, FLOWER_SPIRITS, PAIRING_SPIRITS } from "@/lib/brewery";
 import { DRINKS } from "@/lib/drinks";
+import { SoolList } from "@/components/tamra/SoolList";
+import { SOOLS } from "@/lib/sool";
 
 const EXPERIENCES = [
   { title: "제주 재료 블렌딩 수업", body: "제주 농산물로 내 취향의 전통주를 설계해 봅니다 · 성인 대상 교육" },
@@ -44,6 +46,16 @@ export default function TamraPage() {
         </div>
         <p className="text-sm text-ash">{TAMRA.exampleNotice}</p>
         <DrinkGuide drinks={DRINKS} />
+      </section>
+
+      <section id="sool" className="scroll-mt-6 space-y-10">
+        <div className={sectionHead}>
+          <div className="space-y-2">
+            <h2 className={sectionTitle}>{TAMRA.soolTitle}</h2>
+            <p className="text-ash">{TAMRA.soolLead}</p>
+          </div>
+        </div>
+        <SoolList sools={SOOLS} />
       </section>
 
       <section id="find" className="scroll-mt-6 space-y-10">

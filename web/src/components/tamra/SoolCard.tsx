@@ -1,0 +1,66 @@
+// 공공데이터 술 카드 한 장: 갈래 사진 → 주종 · 이름 · 도수 → 양조장 → 소개(세 줄) → 자세히(펼치기).
+// 사진은 상품 사진이 아니라 갈래(탁주 · 약주 …)를 보여 주는 무료 사진이라, 사진 위에 그렇게 적어 둡니다.
+import Image from "next/image";
+import { TAMRA } from "@/lib/brand";
+import { cityOf, formatSpec, photoOf, type Sool } from "@/lib/sool";
+
+export function SoolCard({ sool }: { sool: Sool }) {
+  const photo = photoOf(sool);
+  const spec = formatSpec(sool.abv, sool.volumeMl);
+
+  return (
+    <article className="flex flex-col overflow-hidden rounded-soft border border-night-line bg-night-card">
+      <div className="relative h-44 bg-night-raised">
+        <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover opacity-80" />
+        <span className="absolute bottom-3 left-3 rounded-pill bg-night/80 px-3 py-1 text-xs text-ivory-muted">{TAMRA.soolPhotoNote}</span>
+      </div>
+
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        <p className="text-sm tracking-widest text-amber">
+          {sool.kind}
+          {spec && <span className="text-ash"> · {spec}</span>}
+        </p>
+        <h3 className="font-serif text-2xl font-semibold">{sool.name}</h3>
+        <p className="text-sm text-ivory-muted">
+          {sool.brewery} · {cityOf(sool.address)}
+        </p>
+        <p className="line-clamp-3 leading-relaxed text-ivory-muted">{sool.intro || sool.feature || TAMRA.soolNoIntro}</p>
+
+        {sool.awards.length > 0 && (
+          <p className="text-sm text-amber">
+            {TAMRA.soolAwards} {sool.awards.length}건
+          </p>
+        )}
+
+        <details className="mt-auto border-t border-night-line pt-4 text-sm text-ivory-muted">
+          <summary className="min-h-11 cursor-pointer content-center text-ivory hover:text-amber">{TAMRA.soolMore}</summary>
+          <dl className="mt-3 space-y-3">
+            {sool.intro && <Row label="소개" value={sool.intro} />}
+            {sool.feature && <Row label="특징 · 어울리는 음식" value={sool.feature} />}
+            <Row label="양조장 주소" value={sool.address} />
+            {sool.awards.length > 0 && <Row label="수상" value={sool.awards.join(" / ")} />}
+            {sool.homepage && (
+              <div>
+                <dt className="text-ash">홈페이지</dt>
+                <dd>
+                  <a href={sool.homepage} target="_blank" rel="noopener noreferrer" className="break-all text-amber hover:underline">
+                    {sool.homepage}
+                  </a>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </details>
+      </div>
+    </article>
+  );
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="text-ash">{label}</dt>
+      <dd className="leading-relaxed">{value}</dd>
+    </div>
+  );
+}
