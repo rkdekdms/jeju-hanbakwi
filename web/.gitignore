@@ -38,6 +38,8 @@ yarn-error.log*
 # 상품 사진(더술닷컴)은 저작권이 양조장에 있어 내 PC 에서 학습용으로만 씁니다. 공개 저장소에 올리지 않습니다.
 # 받는 방법: api/tools/fetch_product_photos.py
 /public/images/products/
+# 체험 업체의 공식 홈페이지 사진: 저작권이 업체에 있어 git 에 올리지 않고, 내 PC 에서 배포할 때만 함께 올립니다.
+/public/images/official/
 
 # vercel
 .vercel

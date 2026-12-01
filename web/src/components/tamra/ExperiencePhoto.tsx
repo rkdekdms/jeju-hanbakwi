@@ -1,5 +1,6 @@
 "use client";
 // 경험하기 카드 위 사진.
+// - 공식 사진(official): 칸을 꽉 채우고, 사진 위에 "사진 · ○○ 공식 홈페이지"와 원문 링크를 적습니다.
 // - 장소 사진(place): 칸을 꽉 채우고, 사진 위에 저작자 · 라이선스와 원본 링크를 적습니다(CC 라이선스 조건).
 // - 상품 사진(product): 누끼 사진을 은은한 빛 위에 놓습니다(SoolCard 와 같은 모양).
 // 상품 사진은 git 에 없어서 사진이 없는 PC 에서는 못 불러올 수 있습니다. 그때는 사진 자리에 양조장 이름만 보여 줍니다.
@@ -17,7 +18,7 @@ export function ExperiencePhoto({ photo, place }: { photo: Photo; place: string 
     );
   }
 
-  const isPlace = photo.kind === "place";
+  const isPlace = photo.kind !== "product"; // 공식 · 장소 사진은 칸을 꽉 채웁니다
   return (
     <div className={`relative h-56 ${isPlace ? "bg-night-raised" : "tamra-bottle-stage"}`}>
       <Image
@@ -34,7 +35,11 @@ export function ExperiencePhoto({ photo, place }: { photo: Photo; place: string 
         rel="noopener noreferrer"
         className="absolute bottom-3 left-3 rounded-pill bg-night/80 px-3 py-1 text-xs text-ivory-muted hover:text-amber"
       >
-        {isPlace ? TAMRA.placePhotoCredit(photo.credit, photo.license) : TAMRA.productPhotoCredit}
+        {photo.kind === "official"
+          ? TAMRA.officialPhotoCredit(photo.credit)
+          : isPlace
+            ? TAMRA.placePhotoCredit(photo.credit, photo.license)
+            : TAMRA.productPhotoCredit}
       </a>
     </div>
   );

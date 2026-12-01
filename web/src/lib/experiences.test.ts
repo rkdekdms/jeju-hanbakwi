@@ -21,6 +21,14 @@ describe("EXPERIENCES", () => {
     }
   });
 
+  it("공식 사진은 official 폴더(git 제외)에 있고 업체 공식 페이지 링크 · '공식 홈페이지' 출처가 있다", () => {
+    for (const e of EXPERIENCES.filter((x) => x.photo.kind === "official")) {
+      expect(e.photo.src, e.title).toMatch(/^\/images\/official\//);
+      expect(e.photo.credit, e.title).toContain("공식 홈페이지");
+      expect(e.photo.page, e.title).toBe(e.source);
+    }
+  });
+
   it("상품 사진은 그 양조장 술의 누끼 사진(.png)이고 더술닷컴 링크가 있다", () => {
     for (const e of EXPERIENCES.filter((x) => x.photo.kind === "product")) {
       expect(e.photo.src, e.title).toMatch(/^\/images\/products\/jeju-\d{3}\.png$/);

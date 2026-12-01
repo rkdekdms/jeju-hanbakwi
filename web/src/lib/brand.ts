@@ -14,6 +14,7 @@ export const TAMRA = {
   mapAll: "전체 보기",
   mapSelected: (name: string) => `${name}의 술만 보는 중`,
   productPhotoCredit: "사진 · 더술닷컴",
+  officialPhotoCredit: (credit: string) => `사진 · ${credit}`,
   placePhotoCredit: (credit: string, license: string) => `사진 · ${credit} · ${license}`,
   pairingNav: "음식으로 찾기",
   pairingTitle: "음식으로 찾기",

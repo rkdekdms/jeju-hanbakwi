@@ -3,13 +3,15 @@
 // 요금 · 시간은 바뀔 수 있어 화면에 "확인한 날"과 원문 링크를 꼭 보여 줍니다. 서버로 옮기기 전까지 여기서 고칩니다.
 
 /**
- * 체험 카드 사진. 두 가지입니다.
+ * 체험 카드 사진. 세 가지입니다.
+ * - official: 그 체험을 하는 업체의 공식 홈페이지 사진. 저작권이 업체에 있어 git 에 없고 각자 PC 에만 있습니다(학습용).
+ *   web/public/images/official/ 에 두며, 사진 위에 "사진 · ○○ 공식 홈페이지"와 원문 링크를 꼭 보여 줍니다.
  * - place: 체험을 보여 주는 무료 사진(위키미디어 공용, CC 라이선스). 저작자 · 라이선스 · 원본 링크를 꼭 보여 줍니다.
  * - product: 그 양조장이 빚는 술의 누끼 상품 사진(더술닷컴). 지금은 쓰지 않지만 사진을 바꿀 때를 위해 남겨 둡니다.
  *   상품 사진은 저작권이 양조장에 있어 git 에 없고 각자 PC 에만 있습니다(api/tools/fetch_product_photos.py → cut_product_backgrounds.py).
  */
 export type ExperiencePhoto = {
-  kind: "place" | "product";
+  kind: "official" | "place" | "product";
   src: string;
   alt: string;
   credit: string; // 저작자(장소 사진) 또는 "더술닷컴"(상품 사진)
@@ -87,12 +89,12 @@ export const EXPERIENCES: Experience[] = [
     address: "서귀포시 일주서로 1262",
     source: "https://www.jejugottbatt.com/classinfo",
     photo: {
-      kind: "place",
-      src: "/images/visit/still.jpg",
-      alt: "증류소에 나란히 선 구리 증류기",
-      credit: "Cmyk4317",
-      license: "CC BY-SA 4.0",
-      page: "https://commons.wikimedia.org/wiki/File:Copper_Pot_Stills.jpg",
+      kind: "official",
+      src: "/images/official/gottbatt-gin.jpg",
+      alt: "제주곶밭 진 증류 클래스에서 작은 구리 증류기로 진을 내리는 참가자들",
+      credit: "제주곶밭 공식 홈페이지",
+      license: "공식 사진(학습용)",
+      page: "https://www.jejugottbatt.com/classinfo",
     },
   },
   {
@@ -107,12 +109,12 @@ export const EXPERIENCES: Experience[] = [
     address: "서귀포시 일주서로 1262",
     source: "https://www.jejugottbatt.com/classinfo",
     photo: {
-      kind: "place",
-      src: "/images/sool/fruit.jpg",
-      alt: "그릇에 담긴 귤",
-      credit: "Daderot",
-      license: "CC0",
-      page: "https://commons.wikimedia.org/wiki/File:Tangerines_-_Massachusetts_-_DSC02904.jpg",
+      kind: "official",
+      src: "/images/official/gottbatt-gyul.jpg",
+      alt: "감귤나무 앞에서 천을 덮은 막걸리 항아리를 든 모습",
+      credit: "제주곶밭 공식 홈페이지",
+      license: "공식 사진(학습용)",
+      page: "https://www.jejugottbatt.com/classinfo",
     },
   },
   {
@@ -127,12 +129,12 @@ export const EXPERIENCES: Experience[] = [
     address: "제주시 애월읍 애원로 283",
     source: "http://www.jejusaemju.co.kr/experience",
     photo: {
-      kind: "place",
-      src: "/images/sool/takju.jpg",
-      alt: "나무 탁자 위 잔에 담긴 뽀얀 발효 술",
-      credit: "jinho kim",
-      license: "CC0",
-      page: "https://commons.wikimedia.org/wiki/File:Makgeolli_4.jpg",
+      kind: "official",
+      src: "/images/official/saemju-cocktail.jpg",
+      alt: "제주샘주 칵테일 체험에서 얼음 잔에 고소리술 칵테일을 만드는 모습",
+      credit: "제주샘주 공식 홈페이지",
+      license: "공식 사진(학습용)",
+      page: "http://www.jejusaemju.co.kr/experience",
     },
   },
 ];

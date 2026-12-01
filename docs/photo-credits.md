@@ -74,6 +74,11 @@
 |---|---|---|---|---|
 | `visit/omegi.jpg` | 오메기술 빚기 | Republic of Korea | CC BY-SA 2.0 | [보기](https://commons.wikimedia.org/wiki/File:Omegi-tteok_preparation.jpg) |
 | `visit/seongeup.jpg` | 고소리술 빚기(성읍민속마을) | Trainholic | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Seongeup_Historic_Village.jpg) |
-| `visit/still.jpg` | 진(GIN) 증류 클래스 | Cmyk4317 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Copper_Pot_Stills.jpg) |
-| `sool/fruit.jpg` | 감귤 막걸리 빚기 | Daderot | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Tangerines_-_Massachusetts_-_DSC02904.jpg) |
-| `sool/takju.jpg` | 쉰다리 · 고소리술 칵테일 체험 | jinho kim | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Makgeolli_4.jpg) |
+
+제주곶밭 · 제주샘주 체험 카드 3장은 그 업체의 **공식 홈페이지 사진**입니다(학습용). 저작권이 업체에 있어 `web/public/images/official/` 은 git 에 올리지 않고(web/.gitignore), 내 PC 에서 `npx vercel deploy` 로 배포할 때만 함께 올라갑니다. 카드의 사진 위에 "사진 · ○○ 공식 홈페이지"와 원문 링크를 적습니다. 학습이 아닌 용도로 쓰려면 업체의 허락이 필요합니다.
+
+| 파일(git 제외) | 체험 | 출처 |
+|---|---|---|
+| `official/gottbatt-gin.jpg` | 진(GIN) 증류 클래스 | [제주곶밭 클래스 안내](https://www.jejugottbatt.com/classinfo) |
+| `official/gottbatt-gyul.jpg` | 감귤 막걸리 빚기 | [제주곶밭 클래스 안내](https://www.jejugottbatt.com/classinfo) |
+| `official/saemju-cocktail.jpg` | 쉰다리 · 고소리술 칵테일 체험 | [제주샘주 체험 안내](http://www.jejusaemju.co.kr/experience) |
