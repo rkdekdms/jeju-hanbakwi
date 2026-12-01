@@ -1,4 +1,4 @@
-// 홈(/)의 본문: 탐라아라길 양조장 소개 — 이름의 뜻 · 걸어온 길 → 꽃술 3종(꽃 피는 달) → 출처.
+// 탐라아라길 소개 화면(/about)의 본문: 양조장 소개 — 이름의 뜻 · 걸어온 길 → 꽃술 3종(꽃 피는 달) → 출처.
 // 영상에 나온 것만 보여 줍니다. 맛 막대나 도수처럼 확인하지 않은 값은 일부러 넣지 않습니다.
 import { COMPANY, FLOWER_SPIRITS, formatMonths } from "@/lib/brewery";
 import { TAMRA } from "@/lib/brand";
@@ -9,8 +9,8 @@ export function BrewerySection() {
     <section aria-labelledby="brewery-title" className="space-y-10">
       <div className={sectionHead}>
         <div className="space-y-2">
-          <p className="text-sm tracking-[0.2em] text-amber">{TAMRA.homeTagline}</p>
-          {/* 홈 화면의 제목이라 h1 입니다. */}
+          <p className="text-sm tracking-[0.2em] text-amber">{TAMRA.aboutTagline}</p>
+          {/* 소개 화면의 제목이라 h1 입니다. */}
           <h1 id="brewery-title" className="font-serif text-4xl font-normal leading-tight md:text-6xl">
             {COMPANY.name}
           </h1>

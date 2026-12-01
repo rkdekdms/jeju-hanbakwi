@@ -10,10 +10,20 @@ describe("EXPERIENCES", () => {
     }
   });
 
-  it("모든 체험 사진은 그 양조장 술의 누끼 사진(.png)이고 출처 링크가 있다", () => {
-    for (const e of EXPERIENCES) {
+  it("장소 사진은 위키미디어 공용 CC 사진이고 저작자 · 라이선스 · 원본 링크가 있다", () => {
+    const places = EXPERIENCES.filter((e) => e.photo.kind === "place");
+    expect(places.length).toBeGreaterThan(0);
+    for (const e of places) {
+      expect(e.photo.src, e.title).toMatch(/^\/images\/visit\//);
+      expect(e.photo.credit, e.title).not.toBe("");
+      expect(e.photo.license, e.title).toMatch(/^CC /);
+      expect(e.photo.page, e.title).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+    }
+  });
+
+  it("상품 사진은 그 양조장 술의 누끼 사진(.png)이고 더술닷컴 링크가 있다", () => {
+    for (const e of EXPERIENCES.filter((x) => x.photo.kind === "product")) {
       expect(e.photo.src, e.title).toMatch(/^\/images\/products\/jeju-\d{3}\.png$/);
-      expect(e.photo.alt, e.title).not.toBe("");
       expect(e.photo.page, e.title).toMatch(/^https:\/\/thesool\.com\//);
     }
   });

@@ -1,5 +1,7 @@
 "use client";
-// 경험하기 카드 위 사진: 그 양조장이 빚는 술의 누끼 사진을 은은한 빛 위에 놓습니다(SoolCard 와 같은 모양).
+// 경험하기 카드 위 사진.
+// - 장소 사진(place): 칸을 꽉 채우고, 사진 위에 저작자 · 라이선스와 원본 링크를 적습니다(CC 라이선스 조건).
+// - 상품 사진(product): 누끼 사진을 은은한 빛 위에 놓습니다(SoolCard 와 같은 모양).
 // 상품 사진은 git 에 없어서 사진이 없는 PC 에서는 못 불러올 수 있습니다. 그때는 사진 자리에 양조장 이름만 보여 줍니다.
 import Image from "next/image";
 import { useState } from "react";
@@ -15,14 +17,15 @@ export function ExperiencePhoto({ photo, place }: { photo: Photo; place: string 
     );
   }
 
+  const isPlace = photo.kind === "place";
   return (
-    <div className="tamra-bottle-stage relative h-56">
+    <div className={`relative h-56 ${isPlace ? "bg-night-raised" : "tamra-bottle-stage"}`}>
       <Image
         src={photo.src}
         alt={photo.alt}
         fill
         sizes="(min-width: 768px) 50vw, 100vw"
-        className="object-contain px-4 pt-5 pb-10"
+        className={isPlace ? "object-cover" : "object-contain px-4 pt-5 pb-10"}
         onError={() => setFailed(true)}
       />
       <a
@@ -31,7 +34,7 @@ export function ExperiencePhoto({ photo, place }: { photo: Photo; place: string 
         rel="noopener noreferrer"
         className="absolute bottom-3 left-3 rounded-pill bg-night/80 px-3 py-1 text-xs text-ivory-muted hover:text-amber"
       >
-        {TAMRA.productPhotoCredit}
+        {isPlace ? TAMRA.placePhotoCredit(photo.credit, photo.license) : TAMRA.productPhotoCredit}
       </a>
     </div>
   );

@@ -3,10 +3,19 @@
 // 요금 · 시간은 바뀔 수 있어 화면에 "확인한 날"과 원문 링크를 꼭 보여 줍니다. 서버로 옮기기 전까지 여기서 고칩니다.
 
 /**
- * 체험 카드 사진: 그 체험을 하는 양조장이 실제로 빚는 술의 누끼 상품 사진(더술닷컴).
- * 상품 사진은 저작권이 양조장에 있어 git 에 없고 각자 PC 에만 있습니다(api/tools/fetch_product_photos.py → cut_product_backgrounds.py).
+ * 체험 카드 사진. 두 가지입니다.
+ * - place: 체험하는 곳을 실제로 찍은 사진(위키미디어 공용, CC 라이선스). 저작자 · 라이선스 · 원본 링크를 꼭 보여 줍니다.
+ * - product: 다시 써도 되는 장소 사진이 없는 곳은, 그 양조장이 빚는 술의 누끼 상품 사진(더술닷컴)으로 대신합니다.
+ *   상품 사진은 저작권이 양조장에 있어 git 에 없고 각자 PC 에만 있습니다(api/tools/fetch_product_photos.py → cut_product_backgrounds.py).
  */
-export type ExperiencePhoto = { src: string; alt: string; credit: string; license: string; page: string };
+export type ExperiencePhoto = {
+  kind: "place" | "product";
+  src: string;
+  alt: string;
+  credit: string; // 저작자(장소 사진) 또는 "더술닷컴"(상품 사진)
+  license: string; // 예: "CC BY-SA 4.0", 상품 사진은 "상품 사진"
+  page: string; // 원본 쪽 주소
+};
 
 export type Experience = {
   title: string; // 체험 이름
@@ -38,11 +47,12 @@ export const EXPERIENCES: Experience[] = [
     address: "",
     source: "https://www.jeju.go.kr/seongeup/program/info.htm",
     photo: {
-      src: "/images/products/jeju-001.png",
-      alt: "성읍민속마을 오메기술 (성읍 술다끄는집의 오메기술)",
-      credit: "더술닷컴",
-      license: "상품 사진",
-      page: "https://thesool.com/front/find/M000000082/view.do?productId=PR00000337",
+      kind: "place",
+      src: "/images/visit/seongeup-roofs.jpg",
+      alt: "맑은 날 위에서 내려다본 성읍민속마을의 초가지붕과 돌담",
+      credit: "Korea.net / 해외문화홍보원(전한)",
+      license: "CC BY-SA 2.0",
+      page: "https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_26_(15902884176).jpg",
     },
   },
   {
@@ -57,11 +67,12 @@ export const EXPERIENCES: Experience[] = [
     address: "",
     source: "https://www.jeju.go.kr/seongeup/program/info.htm",
     photo: {
-      src: "/images/products/jeju-011.png",
-      alt: "제주술익는집 고소리술 (표선 제주고소리술익는집의 고소리술)",
-      credit: "더술닷컴",
-      license: "상품 사진",
-      page: "https://thesool.com/front/find/M000000082/view.do?productId=PR00000560",
+      kind: "place",
+      src: "/images/visit/seongeup-house.jpg",
+      alt: "성읍민속마을 고평오 고택의 초가집과 돌담",
+      credit: "Trainholic",
+      license: "CC BY-SA 4.0",
+      page: "https://commons.wikimedia.org/wiki/File:Go_Pyeong-o%27s_Historic_House_in_Seongeup_Village,_Jeju.jpg",
     },
   },
   {
@@ -76,6 +87,7 @@ export const EXPERIENCES: Experience[] = [
     address: "서귀포시 일주서로 1262",
     source: "https://www.jejugottbatt.com/classinfo",
     photo: {
+      kind: "product",
       src: "/images/products/jeju-026.png",
       alt: "제주곶밭 제주메밀 맑은술 (제주곶밭이 빚는 술)",
       credit: "더술닷컴",
@@ -95,6 +107,7 @@ export const EXPERIENCES: Experience[] = [
     address: "서귀포시 일주서로 1262",
     source: "https://www.jejugottbatt.com/classinfo",
     photo: {
+      kind: "product",
       src: "/images/products/jeju-027.png",
       alt: "패치배치 만다린 (제주곶밭의 감귤 막걸리)",
       credit: "더술닷컴",
@@ -114,6 +127,7 @@ export const EXPERIENCES: Experience[] = [
     address: "제주시 애월읍 애원로 283",
     source: "http://www.jejusaemju.co.kr/experience",
     photo: {
+      kind: "product",
       src: "/images/products/jeju-029.png",
       alt: "고소리술 (제주샘주가 빚는 술, 칵테일 체험에 씀)",
       credit: "더술닷컴",
