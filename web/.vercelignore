@@ -1,0 +1,7 @@
+# Vercel 에 올리지 않을 것. 비밀 값 · 빌드 결과 · 상품 사진(저작권이 양조장에 있어 공개 배포하지 않음).
+# 상품 사진이 없으면 화면은 갈래 사진(위키미디어 공용)으로 대신합니다.
+.env
+.env.local
+.next
+node_modules
+public/images/products

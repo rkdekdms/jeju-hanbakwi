@@ -211,7 +211,11 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 상품 사진 배경 지우기(누끼) — `api/tools/cut_product_backgrounds.py` (rembg `isnet-general-use`, 별도 가상환경) → 투명 PNG · 원본은 `products/original/` · 카드의 흰 상자 대신 은은한 빛 + 그림자 | ✅ 사진 경로가 모두 `.png` (서버 18건) · 웹 lint · 타입 · 테스트 28건 · 빌드 | ✅ 40장 변환, 다시 실행해도 같은 결과. seed 다시 넣고 `/sools` 40건 모두 `.png` | ✅ 40장을 자홍 바탕에 놓고 눈으로 확인 → 모델이 틀린 2장(012 투명 유리병, 028 흰 상표)은 `FIXES` 표로 고침. 화면에서 카드 40장 모두 누끼 사진 · 깨진 사진 0. 028 왼쪽에 옅은 얼룩이 조금 남음 |
 | 술 도감(5장) · 양조장 소개를 서버로 옮기기 | ⏳ | ⏳ | ⏳ 아직 임시 데이터(lib/drinks.ts, lib/brewery.ts) |
 | 원본 값 확인: '제주 가파도 청보리' 도수 0.2, 양조장 이름 표기 제각각(예: 술도가 제주바당 / 술도가제주바당) | — | — | ⏳ 원본 그대로 둠. CSV 의 확인메모 칸에 표시 |
-| 배포 환경(진짜 Supabase)에 `sools` 넣기 | ⏳ | ⏳ | ⏳ 로컬 Docker DB 로만 확인. Supabase SQL Editor 에 003 → seed_sools 실행 필요 |
+| 배포: Supabase(`qfiyhobddhfxpdqejmzc`, ap-south-1)에 001~004 · seed_step2 · seed_sools 실행 | — | ✅ SQL Editor 에서 실행 후 행 수 확인: sools 40(사진 경로 .png 40) · spots 12 | — |
+| 배포: 서버 Vercel `jeju-hanbakwi-api` → https://jeju-hanbakwi-api-six.vercel.app (환경변수 SUPABASE_URL · SUPABASE_SERVICE_ROLE_KEY · ALLOWED_ORIGINS) | — | ✅ `/health` 200 · `/sools` 40건(좌표 40 · .png 40) · `?group=탁주` 3 · 없는 id 404 · 잘못된 갈래 422 · CORS 는 웹 주소만 허용 | — |
+| 배포: 웹 Vercel `jeju-hanbakwi-web` → https://jeju-hanbakwi-web-nu.vercel.app (NEXT_PUBLIC_API_URL = 서버 주소) | — | ✅ 상품 사진 주소 404(공개 배포에서 제외, `.vercelignore`) | ✅ 나이 확인 → 지도 핀 16 · 칩 수(탁주 3 · 약주 8 · 증류주 17 · 과실주 4 · 리큐르 8) · 카드 40장 모두 갈래 사진 + "상품 사진 아님" · 깨진 사진 0 · 핀(7가지) → 카드 7장 |
+| 배포 서버 지역 | — | — | ⏳ `api/vercel.json` 을 DB 와 같은 뭄바이(`bom1`)로 바꿨지만, 로그의 region 칸은 `icn1` 로 나옴(요청 입구 지역일 수 있음). 응답은 0.3~0.8초라 그대로 둠. Vercel 프로젝트 설정의 Functions Region 에서 확인 필요 |
+| 배포: 구글 로그인 · 웹의 Supabase 공개 키 | ⏳ | ⏳ | ⏳ 탐라아라길 화면은 로그인을 쓰지 않아 이번 배포에서 넣지 않음 |
 
 ## 확인하다 찾아 고친 것
 
