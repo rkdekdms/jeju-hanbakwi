@@ -10,8 +10,8 @@ const nextConfig: NextConfig = {
       // 술 도감(/drinks)은 지웠으므로 예전 도감 주소도 첫 화면으로 보냅니다.
       { source: "/tamra/drinks/:id", destination: "/", permanent: true },
       { source: "/drinks/:id", destination: "/", permanent: true },
-      // 지도는 다시 첫 화면(/)이 되었습니다. 잠깐 쓰던 /map 주소도 첫 화면으로 보냅니다.
-      { source: "/map", destination: "/", permanent: true },
+      // 탐라아라길 소개는 홈(/)이 되었으므로, 잠깐 쓰던 /about 주소도 홈으로 보냅니다.
+      { source: "/about", destination: "/", permanent: true },
     ];
   },
   turbopack: {

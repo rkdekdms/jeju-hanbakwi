@@ -95,3 +95,10 @@ body {
 .tamra-bottle-stage img {
   filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.55));
 }
+
+/* 홈 첫 화면 바탕: 가운데에서 번지는 감귤빛과 아래로 내려가는 어둠. 사진 없이 깊이를 줍니다. */
+.tamra-hero {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, color-mix(in srgb, var(--color-amber) 16%, transparent), transparent 70%),
+    linear-gradient(to bottom, var(--color-night-card), var(--color-night));
+}
