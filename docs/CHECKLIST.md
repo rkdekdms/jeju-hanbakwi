@@ -193,6 +193,17 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 
 검사: 웹 lint 0 · 타입 0 · 테스트 24건 · 빌드 통과. 양조장 소개의 내용은 main 의 기업 과제 샘플(회사 과제 소개 영상, 2026년 11월)에서 옮김.
 
+## 내 과제 — step-2 서버·DB 합치기 (my-jeju, 2026-12-01)
+
+`step-2` 의 서버 첫 API(`api/`) · DB 테이블(`supabase/`) · 로컬 연습용 DB(`dev/`, Docker) · VS Code 작업을 my-jeju 로 합쳤습니다. 웹은 탐라아라길 화면을 그대로 둡니다(step-2 의 제주 한 바퀴 화면은 가져오지 않음).
+
+| 항목 | 단위 테스트 | 로컬 실행 | 확인 |
+|---|---|---|---|
+| 서버 `/health` · `/spots` | ✅ pytest 5건 | ✅ uvicorn :8000 | ✅ `/health` → ok, `/spots` → 12건 (Docker DB) |
+| 로컬 DB (Docker Desktop: postgres · postgrest · nginx) | — | ✅ `docker compose -f dev/docker-compose.yml up -d` | ✅ 테이블 자동 생성, `seed_step2.sql` 12건 |
+| 웹과 서버 연결 | ⏳ | ⏳ | ⏳ 3일차. 웹은 아직 임시 데이터(json)를 씀 |
+| 제주의 술 20 · 술 도감을 서버로 옮기기 | ⏳ | ⏳ | ⏳ 테이블·API 가 아직 없음 |
+
 ## 확인하다 찾아 고친 것
 
 | 날짜 | 문제 | 원인과 수정 |
