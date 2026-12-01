@@ -17,17 +17,16 @@ const serif = Noto_Serif_KR({
 
 // 상세 화면의 탭 제목이 "고소리술 | 탐라아라길" 이 되도록 틀을 정합니다.
 export const metadata: Metadata = {
-  title: { default: `${TAMRA.name} - ${TAMRA.homeTagline}`, template: `%s | ${TAMRA.name}` },
-  description: TAMRA.homeLead,
+  title: { default: `${TAMRA.name} - ${TAMRA.title}`, template: `%s | ${TAMRA.name}` },
+  description: TAMRA.lead,
 };
 
 // 휴대폰 주소창 색을 어두운 바탕(night)에 맞춥니다.
 export const viewport: Viewport = { themeColor: "#14120F" };
 
-// 홈(탐라아라길 이야기) · 지도 · 음식으로 찾기 · 경험하기. 모두 따로 있는 화면입니다.
+// 지도(첫 화면) · 음식으로 찾기 · 경험하기. 로고를 누르면 지도로 갑니다.
 const NAV = [
-  { href: "/", label: TAMRA.homeNav },
-  { href: "/map", label: TAMRA.mapNav },
+  { href: "/", label: TAMRA.mapNav },
   { href: "/pairing", label: TAMRA.pairingNav },
   { href: "/visit", label: TAMRA.visitTitle },
 ];

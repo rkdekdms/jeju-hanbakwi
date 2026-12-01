@@ -1,7 +1,7 @@
-// 홈(/): 탐라아라길 양조장 이야기. 지도는 /map, 음식으로 찾기는 /pairing, 체험은 /visit.
-// 양조장 이야기는 아직 임시 데이터(lib/brewery.ts)에서 읽습니다.
-import { HomeStory } from "@/components/tamra/HomeStory";
+// 첫 화면(/): 제주 양조장 지도 + 제주의 술(서버 /sools).
+// 화면 조립만 하고, 불러오기 · 지도 · 카드는 SoolExplorer(→ hooks/useSools → lib/api.ts)가 맡습니다.
+import { SoolExplorer } from "@/components/tamra/SoolExplorer";
 
-export default function HomePage() {
-  return <HomeStory />;
+export default function MapHomePage() {
+  return <SoolExplorer />;
 }
