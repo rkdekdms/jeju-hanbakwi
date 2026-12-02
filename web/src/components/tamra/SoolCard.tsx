@@ -5,8 +5,9 @@
 // (예전의 갈래 사진(위키미디어)은 출처 표기를 화면에서 빼면서 더 쓰지 않습니다.)
 import Image from "next/image";
 import { useState } from "react";
-import { TAMRA } from "@/lib/brand";
-import { cityOf, formatSpec, groupOf, type Sool } from "@/lib/sool";
+import { useLang } from "@/hooks/useLang";
+import { cityLabel, kindLabel, textFor } from "@/lib/lang";
+import { formatSpec, type Sool } from "@/lib/sool";
 import { FavoriteButton } from "./FavoriteButton";
 
 const SIZES = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
@@ -16,7 +17,9 @@ export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
   const [productFailed, setProductFailed] = useState(false);
   const [open, setOpen] = useState(false); // 자세히 보기를 펼쳤는지
   const showProduct = sool.image_url !== null && !productFailed;
-  const spec = formatSpec(sool.abv, sool.volume_ml);
+  const lang = useLang();
+  const t = textFor(lang);
+  const spec = formatSpec(sool.abv, sool.volume_ml, t.abv);
 
   return (
     <article className="relative flex flex-col overflow-hidden rounded-soft border border-night-line bg-night-card">
@@ -24,7 +27,7 @@ export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
         <div className="tamra-bottle-stage relative h-64">
           <Image
             src={sool.image_url!}
-            alt={`${sool.name} 상품 사진`}
+            alt={t.productAlt(sool.name)}
             fill
             sizes={SIZES}
             className="object-contain px-4 pt-5 pb-10"
@@ -37,30 +40,30 @@ export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
               rel="noopener noreferrer"
               className="absolute bottom-3 left-3 rounded-pill bg-night/80 px-3 py-1 text-xs text-ivory-muted hover:text-amber"
             >
-              {TAMRA.productPhotoCredit}
+              {t.productPhotoCredit}
             </a>
           )}
         </div>
       ) : (
-        <div className="grid h-64 place-items-center bg-night-raised font-title text-2xl text-ash">{groupOf(sool.kind) ?? sool.kind}</div>
+        <div className="grid h-64 place-items-center bg-night-raised font-title text-2xl text-ash">{kindLabel(sool.kind, lang)}</div>
       )}
 
       <div className="flex flex-1 flex-col gap-3 p-6">
         {note && <p className="self-start rounded-soft border border-amber px-3 py-1.5 text-xs leading-relaxed text-amber">{note}</p>}
         <p className="text-sm tracking-widest text-amber">
-          {sool.kind}
+          {kindLabel(sool.kind, lang)}
           {spec && <span className="text-ash"> · {spec}</span>}
         </p>
         <h3 className="font-title text-2xl font-semibold">{sool.name}</h3>
         <p className="text-sm text-ivory-muted">
-          {sool.brewery} · {cityOf(sool.address)}
+          {sool.brewery} · {cityLabel(sool.address, lang)}
         </p>
         {/* 펼치면 아래 "소개"에 같은 글이 전부 나오므로, 세 줄 요약은 접혀 있을 때만 보여 줍니다. */}
-        {!open && <p className="line-clamp-3 leading-relaxed text-ivory-muted">{sool.intro || sool.feature || TAMRA.soolNoIntro}</p>}
+        {!open && <p className="line-clamp-3 leading-relaxed text-ivory-muted">{sool.intro || sool.feature || t.soolNoIntro}</p>}
 
         {sool.awards.length > 0 && (
           <p className="text-sm text-amber">
-            {TAMRA.soolAwards} {sool.awards.length}건
+            {t.soolAwardCount(sool.awards.length)}
           </p>
         )}
 
@@ -68,15 +71,15 @@ export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
           className="mt-auto border-t border-night-line pt-4 text-sm text-ivory-muted"
           onToggle={(e) => setOpen(e.currentTarget.open)}
         >
-          <summary className="min-h-11 cursor-pointer content-center text-ivory hover:text-amber">{TAMRA.soolMore}</summary>
+          <summary className="min-h-11 cursor-pointer content-center text-ivory hover:text-amber">{t.soolMore}</summary>
           <dl className="mt-3 space-y-3">
-            {sool.intro && <Row label="소개" value={sool.intro} />}
-            {sool.feature && <Row label="특징 · 어울리는 음식" value={sool.feature} />}
-            <Row label="양조장 주소" value={sool.address} />
-            {sool.awards.length > 0 && <Row label="수상" value={sool.awards.join(" / ")} />}
+            {sool.intro && <Row label={t.soolIntro} value={sool.intro} />}
+            {sool.feature && <Row label={t.soolFeature} value={sool.feature} />}
+            <Row label={t.soolAddress} value={sool.address} />
+            {sool.awards.length > 0 && <Row label={t.soolAwards} value={sool.awards.join(" / ")} />}
             {sool.homepage && (
               <div>
-                <dt className="text-ash">홈페이지</dt>
+                <dt className="text-ash">{t.soolHomepage}</dt>
                 <dd>
                   <a href={sool.homepage} target="_blank" rel="noopener noreferrer" className="break-all text-amber hover:underline">
                     {sool.homepage}

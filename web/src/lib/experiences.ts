@@ -1,5 +1,6 @@
 // 경험하기 화면(/visit)의 임시 데이터: 제주에서 실제로 운영 중인 술 빚기 · 증류 체험.
 // 각 곳의 공식 안내 페이지(제주도청 성읍마을 · 양조장 홈페이지)에 적힌 그대로 옮겼고, 확인한 날을 함께 적습니다.
+// 영어판(EXPERIENCES_EN)은 같은 순서 · 같은 사실(요금 · 시간 · 전화 · 링크 · 사진)을 영어로만 옮긴 것입니다. 한쪽을 고치면 다른 쪽도 고칩니다.
 // 요금 · 시간은 바뀔 수 있어 화면에 "확인한 날"과 원문 링크를 꼭 보여 줍니다. 서버로 옮기기 전까지 여기서 고칩니다.
 
 /**
@@ -10,6 +11,8 @@
  * - product: 그 양조장이 빚는 술의 누끼 상품 사진(더술닷컴). 지금은 쓰지 않지만 사진을 바꿀 때를 위해 남겨 둡니다.
  *   상품 사진은 저작권이 양조장에 있어 git 에 없고 각자 PC 에만 있습니다(api/tools/fetch_product_photos.py → cut_product_backgrounds.py).
  */
+import type { Lang } from "./lang";
+
 export type ExperiencePhoto = {
   kind: "official" | "place" | "product";
   src: string;
@@ -138,6 +141,115 @@ export const EXPERIENCES: Experience[] = [
     },
   },
 ];
+
+// 영어 화면용. 이름 · 설명만 옮기고, 숫자 · 전화 · 링크 · 사진 파일은 한국어판과 똑같이 둡니다(테스트가 확인).
+export const EXPERIENCES_EN: Experience[] = [
+  {
+    title: "Brewing Omegi-sul",
+    place: "Seongeup Folk Village workshop",
+    area: "Pyoseon-myeon, Seogwipo",
+    what: "Brew and taste Omegi-sul, Jeju's millet liquor, and make traditional nuruk (fermentation starter).",
+    duration: "1–2 hours",
+    price: "KRW 30,000–50,000",
+    booking: "Open all year · reservation required",
+    contact: "010-6640-1559",
+    address: "",
+    source: "https://www.jeju.go.kr/seongeup/program/info.htm",
+    photo: {
+      kind: "place",
+      src: "/images/visit/omegi.jpg",
+      alt: "Omegi rice cakes made from millet dough being boiled in an iron cauldron to brew Omegi-sul",
+      credit: "Republic of Korea",
+      license: "CC BY-SA 2.0",
+      page: "https://commons.wikimedia.org/wiki/File:Omegi-tteok_preparation.jpg",
+    },
+  },
+  {
+    title: "Brewing Gosori-sul",
+    place: "Seongeup Folk Village workshop",
+    area: "Pyoseon-myeon, Seogwipo",
+    what: "Brew and taste Gosori-sul, Jeju's distilled liquor, and make traditional nuruk and hand-made makgeolli.",
+    duration: "4 hours",
+    price: "Up to KRW 25,000",
+    booking: "Reservation only",
+    contact: "010-8664-3276",
+    address: "",
+    source: "https://www.jeju.go.kr/seongeup/program/info.htm",
+    photo: {
+      kind: "place",
+      src: "/images/visit/seongeup.jpg",
+      alt: "Thatched roofs of Seongeup Folk Village seen from the south gate",
+      credit: "Trainholic",
+      license: "CC BY-SA 4.0",
+      page: "https://commons.wikimedia.org/wiki/File:Seongeup_Historic_Village.jpg",
+    },
+  },
+  {
+    title: "Gin distilling class",
+    place: "Jeju Gottbatt",
+    area: "Jungmun (Sangye-dong), Seogwipo",
+    what: "Distill your own gin from Jeju ingredients and take home two 375 ml bottles of it.",
+    duration: "About 2 hours",
+    price: "KRW 99,000",
+    booking: "Year-round · book on the website (same day by phone) · closed Tue · Wed",
+    contact: "064-739-1254",
+    address: "1262 Iljuseo-ro, Seogwipo",
+    source: "https://www.jejugottbatt.com/classinfo",
+    photo: {
+      kind: "official",
+      src: "/images/official/gottbatt-gin.jpg",
+      alt: "Participants of the Jeju Gottbatt gin class distilling gin with a small copper still",
+      credit: "Jeju Gottbatt official website",
+      license: "Official photo (for learning)",
+      page: "https://www.jejugottbatt.com/classinfo",
+    },
+  },
+  {
+    title: "Brewing tangerine makgeolli",
+    place: "Jeju Gottbatt",
+    area: "Jungmun (Sangye-dong), Seogwipo",
+    what: "Brew tangerine makgeolli at a brewery next to a tangerine orchard. A cheonhyehyang (citrus) version is also offered.",
+    duration: "About 1 hour",
+    price: "Tangerine KRW 50,000 · Cheonhyehyang KRW 60,000",
+    booking: "Tangerine season only (winter–spring) · book on the website · closed Tue · Wed",
+    contact: "064-739-1254",
+    address: "1262 Iljuseo-ro, Seogwipo",
+    source: "https://www.jejugottbatt.com/classinfo",
+    photo: {
+      kind: "official",
+      src: "/images/official/gottbatt-gyul.jpg",
+      alt: "Holding a cloth-covered makgeolli jar in front of a tangerine tree",
+      credit: "Jeju Gottbatt official website",
+      license: "Official photo (for learning)",
+      page: "https://www.jejugottbatt.com/classinfo",
+    },
+  },
+  {
+    title: "Swindari · Gosori-sul cocktail class",
+    place: "Jeju Saemju",
+    area: "Aewol-eup, Jeju City",
+    what: "Make swindari, Jeju's traditional fermented drink, or a cocktail with Gosori-sul. (Cocktails for adults only)",
+    duration: "About 1 hour",
+    price: "KRW 30,000 per person",
+    booking: "Groups of 10 or more · book on the website at least 3 days ahead",
+    contact: "064-799-4225",
+    address: "283 Aewon-ro, Aewol-eup, Jeju City",
+    source: "http://www.jejusaemju.co.kr/experience",
+    photo: {
+      kind: "official",
+      src: "/images/official/saemju-cocktail.jpg",
+      alt: "Making a Gosori-sul cocktail in an ice glass at the Jeju Saemju cocktail class",
+      credit: "Jeju Saemju official website",
+      license: "Official photo (for learning)",
+      page: "http://www.jejusaemju.co.kr/experience",
+    },
+  },
+];
+
+/** 언어에 맞는 체험 목록 */
+export function experiencesFor(lang: Lang): Experience[] {
+  return lang === "en" ? EXPERIENCES_EN : EXPERIENCES;
+}
 
 /** 체험을 운영하는 곳 목록(겹치지 않게, 처음 나온 순서). 화면 위쪽 요약에 씁니다. */
 export function placesOf(experiences: Experience[]): string[] {

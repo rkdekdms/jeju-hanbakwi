@@ -78,10 +78,13 @@ export function filterByGroup(sools: Sool[], group: SoolGroup | null): Sool[] {
   return sools.filter((s) => groupOf(s.kind) === group);
 }
 
-/** 도수와 용량을 한 줄로. 없는 값은 빼고, 둘 다 없으면 빈 글. 예: "40도 · 500ml" */
-export function formatSpec(abv: number | null, volumeMl: number | null): string {
+/**
+ * 도수와 용량을 한 줄로. 없는 값은 빼고, 둘 다 없으면 빈 글. 예: "40도 · 500ml"
+ * 도수 표기는 언어마다 달라("40도" / "40% ABV") brand 의 abv 함수를 받습니다.
+ */
+export function formatSpec(abv: number | null, volumeMl: number | null, abvText = (n: number) => `${n}도`): string {
   const parts: string[] = [];
-  if (abv !== null) parts.push(`${abv}도`);
+  if (abv !== null) parts.push(abvText(abv));
   if (volumeMl !== null) parts.push(`${volumeMl}ml`);
   return parts.join(" · ");
 }

@@ -5,7 +5,7 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect } from "react";
 import { MapContainer, Marker, Popup, TileLayer, ZoomControl, useMap } from "react-leaflet";
-import { TAMRA } from "@/lib/brand";
+import { useText } from "@/hooks/useLang";
 import type { BreweryPin } from "@/lib/sool";
 
 // 지도를 제주도 둘레에 묶어 둡니다. 다른 지역까지 끌려가면 정신없어서입니다.
@@ -46,6 +46,7 @@ type Props = {
 };
 
 export default function BreweryMap({ pins, selectedKey, onSelect }: Props) {
+  const t = useText();
   return (
     <MapContainer
       center={[33.38, 126.55]}
@@ -54,10 +55,11 @@ export default function BreweryMap({ pins, selectedKey, onSelect }: Props) {
       maxBounds={JEJU_BOUNDS}
       maxBoundsViscosity={1} // 범위 밖으로 끌면 고무줄처럼 늘어나지 않고 바로 멈춥니다
       scrollWheelZoom={false}
-      zoomControl={false} // 기본 +/− 버튼은 영어 안내라, 아래에서 한국어 안내로 다시 답니다
+      zoomControl={false} // 기본 +/− 버튼은 영어 안내라, 아래에서 고른 언어의 안내로 다시 답니다
       className="z-0 h-full w-full"
     >
-      <ZoomControl position="topleft" zoomInTitle={TAMRA.mapZoomIn} zoomOutTitle={TAMRA.mapZoomOut} />
+      {/* Leaflet 버튼은 처음 만들 때만 안내 글을 읽어서, 언어가 바뀌면 key 로 새로 만듭니다. */}
+      <ZoomControl key={t.mapZoomIn} position="topleft" zoomInTitle={t.mapZoomIn} zoomOutTitle={t.mapZoomOut} />
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -67,10 +69,11 @@ export default function BreweryMap({ pins, selectedKey, onSelect }: Props) {
         <Marker key={pin.key} position={[pin.lat, pin.lng]} icon={pinIcon(pin.key === selectedKey, pin.sools.length)} title={pin.name}>
           <Popup>
             <strong>{pin.name}</strong>
-            <br />술 {pin.sools.length}가지 · {pin.precision === "건물" ? "주소 위치" : "대략 위치"}
+            <br />
+            {t.mapPinInfo(pin.sools.length, pin.precision === "건물")}
             <br />
             <button type="button" className="tamra-popup-btn" onClick={() => onSelect(pin)}>
-              이 양조장 술만 보기
+              {t.mapOnlyThis}
             </button>
           </Popup>
         </Marker>

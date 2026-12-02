@@ -6,8 +6,9 @@ import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useSools } from "@/hooks/useSools";
-import { TAMRA } from "@/lib/brand";
+import { useLang, useText } from "@/hooks/useLang";
 import { filterByIds } from "@/lib/favorites";
+import { groupLabel } from "@/lib/lang";
 import {
   SOOL_GROUPS,
   breweriesOf,
@@ -31,21 +32,22 @@ const notice = "rounded-soft border border-night-line px-6 py-12 text-center tex
 
 export function SoolExplorer() {
   const { state, reload } = useSools();
+  const t = useText();
 
   return (
     <section id="map" aria-labelledby="hero-title" className="scroll-mt-6 space-y-6">
       {/* 지도가 첫 화면에 보이도록 머리말은 짧게 둡니다. */}
       <div className="space-y-2">
-        <p className="text-sm tracking-[0.2em] text-amber">{TAMRA.eyebrow}</p>
+        <p className="text-sm tracking-[0.2em] text-amber">{t.eyebrow}</p>
         <h1 id="hero-title" className="font-title text-3xl font-bold leading-tight md:text-5xl">
-          {TAMRA.title}
+          {t.title}
         </h1>
-        <p className="text-ivory-muted">{TAMRA.lead}</p>
+        <p className="text-ivory-muted">{t.lead}</p>
       </div>
 
       {state.status === "loading" && (
         <p className={notice} role="status">
-          {TAMRA.soolLoading}
+          {t.soolLoading}
         </p>
       )}
 
@@ -53,7 +55,7 @@ export function SoolExplorer() {
         <div className={`${notice} space-y-4`} role="alert">
           <p>{state.message}</p>
           <button type="button" className={nightChip(false)} onClick={reload}>
-            {TAMRA.soolRetry}
+            {t.soolRetry}
           </button>
         </div>
       )}
@@ -66,8 +68,11 @@ export function SoolExplorer() {
 function Explorer({ data }: { data: SoolList }) {
   const [group, setGroup] = useState<SoolGroup | null>(null);
   const [onlyFavorites, setOnlyFavorites] = useState(false); // true = 즐겨찾기한 술만(이때 group 은 null)
-  const [selected, setSelected] = useState<BreweryPin | null>(null);
+  // 고른 양조장은 열쇠만 기억합니다. 언어를 바꿔 목록을 새로 받으면 핀도 새로 만들어지는데, 그때 새 이름을 따라가게 하려고요.
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const favorites = useFavorites();
+  const lang = useLang();
+  const t = useText();
 
   const sools = data.items;
   const favoriteSools = useMemo(() => filterByIds(sools, favorites.ids), [sools, favorites.ids]);
@@ -77,6 +82,7 @@ function Explorer({ data }: { data: SoolList }) {
     [sools, group, onlyFavorites, favoriteSools],
   );
   const pins = useMemo(() => breweriesOf(byGroup), [byGroup]);
+  const selected: BreweryPin | null = allPins.find((p) => p.key === selectedKey) ?? null;
   const shown = filterByBrewery(byGroup, selected);
   // 갈래 · 양조장이 바뀌면 목록을 처음 개수부터 다시 보여 주는 열쇠
   const viewKey = `${onlyFavorites ? "favorites" : (group ?? "all")}-${selected?.key ?? "all"}`;
@@ -84,62 +90,62 @@ function Explorer({ data }: { data: SoolList }) {
   function chooseGroup(g: SoolGroup | null) {
     setGroup(g);
     setOnlyFavorites(false);
-    setSelected(null); // 갈래를 바꾸면 고른 양조장은 풉니다(그 갈래에 없을 수 있어서)
+    setSelectedKey(null); // 갈래를 바꾸면 고른 양조장은 풉니다(그 갈래에 없을 수 있어서)
   }
 
   function chooseFavorites() {
     setGroup(null);
     setOnlyFavorites(true);
-    setSelected(null);
+    setSelectedKey(null);
   }
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <p className="font-title text-xl text-amber">{TAMRA.heroCount(allPins.length, sools.length)}</p>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="주종으로 거르기">
+        <p className="font-title text-xl text-amber">{t.heroCount(allPins.length, sools.length)}</p>
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t.filterLabel}>
           <button
             type="button"
             className={nightChip(group === null && !onlyFavorites)}
             aria-pressed={group === null && !onlyFavorites}
             onClick={() => chooseGroup(null)}
           >
-            전체 {sools.length}
+            {t.filterAll(sools.length)}
           </button>
           {SOOL_GROUPS.map((g) => (
             <button key={g} type="button" className={nightChip(group === g)} aria-pressed={group === g} onClick={() => chooseGroup(g)}>
-              {g} {filterByGroup(sools, g).length}
+              {groupLabel(g, lang)} {filterByGroup(sools, g).length}
             </button>
           ))}
           <button type="button" className={nightChip(onlyFavorites)} aria-pressed={onlyFavorites} onClick={chooseFavorites}>
-            {TAMRA.favoriteChip(favoriteSools.length)}
+            {t.favoriteChip(favoriteSools.length)}
           </button>
         </div>
       </div>
 
       <div className="space-y-2">
         <div className="h-[60vh] min-h-[22rem] overflow-hidden rounded-soft border border-night-line">
-          <BreweryMap pins={pins} selectedKey={selected?.key ?? null} onSelect={setSelected} />
+          <BreweryMap pins={pins} selectedKey={selected?.key ?? null} onSelect={(pin) => setSelectedKey(pin.key)} />
         </div>
-        <p className="text-sm text-ash">{TAMRA.mapNote}</p>
+        <p className="text-sm text-ash">{t.mapNote}</p>
       </div>
 
       {selected && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-soft border border-amber px-5 py-4">
           <p>
-            <span className="font-title text-xl">{TAMRA.mapSelected(selected.name)}</span>
+            <span className="font-title text-xl">{t.mapSelected(selected.name)}</span>
             <span className="block text-sm text-ash">{selected.address}</span>
           </p>
-          <button type="button" className={nightChip(false)} onClick={() => setSelected(null)}>
-            {TAMRA.mapAll}
+          <button type="button" className={nightChip(false)} onClick={() => setSelectedKey(null)}>
+            {t.mapAll}
           </button>
         </div>
       )}
 
-      {onlyFavorites && <p className="text-sm text-ash">{TAMRA.favoriteNote}</p>}
+      {onlyFavorites && <p className="text-sm text-ash">{t.favoriteNote}</p>}
 
       {shown.length === 0 ? (
-        <p className={notice}>{onlyFavorites ? TAMRA.favoriteEmpty : TAMRA.soolEmpty}</p>
+        <p className={notice}>{onlyFavorites ? t.favoriteEmpty : t.soolEmpty}</p>
       ) : (
         <>
           {/* 휴대폰: 3열 작은 카드 진열장(9개씩). 갈래 · 양조장을 바꾸면 key 가 바뀌어 처음 9개부터 다시 보여 줍니다. */}
@@ -155,13 +161,13 @@ function Explorer({ data }: { data: SoolList }) {
 
       <div className="space-y-2 border-t border-night-line pt-6 text-sm text-ash">
         <p>
-          데이터 출처 ·{" "}
+          {t.sourceLabel} ·{" "}
           <a href={data.source.url} target="_blank" rel="noopener noreferrer" className="text-amber hover:underline">
-            공공데이터포털 「{data.source.name}」
+            {t.sourceLink(data.source.name)}
           </a>{" "}
           ({data.source.version}) · {data.source.license}
         </p>
-        <p>지도 · © OpenStreetMap 기여자. 상품 사진 · 더술닷컴(각 카드의 출처 링크), 학습용으로만 씀.</p>
+        <p>{t.creditsLine}</p>
       </div>
     </div>
   );

@@ -69,6 +69,9 @@ describe("formatSpec", () => {
     expect(formatSpec(40, null)).toBe("40도");
     expect(formatSpec(null, null)).toBe("");
   });
+  it("도수 표기를 언어에 맞게 바꿀 수 있다", () => {
+    expect(formatSpec(40, 500, (n) => `${n}% ABV`)).toBe("40% ABV · 500ml");
+  });
 });
 
 describe("cityOf", () => {

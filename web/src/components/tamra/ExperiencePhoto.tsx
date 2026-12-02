@@ -6,11 +6,12 @@
 // 상품 사진은 git 에 없어서 사진이 없는 PC 에서는 못 불러올 수 있습니다. 그때는 사진 자리에 양조장 이름만 보여 줍니다.
 import Image from "next/image";
 import { useState } from "react";
-import { TAMRA } from "@/lib/brand";
+import { useText } from "@/hooks/useLang";
 import type { ExperiencePhoto as Photo } from "@/lib/experiences";
 
 export function ExperiencePhoto({ photo, place }: { photo: Photo; place: string }) {
   const [failed, setFailed] = useState(false);
+  const t = useText();
 
   if (failed) {
     return (
@@ -36,10 +37,10 @@ export function ExperiencePhoto({ photo, place }: { photo: Photo; place: string 
         className="absolute bottom-3 left-3 rounded-pill bg-night/80 px-3 py-1 text-xs text-ivory-muted hover:text-amber"
       >
         {photo.kind === "official"
-          ? TAMRA.officialPhotoCredit(photo.credit)
+          ? t.officialPhotoCredit(photo.credit)
           : isPlace
-            ? TAMRA.placePhotoCredit(photo.credit, photo.license)
-            : TAMRA.productPhotoCredit}
+            ? t.placePhotoCredit(photo.credit, photo.license)
+            : t.productPhotoCredit}
       </a>
     </div>
   );

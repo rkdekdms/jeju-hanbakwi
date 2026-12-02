@@ -4,8 +4,9 @@
 // 넓은 화면(sm 이상)에서는 쓰지 않습니다 — SoolExplorer 가 큰 카드 3열을 그대로 보여 줍니다.
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { TAMRA } from "@/lib/brand";
-import { SHELF_STEP, groupOf, nextShelfCount, type Sool } from "@/lib/sool";
+import { useLang, useText } from "@/hooks/useLang";
+import { kindLabel, textFor } from "@/lib/lang";
+import { SHELF_STEP, nextShelfCount, type Sool } from "@/lib/sool";
 import { FavoriteMark } from "./FavoriteButton";
 import { SoolCard } from "./SoolCard";
 import { nightChip } from "./ui";
@@ -13,6 +14,7 @@ import { nightChip } from "./ui";
 export function SoolShelf({ sools }: { sools: Sool[] }) {
   const [count, setCount] = useState(SHELF_STEP);
   const [opened, setOpened] = useState<Sool | null>(null);
+  const t = useText();
   const visible = sools.slice(0, count);
 
   return (
@@ -27,7 +29,7 @@ export function SoolShelf({ sools }: { sools: Sool[] }) {
       {count < sools.length && (
         <div className="text-center">
           <button type="button" className={nightChip(false)} onClick={() => setCount((c) => nextShelfCount(c, sools.length))}>
-            {TAMRA.shelfMore(visible.length, sools.length)}
+            {t.shelfMore(visible.length, sools.length)}
           </button>
         </div>
       )}
@@ -39,20 +41,22 @@ export function SoolShelf({ sools }: { sools: Sool[] }) {
 function MiniCard({ sool, onOpen }: { sool: Sool; onOpen: () => void }) {
   const [failed, setFailed] = useState(false);
   const product = sool.image_url !== null && !failed;
+  const lang = useLang();
+  const t = textFor(lang);
   return (
     <button type="button" onClick={onOpen} className="group block w-full space-y-2 text-center">
       <div className={`relative h-36 overflow-hidden rounded-soft ${product ? "tamra-bottle-stage" : "bg-night-raised"}`}>
         {product ? (
           <Image
             src={sool.image_url!}
-            alt={`${sool.name} 상품 사진`}
+            alt={t.productAlt(sool.name)}
             fill
             sizes="33vw"
             className="object-contain px-2 pt-3 pb-4"
             onError={() => setFailed(true)}
           />
         ) : (
-          <span className="grid h-full place-items-center font-title text-sm text-ash">{groupOf(sool.kind) ?? sool.kind}</span>
+          <span className="grid h-full place-items-center font-title text-sm text-ash">{kindLabel(sool.kind, lang)}</span>
         )}
         <FavoriteMark soolId={sool.id} />
       </div>
@@ -73,6 +77,7 @@ function SoolSheet({ sool, onClose }: { sool: Sool; onClose: () => void }) {
       document.body.style.overflow = before;
     };
   }, [onClose]);
+  const t = useText();
 
   return (
     <div className="fixed inset-0 z-50 flex items-end bg-night/80" onClick={onClose}>
@@ -85,7 +90,7 @@ function SoolSheet({ sool, onClose }: { sool: Sool; onClose: () => void }) {
       >
         <div className="flex justify-end">
           <button type="button" className={nightChip(false)} onClick={onClose}>
-            {TAMRA.sheetClose}
+            {t.sheetClose}
           </button>
         </div>
         <SoolCard sool={sool} />

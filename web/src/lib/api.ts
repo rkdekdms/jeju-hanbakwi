@@ -1,5 +1,7 @@
 // 서버(FastAPI)와 통하는 유일한 문입니다.
 // 화면은 fetch 를 직접 부르지 않고 여기 함수만 씁니다. 주소·응답 모양은 docs/api.md 를 따릅니다.
+import { TAMRA } from "./brand";
+import { textFor, type Lang } from "./lang";
 import type { Sool, SoolList, SoolPairing, SoolTasteResult, TasteAnswers } from "./sool";
 
 // 서버 주소. web/.env.local 의 NEXT_PUBLIC_API_URL 로 바꿀 수 있고, 비어 있으면 로컬 서버를 씁니다.
@@ -15,10 +17,26 @@ export class ApiError extends Error {
   }
 }
 
-/** 화면에 보여 줄 오류 문구 */
-export function errorMessage(error: unknown): string {
-  if (error instanceof ApiError) return error.message;
-  return "알 수 없는 오류가 났어요. 잠시 뒤 다시 시도해 주세요.";
+/**
+ * 화면에 보여 줄 오류 문구. 서버가 준 자세한 글은 한국어뿐이라, 영어 화면에서는 상태 번호로 만든 글을 씁니다.
+ * 오류를 글이 아닌 그대로 들고 있다가 그릴 때 부르면, 언어를 바꿔도 오류 글이 따라 바뀝니다.
+ */
+export function errorMessage(error: unknown, lang: Lang = "ko"): string {
+  const t = textFor(lang);
+  if (!(error instanceof ApiError)) return t.errorUnknown;
+  if (error.status === 0) return t.errorOffline;
+  return lang === "ko" ? error.message : t.errorServer(error.status);
+}
+
+/**
+ * /sools… 주소에 붙일 쿼리를 만듭니다. 영어일 때만 lang=en 을 붙입니다(서버 기본값이 ko 라 한국어 주소는 예전과 같게).
+ * 예: soolsPath("/sools/pairing", { food: "삼겹살" }, "en") → "/sools/pairing?food=%EC%82%BC...&lang=en"
+ */
+export function soolsPath(path: string, params: Record<string, string>, lang: Lang): string {
+  const query = new URLSearchParams(params);
+  if (lang !== "ko") query.set("lang", lang);
+  const text = query.toString();
+  return text ? `${path}?${text}` : path;
 }
 
 async function request<T>(path: string): Promise<T> {
@@ -26,34 +44,33 @@ async function request<T>(path: string): Promise<T> {
   try {
     res = await fetch(`${API_URL}${path}`);
   } catch {
-    // 서버가 꺼져 있으면 fetch 자체가 실패합니다. 화면이 죽지 않도록 알아볼 수 있는 오류로 바꿉니다.
-    throw new ApiError(0, "서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요.");
+    // 서버가 꺼져 있으면 fetch 자체가 실패합니다. 화면이 죽지 않도록 알아볼 수 있는 오류(status 0)로 바꿉니다.
+    throw new ApiError(0, TAMRA.errorOffline);
   }
   if (!res.ok) {
     const body = await res.json().catch(() => null);
-    const detail = typeof body?.detail === "string" ? body.detail : `서버 오류 (${res.status})`;
+    const detail = typeof body?.detail === "string" ? body.detail : TAMRA.errorServer(res.status);
     throw new ApiError(res.status, detail);
   }
   return (await res.json()) as T;
 }
 
 /** 제주의 술 전부 (GET /sools) */
-export function getSools(): Promise<SoolList> {
-  return request<SoolList>("/sools");
+export function getSools(lang: Lang): Promise<SoolList> {
+  return request<SoolList>(soolsPath("/sools", {}, lang));
 }
 
 /** 음식에 어울리는 술 (GET /sools/pairing?food=). 음식 이름은 normalizeFood 로 다듬어서 넘깁니다. */
-export function getPairing(food: string): Promise<SoolPairing> {
-  return request<SoolPairing>(`/sools/pairing?food=${encodeURIComponent(food)}`);
+export function getPairing(food: string, lang: Lang): Promise<SoolPairing> {
+  return request<SoolPairing>(soolsPath("/sools/pairing", { food }, lang));
 }
 
 /** 취향으로 고른 술 (GET /sools/taste?strength=&taste=&scent=) */
-export function getTaste(answers: TasteAnswers): Promise<SoolTasteResult> {
-  const query = new URLSearchParams(answers).toString();
-  return request<SoolTasteResult>(`/sools/taste?${query}`);
+export function getTaste(answers: TasteAnswers, lang: Lang): Promise<SoolTasteResult> {
+  return request<SoolTasteResult>(soolsPath("/sools/taste", answers, lang));
 }
 
 /** 술 하나 (GET /sools/{id}). 없으면 ApiError(404). */
-export function getSool(id: string): Promise<Sool> {
-  return request<Sool>(`/sools/${encodeURIComponent(id)}`);
+export function getSool(id: string, lang: Lang): Promise<Sool> {
+  return request<Sool>(soolsPath(`/sools/${encodeURIComponent(id)}`, {}, lang));
 }
