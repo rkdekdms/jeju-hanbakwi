@@ -12,12 +12,14 @@ export const LANG_OPTIONS = [
 export const TAMRA = {
   name: "탐라아라길",
   learningNotice: "학습용 샘플 화면입니다 · 실제 판매·예약이 아닙니다",
-  // 맨 아래 정보칸. 회사에 대해서는 과제 소개 영상(2026년 11월)에서 확인한 것만 씁니다(대표 · 전화 등은 받으면 추가).
+  // 맨 아래 정보칸. 회사에 대해서는 과제 소개 영상(2026년 11월)에서 확인한 것만 씁니다(전화 · 사업자 번호 등은 받으면 추가).
+  // 자료 출처는 자료를 보여 주는 지도 화면 아래에 링크 · 판 · 이용 조건까지 있어 여기서는 겹쳐 적지 않습니다.
   footerCompany: "탐라아라길 양조장",
   footerAbout: "제주의 옛 이름 '탐라'와 전통 증류소주 '아락'을 합친 이름입니다.",
+  footerTrade: "전통주와 함께 제주의 농산물과 특산품을 알리고 유통합니다.",
   footerHistory: "2017년 '제주본초'로 시작해, 2026년 4월 탐라아라길 농업회사법인(주)으로 다시 출발했습니다.",
+  footerCeo: "대표 장미현",
   footerPlace: "제주특별자치도 제주시 구좌읍",
-  footerData: "자료: 공공데이터포털 「한국농수산식품유통공사_전통주정보」 · 지도 © OpenStreetMap 기여자",
   footerCopyright: "© 2026 탐라아라길",
   /** 술 광고에 붙이는 경고 문구(보건복지부 고시의 문구). */
   drinkWarning:
@@ -182,7 +184,8 @@ export const TAMRA_EN: typeof TAMRA = {
   footerAbout: "The name joins Tamra, the old name of Jeju, and arak, a traditional distilled soju.",
   footerHistory: "It began as 'Jeju Boncho' in 2017 and relaunched as Tamra Aragil Agricultural Corporation in April 2026.",
   footerPlace: "Gujwa-eup, Jeju-si, Jeju",
-  footerData: "Data: Public Data Portal 'aT traditional liquor information' · Map © OpenStreetMap contributors",
+  footerTrade: "Alongside traditional liquor, it promotes and distributes Jeju's farm produce and local specialties.",
+  footerCeo: "CEO Jang Mi-hyeon",
   footerCopyright: "© 2026 Tamra Aragil",
   drinkWarning:
     "Warning: Excessive drinking can cause stroke, memory loss or dementia. Drunk driving can endanger your life and the lives of others. Drinking during pregnancy increases the risk of birth defects.",

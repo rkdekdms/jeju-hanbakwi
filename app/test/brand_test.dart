@@ -108,7 +108,8 @@ Map<String, String> allTexts(Strings s) {
     'footerAbout': s.footerAbout,
     'footerHistory': s.footerHistory,
     'footerPlace': s.footerPlace,
-    'footerData': s.footerData,
+    'footerTrade': s.footerTrade,
+    'footerCeo': s.footerCeo,
     'footerCopyright': s.footerCopyright,
     'drinkWarning': s.drinkWarning,
   };
@@ -193,5 +194,7 @@ void main() {
     expect(Strings.en.footerHistory, contains("'Jeju Boncho'"));
     expect(Strings.ko.drinkWarning, startsWith('경고:'));
     expect(Strings.en.drinkWarning, startsWith('Warning:'));
+    expect(Strings.ko.footerCeo, '대표 장미현');
+    expect(Strings.en.footerCeo, contains('Jang Mi-hyeon'));
   });
 }

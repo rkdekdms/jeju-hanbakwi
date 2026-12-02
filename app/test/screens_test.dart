@@ -307,12 +307,26 @@ void main() {
     Future<void> expectFooter(WidgetTester tester, Strings s) async {
       await scrollToEnd(tester);
       expect(find.byType(SiteFooter), findsOneWidget);
-      for (final text in [s.footerCompany, s.footerHistory, s.footerData, s.footerCopyright, s.drinkWarning]) {
+      final lastLine = '${s.learningNotice} · ${s.footerCopyright}';
+      for (final text in [
+        s.footerCompany,
+        s.footerTrade,
+        s.footerHistory,
+        '${s.footerCeo} · ${s.footerPlace}',
+        s.drinkWarning,
+        lastLine,
+      ]) {
         expect(find.text(text), findsOneWidget);
       }
-      // 맨 끝이 바닥글이다: 경고 글이 화면 안에 있고, 그 아래로는 목록이 더 없다
+      // 차례: 회사 정보 → 음주 경고 → 맨 끝 줄(학습용 · ©)
+      expect(
+        tester.getTopLeft(find.text(s.drinkWarning)).dy,
+        greaterThan(tester.getTopLeft(find.text(s.footerHistory)).dy),
+      );
+      expect(tester.getTopLeft(find.text(lastLine)).dy, greaterThan(tester.getTopLeft(find.text(s.drinkWarning)).dy));
+      // 맨 끝이 바닥글이다: 마지막 줄이 화면 안에 있고, 그 아래로는 목록이 더 없다
       final pageBottom = tester.getBottomLeft(page).dy;
-      expect(tester.getBottomLeft(find.text(s.drinkWarning)).dy, lessThanOrEqualTo(pageBottom));
+      expect(tester.getBottomLeft(find.text(lastLine)).dy, lessThanOrEqualTo(pageBottom));
       expect(tester.getBottomLeft(find.byType(SiteFooter)).dy, moreOrLessEquals(pageBottom));
     }
 
@@ -346,7 +360,7 @@ void main() {
       await tester.pumpAndSettle();
       await expectFooter(tester, en);
       expect(find.text(ko.drinkWarning), findsNothing);
-      expect(find.text(en.footerPlace), findsOneWidget);
+      expect(find.textContaining(en.footerCeo), findsOneWidget);
     });
   });
 }

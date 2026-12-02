@@ -147,12 +147,14 @@ abstract class Strings {
   String get ageDeclinedBody;
   String get ageRetry;
 
-  // 각 탭 맨 아래 바닥글(SiteFooter). 회사 사실은 여기 적은 것만 씁니다(전화 · 대표 · 사업자 번호는 넣지 않음).
+  // 각 탭 맨 아래 바닥글(SiteFooter). 회사 사실은 과제 소개 영상(2026년 11월)에서 확인한 것만 씁니다.
+  // 자료 출처는 지도 탭 아래에 링크 · 판 · 이용 조건까지 있어 바닥글에 겹쳐 적지 않습니다.
   String get footerCompany;
   String get footerAbout;
+  String get footerTrade;
   String get footerHistory;
+  String get footerCeo;
   String get footerPlace;
-  String get footerData;
   String get footerCopyright;
   String get drinkWarning;
 }

@@ -286,13 +286,15 @@ class EnStrings extends Strings {
   @override
   String get footerAbout => 'The name joins Tamra, the old name of Jeju, and arak, a traditional distilled soju.';
   @override
+  String get footerTrade =>
+      "Alongside traditional liquor, it promotes and distributes Jeju's farm produce and local specialties.";
+  @override
   String get footerHistory =>
       "It began as 'Jeju Boncho' in 2017 and relaunched as Tamra Aragil Agricultural Corporation in April 2026.";
   @override
-  String get footerPlace => 'Gujwa-eup, Jeju-si, Jeju';
+  String get footerCeo => 'CEO Jang Mi-hyeon';
   @override
-  String get footerData =>
-      "Data: Public Data Portal 'aT traditional liquor information' · Map © OpenStreetMap contributors";
+  String get footerPlace => 'Gujwa-eup, Jeju-si, Jeju';
   @override
   String get footerCopyright => '© 2026 Tamra Aragil';
   @override

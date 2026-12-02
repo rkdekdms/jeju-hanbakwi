@@ -248,11 +248,13 @@ class KoStrings extends Strings {
   @override
   String get footerAbout => "제주의 옛 이름 '탐라'와 전통 증류소주 '아락'을 합친 이름입니다.";
   @override
+  String get footerTrade => '전통주와 함께 제주의 농산물과 특산품을 알리고 유통합니다.';
+  @override
   String get footerHistory => "2017년 '제주본초'로 시작해, 2026년 4월 탐라아라길 농업회사법인(주)으로 다시 출발했습니다.";
   @override
-  String get footerPlace => '제주특별자치도 제주시 구좌읍';
+  String get footerCeo => '대표 장미현';
   @override
-  String get footerData => '자료: 공공데이터포털 「한국농수산식품유통공사_전통주정보」 · 지도 © OpenStreetMap 기여자';
+  String get footerPlace => '제주특별자치도 제주시 구좌읍';
   @override
   String get footerCopyright => '© 2026 탐라아라길';
   @override
