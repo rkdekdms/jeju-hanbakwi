@@ -93,52 +93,6 @@ export function cityOf(address: string): "제주시" | "서귀포시" | "" {
   return "";
 }
 
-/** 갈래별 사진. 상품 사진이 아니라 그 갈래를 보여 주는 무료 사진입니다(위키미디어 공용). */
-export type GroupPhoto = { src: string; alt: string; credit: string; license: string; page: string };
-
-export const GROUP_PHOTOS: Record<SoolGroup, GroupPhoto> = {
-  탁주: {
-    src: "/images/sool/takju.jpg",
-    alt: "나무 탁자 위 잔에 담긴 뽀얀 막걸리",
-    credit: "jinho kim",
-    license: "CC0",
-    page: "https://commons.wikimedia.org/wiki/File:Makgeolli_4.jpg",
-  },
-  약주: {
-    src: "/images/sool/yakju.jpg",
-    alt: "뚜껑을 덮은 커다란 옹기 항아리 두 개",
-    credit: "14GTR",
-    license: "CC0",
-    page: "https://commons.wikimedia.org/wiki/File:Onggi_jars_from_Korea,_British_Museum_01.jpg",
-  },
-  증류주: {
-    src: "/images/sool/soju.jpg",
-    alt: "어두운 바탕에 줄지어 선 작은 유리 술잔",
-    credit: "작자 미상",
-    license: "퍼블릭 도메인",
-    page: "https://commons.wikimedia.org/wiki/File:Kieliszki_Z%C4%85bkowice_1920_Model_1089_shot_glasses.jpg",
-  },
-  과실주: {
-    src: "/images/sool/fruit.jpg",
-    alt: "그릇에 담긴 귤",
-    credit: "Daderot",
-    license: "CC0",
-    page: "https://commons.wikimedia.org/wiki/File:Tangerines_-_Massachusetts_-_DSC02904.jpg",
-  },
-  리큐르: {
-    src: "/images/sool/liqueur.jpg",
-    alt: "빗방울이 맺힌 붉은 동백꽃",
-    credit: "Lucas Libre",
-    license: "CC BY 4.0",
-    page: "https://commons.wikimedia.org/wiki/File:Camellia_japonica_flower_with_raindrops_in_the_sun.jpg",
-  },
-};
-
-/** 술 하나에 맞는 갈래 사진. 갈래를 모르면 약주(항아리) 사진을 씁니다. */
-export function photoOf(sool: Sool): GroupPhoto {
-  return GROUP_PHOTOS[groupOf(sool.kind) ?? "약주"];
-}
-
 /** 양조장 이름에서 회사 형태(농업회사법인 · 주식회사 · (주) …)를 떼어 짧게 보여 줍니다. */
 export function shortBreweryName(name: string): string {
   const short = name.replace(/농업회사법인|주식회사|\(주\)|㈜/g, "").replace(/\s+/g, " ").trim();

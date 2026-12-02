@@ -4,10 +4,11 @@
 // 불러오는 중 · 오류(서버 꺼짐) · 결과 없음을 모두 따로 보여 줍니다.
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
+import { useFavorites } from "@/hooks/useFavorites";
 import { useSools } from "@/hooks/useSools";
 import { TAMRA } from "@/lib/brand";
+import { filterByIds } from "@/lib/favorites";
 import {
-  GROUP_PHOTOS,
   SOOL_GROUPS,
   breweriesOf,
   filterByBrewery,
@@ -64,17 +65,32 @@ export function SoolExplorer() {
 
 function Explorer({ data }: { data: SoolList }) {
   const [group, setGroup] = useState<SoolGroup | null>(null);
+  const [onlyFavorites, setOnlyFavorites] = useState(false); // true = 즐겨찾기한 술만(이때 group 은 null)
   const [selected, setSelected] = useState<BreweryPin | null>(null);
+  const favorites = useFavorites();
 
   const sools = data.items;
+  const favoriteSools = useMemo(() => filterByIds(sools, favorites.ids), [sools, favorites.ids]);
   const allPins = useMemo(() => breweriesOf(sools), [sools]);
-  const byGroup = useMemo(() => filterByGroup(sools, group), [sools, group]);
+  const byGroup = useMemo(
+    () => (onlyFavorites ? favoriteSools : filterByGroup(sools, group)),
+    [sools, group, onlyFavorites, favoriteSools],
+  );
   const pins = useMemo(() => breweriesOf(byGroup), [byGroup]);
   const shown = filterByBrewery(byGroup, selected);
+  // 갈래 · 양조장이 바뀌면 목록을 처음 개수부터 다시 보여 주는 열쇠
+  const viewKey = `${onlyFavorites ? "favorites" : (group ?? "all")}-${selected?.key ?? "all"}`;
 
   function chooseGroup(g: SoolGroup | null) {
     setGroup(g);
+    setOnlyFavorites(false);
     setSelected(null); // 갈래를 바꾸면 고른 양조장은 풉니다(그 갈래에 없을 수 있어서)
+  }
+
+  function chooseFavorites() {
+    setGroup(null);
+    setOnlyFavorites(true);
+    setSelected(null);
   }
 
   return (
@@ -82,7 +98,12 @@ function Explorer({ data }: { data: SoolList }) {
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <p className="font-serif text-xl text-amber">{TAMRA.heroCount(allPins.length, sools.length)}</p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="주종으로 거르기">
-          <button type="button" className={nightChip(group === null)} aria-pressed={group === null} onClick={() => chooseGroup(null)}>
+          <button
+            type="button"
+            className={nightChip(group === null && !onlyFavorites)}
+            aria-pressed={group === null && !onlyFavorites}
+            onClick={() => chooseGroup(null)}
+          >
             전체 {sools.length}
           </button>
           {SOOL_GROUPS.map((g) => (
@@ -90,6 +111,9 @@ function Explorer({ data }: { data: SoolList }) {
               {g} {filterByGroup(sools, g).length}
             </button>
           ))}
+          <button type="button" className={nightChip(onlyFavorites)} aria-pressed={onlyFavorites} onClick={chooseFavorites}>
+            {TAMRA.favoriteChip(favoriteSools.length)}
+          </button>
         </div>
       </div>
 
@@ -112,17 +136,19 @@ function Explorer({ data }: { data: SoolList }) {
         </div>
       )}
 
+      {onlyFavorites && <p className="text-sm text-ash">{TAMRA.favoriteNote}</p>}
+
       {shown.length === 0 ? (
-        <p className={notice}>{TAMRA.soolEmpty}</p>
+        <p className={notice}>{onlyFavorites ? TAMRA.favoriteEmpty : TAMRA.soolEmpty}</p>
       ) : (
         <>
           {/* 휴대폰: 3열 작은 카드 진열장(9개씩). 갈래 · 양조장을 바꾸면 key 가 바뀌어 처음 9개부터 다시 보여 줍니다. */}
           <div className="sm:hidden">
-            <SoolShelf key={`${group ?? "all"}-${selected?.key ?? "all"}`} sools={shown} />
+            <SoolShelf key={viewKey} sools={shown} />
           </div>
           {/* 넓은 화면: 큰 카드 2~3열(6개씩) */}
           <div className="hidden sm:block">
-            <SoolGrid key={`${group ?? "all"}-${selected?.key ?? "all"}`} sools={shown} />
+            <SoolGrid key={viewKey} sools={shown} />
           </div>
         </>
       )}
@@ -135,19 +161,7 @@ function Explorer({ data }: { data: SoolList }) {
           </a>{" "}
           ({data.source.version}) · {data.source.license}
         </p>
-        <p>{data.source.picked}</p>
         <p>지도 · © OpenStreetMap 기여자. 상품 사진 · 더술닷컴(각 카드의 출처 링크), 학습용으로만 씀.</p>
-        <p>
-          상품 사진이 없을 때의 갈래 사진 · 위키미디어 공용:{" "}
-          {SOOL_GROUPS.map((g, i) => (
-            <span key={g}>
-              {i > 0 && " · "}
-              <a href={GROUP_PHOTOS[g].page} target="_blank" rel="noopener noreferrer" className="hover:text-amber hover:underline">
-                {g}({GROUP_PHOTOS[g].credit}, {GROUP_PHOTOS[g].license})
-              </a>
-            </span>
-          ))}
-        </p>
       </div>
     </div>
   );

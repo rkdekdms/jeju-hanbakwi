@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  SOOL_GROUPS,
   breweriesOf,
   cityOf,
   filterByBrewery,
@@ -14,7 +13,6 @@ import {
   GRID_STEP,
   completeAnswers,
   pickNote,
-  photoOf,
   shortBreweryName,
   type Sool,
 } from "./sool";
@@ -78,20 +76,6 @@ describe("cityOf", () => {
     expect(cityOf("제주특별자치도 서귀포시 남원읍 신례천로46")).toBe("서귀포시");
     expect(cityOf("제주 제주시 구좌읍 종달로5길 27")).toBe("제주시");
     expect(cityOf("제주도 어딘가")).toBe("");
-  });
-});
-
-describe("photoOf", () => {
-  it("갈래마다 사진과 출처가 있다", () => {
-    for (const g of SOOL_GROUPS) {
-      const p = photoOf(SAMPLE.find((s) => groupOf(s.kind) === g)!);
-      expect(p.src).toMatch(/^\/images\/sool\//);
-      expect(p.page).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
-    }
-  });
-
-  it("모르는 주종이면 약주(항아리) 사진", () => {
-    expect(photoOf(sool("x", "맥주")).src).toBe("/images/sool/yakju.jpg");
   });
 });
 

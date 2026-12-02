@@ -1,24 +1,25 @@
 "use client";
 // 공공데이터 술 카드 한 장: 상품 사진 → 주종 · 이름 · 도수 → 양조장 → 소개(세 줄) → 자세히(펼치기).
 // 상품 사진(더술닷컴)은 배경을 지운 투명 PNG(api/tools/cut_product_backgrounds.py)라 카드 위에 병만 놓입니다.
-// 저작권 때문에 git 에 없고 각자 PC 에만 있습니다. 파일이 없어 못 불러오면
-// 갈래(탁주 · 약주 …)를 보여 주는 무료 사진으로 바꾸고, 사진 위에 "상품 사진 아님"이라고 적습니다.
+// 저작권 때문에 git 에 없고 각자 PC 에만 있습니다. 파일이 없어 못 불러오면 갈래 이름(글자 칸)을 보여 줍니다.
+// (예전의 갈래 사진(위키미디어)은 출처 표기를 화면에서 빼면서 더 쓰지 않습니다.)
 import Image from "next/image";
 import { useState } from "react";
 import { TAMRA } from "@/lib/brand";
-import { cityOf, formatSpec, photoOf, type Sool } from "@/lib/sool";
+import { cityOf, formatSpec, groupOf, type Sool } from "@/lib/sool";
+import { FavoriteButton } from "./FavoriteButton";
 
 const SIZES = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
 
 // note: 추천 화면에서 "왜 이 술인지"(서버가 준 이유)를 카드 위쪽에 보여 줄 때 씁니다.
 export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
   const [productFailed, setProductFailed] = useState(false);
+  const [open, setOpen] = useState(false); // 자세히 보기를 펼쳤는지
   const showProduct = sool.image_url !== null && !productFailed;
-  const photo = photoOf(sool);
   const spec = formatSpec(sool.abv, sool.volume_ml);
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-soft border border-night-line bg-night-card">
+    <article className="relative flex flex-col overflow-hidden rounded-soft border border-night-line bg-night-card">
       {showProduct ? (
         <div className="tamra-bottle-stage relative h-64">
           <Image
@@ -41,10 +42,7 @@ export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
           )}
         </div>
       ) : (
-        <div className="relative h-64 bg-night-raised">
-          <Image src={photo.src} alt={photo.alt} fill sizes={SIZES} className="object-cover opacity-80" />
-          <span className="absolute bottom-3 left-3 rounded-pill bg-night/80 px-3 py-1 text-xs text-ivory-muted">{TAMRA.soolPhotoNote}</span>
-        </div>
+        <div className="grid h-64 place-items-center bg-night-raised font-serif text-2xl text-ash">{groupOf(sool.kind) ?? sool.kind}</div>
       )}
 
       <div className="flex flex-1 flex-col gap-3 p-6">
@@ -57,7 +55,8 @@ export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
         <p className="text-sm text-ivory-muted">
           {sool.brewery} · {cityOf(sool.address)}
         </p>
-        <p className="line-clamp-3 leading-relaxed text-ivory-muted">{sool.intro || sool.feature || TAMRA.soolNoIntro}</p>
+        {/* 펼치면 아래 "소개"에 같은 글이 전부 나오므로, 세 줄 요약은 접혀 있을 때만 보여 줍니다. */}
+        {!open && <p className="line-clamp-3 leading-relaxed text-ivory-muted">{sool.intro || sool.feature || TAMRA.soolNoIntro}</p>}
 
         {sool.awards.length > 0 && (
           <p className="text-sm text-amber">
@@ -65,7 +64,10 @@ export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
           </p>
         )}
 
-        <details className="mt-auto border-t border-night-line pt-4 text-sm text-ivory-muted">
+        <details
+          className="mt-auto border-t border-night-line pt-4 text-sm text-ivory-muted"
+          onToggle={(e) => setOpen(e.currentTarget.open)}
+        >
           <summary className="min-h-11 cursor-pointer content-center text-ivory hover:text-amber">{TAMRA.soolMore}</summary>
           <dl className="mt-3 space-y-3">
             {sool.intro && <Row label="소개" value={sool.intro} />}
@@ -85,6 +87,7 @@ export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
           </dl>
         </details>
       </div>
+      <FavoriteButton soolId={sool.id} soolName={sool.name} />
     </article>
   );
 }

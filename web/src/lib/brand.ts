@@ -12,6 +12,8 @@ export const TAMRA = {
   mapNav: "지도",
   mapNote: "핀은 양조장 주소를 OpenStreetMap 으로 바꾼 대략 위치입니다. 찾아가기 전에 양조장에 확인하세요.",
   mapAll: "전체 보기",
+  mapZoomIn: "지도 확대",
+  mapZoomOut: "지도 축소",
   mapSelected: (name: string) => `${name}의 술만 보는 중`,
   productPhotoCredit: "사진 · 더술닷컴",
   officialPhotoCredit: (credit: string) => `사진 · ${credit}`,
@@ -80,7 +82,13 @@ export const TAMRA = {
   visitSource: "공식 안내 보기 →",
   visitNotice:
     "요금 · 시간 · 운영 여부는 바뀔 수 있습니다. 가기 전에 각 곳의 공식 안내나 전화로 꼭 확인하고 예약하세요. 양조장 견학은 첫 화면의 지도에서 찾을 수 있습니다.",
-  soolPhotoNote: "갈래 사진 · 상품 사진 아님",
+  // 즐겨찾기(이 브라우저에만 저장)
+  favoriteChip: (count: number) => `♥ 즐겨찾기 ${count}`,
+  favoriteAdd: (name: string) => `${name} 즐겨찾기에 넣기`,
+  favoriteRemove: (name: string) => `${name} 즐겨찾기에서 빼기`,
+  favoriteMark: "즐겨찾기한 술",
+  favoriteEmpty: "아직 즐겨찾기한 술이 없어요. 술 카드의 ♡ 를 누르면 여기에 모입니다.",
+  favoriteNote: "즐겨찾기는 이 브라우저에만 저장됩니다.",
   soolNoIntro: "원본 데이터에 소개 글이 없습니다.",
   soolAwards: "수상",
   soolMore: "자세히 보기",

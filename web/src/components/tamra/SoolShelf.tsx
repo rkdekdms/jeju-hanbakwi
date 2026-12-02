@@ -5,7 +5,8 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { TAMRA } from "@/lib/brand";
-import { SHELF_STEP, nextShelfCount, photoOf, type Sool } from "@/lib/sool";
+import { SHELF_STEP, groupOf, nextShelfCount, type Sool } from "@/lib/sool";
+import { FavoriteMark } from "./FavoriteButton";
 import { SoolCard } from "./SoolCard";
 import { nightChip } from "./ui";
 
@@ -38,7 +39,6 @@ export function SoolShelf({ sools }: { sools: Sool[] }) {
 function MiniCard({ sool, onOpen }: { sool: Sool; onOpen: () => void }) {
   const [failed, setFailed] = useState(false);
   const product = sool.image_url !== null && !failed;
-  const fallback = photoOf(sool);
   return (
     <button type="button" onClick={onOpen} className="group block w-full space-y-2 text-center">
       <div className={`relative h-36 overflow-hidden rounded-soft ${product ? "tamra-bottle-stage" : "bg-night-raised"}`}>
@@ -52,8 +52,9 @@ function MiniCard({ sool, onOpen }: { sool: Sool; onOpen: () => void }) {
             onError={() => setFailed(true)}
           />
         ) : (
-          <Image src={fallback.src} alt={fallback.alt} fill sizes="33vw" className="object-cover opacity-80" />
+          <span className="grid h-full place-items-center font-serif text-sm text-ash">{groupOf(sool.kind) ?? sool.kind}</span>
         )}
+        <FavoriteMark soolId={sool.id} />
       </div>
       <p className="line-clamp-2 break-keep text-xs leading-snug group-active:text-amber">{sool.name}</p>
     </button>
