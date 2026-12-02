@@ -1,5 +1,5 @@
 "use client";
-// 넓은 화면(sm 이상)용 술 목록: 큰 카드 2~4열을 12개씩 보여 주고, "더 보기"로 12개씩 늘립니다.
+// 넓은 화면(sm 이상)용 술 목록: 큰 카드 2~4열(노트북부터 4열)을 12개씩 보여 주고, "더 보기"로 12개씩 늘립니다.
 // 휴대폰은 SoolShelf(3열 진열장)를 씁니다. 갈래 · 양조장이 바뀌면 SoolExplorer 가 key 를 바꿔 처음 12개부터 다시 보여 줍니다.
 import { useState } from "react";
 import { useText } from "@/hooks/useLang";
@@ -14,7 +14,8 @@ export function SoolGrid({ sools }: { sools: Sool[] }) {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {/* 노트북(1024px 이상)부터 한 줄에 4개. 12개씩이라 4개 3줄로 딱 맞습니다. */}
+      <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {visible.map((sool) => (
           <SoolCard key={sool.id} sool={sool} />
         ))}

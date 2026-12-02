@@ -307,7 +307,12 @@ void main() {
     Future<void> expectFooter(WidgetTester tester, Strings s) async {
       await scrollToEnd(tester);
       expect(find.byType(SiteFooter), findsOneWidget);
-      final lastLine = '${s.learningNotice} · ${s.footerCopyright}';
+      final lastLine = s.footerCopyright;
+      // 학습용 안내는 맨 위 띠에만: 바닥글 안에는 겹쳐 적지 않는다
+      expect(
+        find.descendant(of: find.byType(SiteFooter), matching: find.textContaining(s.learningNotice)),
+        findsNothing,
+      );
       for (final text in [
         s.footerCompany,
         s.footerTrade,
@@ -318,7 +323,7 @@ void main() {
       ]) {
         expect(find.text(text), findsOneWidget);
       }
-      // 차례: 회사 정보 → 음주 경고 → 맨 끝 줄(학습용 · ©)
+      // 차례: 회사 정보 → 음주 경고 → 맨 끝 ©
       expect(
         tester.getTopLeft(find.text(s.drinkWarning)).dy,
         greaterThan(tester.getTopLeft(find.text(s.footerHistory)).dy),

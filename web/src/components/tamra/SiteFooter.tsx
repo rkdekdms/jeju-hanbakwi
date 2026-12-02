@@ -1,6 +1,6 @@
 "use client";
 // 사이트 맨 아래 정보칸. 술 브랜드 사이트에서 흔한 차례를 따릅니다:
-// 회사 정보(로고 · 소개 · 대표 · 주소) → 음주 경고 → 맨 끝 한 줄(학습용 표시 · ©).
+// 회사 정보(로고 · 소개 · 대표 · 주소) → 음주 경고 → 맨 끝 ©. (학습용 표시는 맨 위 띠에 있음)
 // 자료 출처는 자료를 보여 주는 지도 화면 아래에 따로 있어 여기에는 겹쳐 적지 않습니다.
 // 고른 언어를 따라야 해서 브라우저 쪽 부품입니다. 앱 widgets/site_footer.dart 와 같은 내용입니다.
 import { useText } from "@/hooks/useLang";
@@ -28,9 +28,8 @@ export function SiteFooter() {
       <div className="border-t border-night-line">
         <div className={`${pageWidth} space-y-3 py-6 text-xs leading-relaxed text-ash`}>
           <p>{t.drinkWarning}</p>
-          <p>
-            {t.learningNotice} · {t.footerCopyright}
-          </p>
+          {/* 학습용 표시는 화면 맨 위 띠에 늘 있어 여기서는 겹쳐 적지 않습니다. */}
+          <p>{t.footerCopyright}</p>
         </div>
       </div>
     </footer>
