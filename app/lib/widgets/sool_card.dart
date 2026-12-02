@@ -4,72 +4,39 @@ import '../brand.dart';
 import '../models/sool.dart';
 import '../sool_utils.dart';
 import '../theme.dart';
+import 'favorite_button.dart';
 import 'links.dart';
 import 'web_photo.dart';
 
-/// 술 사진 칸. 상품 사진(누끼) → 못 불러오면 갈래 사진("상품 사진 아님") → 그것도 못 불러오면 갈래 이름.
+/// 술 사진 칸. 상품 사진(누끼) → 없거나 못 불러오면 갈래 이름(글자 칸).
 /// 상품 사진은 저작권 때문에 git 에 없고 웹에만 있습니다(docs/api.md 의 image_url).
-class SoolPhoto extends StatefulWidget {
+/// 예전에는 대신 갈래 사진(위키미디어)을 썼지만, 출처 표기를 화면에서 뺐기 때문에 글자 칸만 씁니다.
+class SoolPhoto extends StatelessWidget {
   const SoolPhoto({super.key, required this.sool, this.showCredit = true, this.compact = false});
   final Sool sool;
   final bool showCredit; // 출처 꼬리표를 붙일지(작은 진열장 카드에서는 뺌)
   final bool compact;
 
   @override
-  State<SoolPhoto> createState() => _SoolPhotoState();
-}
-
-class _SoolPhotoState extends State<SoolPhoto> {
-  bool _productFailed = false;
-
-  @override
   Widget build(BuildContext context) {
-    final sool = widget.sool;
-    if (sool.imageUrl == null || _productFailed) return _groupPhoto();
+    final placeholder = PhotoPlaceholder(groupOf(sool.kind) ?? sool.kind, fontSize: compact ? 14 : 22);
+    if (sool.imageUrl == null) return placeholder;
     return BottleStage(
       child: Stack(
         fit: StackFit.expand,
         children: [
           Padding(
-            padding: widget.compact
-                ? const EdgeInsets.fromLTRB(8, 12, 8, 12)
-                : const EdgeInsets.fromLTRB(16, 20, 16, 40),
+            padding: compact ? const EdgeInsets.fromLTRB(8, 12, 8, 12) : const EdgeInsets.fromLTRB(16, 20, 16, 40),
             child: WebPhoto(
               path: sool.imageUrl,
               fit: BoxFit.contain,
               semanticLabel: '${sool.name} 상품 사진',
-              // 못 불러오면 다음 그림에서 칸 전체를 갈래 사진으로 바꿉니다(그리는 도중에는 상태를 바꿀 수 없어서).
-              onError: () {
-                if (mounted && !_productFailed) setState(() => _productFailed = true);
-              },
-              fallback: const SizedBox.shrink(),
+              fallback: placeholder,
             ),
           ),
-          if (widget.showCredit && sool.imageSourceUrl != null)
-            PhotoBadge(Brand.productPhotoCredit, url: sool.imageSourceUrl),
+          if (showCredit && sool.imageSourceUrl != null) PhotoBadge(Brand.productPhotoCredit, url: sool.imageSourceUrl),
         ],
       ),
-    );
-  }
-
-  Widget _groupPhoto() {
-    final group = photoOf(widget.sool);
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        Opacity(
-          opacity: 0.8,
-          child: WebPhoto(
-            path: group.src,
-            semanticLabel: group.alt,
-            fallback: PhotoPlaceholder(
-              groupOf(widget.sool.kind) ?? widget.sool.kind,
-              fontSize: widget.compact ? 14 : 22,
-            ),
-          ),
-        ),
-        if (widget.showCredit) const PhotoBadge(Brand.soolPhotoNote),
-      ],
     );
   }
 }
@@ -98,7 +65,16 @@ class _SoolCardState extends State<SoolCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: 240, child: SoolPhoto(sool: sool)),
+          SizedBox(
+            height: 240,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                SoolPhoto(sool: sool),
+                Positioned(top: 8, right: 8, child: FavoriteButton(soolId: sool.id, soolName: sool.name)),
+              ],
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
@@ -138,13 +114,16 @@ class _SoolCardState extends State<SoolCard> {
                   city.isEmpty ? sool.brewery : '${sool.brewery} · $city',
                   style: const TextStyle(fontSize: 13, color: AppColors.ivoryMuted),
                 ),
-                const SizedBox(height: 10),
-                Text(
-                  summary,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: AppColors.ivoryMuted, height: 1.6),
-                ),
+                // 펼치면 아래 "소개"에 같은 글이 전부 나오므로, 세 줄 요약은 접혀 있을 때만 보여 줍니다.
+                if (!_open) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    summary,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: AppColors.ivoryMuted, height: 1.6),
+                  ),
+                ],
                 if (sool.awards.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Text(

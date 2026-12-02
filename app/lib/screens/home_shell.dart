@@ -6,7 +6,7 @@ import 'map_screen.dart';
 import 'recommend_screen.dart';
 import 'visit_screen.dart';
 
-/// 탭 3개(웹의 위 메뉴: 지도 · 추천 · 경험하기)를 담는 틀. 맨 위에는 학습용 표시 줄.
+/// 탭 3개(웹의 위 메뉴: 지도 · 추천 · 경험하기)를 담는 틀. 맨 위에는 학습용 표시 줄과 서비스 이름.
 /// 좁은 화면은 하단 탭, 넓은 화면(크롬 · 태블릿)은 왼쪽 메뉴.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -30,6 +30,8 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     // IndexedStack: 탭을 바꿔도 각 화면이 상태(고른 갈래, 찾은 결과)를 그대로 가집니다.
     final pages = IndexedStack(index: _tab, children: const [MapScreen(), RecommendScreen(), VisitScreen()]);
+    // 넓은 화면은 왼쪽 메뉴 위에 이름이 있으므로, 좁은 화면에만 웹의 머리글처럼 이름 줄을 둡니다.
+    final wide = MediaQuery.sizeOf(context).width >= 768;
     final body = SafeArea(
       bottom: false,
       child: Column(
@@ -44,12 +46,13 @@ class _HomeShellState extends State<HomeShell> {
               style: TextStyle(fontSize: 12, color: AppColors.ivoryMuted),
             ),
           ),
+          if (!wide) const _BrandBar(),
           Expanded(child: pages),
         ],
       ),
     );
 
-    if (MediaQuery.sizeOf(context).width >= 768) {
+    if (wide) {
       return Scaffold(
         body: Row(
           children: [
@@ -81,6 +84,27 @@ class _HomeShellState extends State<HomeShell> {
           for (final t in _tabs)
             NavigationDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selected), label: t.label),
         ],
+      ),
+    );
+  }
+}
+
+/// 웹 머리글의 서비스 이름(탐라아라길). 앱에서도 어느 탭에서든 이름이 보이게 합니다.
+class _BrandBar extends StatelessWidget {
+  const _BrandBar();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: AppColors.nightLine))),
+      child: Semantics(
+        header: true,
+        child: const Text(
+          Brand.name,
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: 3, color: AppColors.ivory),
+        ),
       ),
     );
   }

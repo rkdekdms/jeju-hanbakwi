@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/controllers/age_gate_controller.dart';
+import 'package:jeju_hanbakwi/controllers/favorites_controller.dart';
 import 'package:jeju_hanbakwi/controllers/load_status.dart';
 import 'package:jeju_hanbakwi/controllers/pairing_controller.dart';
 import 'package:jeju_hanbakwi/controllers/sools_controller.dart';
@@ -41,7 +42,7 @@ void main() {
 
   group('SoolsController', () {
     test('불러오면 ready, 양조장은 같은 좌표끼리 묶인다', () async {
-      final c = SoolsController(FakeApi());
+      final c = SoolsController(FakeApi(), FavoritesController(MemoryFavoriteStorage()));
       await c.load();
       expect(c.status, LoadStatus.ready);
       expect(c.all, hasLength(3));
@@ -50,7 +51,7 @@ void main() {
 
     test('서버가 꺼져 있으면 error + 문구, 다시 불러오면 ready', () async {
       final api = FakeApi(fail: true);
-      final c = SoolsController(api);
+      final c = SoolsController(api, FavoritesController(MemoryFavoriteStorage()));
       await c.load();
       expect(c.status, LoadStatus.error);
       expect(c.error, contains('서버에 연결할 수 없어요'));
@@ -60,7 +61,7 @@ void main() {
     });
 
     test('갈래를 고르면 핀과 목록이 줄고, 갈래를 바꾸면 고른 양조장은 풀린다', () async {
-      final c = SoolsController(FakeApi());
+      final c = SoolsController(FakeApi(), FavoritesController(MemoryFavoriteStorage()));
       await c.load();
       c.select(c.allPins.last); // 시트러스(2가지)
       expect(c.shown.map((s) => s.id), ['jeju-002', 'jeju-003']);
@@ -70,6 +71,48 @@ void main() {
       expect(c.pins, hasLength(1));
       expect(c.countOf('약주'), 1);
       expect(c.countOf(null), 3);
+    });
+  });
+
+  group('FavoritesController', () {
+    test('저장된 즐겨찾기를 불러오고, 누르면 넣고 다시 누르면 뺀 뒤 저장한다', () async {
+      final storage = MemoryFavoriteStorage({'jeju-002'});
+      final f = FavoritesController(storage);
+      await f.load();
+      expect(f.contains('jeju-002'), isTrue);
+
+      await f.toggle('jeju-003');
+      expect(f.ids, {'jeju-002', 'jeju-003'});
+      await f.toggle('jeju-002');
+      expect(f.ids, {'jeju-003'});
+      expect(await storage.read(), {'jeju-003'}); // 다시 켜도 남도록 저장됨
+    });
+
+    test('저장소를 못 읽어도 빈 즐겨찾기로 계속 쓴다', () async {
+      final f = FavoritesController(_BrokenStorage());
+      await f.load();
+      expect(f.count, 0);
+      await f.toggle('jeju-002'); // 저장 실패도 화면에는 반영
+      expect(f.contains('jeju-002'), isTrue);
+    });
+
+    test('지도 컨트롤러: 즐겨찾기를 고르면 즐겨찾기한 술만, 하트를 빼면 목록에서도 빠진다', () async {
+      final f = FavoritesController(MemoryFavoriteStorage({'jeju-003'}));
+      await f.load();
+      final c = SoolsController(FakeApi(), f);
+      await c.load();
+      expect(c.favoriteCount, 1);
+
+      c.chooseFavorites();
+      expect(c.onlyFavorites, isTrue);
+      expect(c.shown.map((s) => s.id), ['jeju-003']);
+
+      await f.toggle('jeju-003');
+      expect(c.shown, isEmpty);
+
+      c.chooseGroup(null); // 다른 칩을 누르면 즐겨찾기 보기를 끝냄
+      expect(c.onlyFavorites, isFalse);
+      expect(c.shown, hasLength(3));
     });
   });
 
@@ -156,4 +199,13 @@ void main() {
       expect(c.status, LoadStatus.error);
     });
   });
+}
+
+/// 읽기 · 쓰기가 늘 실패하는 저장소(기기 저장소가 고장 난 경우를 흉내 냄)
+class _BrokenStorage implements FavoriteStorage {
+  @override
+  Future<Set<String>> read() => Future.error(Exception('읽기 실패'));
+
+  @override
+  Future<void> write(Set<String> ids) => Future.error(Exception('쓰기 실패'));
 }

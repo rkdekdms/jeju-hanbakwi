@@ -4,6 +4,7 @@ import '../brand.dart';
 import '../models/sool.dart';
 import '../sool_utils.dart';
 import '../theme.dart';
+import 'favorite_button.dart';
 import 'night_chip.dart';
 import 'sool_card.dart';
 
@@ -104,7 +105,16 @@ class _MiniCard extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(AppRadius.soft),
-              child: SizedBox(height: 140, child: SoolPhoto(sool: sool, showCredit: false, compact: true)),
+              child: SizedBox(
+                height: 140,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    SoolPhoto(sool: sool, showCredit: false, compact: true),
+                    Positioned(top: 6, right: 6, child: FavoriteMark(soolId: sool.id)),
+                  ],
+                ),
+              ),
             ),
             const SizedBox(height: 8),
             Text(

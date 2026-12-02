@@ -37,7 +37,8 @@ ThemeData buildTheme() {
     onSurface: AppColors.ivory,
     outline: AppColors.nightLine,
   );
-  const pill = StadiumBorder();
+  // 버튼 모서리는 design.md 의 soft(4px) 하나로 통일합니다. 채운 버튼만 알약 모양이면
+  // 나이 확인 화면처럼 두 버튼이 나란히 있을 때 동그라미 · 네모로 어긋나 보였습니다(웹도 soft).
   const soft = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadius.soft)));
   return ThemeData(
     useMaterial3: true,
@@ -68,13 +69,13 @@ ThemeData buildTheme() {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
-        shape: const WidgetStatePropertyAll(pill),
+        shape: const WidgetStatePropertyAll(soft),
         backgroundColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.disabled) ? AppColors.amber.withValues(alpha: 0.4) : AppColors.amber,
         ),
         foregroundColor: const WidgetStatePropertyAll(AppColors.night),
         textStyle: const WidgetStatePropertyAll(TextStyle(fontFamily: 'Pretendard', fontWeight: FontWeight.w700)),
-        minimumSize: const WidgetStatePropertyAll(Size(64, 48)),
+        minimumSize: const WidgetStatePropertyAll(Size(64, 52)), // 테두리 버튼과 같은 높이
         padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 24)),
       ),
     ),

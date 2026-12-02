@@ -15,6 +15,8 @@ class Brand {
   static const mapAll = '전체 보기';
   static String mapSelected(String name) => '$name의 술만 보는 중';
   static const mapOnlyThis = '이 양조장 술만 보기';
+  static const mapZoomIn = '지도 확대';
+  static const mapZoomOut = '지도 축소';
   static const productPhotoCredit = '사진 · 더술닷컴';
   static String officialPhotoCredit(String credit) => '사진 · $credit';
   static String placePhotoCredit(String credit, String license) => '사진 · $credit · $license';
@@ -75,7 +77,6 @@ class Brand {
       '요금 · 시간 · 운영 여부는 바뀔 수 있습니다. 가기 전에 각 곳의 공식 안내나 전화로 꼭 확인하고 예약하세요. 양조장 견학은 첫 화면의 지도에서 찾을 수 있습니다.';
 
   // 술 카드
-  static const soolPhotoNote = '갈래 사진 · 상품 사진 아님';
   static const soolNoIntro = '원본 데이터에 소개 글이 없습니다.';
   static const soolAwards = '수상';
   static const soolMore = '자세히 보기';
@@ -84,6 +85,14 @@ class Brand {
   static const soolEmpty = '이 갈래의 술은 아직 목록에 없어요.';
   static const soolLoading = '제주의 술을 불러오는 중이에요…';
   static const soolRetry = '다시 불러오기';
+
+  // 즐겨찾기(이 기기에만 저장)
+  static String favoriteChip(int count) => '♥ 즐겨찾기 $count';
+  static String favoriteAdd(String name) => '$name 즐겨찾기에 넣기';
+  static String favoriteRemove(String name) => '$name 즐겨찾기에서 빼기';
+  static const favoriteMark = '즐겨찾기한 술';
+  static const favoriteEmpty = '아직 즐겨찾기한 술이 없어요. 술 카드의 ♡ 를 누르면 여기에 모입니다.';
+  static const favoriteNote = '즐겨찾기는 이 기기에만 저장됩니다.';
 
   // 나이 확인
   static const ageQuestion = '만 19세 이상이신가요?';

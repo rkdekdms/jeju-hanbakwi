@@ -28,7 +28,8 @@ class _MapScreenState extends State<MapScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     // AppScope 는 initState 에서 꺼낼 수 없어 여기서 한 번만 만듭니다.
-    _controller ??= SoolsController(AppScope.of(context).api)..load();
+    final scope = AppScope.of(context);
+    _controller ??= SoolsController(scope.api, scope.favorites)..load();
   }
 
   @override
@@ -75,7 +76,8 @@ class _Explorer extends StatelessWidget {
     final shown = c.shown;
     final selected = c.selected;
     // 갈래 · 양조장이 바뀌면 목록을 처음 개수부터, 지도를 새 범위로 다시 그리게 하는 열쇠
-    final viewKey = '${c.group ?? 'all'}-${selected?.key ?? 'all'}';
+    final groupKey = c.onlyFavorites ? 'favorites' : (c.group ?? 'all');
+    final viewKey = '$groupKey-${selected?.key ?? 'all'}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -88,9 +90,18 @@ class _Explorer extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            NightChip(label: '전체 ${c.all.length}', selected: c.group == null, onTap: () => c.chooseGroup(null)),
+            NightChip(
+              label: '전체 ${c.all.length}',
+              selected: c.group == null && !c.onlyFavorites,
+              onTap: () => c.chooseGroup(null),
+            ),
             for (final g in soolGroups)
               NightChip(label: '$g ${c.countOf(g)}', selected: c.group == g, onTap: () => c.chooseGroup(g)),
+            NightChip(
+              label: Brand.favoriteChip(c.favoriteCount),
+              selected: c.onlyFavorites,
+              onTap: c.chooseFavorites,
+            ),
           ],
         ),
         const SizedBox(height: 20),
@@ -100,7 +111,7 @@ class _Explorer extends StatelessWidget {
             height: 360,
             decoration: BoxDecoration(border: Border.all(color: AppColors.nightLine)),
             child: BreweryMap(
-              key: ValueKey('map-${c.group ?? 'all'}'),
+              key: ValueKey('map-$groupKey'),
               pins: c.pins,
               selectedKey: selected?.key,
               onSelect: c.select,
@@ -139,8 +150,12 @@ class _Explorer extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 24),
+        if (c.onlyFavorites) ...[
+          const Text(Brand.favoriteNote, style: AppText.small),
+          const SizedBox(height: 12),
+        ],
         if (shown.isEmpty)
-          const NoticeBox(message: Brand.soolEmpty)
+          NoticeBox(message: c.onlyFavorites ? Brand.favoriteEmpty : Brand.soolEmpty)
         else
           SoolGallery(key: ValueKey(viewKey), sools: shown),
         const SizedBox(height: 32),
@@ -151,27 +166,24 @@ class _Explorer extends StatelessWidget {
           url: data.source.url,
           version: data.source.version,
           license: data.source.license,
-          picked: data.source.picked,
         ),
       ],
     );
   }
 }
 
-/// 화면 아래 출처: 공공데이터 · 지도 · 사진.
+/// 화면 아래 출처: 공공데이터 · 지도 · 상품 사진.
 class _SourceNote extends StatelessWidget {
   const _SourceNote({
     required this.name,
     required this.url,
     required this.version,
     required this.license,
-    required this.picked,
   });
   final String name;
   final String url;
   final String version;
   final String license;
-  final String picked;
 
   @override
   Widget build(BuildContext context) {
@@ -181,22 +193,8 @@ class _SourceNote extends StatelessWidget {
         const Text('데이터 출처', style: AppText.small),
         LinkText('공공데이터포털 「$name」', url: url, fontSize: 13),
         Text('($version) · $license', style: AppText.small),
-        if (picked.isNotEmpty) ...[const SizedBox(height: 8), Text(picked, style: AppText.small)],
         const SizedBox(height: 8),
         const Text('지도 · © OpenStreetMap 기여자. 상품 사진 · 더술닷컴(각 카드의 출처 링크), 학습용으로만 씀.', style: AppText.small),
-        const SizedBox(height: 8),
-        const Text('상품 사진이 없을 때의 갈래 사진 · 위키미디어 공용:', style: AppText.small),
-        Wrap(
-          spacing: 12,
-          children: [
-            for (final g in soolGroups)
-              LinkText(
-                '$g(${groupPhotos[g]!.credit}, ${groupPhotos[g]!.license})',
-                url: groupPhotos[g]!.page,
-                fontSize: 12,
-              ),
-          ],
-        ),
       ],
     );
   }

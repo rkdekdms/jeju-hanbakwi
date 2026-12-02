@@ -124,56 +124,8 @@ TasteAnswers? completeAnswers(Map<String, String> picked) {
   return TasteAnswers(strength: strength, taste: taste, scent: scent);
 }
 
-/// 갈래별 사진. 상품 사진이 아니라 그 갈래를 보여 주는 무료 사진입니다(위키미디어 공용, 웹 public/images/sool/).
-class GroupPhoto {
-  const GroupPhoto(this.src, this.alt, this.credit, this.license, this.page);
-  final String src; // 웹이 가진 경로
-  final String alt;
-  final String credit;
-  final String license;
-  final String page;
-}
-
-const groupPhotos = {
-  '탁주': GroupPhoto(
-    '/images/sool/takju.jpg',
-    '나무 탁자 위 잔에 담긴 뽀얀 막걸리',
-    'jinho kim',
-    'CC0',
-    'https://commons.wikimedia.org/wiki/File:Makgeolli_4.jpg',
-  ),
-  '약주': GroupPhoto(
-    '/images/sool/yakju.jpg',
-    '뚜껑을 덮은 커다란 옹기 항아리 두 개',
-    '14GTR',
-    'CC0',
-    'https://commons.wikimedia.org/wiki/File:Onggi_jars_from_Korea,_British_Museum_01.jpg',
-  ),
-  '증류주': GroupPhoto(
-    '/images/sool/soju.jpg',
-    '어두운 바탕에 줄지어 선 작은 유리 술잔',
-    '작자 미상',
-    '퍼블릭 도메인',
-    'https://commons.wikimedia.org/wiki/File:Kieliszki_Z%C4%85bkowice_1920_Model_1089_shot_glasses.jpg',
-  ),
-  '과실주': GroupPhoto(
-    '/images/sool/fruit.jpg',
-    '그릇에 담긴 귤',
-    'Daderot',
-    'CC0',
-    'https://commons.wikimedia.org/wiki/File:Tangerines_-_Massachusetts_-_DSC02904.jpg',
-  ),
-  '리큐르': GroupPhoto(
-    '/images/sool/liqueur.jpg',
-    '빗방울이 맺힌 붉은 동백꽃',
-    'Lucas Libre',
-    'CC BY 4.0',
-    'https://commons.wikimedia.org/wiki/File:Camellia_japonica_flower_with_raindrops_in_the_sun.jpg',
-  ),
-};
-
-/// 술 하나에 맞는 갈래 사진. 갈래를 모르면 약주(항아리) 사진을 씁니다.
-GroupPhoto photoOf(Sool sool) => groupPhotos[groupOf(sool.kind) ?? '약주']!;
+/// 즐겨찾기한 술만 남깁니다(목록 순서는 그대로).
+List<Sool> filterByIds(List<Sool> sools, Set<String> ids) => sools.where((s) => ids.contains(s.id)).toList();
 
 /// 웹이 가진 사진 경로("/images/…")를 앱에서 받을 수 있는 완성된 주소로 바꿉니다.
 /// 이미 http 로 시작하면 그대로, 비었으면 null.

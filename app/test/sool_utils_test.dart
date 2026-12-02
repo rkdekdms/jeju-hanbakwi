@@ -50,15 +50,10 @@ void main() {
     expect(cityOf('제주도 어딘가'), '');
   });
 
-  group('photoOf', () {
-    test('갈래마다 사진과 출처가 있다', () {
-      for (final g in soolGroups) {
-        final p = photoOf(sample.firstWhere((s) => groupOf(s.kind) == g));
-        expect(p.src, startsWith('/images/sool/'));
-        expect(p.page, startsWith('https://commons.wikimedia.org/'));
-      }
-    });
-    test('모르는 주종이면 약주(항아리) 사진', () => expect(photoOf(sool('x', '맥주')).src, '/images/sool/yakju.jpg'));
+  test('filterByIds: 즐겨찾기한 술만 목록 순서대로', () {
+    final list = [sool('a', '탁주'), sool('b', '약주'), sool('c', '증류주')];
+    expect(filterByIds(list, {'c', 'a'}).map((s) => s.id), ['a', 'c']);
+    expect(filterByIds(list, {}), isEmpty);
   });
 
   group('shortBreweryName', () {

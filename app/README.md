@@ -26,8 +26,9 @@ flutter run --dart-define-from-file=env.json                 # 안드로이드 �
 ## 설정 값 (`env.json`)
 
 - `API_URL`: 서버(FastAPI) 주소. 술 목록 · 추천을 여기서 받습니다. 에뮬레이터는 `http://10.0.2.2:8000`, 크롬은 같은 값을 넣어도 `localhost` 로 바꿔 씁니다.
-- `WEB_URL`: 웹(Next.js) 주소. **술 상품 사진 · 갈래 사진 · 체험 사진은 웹이 가지고 있어서**(`docs/api.md` 의 `image_url`) 앱이 이 주소에서 받아 옵니다.
-  웹이 꺼져 있거나 사진 파일이 없으면 상품 사진 → 갈래 사진 → 갈래 이름 순서로 대신 보여 줍니다.
+- `WEB_URL`: 웹(Next.js) 주소. **술 상품 사진 · 체험 사진은 웹이 가지고 있어서**(`docs/api.md` 의 `image_url`) 앱이 이 주소에서 받아 옵니다.
+  웹이 꺼져 있거나 사진 파일이 없으면 상품 사진 대신 갈래 이름(글자 칸)을 보여 줍니다.
+- 즐겨찾기(술 카드의 ♡)는 로그인이 없는 앱이라 서버가 아니라 **이 기기에만** 저장합니다(`shared_preferences`, `controllers/favorites_controller.dart`). 앱을 지우거나 다른 폰에서 열면 없습니다.
 - 배포본으로 보려면 두 값을 배포 주소로 바꿉니다(예: `https://jeju-hanbakwi-api-six.vercel.app`, `https://jeju-hanbakwi-web-nu.vercel.app`).
 
 로그인 · 비밀 키는 쓰지 않습니다(웹도 쓰지 않음).

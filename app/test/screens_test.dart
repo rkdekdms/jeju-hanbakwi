@@ -40,6 +40,7 @@ void main() {
     await passAgeGate(tester);
     expect(find.text(Brand.title), findsOneWidget);
     expect(find.text(Brand.learningNotice), findsOneWidget);
+    expect(find.text(Brand.name), findsOneWidget); // 맨 위 서비스 이름 줄
   });
 
   testWidgets('지도: 숫자 · 갈래 칩 · 진열장, 갈래를 누르면 목록이 준다', (tester) async {
@@ -76,14 +77,52 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('증류주 · 25도 · 350ml'), findsOneWidget);
     expect(find.text('${Brand.soolAwards} 1건'), findsOneWidget);
+    expect(find.text('제품 소개 글'), findsOneWidget); // 접혀 있을 때는 세 줄 요약
 
     await tester.tap(find.text(Brand.soolMore));
     await tester.pumpAndSettle();
     expect(find.text('특징 · 어울리는 음식'), findsWidgets);
+    expect(find.text('제품 소개 글'), findsOneWidget); // 펼치면 요약은 숨고 "소개"에 한 번만
 
     await tester.tap(find.text(Brand.sheetClose));
     await tester.pumpAndSettle();
     expect(find.text('증류주 · 25도 · 350ml'), findsNothing);
+  });
+
+  testWidgets('즐겨찾기: 카드의 하트로 넣으면 즐겨찾기 칩에 모이고, 빼면 빈 안내', (tester) async {
+    await pumpApp(tester, FakeApi());
+    await passAgeGate(tester);
+    expect(find.text(Brand.favoriteChip(0)), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('귀감'), 300);
+    await tester.ensureVisible(find.text('귀감'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('귀감'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(Brand.favoriteAdd('귀감')));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip(Brand.favoriteRemove('귀감')), findsOneWidget);
+    await tester.tap(find.text(Brand.sheetClose));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text(Brand.favoriteChip(1)), -300, scrollable: page);
+    await tester.ensureVisible(find.text(Brand.favoriteChip(1)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(Brand.favoriteChip(1)));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('귀감'), 300, scrollable: page);
+    expect(find.text('오메기술'), findsNothing);
+    expect(find.text('감귤 막걸리'), findsNothing);
+
+    await tester.ensureVisible(find.text('귀감'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('귀감'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(Brand.favoriteRemove('귀감')));
+    await tester.tap(find.text(Brand.sheetClose));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text(Brand.favoriteEmpty), 300, scrollable: page);
+    expect(find.text(Brand.favoriteEmpty), findsOneWidget);
   });
 
   testWidgets('지도: 서버가 꺼져 있으면 오류 + 다시 불러오기 → 서버를 켜면 목록', (tester) async {
