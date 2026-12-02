@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
-import '../brand.dart';
+import '../app_scope.dart';
 import '../sool_utils.dart';
 import '../theme.dart';
 import 'links.dart';
@@ -92,9 +92,9 @@ class _BreweryMapState extends State<BreweryMap> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _ZoomButton(icon: Icons.add, label: Brand.mapZoomIn, onTap: () => _zoomBy(1)),
+                _ZoomButton(icon: Icons.add, label: context.strings.mapZoomIn, onTap: () => _zoomBy(1)),
                 const SizedBox(height: 4),
-                _ZoomButton(icon: Icons.remove, label: Brand.mapZoomOut, onTap: () => _zoomBy(-1)),
+                _ZoomButton(icon: Icons.remove, label: context.strings.mapZoomOut, onTap: () => _zoomBy(-1)),
               ],
             ),
           ),
@@ -121,6 +121,7 @@ class _BreweryMapState extends State<BreweryMap> {
   }
 
   void _showPin(BuildContext context, BreweryPin pin) {
+    final s = context.strings;
     showModalBottomSheet<void>(
       context: context,
       builder: (sheet) => SafeArea(
@@ -132,7 +133,7 @@ class _BreweryMapState extends State<BreweryMap> {
             children: [
               Text(pin.name, style: AppText.section),
               const SizedBox(height: 6),
-              Text('술 ${pin.sools.length}가지 · ${pin.precision == '건물' ? '주소 위치' : '대략 위치'}', style: AppText.small),
+              Text(s.pinSummary(pin.sools.length, pin.precision == '건물'), style: AppText.small),
               const SizedBox(height: 4),
               Text(pin.address, style: AppText.small),
               const SizedBox(height: 20),
@@ -143,7 +144,7 @@ class _BreweryMapState extends State<BreweryMap> {
                     Navigator.of(sheet).pop();
                     widget.onSelect(pin);
                   },
-                  child: const Text(Brand.mapOnlyThis),
+                  child: Text(s.mapOnlyThis),
                 ),
               ),
             ],
@@ -196,7 +197,7 @@ class _Pin extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: '${pin.name}, 술 ${pin.sools.length}가지',
+      label: context.strings.pinLabel(pin.name, pin.sools.length),
       child: GestureDetector(
         onTap: onTap,
         child: Transform.rotate(

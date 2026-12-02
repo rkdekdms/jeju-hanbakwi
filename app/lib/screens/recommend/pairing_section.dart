@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../app_scope.dart';
 import '../../brand.dart';
 import '../../controllers/load_status.dart';
 import '../../controllers/pairing_controller.dart';
@@ -40,14 +41,18 @@ class _PairingSectionState extends State<PairingSection> {
     widget.controller.search(_input.text);
   }
 
-  void _pick(String food) {
-    _input.text = food;
-    _search();
+  /// 예시 칩: 입력칸에는 지금 언어의 이름을 보여 주고, 서버에는 한국어 음식 이름을 보냅니다
+  /// (서버는 한국어 소개 글에서 음식을 찾기 때문).
+  void _pick(FoodExample food) {
+    _input.text = food.label;
+    FocusScope.of(context).unfocus();
+    widget.controller.search(food.value);
   }
 
   @override
   Widget build(BuildContext context) {
     final c = widget.controller;
+    final s = context.strings;
     return ListenableBuilder(
       listenable: c,
       builder: (context, _) {
@@ -55,7 +60,7 @@ class _PairingSectionState extends State<PairingSection> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHead(title: Brand.pairingTitle, lead: Brand.pairingLead),
+            SectionHead(title: s.pairingTitle, lead: s.pairingLead),
             const SizedBox(height: 20),
             Row(
               children: [
@@ -65,11 +70,11 @@ class _PairingSectionState extends State<PairingSection> {
                     textInputAction: TextInputAction.search,
                     inputFormatters: [LengthLimitingTextInputFormatter(maxFoodLength)],
                     onSubmitted: (_) => _search(),
-                    decoration: const InputDecoration(hintText: Brand.pairingPlaceholder),
+                    decoration: InputDecoration(hintText: s.pairingPlaceholder),
                   ),
                 ),
                 const SizedBox(width: 8),
-                FilledButton(onPressed: canSearch ? _search : null, child: const Text(Brand.pairingButton)),
+                FilledButton(onPressed: canSearch ? _search : null, child: Text(s.pairingButton)),
               ],
             ),
             const SizedBox(height: 12),
@@ -77,40 +82,40 @@ class _PairingSectionState extends State<PairingSection> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final food in Brand.pairingExamples)
-                  NightChip(label: food, selected: false, onTap: () => _pick(food)),
+                for (final food in s.pairingExamples)
+                  NightChip(label: food.label, selected: false, onTap: () => _pick(food)),
               ],
             ),
             const SizedBox(height: 24),
-            _result(c),
+            _result(c, s),
           ],
         );
       },
     );
   }
 
-  Widget _result(PairingController c) {
+  Widget _result(PairingController c, Strings s) {
     switch (c.status) {
       case LoadStatus.idle:
-        return const NoticeBox(message: Brand.pairingIdle);
+        return NoticeBox(message: s.pairingIdle);
       case LoadStatus.loading:
-        return const LoadingBox(message: Brand.pairingLoading);
+        return LoadingBox(message: s.pairingLoading);
       case LoadStatus.error:
-        return ErrorBox(message: c.error ?? '', onRetry: c.retry);
+        return ErrorBox(message: s.errorMessage(c.error ?? ''), onRetry: c.retry);
       case LoadStatus.ready:
         final data = c.data!;
-        if (data.total == 0 || data.items.isEmpty) return NoticeBox(message: Brand.pairingEmpty(data.food));
+        if (data.total == 0 || data.items.isEmpty) return NoticeBox(message: s.pairingEmpty(data.food));
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              Brand.pairingResult(data.food, data.total),
+              s.pairingResult(data.food, data.total),
               style: const TextStyle(fontSize: 18, color: AppColors.amber, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 6),
-            Text(data.mode == 'ai' ? Brand.pairingNoteAi : Brand.pairingNote, style: AppText.small),
+            Text(data.mode == 'ai' ? s.pairingNoteAi : s.pairingNote, style: AppText.small),
             const SizedBox(height: 20),
-            PickCards(picks: [for (final p in data.items) (sool: p.sool, note: pickNote(p))]),
+            PickCards(picks: [for (final p in data.items) (sool: p.sool, note: s.pairingPick(p))]),
           ],
         );
     }

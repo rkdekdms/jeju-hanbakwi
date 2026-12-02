@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../brand.dart';
+import '../app_scope.dart';
 import '../theme.dart';
+import '../widgets/language_switch.dart';
 import 'map_screen.dart';
 import 'recommend_screen.dart';
 import 'visit_screen.dart';
 
-/// 탭 3개(웹의 위 메뉴: 지도 · 추천 · 경험하기)를 담는 틀. 맨 위에는 학습용 표시 줄과 서비스 이름.
+/// 탭 3개(웹의 위 메뉴: 지도 · 추천 · 경험하기)를 담는 틀. 맨 위에는 학습용 표시 줄과 서비스 이름 · 언어 버튼.
 /// 좁은 화면은 하단 탭, 넓은 화면(크롬 · 태블릿)은 왼쪽 메뉴.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -18,19 +19,21 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _tab = 0;
 
-  static const _tabs = [
-    (icon: Icons.map_outlined, selected: Icons.map, label: Brand.mapNav),
-    (icon: Icons.restaurant_outlined, selected: Icons.restaurant, label: Brand.pairingNav),
-    (icon: Icons.local_activity_outlined, selected: Icons.local_activity, label: Brand.visitTitle),
-  ];
-
   void _go(int index) => setState(() => _tab = index);
 
   @override
   Widget build(BuildContext context) {
+    final s = context.strings;
+    // 탭 이름은 언어에 따라 바뀌므로 그릴 때마다 만듭니다.
+    final tabs = [
+      (icon: Icons.map_outlined, selected: Icons.map, label: s.mapNav),
+      (icon: Icons.restaurant_outlined, selected: Icons.restaurant, label: s.pairingNav),
+      (icon: Icons.local_activity_outlined, selected: Icons.local_activity, label: s.visitTitle),
+    ];
     // IndexedStack: 탭을 바꿔도 각 화면이 상태(고른 갈래, 찾은 결과)를 그대로 가집니다.
     final pages = IndexedStack(index: _tab, children: const [MapScreen(), RecommendScreen(), VisitScreen()]);
-    // 넓은 화면은 왼쪽 메뉴 위에 이름이 있으므로, 좁은 화면에만 웹의 머리글처럼 이름 줄을 둡니다.
+    // 이름 줄(이름 + 언어 버튼)은 좁은 화면 · 넓은 화면 모두 웹의 머리글처럼 맨 위에 둡니다.
+    // (왼쪽 메뉴는 폭이 좁아 언어 버튼이 들어가지 않아서, 메뉴 위에 이름을 따로 두지 않습니다)
     final wide = MediaQuery.sizeOf(context).width >= 768;
     final body = SafeArea(
       bottom: false,
@@ -40,13 +43,13 @@ class _HomeShellState extends State<HomeShell> {
             width: double.infinity,
             color: AppColors.nightRaised,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: const Text(
-              Brand.learningNotice,
+            child: Text(
+              s.learningNotice,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12, color: AppColors.ivoryMuted),
+              style: const TextStyle(fontSize: 12, color: AppColors.ivoryMuted),
             ),
           ),
-          if (!wide) const _BrandBar(),
+          const _BrandBar(),
           Expanded(child: pages),
         ],
       ),
@@ -60,12 +63,8 @@ class _HomeShellState extends State<HomeShell> {
               selectedIndex: _tab,
               onDestinationSelected: _go,
               labelType: NavigationRailLabelType.all,
-              leading: const Padding(
-                padding: EdgeInsets.symmetric(vertical: 20),
-                child: Text(Brand.name, style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 2)),
-              ),
               destinations: [
-                for (final t in _tabs)
+                for (final t in tabs)
                   NavigationRailDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selected), label: Text(t.label)),
               ],
             ),
@@ -81,7 +80,7 @@ class _HomeShellState extends State<HomeShell> {
         selectedIndex: _tab,
         onDestinationSelected: _go,
         destinations: [
-          for (final t in _tabs)
+          for (final t in tabs)
             NavigationDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selected), label: t.label),
         ],
       ),
@@ -89,7 +88,7 @@ class _HomeShellState extends State<HomeShell> {
   }
 }
 
-/// 웹 머리글의 서비스 이름(탐라아라길). 앱에서도 어느 탭에서든 이름이 보이게 합니다.
+/// 웹 머리글의 서비스 이름(탐라아라길) + 맨 오른쪽 언어 버튼. 어느 탭에서든 이름이 보이고 언어를 바꿀 수 있습니다.
 class _BrandBar extends StatelessWidget {
   const _BrandBar();
 
@@ -97,14 +96,28 @@ class _BrandBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
-      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: AppColors.nightLine))),
-      child: Semantics(
-        header: true,
-        child: const Text(
-          Brand.name,
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: 3, color: AppColors.ivory),
-        ),
+      padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: AppColors.nightLine)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                context.strings.name,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 3,
+                  color: AppColors.ivory,
+                ),
+              ),
+            ),
+          ),
+          const LanguageSwitch(),
+        ],
       ),
     );
   }

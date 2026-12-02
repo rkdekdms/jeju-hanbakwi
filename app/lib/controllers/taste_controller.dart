@@ -3,14 +3,19 @@ import 'package:flutter/foundation.dart';
 import '../api/api_client.dart';
 import '../models/sool.dart';
 import '../sool_utils.dart';
+import 'language_controller.dart';
 import 'load_status.dart';
 import 'safe_notifier.dart';
 
 /// 나에게 맞는 제주 술: 세 질문의 답을 모으고, "추천 받기"를 누르면 서버(GET /sools/taste)에 묻습니다.
 /// 상태: 고르는 중(idle) · 찾는 중 · 오류 · 결과.
 class TasteController extends ChangeNotifier with SafeNotifier {
-  TasteController(this._api);
+  TasteController(this._api, this._language) {
+    // 결과의 술 글은 언어별로 오므로, 이미 받은 결과가 있으면 새 언어로 다시 받습니다.
+    _language.addListener(_onLanguage);
+  }
   final ApiClient _api;
+  final LanguageController _language;
 
   final Map<String, String> picked = {}; // 질문 key → 고른 값
   LoadStatus status = LoadStatus.idle;
@@ -37,7 +42,7 @@ class TasteController extends ChangeNotifier with SafeNotifier {
     error = null;
     notifyListeners();
     try {
-      final result = await _api.getTaste(answers);
+      final result = await _api.getTaste(answers, lang: _language.lang);
       if (isDisposed || ticket != _ticket) return;
       data = result;
       status = LoadStatus.ready;
@@ -47,6 +52,16 @@ class TasteController extends ChangeNotifier with SafeNotifier {
       status = LoadStatus.error;
     }
     notifyListeners();
+  }
+
+  void _onLanguage() {
+    if (status != LoadStatus.idle) submit();
+  }
+
+  @override
+  void dispose() {
+    _language.removeListener(_onLanguage);
+    super.dispose();
   }
 
   void reset() {

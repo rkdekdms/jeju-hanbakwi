@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../app_scope.dart';
 import '../theme.dart';
 
 /// 링크(출처 · 홈페이지 · 공식 안내 · 전화)를 바깥 앱으로 엽니다. 열지 못하면 화면 아래에 안내만 띄웁니다.
 Future<void> openLink(BuildContext context, String url) async {
   final messenger = ScaffoldMessenger.maybeOf(context);
+  final s = context.strings; // 링크를 여는 동안 화면이 닫힐 수 있어 미리 꺼내 둡니다
   final uri = Uri.tryParse(url);
   var ok = false;
   if (uri != null) {
@@ -15,7 +17,7 @@ Future<void> openLink(BuildContext context, String url) async {
       ok = false;
     }
   }
-  if (!ok) messenger?.showSnackBar(SnackBar(content: Text('열 수 없어요: $url')));
+  if (!ok) messenger?.showSnackBar(SnackBar(content: Text(s.cannotOpen(url))));
 }
 
 /// 눌러서 여는 글자 링크(감귤빛).

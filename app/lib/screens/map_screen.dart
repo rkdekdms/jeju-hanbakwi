@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
-import '../brand.dart';
 import '../controllers/load_status.dart';
 import '../controllers/sools_controller.dart';
 import '../sool_utils.dart';
@@ -29,7 +28,7 @@ class _MapScreenState extends State<MapScreen> {
     super.didChangeDependencies();
     // AppScope 는 initState 에서 꺼낼 수 없어 여기서 한 번만 만듭니다.
     final scope = AppScope.of(context);
-    _controller ??= SoolsController(scope.api, scope.favorites)..load();
+    _controller ??= SoolsController(scope.api, scope.favorites, scope.language)..load();
   }
 
   @override
@@ -41,6 +40,7 @@ class _MapScreenState extends State<MapScreen> {
   @override
   Widget build(BuildContext context) {
     final c = _controller!;
+    final s = context.strings;
     return ListenableBuilder(
       listenable: c,
       builder: (context, _) => ListView(
@@ -50,12 +50,12 @@ class _MapScreenState extends State<MapScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SectionHead(eyebrow: Brand.eyebrow, title: Brand.title, lead: Brand.lead, big: true),
+                SectionHead(eyebrow: s.eyebrow, title: s.title, lead: s.lead, big: true),
                 const SizedBox(height: 24),
                 switch (c.status) {
                   LoadStatus.ready => _Explorer(c),
-                  LoadStatus.error => ErrorBox(message: c.error ?? '', onRetry: c.load),
-                  _ => const LoadingBox(message: Brand.soolLoading),
+                  LoadStatus.error => ErrorBox(message: s.errorMessage(c.error ?? ''), onRetry: c.load),
+                  _ => LoadingBox(message: s.soolLoading),
                 },
               ],
             ),
@@ -72,6 +72,7 @@ class _Explorer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = context.strings;
     final data = c.data!;
     final shown = c.shown;
     final selected = c.selected;
@@ -82,7 +83,7 @@ class _Explorer extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          Brand.heroCount(c.allPins.length, c.all.length),
+          s.heroCount(c.allPins.length, c.all.length),
           style: const TextStyle(fontSize: 18, color: AppColors.amber, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 12),
@@ -91,17 +92,18 @@ class _Explorer extends StatelessWidget {
           runSpacing: 8,
           children: [
             NightChip(
-              label: '전체 ${c.all.length}',
+              label: s.allChip(c.all.length),
               selected: c.group == null && !c.onlyFavorites,
               onTap: () => c.chooseGroup(null),
             ),
+            // 거르기는 한국어 갈래 값(g)으로 하고, 칩에는 지금 언어의 이름만 보여 줍니다.
             for (final g in soolGroups)
-              NightChip(label: '$g ${c.countOf(g)}', selected: c.group == g, onTap: () => c.chooseGroup(g)),
-            NightChip(
-              label: Brand.favoriteChip(c.favoriteCount),
-              selected: c.onlyFavorites,
-              onTap: c.chooseFavorites,
-            ),
+              NightChip(
+                label: '${s.groupName(g)} ${c.countOf(g)}',
+                selected: c.group == g,
+                onTap: () => c.chooseGroup(g),
+              ),
+            NightChip(label: s.favoriteChip(c.favoriteCount), selected: c.onlyFavorites, onTap: c.chooseFavorites),
           ],
         ),
         const SizedBox(height: 20),
@@ -119,7 +121,7 @@ class _Explorer extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        const Text(Brand.mapNote, style: AppText.small),
+        Text(s.mapNote, style: AppText.small),
         if (selected != null) ...[
           const SizedBox(height: 20),
           Container(
@@ -135,7 +137,7 @@ class _Explorer extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        Brand.mapSelected(selected.name),
+                        s.mapSelected(selected.name),
                         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 4),
@@ -144,18 +146,15 @@ class _Explorer extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                NightChip(label: Brand.mapAll, selected: false, onTap: () => c.select(null)),
+                NightChip(label: s.mapAll, selected: false, onTap: () => c.select(null)),
               ],
             ),
           ),
         ],
         const SizedBox(height: 24),
-        if (c.onlyFavorites) ...[
-          const Text(Brand.favoriteNote, style: AppText.small),
-          const SizedBox(height: 12),
-        ],
+        if (c.onlyFavorites) ...[Text(s.favoriteNote, style: AppText.small), const SizedBox(height: 12)],
         if (shown.isEmpty)
-          NoticeBox(message: c.onlyFavorites ? Brand.favoriteEmpty : Brand.soolEmpty)
+          NoticeBox(message: c.onlyFavorites ? s.favoriteEmpty : s.soolEmpty)
         else
           SoolGallery(key: ValueKey(viewKey), sools: shown),
         const SizedBox(height: 32),
@@ -174,12 +173,7 @@ class _Explorer extends StatelessWidget {
 
 /// 화면 아래 출처: 공공데이터 · 지도 · 상품 사진.
 class _SourceNote extends StatelessWidget {
-  const _SourceNote({
-    required this.name,
-    required this.url,
-    required this.version,
-    required this.license,
-  });
+  const _SourceNote({required this.name, required this.url, required this.version, required this.license});
   final String name;
   final String url;
   final String version;
@@ -187,14 +181,16 @@ class _SourceNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = context.strings;
+    // 데이터 이름 · 이용 조건은 서버가 원문(한국어) 그대로 줍니다. 출처 표기는 원문을 바꾸지 않는 것이 맞아 그대로 둡니다.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('데이터 출처', style: AppText.small),
-        LinkText('공공데이터포털 「$name」', url: url, fontSize: 13),
+        Text(s.sourceTitle, style: AppText.small),
+        LinkText(s.sourceLink(name), url: url, fontSize: 13),
         Text('($version) · $license', style: AppText.small),
         const SizedBox(height: 8),
-        const Text('지도 · © OpenStreetMap 기여자. 상품 사진 · 더술닷컴(각 카드의 출처 링크), 학습용으로만 씀.', style: AppText.small),
+        Text(s.sourceCredits, style: AppText.small),
       ],
     );
   }

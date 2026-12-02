@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../brand.dart';
+import '../app_scope.dart';
 import '../models/sool.dart';
 import '../sool_utils.dart';
 import '../theme.dart';
@@ -39,7 +39,7 @@ class _SoolGalleryState extends State<SoolGallery> {
             if (count < total) ...[
               const SizedBox(height: 24),
               NightChip(
-                label: Brand.shelfMore(count, total),
+                label: context.strings.shelfMore(count, total),
                 selected: false,
                 onTap: () => setState(() => _count = nextShelfCount(count, total, step: step)),
               ),
@@ -145,7 +145,11 @@ Future<void> showSoolSheet(BuildContext context, Sool sool) {
         children: [
           Align(
             alignment: Alignment.centerRight,
-            child: NightChip(label: Brand.sheetClose, selected: false, onTap: () => Navigator.of(context).pop()),
+            child: NightChip(
+              label: context.strings.sheetClose,
+              selected: false,
+              onTap: () => Navigator.of(context).pop(),
+            ),
           ),
           const SizedBox(height: 12),
           SoolCard(sool: sool),

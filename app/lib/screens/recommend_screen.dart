@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
-import '../brand.dart';
 import '../controllers/pairing_controller.dart';
 import '../controllers/taste_controller.dart';
 import '../widgets/state_views.dart';
@@ -24,9 +23,9 @@ class _RecommendScreenState extends State<RecommendScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final api = AppScope.of(context).api;
-    _pairing ??= PairingController(api);
-    _taste ??= TasteController(api);
+    final scope = AppScope.of(context);
+    _pairing ??= PairingController(scope.api, scope.language);
+    _taste ??= TasteController(scope.api, scope.language);
   }
 
   @override
@@ -38,6 +37,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final s = context.strings;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 24, 16, 48),
       children: [
@@ -45,7 +45,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SectionHead(title: Brand.recommendTitle, lead: Brand.recommendLead, big: true),
+              SectionHead(title: s.recommendTitle, lead: s.recommendLead, big: true),
               const SizedBox(height: 40),
               PairingSection(controller: _pairing!),
               const SizedBox(height: 56),

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:jeju_hanbakwi/api/api_client.dart';
+import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/models/sool.dart';
 
 import 'support.dart';
@@ -61,6 +62,29 @@ void main() {
     expect(calls.single.path, '/sools/taste');
     expect(calls.single.queryParameters, {'strength': 'strong', 'taste': 'clean', 'scent': 'grain'});
     expect(r.total, 0);
+  });
+
+  test('영어(lang=en)면 모든 술 주소에 lang=en 을 붙이고, 한국어면 붙이지 않는다', () async {
+    final api = clientWith((req) {
+      if (req.url.path == '/sools') return jsonResponse(soolListJson([soolJson()]));
+      if (req.url.path == '/sools/jeju-002') return jsonResponse(soolJson());
+      if (req.url.path == '/sools/pairing') {
+        return jsonResponse({'food': '치킨', 'mode': 'rule', 'families': <String>[], 'items': <Object>[], 'total': 0});
+      }
+      return jsonResponse({'items': <Object>[], 'total': 0});
+    });
+    const answers = TasteAnswers(strength: 'strong', taste: 'clean', scent: 'grain');
+    await api.getSools(lang: AppLang.en);
+    await api.getSool('jeju-002', lang: AppLang.en);
+    await api.getPairing('치킨', lang: AppLang.en);
+    await api.getTaste(answers, lang: AppLang.en);
+    expect(calls[0].toString(), 'http://api.test/sools?lang=en');
+    expect(calls[1].queryParameters, {'lang': 'en'});
+    expect(calls[2].queryParameters, {'food': '치킨', 'lang': 'en'}); // 음식 이름은 한국어 그대로
+    expect(calls[3].queryParameters, {'strength': 'strong', 'taste': 'clean', 'scent': 'grain', 'lang': 'en'});
+
+    await api.getSools(lang: AppLang.ko);
+    expect(calls.last.toString(), 'http://api.test/sools'); // 한국어는 서버 기본값
   });
 
   test('getSool: 없는 술은 서버의 detail 문구로 ApiException(404)', () async {

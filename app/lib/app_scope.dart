@@ -1,17 +1,26 @@
 import 'package:flutter/material.dart';
 
 import 'api/api_client.dart';
+import 'brand.dart';
 import 'controllers/favorites_controller.dart';
+import 'controllers/language_controller.dart';
 
-/// 화면 어디서든 api 와 즐겨찾기를 꺼내 쓰게 해 주는 통로.
+/// 화면 어디서든 api · 즐겨찾기 · 언어를 꺼내 쓰게 해 주는 통로.
 /// (provider 같은 패키지 없이 Flutter 기본 InheritedWidget 만 씁니다.)
 class AppScope extends InheritedWidget {
-  const AppScope({super.key, required this.api, required this.favorites, required super.child});
+  AppScope({super.key, required this.api, required this.favorites, required this.language, required super.child})
+    : strings = language.strings;
 
   final ApiClient api;
 
   /// 즐겨찾기한 술. 바뀌면 이것을 듣는 화면(ListenableBuilder)만 다시 그립니다.
   final FavoritesController favorites;
+
+  /// 화면 언어. 언어 버튼이 여기에 고른 값을 알립니다.
+  final LanguageController language;
+
+  /// 이 AppScope 를 만들 때의 언어 문구. app.dart 가 언어가 바뀔 때마다 새로 만듭니다.
+  final Strings strings;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -19,7 +28,12 @@ class AppScope extends InheritedWidget {
     return scope!;
   }
 
-  // 안에 든 객체는 바뀌지 않으므로 다시 그릴 필요가 없습니다.
+  // api · 즐겨찾기는 바뀌지 않고, 언어만 바뀝니다. 언어가 바뀌면 문구를 쓰는 모든 화면을 다시 그립니다.
   @override
-  bool updateShouldNotify(AppScope oldWidget) => false;
+  bool updateShouldNotify(AppScope oldWidget) => strings != oldWidget.strings;
+}
+
+extension ScopeStrings on BuildContext {
+  /// 지금 언어의 화면 문구. AppScope 없이 위젯 하나만 띄우는 테스트에서는 한국어를 씁니다.
+  Strings get strings => dependOnInheritedWidgetOfExactType<AppScope>()?.strings ?? Strings.ko;
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app_scope.dart';
 import '../../brand.dart';
 import '../../controllers/load_status.dart';
 import '../../controllers/taste_controller.dart';
@@ -17,14 +18,15 @@ class TasteSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = controller;
+    final s = context.strings;
     return ListenableBuilder(
       listenable: c,
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionHead(title: Brand.tasteTitle, lead: Brand.tasteLead),
+          SectionHead(title: s.tasteTitle, lead: s.tasteLead),
           const SizedBox(height: 24),
-          for (final (i, q) in Brand.tasteQuestions.indexed) ...[
+          for (final (i, q) in s.tasteQuestions.indexed) ...[
             Text.rich(
               TextSpan(
                 children: [
@@ -60,42 +62,42 @@ class TasteSection extends StatelessWidget {
             children: [
               FilledButton(
                 onPressed: c.ready && c.status != LoadStatus.loading ? c.submit : null,
-                child: const Text(Brand.tasteButton),
+                child: Text(s.tasteButton),
               ),
-              if (c.touched) NightChip(label: Brand.tasteReset, selected: false, onTap: c.reset),
-              if (!c.ready) const Text(Brand.tasteNeedAll, style: AppText.small),
+              if (c.touched) NightChip(label: s.tasteReset, selected: false, onTap: c.reset),
+              if (!c.ready) Text(s.tasteNeedAll, style: AppText.small),
             ],
           ),
           const SizedBox(height: 24),
-          _result(c) ?? const SizedBox.shrink(),
+          _result(c, s) ?? const SizedBox.shrink(),
         ],
       ),
     );
   }
 
   /// 고르는 중(idle)에는 아무것도 그리지 않습니다(웹과 같음).
-  Widget? _result(TasteController c) {
+  Widget? _result(TasteController c, Strings s) {
     switch (c.status) {
       case LoadStatus.idle:
         return null;
       case LoadStatus.loading:
-        return const LoadingBox(message: Brand.tasteLoading);
+        return LoadingBox(message: s.tasteLoading);
       case LoadStatus.error:
-        return ErrorBox(message: c.error ?? '', onRetry: c.submit);
+        return ErrorBox(message: s.errorMessage(c.error ?? ''), onRetry: c.submit);
       case LoadStatus.ready:
         final data = c.data!;
-        if (data.total == 0 || data.items.isEmpty) return const NoticeBox(message: Brand.tasteEmpty);
+        if (data.total == 0 || data.items.isEmpty) return NoticeBox(message: s.tasteEmpty);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              Brand.tasteResult(data.total),
+              s.tasteResult(data.total),
               style: const TextStyle(fontSize: 18, color: AppColors.amber, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 6),
-            const Text(Brand.tasteNote, style: AppText.small),
+            Text(s.tasteNote, style: AppText.small),
             const SizedBox(height: 20),
-            PickCards(picks: [for (final p in data.items) (sool: p.sool, note: p.reasons.join(' · '))]),
+            PickCards(picks: [for (final p in data.items) (sool: p.sool, note: s.tastePick(p.reasons))]),
           ],
         );
     }

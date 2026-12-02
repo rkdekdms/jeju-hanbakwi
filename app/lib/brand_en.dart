@@ -1,0 +1,272 @@
+// 영어 문구(외국인 방문객용). 뼈대(멤버 목록)는 brand.dart 의 Strings 입니다.
+// 한국어와 같은 사실만 옮기고, 술을 권하는 말 없이 재료 · 사람 · 과정을 설명합니다.
+import 'app_lang.dart';
+import 'brand.dart';
+import 'models/sool.dart';
+
+/// 1 이면 단수, 아니면 복수 낱말을 붙입니다(영어만 필요).
+String _count(int n, String one, String many) => '$n ${n == 1 ? one : many}';
+
+class EnStrings extends Strings {
+  const EnStrings();
+
+  // 거르기 값(한국어) → 칩 · 카드에 보여 줄 영어 이름
+  static const _groups = {'탁주': 'Takju', '약주': 'Yakju', '증류주': 'Distilled', '과실주': 'Fruit wine', '리큐르': 'Liqueur'};
+  static const _kindSuffix = {'(고도)': ' (higher ABV)', '(저도)': ' (lower ABV)'};
+  static const _cities = {'제주시': 'Jeju City', '서귀포시': 'Seogwipo City'};
+  static const _foods = [
+    FoodExample('삼겹살', 'Pork belly'),
+    FoodExample('광어회', 'Flatfish sashimi'),
+    FoodExample('갈치조림', 'Braised cutlassfish'),
+    FoodExample('치킨', 'Fried chicken'),
+    FoodExample('치즈', 'Cheese'),
+    FoodExample('파스타', 'Pasta'),
+  ];
+
+  /// 서버가 돌려준 음식 이름(예시 칩이면 한국어)을 영어 이름으로. 예시가 아니면 그대로.
+  String _food(String food) {
+    for (final f in _foods) {
+      if (f.value == food) return f.label;
+    }
+    return food;
+  }
+
+  @override
+  AppLang get lang => AppLang.en;
+  @override
+  String get name => '탐라아라길';
+  @override
+  String get learningNotice => 'Sample screen for learning · not a real sale or reservation';
+
+  // 지도(첫 탭)
+  @override
+  String get eyebrow => 'Jeju breweries from public data';
+  @override
+  String get title => 'Jeju Brewery Map';
+  @override
+  String get lead => 'Find the breweries that make traditional liquor in Jeju, and what they make, on the map.';
+  @override
+  String heroCount(int breweries, int sools) =>
+      '${_count(breweries, 'brewery', 'breweries')} · ${_count(sools, 'liquor', 'liquors')}';
+  @override
+  String get mapNav => 'Map';
+  @override
+  String get mapNote =>
+      'Pins are approximate spots found from brewery addresses with OpenStreetMap. Please check with the brewery before visiting.';
+  @override
+  String get mapAll => 'Show all';
+  @override
+  String mapSelected(String name) => 'Showing liquors from $name';
+  @override
+  String get mapOnlyThis => "Show only this brewery's liquors";
+  @override
+  String get mapZoomIn => 'Zoom in';
+  @override
+  String get mapZoomOut => 'Zoom out';
+  @override
+  String allChip(int count) => 'All $count';
+  @override
+  String groupName(String group) => _groups[group] ?? group;
+  @override
+  String kindName(String kind) {
+    for (final g in _groups.keys) {
+      if (!kind.startsWith(g)) continue;
+      final rest = kind.substring(g.length);
+      return '${_groups[g]}${_kindSuffix[rest] ?? rest}';
+    }
+    return kind;
+  }
+
+  @override
+  String cityName(String city) => _cities[city] ?? city;
+  @override
+  String pinSummary(int count, bool exact) =>
+      '${_count(count, 'liquor', 'liquors')} · ${exact ? 'address location' : 'approximate location'}';
+  @override
+  String pinLabel(String name, int count) => '$name, ${_count(count, 'liquor', 'liquors')}';
+  @override
+  String get sourceTitle => 'Data source';
+  @override
+  String sourceLink(String name) => 'Public Data Portal 「$name」';
+  @override
+  String get sourceCredits =>
+      'Map · © OpenStreetMap contributors. Product photos · thesool.com (source link on each card), used for learning only.';
+  @override
+  String get productPhotoCredit => 'Photo · thesool.com';
+  @override
+  String officialPhotoCredit(String credit) => 'Photo · $credit';
+  @override
+  String placePhotoCredit(String credit, String license) => 'Photo · $credit · $license';
+  @override
+  String productPhotoLabel(String name) => 'Product photo of $name';
+
+  // 추천 탭
+  @override
+  String get pairingNav => 'Recommend';
+  @override
+  String get recommendTitle => 'Jeju Liquor Finder';
+  @override
+  String get recommendLead => 'Find Jeju liquors that go with a dish, or that fit your taste.';
+  @override
+  String get pairingTitle => 'Jeju liquor for your dish';
+  @override
+  String get pairingLead =>
+      'Enter a dish and we read the public-data descriptions to pick the 3 Jeju liquors that go best with it. '
+      'The descriptions are in Korean, so the examples below or Korean food names work best.';
+  @override
+  String get pairingPlaceholder => 'e.g. 삼겹살, 치킨';
+  @override
+  String get pairingButton => 'Search';
+  @override
+  List<FoodExample> get pairingExamples => _foods;
+  @override
+  String get pairingIdle => 'Enter a dish or tap an example below.';
+  @override
+  String get pairingLoading => 'Looking for a match… AI picks can take a few seconds.';
+  @override
+  String pairingEmpty(String food) => "No liquor description mentions '${_food(food)}'. Try another dish.";
+  @override
+  String pairingResult(String food, int total) => "${_count(total, 'liquor', 'liquors')} for '${_food(food)}'";
+  @override
+  String get pairingNote =>
+      'Picked from liquors whose description mentions this dish or a similar kind of food (seafood, pork …).';
+  @override
+  String get pairingNoteAi =>
+      'AI pick = chosen by AI after reading the descriptions of all 40 liquors (it may be wrong). '
+      'The rest mention this dish or a similar kind of food in their description.';
+  @override
+  String pairingPick(SoolPick pick) => pick.byAi ? 'AI pick' : 'Mentioned in its description';
+
+  @override
+  String get tasteTitle => 'Jeju liquor for your taste';
+  @override
+  String get tasteLead =>
+      'Answer three questions and we read the public-data descriptions to pick the 3 liquors that fit your taste best.';
+  @override
+  List<TasteQuestion> get tasteQuestions => const [
+    TasteQuestion('strength', 'Which strength do you prefer?', [
+      TasteOption('light', 'Light', 'under 13%'),
+      TasteOption('medium', 'Medium', '13–25%'),
+      TasteOption('strong', 'Strong', '25% and up'),
+    ]),
+    TasteQuestion('taste', 'Which flavor do you like?', [
+      TasteOption('sweet', 'Sweet', 'sugar · honey'),
+      TasteOption('sour', 'Tangy', 'acidity · fresh'),
+      TasteOption('bitter', 'Bold', 'rich · deep'),
+      TasteOption('clean', 'Clean', 'smooth finish'),
+    ]),
+    TasteQuestion('scent', 'Which ingredient or aroma appeals to you?', [
+      TasteOption('citrus', 'Citrus · fruit', ''),
+      TasteOption('grain', 'Grain · nuruk', 'millet · rice · buckwheat'),
+      TasteOption('herb', 'Flower · herb', 'camellia · herbs · coffee'),
+      TasteOption('any', 'No preference', ''),
+    ]),
+  ];
+  @override
+  String get tasteButton => 'Get picks';
+  @override
+  String get tasteReset => 'Start over';
+  @override
+  String get tasteNeedAll => 'Answer all three to get picks.';
+  @override
+  String get tasteLoading => 'Picking liquors for your taste…';
+  @override
+  String get tasteEmpty => 'No liquor matched your answers. Try different answers.';
+  @override
+  String tasteResult(int total) => '${_count(total, 'Jeju liquor', 'Jeju liquors')} for your taste';
+  @override
+  String get tasteNote => 'Scored by ABV range, flavor words in the description and ingredients; the top 3 are shown.';
+  @override
+  String tastePick(List<String> reasons) => 'Matches your answers';
+
+  // 경험하기 탭
+  @override
+  String get visitTitle => 'Experiences';
+  @override
+  String get visitLead => 'Brewing and distilling programs currently running in Jeju';
+  @override
+  String visitCount(int items, int places) =>
+      '${_count(items, 'program', 'programs')} · ${_count(places, 'place', 'places')}';
+  @override
+  String visitChecked(String date) => 'official info checked $date';
+  @override
+  String get visitSource => 'See official info →';
+  @override
+  String get visitNotice =>
+      'Prices, hours and availability may change. Before you go, check each place’s official info or call to confirm and book. '
+      'Brewery locations are on the map in the first tab.';
+  @override
+  String get visitDuration => 'Time';
+  @override
+  String get visitPrice => 'Price';
+  @override
+  String get visitBooking => 'Booking';
+  @override
+  String get visitContact => 'Contact';
+  @override
+  String get visitAddress => 'Address';
+
+  // 술 카드
+  @override
+  String get soolNoIntro => 'The source data has no description.';
+  @override
+  String get soolAwards => 'Awards';
+  @override
+  String awardsCount(int count) => _count(count, 'award', 'awards');
+  @override
+  String get soolMore => 'More details';
+  @override
+  String get detailIntro => 'About';
+  @override
+  String get detailFeature => 'Features · food pairing';
+  @override
+  String get detailAddress => 'Brewery address';
+  @override
+  String get detailHomepage => 'Website';
+  @override
+  String shelfMore(int shown, int total) => 'Show more ($shown / $total)';
+  @override
+  String get sheetClose => 'Close';
+  @override
+  String get soolEmpty => 'No liquors in this group yet.';
+  @override
+  String get soolLoading => 'Loading Jeju liquors…';
+  @override
+  String get soolRetry => 'Try again';
+
+  // 서버 오류 문구는 한국어로만 오므로, 영어에서는 같은 뜻의 일반 안내로 바꿉니다.
+  @override
+  String errorMessage(String serverMessage) => 'Could not load data from the server. Please try again in a moment.';
+  @override
+  String cannotOpen(String url) => 'Could not open: $url';
+
+  // 즐겨찾기
+  @override
+  String favoriteChip(int count) => '♥ Favorites $count';
+  @override
+  String favoriteAdd(String name) => 'Add $name to favorites';
+  @override
+  String favoriteRemove(String name) => 'Remove $name from favorites';
+  @override
+  String get favoriteMark => 'Favorite';
+  @override
+  String get favoriteEmpty => 'No favorites yet. Tap ♡ on a liquor card to collect it here.';
+  @override
+  String get favoriteNote => 'Favorites are saved only on this device.';
+
+  // 나이 확인(한국 법 기준 만 19세)
+  @override
+  String get ageQuestion => 'Are you 19 or older?';
+  @override
+  String get ageBody => 'This app is about alcoholic drinks. It is only for people aged 19 or older.';
+  @override
+  String get ageYes => 'Yes, I am 19 or older';
+  @override
+  String get ageNo => 'No';
+  @override
+  String get ageDeclinedTitle => 'Only for ages 19 and older';
+  @override
+  String get ageDeclinedBody => 'This app introduces Korean traditional liquor, so people under 19 cannot enter.';
+  @override
+  String get ageRetry => 'I tapped by mistake — answer again';
+}

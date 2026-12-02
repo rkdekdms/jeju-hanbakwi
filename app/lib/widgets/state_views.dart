@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../brand.dart';
+import '../app_scope.dart';
 import '../theme.dart';
 
 /// 테두리 상자 안에 가운데 맞춘 안내 글(웹의 notice 상자). 아직 안 찾음 · 결과 없음 안내에 씁니다.
@@ -59,7 +59,7 @@ class ErrorBox extends StatelessWidget {
       child: OutlinedButton.icon(
         onPressed: onRetry,
         icon: const Icon(Icons.refresh, size: 18),
-        label: const Text(Brand.soolRetry),
+        label: Text(context.strings.soolRetry),
       ),
     );
   }

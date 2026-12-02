@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../app_lang.dart';
 import '../config.dart';
 import '../models/sool.dart';
 
@@ -30,22 +31,30 @@ class ApiClient {
     : _client = client ?? http.Client(),
       baseUrl = baseUrl ?? Config.apiUrl;
 
+  // 술 주소는 모두 [lang] 을 받습니다(docs/api.md "술 주소의 언어"). 영어면 술 이름 · 소개 같은 글이 영어로 옵니다.
+
   /// 제주의 술 전부 (GET /sools)
-  Future<SoolList> getSools() async => SoolList.fromJson(await _get('/sools') as Map<String, dynamic>);
+  Future<SoolList> getSools({AppLang lang = AppLang.ko}) async =>
+      SoolList.fromJson(await _get('/sools', query: _langQuery(lang)) as Map<String, dynamic>);
 
   /// 술 하나 (GET /sools/{id}). 없으면 ApiException(404).
-  Future<Sool> getSool(String id) async =>
-      Sool.fromJson(await _get('/sools/${Uri.encodeComponent(id)}') as Map<String, dynamic>);
+  Future<Sool> getSool(String id, {AppLang lang = AppLang.ko}) async =>
+      Sool.fromJson(await _get('/sools/${Uri.encodeComponent(id)}', query: _langQuery(lang)) as Map<String, dynamic>);
 
   /// 음식에 어울리는 술 (GET /sools/pairing?food=). 음식 이름은 normalizeFood 로 다듬어서 넘깁니다.
-  Future<SoolPairing> getPairing(String food) async =>
-      SoolPairing.fromJson(await _get('/sools/pairing', query: {'food': food}) as Map<String, dynamic>);
+  Future<SoolPairing> getPairing(String food, {AppLang lang = AppLang.ko}) async => SoolPairing.fromJson(
+    await _get('/sools/pairing', query: {'food': food, ..._langQuery(lang)}) as Map<String, dynamic>,
+  );
 
   /// 취향으로 고른 술 (GET /sools/taste?strength=&taste=&scent=)
-  Future<SoolTasteResult> getTaste(TasteAnswers answers) async =>
-      SoolTasteResult.fromJson(await _get('/sools/taste', query: answers.toQuery()) as Map<String, dynamic>);
+  Future<SoolTasteResult> getTaste(TasteAnswers answers, {AppLang lang = AppLang.ko}) async => SoolTasteResult.fromJson(
+    await _get('/sools/taste', query: {...answers.toQuery(), ..._langQuery(lang)}) as Map<String, dynamic>,
+  );
 
   // ---- 공통 처리 ----
+
+  /// 한국어는 서버의 기본값이라 붙이지 않습니다(주소가 예전과 같아 캐시 · 로그를 그대로 씀). 영어만 `lang=en`.
+  Map<String, String> _langQuery(AppLang lang) => lang == AppLang.ko ? const {} : {'lang': lang.name};
 
   Future<dynamic> _get(String path, {Map<String, String>? query}) async {
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: (query == null || query.isEmpty) ? null : query);

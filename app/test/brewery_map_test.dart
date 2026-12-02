@@ -46,25 +46,25 @@ void main() {
     await pumpMap(tester);
     final start = cameraOf(tester).zoom;
 
-    await tester.tap(find.byTooltip(Brand.mapZoomIn));
+    await tester.tap(find.byTooltip(Strings.ko.mapZoomIn));
     await tester.pump();
     expect(cameraOf(tester).zoom, start + 1);
 
-    await tester.tap(find.byTooltip(Brand.mapZoomOut));
+    await tester.tap(find.byTooltip(Strings.ko.mapZoomOut));
     await tester.pump();
     expect(cameraOf(tester).zoom, start);
   });
 
   testWidgets('+/− 버튼은 40 크기로 작게 보인다(지도를 덜 가리게)', (tester) async {
     await pumpMap(tester);
-    final size = tester.getSize(find.byTooltip(Brand.mapZoomIn));
+    final size = tester.getSize(find.byTooltip(Strings.ko.mapZoomIn));
     expect(size, const Size(40, 40));
   });
 
   testWidgets('− 를 아무리 눌러도 9 아래로 줄지 않는다(제주도 밖이 너무 보이지 않게)', (tester) async {
     await pumpMap(tester);
     for (var i = 0; i < 10; i++) {
-      await tester.tap(find.byTooltip(Brand.mapZoomOut));
+      await tester.tap(find.byTooltip(Strings.ko.mapZoomOut));
       await tester.pump();
     }
     expect(cameraOf(tester).zoom, 9);

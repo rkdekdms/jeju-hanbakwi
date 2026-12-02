@@ -3,6 +3,9 @@
 // 요금 · 시간은 바뀔 수 있어 화면에 "확인한 날"과 원문 링크를 꼭 보여 줍니다.
 // 서버로 옮기기 전까지는 웹과 앱 두 곳을 함께 고쳐야 합니다.
 
+import 'app_lang.dart';
+import 'experiences_en.dart';
+
 /// 체험 카드 사진.
 /// - official: 업체 공식 홈페이지 사진(저작권이 업체에 있어 git 에 없고, 웹 public/images/official/ 에만 있음. 학습용)
 /// - place: 위키미디어 공용 사진(CC 라이선스) — 저작자 · 라이선스 · 원본 링크를 꼭 보여 줍니다.
@@ -155,6 +158,9 @@ const experiences = [
     ),
   ),
 ];
+
+/// 지금 화면 언어의 체험 목록(영어는 experiences_en.dart).
+List<Experience> experiencesOf(AppLang lang) => lang == AppLang.en ? experiencesEn : experiences;
 
 /// 체험을 운영하는 곳 목록(겹치지 않게, 처음 나온 순서). 화면 위쪽 요약에 씁니다.
 List<String> placesOf(List<Experience> items) => {for (final e in items) e.place}.toList();

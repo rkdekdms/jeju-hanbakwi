@@ -2,8 +2,10 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/controllers/age_gate_controller.dart';
 import 'package:jeju_hanbakwi/controllers/favorites_controller.dart';
+import 'package:jeju_hanbakwi/controllers/language_controller.dart';
 import 'package:jeju_hanbakwi/controllers/load_status.dart';
 import 'package:jeju_hanbakwi/controllers/pairing_controller.dart';
 import 'package:jeju_hanbakwi/controllers/sools_controller.dart';
@@ -17,11 +19,14 @@ class SlowApi extends FakeApi {
   final pending = <String, Completer<SoolPairing>>{};
 
   @override
-  Future<SoolPairing> getPairing(String food) {
+  Future<SoolPairing> getPairing(String food, {AppLang lang = AppLang.ko}) {
     pairingCalls.add(food);
     return (pending[food] = Completer<SoolPairing>()).future;
   }
 }
+
+/// 한국어로 시작하는 언어 컨트롤러(메모리 저장소)
+LanguageController korean() => LanguageController(MemoryLanguageStorage());
 
 SoolPairing pairingOf(String food) =>
     SoolPairing(food: food, mode: 'rule', families: const [], items: const [], total: 0);
@@ -42,7 +47,7 @@ void main() {
 
   group('SoolsController', () {
     test('불러오면 ready, 양조장은 같은 좌표끼리 묶인다', () async {
-      final c = SoolsController(FakeApi(), FavoritesController(MemoryFavoriteStorage()));
+      final c = SoolsController(FakeApi(), FavoritesController(MemoryFavoriteStorage()), korean());
       await c.load();
       expect(c.status, LoadStatus.ready);
       expect(c.all, hasLength(3));
@@ -51,7 +56,7 @@ void main() {
 
     test('서버가 꺼져 있으면 error + 문구, 다시 불러오면 ready', () async {
       final api = FakeApi(fail: true);
-      final c = SoolsController(api, FavoritesController(MemoryFavoriteStorage()));
+      final c = SoolsController(api, FavoritesController(MemoryFavoriteStorage()), korean());
       await c.load();
       expect(c.status, LoadStatus.error);
       expect(c.error, contains('서버에 연결할 수 없어요'));
@@ -61,7 +66,7 @@ void main() {
     });
 
     test('갈래를 고르면 핀과 목록이 줄고, 갈래를 바꾸면 고른 양조장은 풀린다', () async {
-      final c = SoolsController(FakeApi(), FavoritesController(MemoryFavoriteStorage()));
+      final c = SoolsController(FakeApi(), FavoritesController(MemoryFavoriteStorage()), korean());
       await c.load();
       c.select(c.allPins.last); // 시트러스(2가지)
       expect(c.shown.map((s) => s.id), ['jeju-002', 'jeju-003']);
@@ -99,7 +104,7 @@ void main() {
     test('지도 컨트롤러: 즐겨찾기를 고르면 즐겨찾기한 술만, 하트를 빼면 목록에서도 빠진다', () async {
       final f = FavoritesController(MemoryFavoriteStorage({'jeju-003'}));
       await f.load();
-      final c = SoolsController(FakeApi(), f);
+      final c = SoolsController(FakeApi(), f, korean());
       await c.load();
       expect(c.favoriteCount, 1);
 
@@ -119,7 +124,7 @@ void main() {
   group('PairingController', () {
     test('처음엔 idle, 빈 글로는 찾지 않는다', () async {
       final api = FakeApi();
-      final c = PairingController(api);
+      final c = PairingController(api, korean());
       expect(c.status, LoadStatus.idle);
       await c.search('   ');
       expect(api.pairingCalls, isEmpty);
@@ -127,7 +132,7 @@ void main() {
 
     test('음식 이름을 다듬어 묻고 결과를 받는다', () async {
       final api = FakeApi();
-      final c = PairingController(api);
+      final c = PairingController(api, korean());
       await c.search('  광어   회 ');
       expect(api.pairingCalls, ['광어 회']);
       expect(c.status, LoadStatus.ready);
@@ -136,7 +141,7 @@ void main() {
 
     test('오류 뒤 다시 찾기는 같은 음식으로', () async {
       final api = FakeApi(fail: true);
-      final c = PairingController(api);
+      final c = PairingController(api, korean());
       await c.search('치킨');
       expect(c.status, LoadStatus.error);
       api.fail = false;
@@ -147,7 +152,7 @@ void main() {
 
     test('빨리 두 번 찾으면 마지막 것만 반영한다(앞 응답이 늦게 와도)', () async {
       final api = SlowApi();
-      final c = PairingController(api);
+      final c = PairingController(api, korean());
       final first = c.search('삼겹살');
       final second = c.search('치즈');
       api.pending['치즈']!.complete(pairingOf('치즈'));
@@ -161,7 +166,7 @@ void main() {
   group('TasteController', () {
     test('세 개를 다 골라야 ready, 추천을 받으면 결과', () async {
       final api = FakeApi();
-      final c = TasteController(api);
+      final c = TasteController(api, korean());
       expect(c.touched, isFalse);
       c.choose('strength', 'strong');
       c.choose('taste', 'clean');
@@ -177,7 +182,7 @@ void main() {
     });
 
     test('다시 고르기는 답과 결과를 모두 비운다', () async {
-      final c = TasteController(FakeApi());
+      final c = TasteController(FakeApi(), korean());
       c
         ..choose('strength', 'light')
         ..choose('taste', 'sweet')
@@ -190,7 +195,7 @@ void main() {
     });
 
     test('서버가 꺼져 있으면 error', () async {
-      final c = TasteController(FakeApi(fail: true));
+      final c = TasteController(FakeApi(fail: true), korean());
       c
         ..choose('strength', 'light')
         ..choose('taste', 'sweet')

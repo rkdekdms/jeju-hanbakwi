@@ -1,4 +1,5 @@
 import 'package:jeju_hanbakwi/api/api_client.dart';
+import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/models/sool.dart';
 
 /// 테스트에서 쓰는 술 JSON (docs/api.md 의 Sool 모양). 진짜 40건은 서버(DB)에 있습니다.
@@ -71,18 +72,23 @@ class FakeApi extends ApiClient {
   final List<String> pairingCalls = [];
   final List<TasteAnswers> tasteCalls = [];
 
+  /// 술 주소를 부를 때마다 받은 언어(언어를 바꾸면 다시 부르는지 볼 때 씀)
+  final List<AppLang> langCalls = [];
+
   void _maybeFail() {
     if (fail) throw const ApiException('서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요.');
   }
 
   @override
-  Future<SoolList> getSools() async {
+  Future<SoolList> getSools({AppLang lang = AppLang.ko}) async {
+    langCalls.add(lang);
     _maybeFail();
     return SoolList.fromJson(soolListJson(sools));
   }
 
   @override
-  Future<SoolPairing> getPairing(String food) async {
+  Future<SoolPairing> getPairing(String food, {AppLang lang = AppLang.ko}) async {
+    langCalls.add(lang);
     pairingCalls.add(food);
     _maybeFail();
     final items = food == '아이스크림'
@@ -101,7 +107,8 @@ class FakeApi extends ApiClient {
   }
 
   @override
-  Future<SoolTasteResult> getTaste(TasteAnswers answers) async {
+  Future<SoolTasteResult> getTaste(TasteAnswers answers, {AppLang lang = AppLang.ko}) async {
+    langCalls.add(lang);
     tasteCalls.add(answers);
     _maybeFail();
     return SoolTasteResult.fromJson({

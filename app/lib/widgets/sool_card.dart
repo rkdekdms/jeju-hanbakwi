@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../brand.dart';
+import '../app_scope.dart';
 import '../models/sool.dart';
 import '../sool_utils.dart';
 import '../theme.dart';
@@ -19,7 +19,8 @@ class SoolPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final placeholder = PhotoPlaceholder(groupOf(sool.kind) ?? sool.kind, fontSize: compact ? 14 : 22);
+    final s = context.strings;
+    final placeholder = PhotoPlaceholder(s.groupName(groupOf(sool.kind) ?? sool.kind), fontSize: compact ? 14 : 22);
     if (sool.imageUrl == null) return placeholder;
     return BottleStage(
       child: Stack(
@@ -30,11 +31,11 @@ class SoolPhoto extends StatelessWidget {
             child: WebPhoto(
               path: sool.imageUrl,
               fit: BoxFit.contain,
-              semanticLabel: '${sool.name} 상품 사진',
+              semanticLabel: s.productPhotoLabel(sool.name),
               fallback: placeholder,
             ),
           ),
-          if (showCredit && sool.imageSourceUrl != null) PhotoBadge(Brand.productPhotoCredit, url: sool.imageSourceUrl),
+          if (showCredit && sool.imageSourceUrl != null) PhotoBadge(s.productPhotoCredit, url: sool.imageSourceUrl),
         ],
       ),
     );
@@ -57,10 +58,11 @@ class _SoolCardState extends State<SoolCard> {
 
   @override
   Widget build(BuildContext context) {
+    final s = context.strings;
     final sool = widget.sool;
     final spec = formatSpec(sool.abv, sool.volumeMl);
-    final city = cityOf(sool.address);
-    final summary = sool.intro.isNotEmpty ? sool.intro : (sool.feature.isNotEmpty ? sool.feature : Brand.soolNoIntro);
+    final city = s.cityName(cityOf(sool.address));
+    final summary = sool.intro.isNotEmpty ? sool.intro : (sool.feature.isNotEmpty ? sool.feature : s.soolNoIntro);
     return Card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -71,7 +73,11 @@ class _SoolCardState extends State<SoolCard> {
               fit: StackFit.expand,
               children: [
                 SoolPhoto(sool: sool),
-                Positioned(top: 8, right: 8, child: FavoriteButton(soolId: sool.id, soolName: sool.name)),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: FavoriteButton(soolId: sool.id, soolName: sool.name),
+                ),
               ],
             ),
           ),
@@ -97,7 +103,7 @@ class _SoolCardState extends State<SoolCard> {
                 Text.rich(
                   TextSpan(
                     children: [
-                      TextSpan(text: sool.kind),
+                      TextSpan(text: s.kindName(sool.kind)),
                       if (spec.isNotEmpty)
                         TextSpan(
                           text: ' · $spec',
@@ -126,10 +132,7 @@ class _SoolCardState extends State<SoolCard> {
                 ],
                 if (sool.awards.isNotEmpty) ...[
                   const SizedBox(height: 8),
-                  Text(
-                    '${Brand.soolAwards} ${sool.awards.length}건',
-                    style: const TextStyle(fontSize: 13, color: AppColors.amber),
-                  ),
+                  Text(s.awardsCount(sool.awards.length), style: const TextStyle(fontSize: 13, color: AppColors.amber)),
                 ],
                 const SizedBox(height: 12),
                 const Divider(height: 1),
@@ -139,7 +142,7 @@ class _SoolCardState extends State<SoolCard> {
                     height: 48,
                     child: Row(
                       children: [
-                        const Text(Brand.soolMore, style: TextStyle(fontSize: 14)),
+                        Text(s.soolMore, style: const TextStyle(fontSize: 14)),
                         const Spacer(),
                         Icon(_open ? Icons.expand_less : Icons.expand_more, color: AppColors.ash),
                       ],
@@ -162,15 +165,17 @@ class _Details extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = context.strings;
+    // 주소는 서버가 언어와 상관없이 한국어 원문으로 줍니다(찾아갈 때 현지에서 그대로 쓰는 글이라 그대로 둠).
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (sool.intro.isNotEmpty) _Row('소개', sool.intro),
-        if (sool.feature.isNotEmpty) _Row('특징 · 어울리는 음식', sool.feature),
-        _Row('양조장 주소', sool.address),
-        if (sool.awards.isNotEmpty) _Row('수상', sool.awards.join(' / ')),
+        if (sool.intro.isNotEmpty) _Row(s.detailIntro, sool.intro),
+        if (sool.feature.isNotEmpty) _Row(s.detailFeature, sool.feature),
+        _Row(s.detailAddress, sool.address),
+        if (sool.awards.isNotEmpty) _Row(s.soolAwards, sool.awards.join(' / ')),
         if (sool.homepage.isNotEmpty) ...[
-          const Text('홈페이지', style: TextStyle(fontSize: 13, color: AppColors.ash)),
+          Text(s.detailHomepage, style: const TextStyle(fontSize: 13, color: AppColors.ash)),
           LinkText(sool.homepage, url: sool.homepage, fontSize: 13),
         ],
       ],

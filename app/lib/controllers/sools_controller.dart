@@ -4,18 +4,22 @@ import '../api/api_client.dart';
 import '../models/sool.dart';
 import '../sool_utils.dart';
 import 'favorites_controller.dart';
+import 'language_controller.dart';
 import 'load_status.dart';
 import 'safe_notifier.dart';
 
 /// 지도 탭의 상태: 술 목록 불러오기 + 고른 갈래(또는 즐겨찾기) + 고른 양조장(핀).
 /// 거르기 · 양조장 묶기는 sool_utils.dart 의 순수 함수가 하고, 여기는 무엇을 골랐는지만 기억합니다.
 class SoolsController extends ChangeNotifier with SafeNotifier {
-  SoolsController(this._api, this._favorites) {
+  SoolsController(this._api, this._favorites, this._language) {
     // 즐겨찾기 화면에서 하트를 빼면 목록에서도 바로 빠지도록 즐겨찾기 바뀜을 따라 다시 알립니다.
     _favorites.addListener(notifyListeners);
+    // 술 이름 · 소개는 서버가 언어별로 주므로, 언어를 바꾸면 새 언어로 다시 받아 옵니다.
+    _language.addListener(load);
   }
   final ApiClient _api;
   final FavoritesController _favorites;
+  final LanguageController _language;
 
   LoadStatus status = LoadStatus.loading;
   String? error;
@@ -25,17 +29,24 @@ class SoolsController extends ChangeNotifier with SafeNotifier {
   bool onlyFavorites = false; // true = 즐겨찾기한 술만(이때 group 은 null)
   BreweryPin? selected; // null = 모든 양조장
 
+  // 언어를 빨리 두 번 바꾸면 앞의 응답이 늦게 올 수 있어, 마지막으로 부른 것만 반영합니다.
+  int _ticket = 0;
+
   Future<void> load() async {
+    final ticket = ++_ticket;
     status = LoadStatus.loading;
     error = null;
     notifyListeners();
     try {
-      final result = await _api.getSools();
-      if (isDisposed) return;
+      final result = await _api.getSools(lang: _language.lang);
+      if (isDisposed || ticket != _ticket) return;
       data = result;
       status = LoadStatus.ready;
+      // 다시 받은 뒤에도 고른 양조장을 그대로 두되, 이름이 새 언어로 보이게 새 핀으로 바꿉니다.
+      final key = selected?.key;
+      selected = key == null ? null : allPins.where((p) => p.key == key).firstOrNull;
     } on ApiException catch (e) {
-      if (isDisposed) return;
+      if (isDisposed || ticket != _ticket) return;
       error = e.message;
       status = LoadStatus.error;
     }
@@ -78,6 +89,7 @@ class SoolsController extends ChangeNotifier with SafeNotifier {
   @override
   void dispose() {
     _favorites.removeListener(notifyListeners);
+    _language.removeListener(load);
     super.dispose();
   }
 

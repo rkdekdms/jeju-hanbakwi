@@ -127,6 +127,15 @@ ThemeData buildTheme() {
       indicatorColor: AppColors.amber.withValues(alpha: 0.25),
     ),
     bottomSheetTheme: const BottomSheetThemeData(backgroundColor: AppColors.night),
+    // 언어 메뉴처럼 작게 열리는 메뉴: 카드와 같은 바탕 · 테두리로 어두운 화면에 맞춥니다.
+    popupMenuTheme: const PopupMenuThemeData(
+      color: AppColors.nightCard,
+      textStyle: TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: AppColors.ivory),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(AppRadius.soft)),
+        side: BorderSide(color: AppColors.nightLine),
+      ),
+    ),
     progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.amber),
   );
 }
