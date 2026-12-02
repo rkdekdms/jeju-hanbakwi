@@ -258,6 +258,8 @@ class KoStrings extends Strings {
   @override
   String get footerCopyright => '© 2026 탐라아라길';
   @override
+  String get footerMore => '회사 소개';
+  @override
   String get drinkWarning =>
       '경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람의 생명을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아 출생 위험을 높입니다.';
 }

@@ -298,6 +298,8 @@ class EnStrings extends Strings {
   @override
   String get footerCopyright => '© 2026 Tamra Aragil';
   @override
+  String get footerMore => 'About us';
+  @override
   String get drinkWarning =>
       'Warning: Excessive drinking can cause stroke, memory loss or dementia. '
       'Drunk driving can endanger your life and the lives of others. '

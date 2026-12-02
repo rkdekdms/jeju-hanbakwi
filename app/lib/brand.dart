@@ -156,6 +156,7 @@ abstract class Strings {
   String get footerCeo;
   String get footerPlace;
   String get footerCopyright;
+  String get footerMore; // 앱 바닥글: 회사 소개를 펼치는 단추 글
   String get drinkWarning;
 }
 

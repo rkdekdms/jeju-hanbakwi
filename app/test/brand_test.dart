@@ -111,6 +111,7 @@ Map<String, String> allTexts(Strings s) {
     'footerTrade': s.footerTrade,
     'footerCeo': s.footerCeo,
     'footerCopyright': s.footerCopyright,
+    'footerMore': s.footerMore,
     'drinkWarning': s.drinkWarning,
   };
 }

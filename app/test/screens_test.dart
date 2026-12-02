@@ -313,16 +313,24 @@ void main() {
         find.descendant(of: find.byType(SiteFooter), matching: find.textContaining(s.learningNotice)),
         findsNothing,
       );
-      for (final text in [
-        s.footerCompany,
-        s.footerTrade,
-        s.footerHistory,
-        '${s.footerCeo} · ${s.footerPlace}',
-        s.drinkWarning,
-        lastLine,
-      ]) {
+      final details = [s.footerAbout, s.footerTrade, s.footerHistory, '${s.footerCeo} · ${s.footerPlace}'];
+      // 처음엔 접혀 있다: 회사 이름 · "회사 소개" 단추 · 경고 · © 만 보이고 자세한 소개는 없다
+      for (final text in [s.footerCompany, s.footerMore, s.drinkWarning, lastLine]) {
         expect(find.text(text), findsOneWidget);
       }
+      for (final text in details) {
+        expect(find.text(text), findsNothing);
+      }
+      final closedHeight = tester.getSize(find.byType(SiteFooter)).height;
+
+      // "회사 소개"를 누르면 펼쳐진다
+      await tester.tap(find.text(s.footerMore));
+      await tester.pumpAndSettle();
+      await scrollToEnd(tester);
+      for (final text in details) {
+        expect(find.text(text), findsOneWidget);
+      }
+      expect(tester.getSize(find.byType(SiteFooter)).height, greaterThan(closedHeight));
       // 차례: 회사 정보 → 음주 경고 → 맨 끝 ©
       expect(
         tester.getTopLeft(find.text(s.drinkWarning)).dy,
@@ -333,6 +341,11 @@ void main() {
       final pageBottom = tester.getBottomLeft(page).dy;
       expect(tester.getBottomLeft(find.text(lastLine)).dy, lessThanOrEqualTo(pageBottom));
       expect(tester.getBottomLeft(find.byType(SiteFooter)).dy, moreOrLessEquals(pageBottom));
+
+      // 한 번 더 누르면 다시 접힌다
+      await tester.tap(find.text(s.footerMore));
+      await tester.pumpAndSettle();
+      expect(find.text(s.footerAbout), findsNothing);
     }
 
     testWidgets('지도 탭', (tester) async {
@@ -365,7 +378,7 @@ void main() {
       await tester.pumpAndSettle();
       await expectFooter(tester, en);
       expect(find.text(ko.drinkWarning), findsNothing);
-      expect(find.textContaining(en.footerCeo), findsOneWidget);
+      expect(find.text(en.footerMore), findsOneWidget); // 다시 접힌 상태: 영어 "About us" 단추
     });
   });
 }
