@@ -42,7 +42,7 @@ export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
           )}
         </div>
       ) : (
-        <div className="grid h-64 place-items-center bg-night-raised font-serif text-2xl text-ash">{groupOf(sool.kind) ?? sool.kind}</div>
+        <div className="grid h-64 place-items-center bg-night-raised font-title text-2xl text-ash">{groupOf(sool.kind) ?? sool.kind}</div>
       )}
 
       <div className="flex flex-1 flex-col gap-3 p-6">
@@ -51,7 +51,7 @@ export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
           {sool.kind}
           {spec && <span className="text-ash"> · {spec}</span>}
         </p>
-        <h3 className="font-serif text-2xl font-semibold">{sool.name}</h3>
+        <h3 className="font-title text-2xl font-semibold">{sool.name}</h3>
         <p className="text-sm text-ivory-muted">
           {sool.brewery} · {cityOf(sool.address)}
         </p>

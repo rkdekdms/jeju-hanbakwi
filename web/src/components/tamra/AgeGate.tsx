@@ -35,12 +35,12 @@ export function AgeGate({ children }: { children: React.ReactNode }) {
             aria-describedby="age-gate-body"
             className="w-full max-w-md space-y-8 text-center"
           >
-            <p className="font-serif text-2xl tracking-wider">{TAMRA.name}</p>
+            <p className="font-title text-2xl tracking-wider">{TAMRA.name}</p>
 
             {status === "ask" ? (
               <>
                 <div className="space-y-3">
-                  <h2 id="age-gate-title" className="font-serif text-3xl font-normal leading-snug">
+                  <h2 id="age-gate-title" className="font-title text-3xl font-bold leading-snug">
                     {TAMRA.ageQuestion}
                   </h2>
                   <p id="age-gate-body" className="text-sm leading-relaxed text-ash">
@@ -68,7 +68,7 @@ export function AgeGate({ children }: { children: React.ReactNode }) {
             ) : (
               <>
                 <div className="space-y-3">
-                  <h2 id="age-gate-title" className="font-serif text-3xl font-normal leading-snug">
+                  <h2 id="age-gate-title" className="font-title text-3xl font-bold leading-snug">
                     {TAMRA.ageDeclinedTitle}
                   </h2>
                   <p id="age-gate-body" className="text-sm leading-relaxed text-ash">

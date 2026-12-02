@@ -37,7 +37,7 @@ export function SoolExplorer() {
       {/* 지도가 첫 화면에 보이도록 머리말은 짧게 둡니다. */}
       <div className="space-y-2">
         <p className="text-sm tracking-[0.2em] text-amber">{TAMRA.eyebrow}</p>
-        <h1 id="hero-title" className="font-serif text-3xl font-normal leading-tight md:text-5xl">
+        <h1 id="hero-title" className="font-title text-3xl font-bold leading-tight md:text-5xl">
           {TAMRA.title}
         </h1>
         <p className="text-ivory-muted">{TAMRA.lead}</p>
@@ -96,7 +96,7 @@ function Explorer({ data }: { data: SoolList }) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <p className="font-serif text-xl text-amber">{TAMRA.heroCount(allPins.length, sools.length)}</p>
+        <p className="font-title text-xl text-amber">{TAMRA.heroCount(allPins.length, sools.length)}</p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="주종으로 거르기">
           <button
             type="button"
@@ -127,7 +127,7 @@ function Explorer({ data }: { data: SoolList }) {
       {selected && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-soft border border-amber px-5 py-4">
           <p>
-            <span className="font-serif text-xl">{TAMRA.mapSelected(selected.name)}</span>
+            <span className="font-title text-xl">{TAMRA.mapSelected(selected.name)}</span>
             <span className="block text-sm text-ash">{selected.address}</span>
           </p>
           <button type="button" className={nightChip(false)} onClick={() => setSelected(null)}>

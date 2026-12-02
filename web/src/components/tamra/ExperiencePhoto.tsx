@@ -14,7 +14,7 @@ export function ExperiencePhoto({ photo, place }: { photo: Photo; place: string 
 
   if (failed) {
     return (
-      <div className="flex h-56 items-center justify-center bg-night-raised font-serif text-2xl text-ash">{place}</div>
+      <div className="flex h-56 items-center justify-center bg-night-raised font-title text-2xl text-ash">{place}</div>
     );
   }
 

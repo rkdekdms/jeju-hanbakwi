@@ -17,7 +17,7 @@ export function TasteQuiz() {
     <section aria-labelledby="taste-title" className="space-y-8">
       <div className={sectionHead}>
         <div className="space-y-2">
-          <h2 id="taste-title" className="font-serif text-3xl font-normal md:text-4xl">
+          <h2 id="taste-title" className="font-title text-3xl font-bold md:text-4xl">
             {TAMRA.tasteTitle}
           </h2>
           <p className="text-ash">{TAMRA.tasteLead}</p>
@@ -27,7 +27,7 @@ export function TasteQuiz() {
       <div className="space-y-8">
         {TAMRA.tasteQuestions.map((q, i) => (
           <fieldset key={q.key} className="space-y-3">
-            <legend className="font-serif text-xl">
+            <legend className="font-title text-xl">
               <span className="mr-2 text-amber">{i + 1}</span>
               {q.question}
             </legend>
@@ -90,7 +90,7 @@ export function TasteQuiz() {
         {result.status === "ready" && result.data.total > 0 && (
           <div className="space-y-6">
             <div className="space-y-1">
-              <p className="font-serif text-xl text-amber">{TAMRA.tasteResult(result.data.total)}</p>
+              <p className="font-title text-xl text-amber">{TAMRA.tasteResult(result.data.total)}</p>
               <p className="text-sm text-ash">{TAMRA.tasteNote}</p>
             </div>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">

@@ -12,7 +12,7 @@ export default function RecommendPage() {
   return (
     <div className="space-y-20">
       <header className="space-y-2">
-        <h1 className="font-serif text-4xl font-normal md:text-5xl">{TAMRA.recommendTitle}</h1>
+        <h1 className="font-title text-4xl font-bold md:text-5xl">{TAMRA.recommendTitle}</h1>
         <p className="text-ivory-muted">{TAMRA.recommendLead}</p>
       </header>
       <PairingSearch />

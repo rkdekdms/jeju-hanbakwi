@@ -52,7 +52,7 @@ function MiniCard({ sool, onOpen }: { sool: Sool; onOpen: () => void }) {
             onError={() => setFailed(true)}
           />
         ) : (
-          <span className="grid h-full place-items-center font-serif text-sm text-ash">{groupOf(sool.kind) ?? sool.kind}</span>
+          <span className="grid h-full place-items-center font-title text-sm text-ash">{groupOf(sool.kind) ?? sool.kind}</span>
         )}
         <FavoriteMark soolId={sool.id} />
       </div>

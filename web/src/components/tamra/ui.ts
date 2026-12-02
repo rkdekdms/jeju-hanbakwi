@@ -12,5 +12,12 @@ export function nightChip(selected: boolean) {
 /** 칸 머리(제목 + 한 줄 설명 + 아래 선) */
 export const sectionHead = "flex flex-wrap items-end justify-between gap-4 border-b border-night-line pb-6";
 
-/** 칸 제목(명조) */
-export const sectionTitle = "font-serif text-4xl font-normal";
+/** 맨 위 메뉴 한 칸. 지금 보고 있는 화면은 감귤빛으로 채워 어디에 있는지 바로 보이게 합니다. */
+export function navItem(current: boolean) {
+  return `inline-flex min-h-11 items-center rounded-pill px-5 text-base font-semibold transition-colors ${
+    current ? "bg-amber text-night" : "text-ivory hover:bg-night-raised hover:text-amber"
+  }`;
+}
+
+/** 칸 제목(앱과 같은 글꼴, 굵게) */
+export const sectionTitle = "font-title text-4xl font-bold";

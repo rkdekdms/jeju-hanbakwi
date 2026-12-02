@@ -34,7 +34,7 @@ export default function VisitPage() {
                 <p className="text-sm tracking-widest text-amber">
                   {exp.place} · {exp.area}
                 </p>
-                <h2 className="font-serif text-2xl">{exp.title}</h2>
+                <h2 className="font-title text-2xl font-bold">{exp.title}</h2>
               </div>
               <p className="leading-relaxed text-ivory-muted">{exp.what}</p>
               <dl className="grid grid-cols-[5rem_1fr] gap-x-3 gap-y-2 text-sm">

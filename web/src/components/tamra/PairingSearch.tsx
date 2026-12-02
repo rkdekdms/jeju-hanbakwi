@@ -29,7 +29,7 @@ export function PairingSearch() {
     <section aria-labelledby="pairing-title" className="space-y-8">
       <div className={sectionHead}>
         <div className="space-y-2">
-          <h2 id="pairing-title" className="font-serif text-3xl font-normal md:text-4xl">
+          <h2 id="pairing-title" className="font-title text-3xl font-bold md:text-4xl">
             {TAMRA.pairingTitle}
           </h2>
           <p className="text-ash">{TAMRA.pairingLead}</p>
@@ -91,7 +91,7 @@ export function PairingSearch() {
         {state.status === "ready" && state.data.total > 0 && (
           <div className="space-y-6">
             <div className="space-y-1">
-              <p className="font-serif text-xl text-amber">{TAMRA.pairingResult(state.data.food, state.data.total)}</p>
+              <p className="font-title text-xl text-amber">{TAMRA.pairingResult(state.data.food, state.data.total)}</p>
               <p className="text-sm text-ash">{state.data.mode === "ai" ? TAMRA.pairingNoteAi : TAMRA.pairingNote}</p>
             </div>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
