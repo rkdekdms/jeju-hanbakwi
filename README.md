@@ -1,12 +1,14 @@
 # 제주 한 바퀴
 
 > **내 과제 브랜치(my-jeju)입니다.** 웹은 탐라아라길 화면이고, `step-2` 의 서버 첫 API(`api/`) · DB 테이블(`supabase/`) · 로컬 연습용 DB(`dev/`, Docker)를 합쳤습니다. 첫 화면은 제주 양조장 지도이고, 지도와 '제주의 술'(공공데이터 제주 40건)은 서버 `GET /sools` 에서 받습니다(DB `sools` 테이블). 술 도감 · 양조장 소개는 아직 임시 데이터입니다. 완성본은 main 브랜치.
+> 앱(`app/`, Flutter)은 main 의 앱 샘플 구조를 가져와 탐라아라길 웹 화면(나이 확인 · 지도 · 추천 · 경험하기)을 그대로 옮겼습니다. 데이터는 웹과 같은 서버 주소(`/sools` …)에서 받습니다.
 
 취향에 맞는 제주 관광지를 찾아보는 여행 서비스. 수업에서 한 걸음씩 따라 만들어 보는 샘플입니다.
 
 | 폴더 | 내용 |
 |---|---|
 | `web/` | 웹 화면 (Next.js, Tailwind) |
+| `app/` | 앱 화면 (Flutter) — 웹과 같은 탐라아라길 화면 |
 | `api/` | 서버 (FastAPI) · 테스트 |
 | `supabase/` | DB 테이블 정의 (SQL) · 임시 데이터 |
 | `dev/` | Docker 로 띄우는 로컬 연습용 DB |
@@ -93,6 +95,18 @@ npm run dev
 ```
 
 http://localhost:3000 에서 첫 화면을 확인합니다. (끄기: Ctrl+C)
+
+### 4. 앱 (app, Flutter)
+
+```powershell
+cd app
+flutter pub get
+copy env.example.json env.json
+flutter run -d chrome --dart-define-from-file=env.json      # 크롬
+flutter run --dart-define-from-file=env.json                # 안드로이드 에뮬레이터
+```
+
+서버(8000)와 웹(3000)을 먼저 켜 둡니다. 술 사진은 웹이 가지고 있어서 앱이 웹 주소(`WEB_URL`)에서 받아 옵니다. 자세한 것은 [app/README.md](app/README.md).
 
 ## 첫 배포 (GitHub → Vercel)
 

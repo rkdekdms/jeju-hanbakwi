@@ -1,0 +1,131 @@
+import 'package:flutter/material.dart';
+
+/// 디자인 토큰(docs/design.md 의 "탐라아라길 화면 전용 토큰"). 웹 globals.css 의 night · ivory · amber 와 같은 값입니다.
+/// 색 · 모서리 값은 이 파일에서만 정의합니다.
+class AppColors {
+  static const night = Color(0xFF14120F); // 페이지 바탕
+  static const nightCard = Color(0xFF1C1915); // 카드 바탕
+  static const nightRaised = Color(0xFF24201B); // 그림·사진 자리, 학습용 표시 줄
+  static const nightLine = Color(0xFF3A342C); // 구분선, 칩 테두리
+  static const ivory = Color(0xFFEFE9DD); // 본문 글자
+  static const ivoryMuted = Color(0xFFC9C1B2); // 설명 글자
+  static const ash = Color(0xFFA39C8E); // 보조 글자
+  static const amber = Color(0xFFD98A4E); // 강조(감귤빛), 선택된 칩, 주요 버튼
+}
+
+class AppRadius {
+  static const double soft = 4; // 카드 · 사진 · 버튼
+  static const double pill = 999; // 칩 · 검색창
+}
+
+/// 제목 글자. 웹은 명조(Noto Serif KR)를 쓰지만, 앱은 글꼴 파일을 늘리지 않으려고
+/// 함께 넣은 Pretendard 를 굵기만 달리해 씁니다.
+class AppText {
+  static const title = TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.ivory, height: 1.3);
+  static const section = TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ivory, height: 1.3);
+  static const eyebrow = TextStyle(fontSize: 13, letterSpacing: 2, color: AppColors.amber);
+  static const lead = TextStyle(fontSize: 15, color: AppColors.ivoryMuted, height: 1.5);
+  static const small = TextStyle(fontSize: 13, color: AppColors.ash, height: 1.5);
+}
+
+ThemeData buildTheme() {
+  final scheme = const ColorScheme.dark().copyWith(
+    primary: AppColors.amber,
+    onPrimary: AppColors.night,
+    secondary: AppColors.amber,
+    surface: AppColors.night,
+    onSurface: AppColors.ivory,
+    outline: AppColors.nightLine,
+  );
+  const pill = StadiumBorder();
+  const soft = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadius.soft)));
+  return ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    colorScheme: scheme,
+    scaffoldBackgroundColor: AppColors.night,
+    // 글꼴은 앱에 함께 넣은 Pretendard 를 씁니다. (pubspec.yaml 의 fonts)
+    // textTheme 은 따로 주지 않습니다. Typography.xxx 를 넣으면 그 안의 Roboto 가 한글 너비를 틀어지게 합니다.
+    fontFamily: 'Pretendard',
+    dividerColor: AppColors.nightLine,
+    // Material 3 의 Divider 는 dividerColor 대신 이 값을 봅니다(없으면 밝은 선이 그어짐).
+    dividerTheme: const DividerThemeData(color: AppColors.nightLine),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: AppColors.night,
+      foregroundColor: AppColors.ivory,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+    ),
+    cardTheme: const CardThemeData(
+      color: AppColors.nightCard,
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(AppRadius.soft)),
+        side: BorderSide(color: AppColors.nightLine),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: ButtonStyle(
+        shape: const WidgetStatePropertyAll(pill),
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.disabled) ? AppColors.amber.withValues(alpha: 0.4) : AppColors.amber,
+        ),
+        foregroundColor: const WidgetStatePropertyAll(AppColors.night),
+        textStyle: const WidgetStatePropertyAll(TextStyle(fontFamily: 'Pretendard', fontWeight: FontWeight.w700)),
+        minimumSize: const WidgetStatePropertyAll(Size(64, 48)),
+        padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 24)),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: ButtonStyle(
+        shape: const WidgetStatePropertyAll(soft),
+        side: const WidgetStatePropertyAll(BorderSide(color: AppColors.nightLine)),
+        foregroundColor: const WidgetStatePropertyAll(AppColors.ivory),
+        minimumSize: const WidgetStatePropertyAll(Size(64, 52)),
+      ),
+    ),
+    textButtonTheme: const TextButtonThemeData(
+      style: ButtonStyle(foregroundColor: WidgetStatePropertyAll(AppColors.amber)),
+    ),
+    chipTheme: const ChipThemeData(
+      shape: StadiumBorder(side: BorderSide(color: AppColors.nightLine)),
+      backgroundColor: AppColors.night,
+      selectedColor: AppColors.amber,
+      // 칩 글자 스타일에는 글꼴과 크기를 꼭 함께 적습니다(웹 실행에서 한글이 잘려 보이는 것을 막음).
+      labelStyle: TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: AppColors.ivory),
+      secondaryLabelStyle: TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: AppColors.night),
+      showCheckmark: false,
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    ),
+    inputDecorationTheme: const InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.nightCard,
+      hintStyle: TextStyle(color: AppColors.ash),
+      contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(AppRadius.pill)),
+        borderSide: BorderSide(color: AppColors.nightLine),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(AppRadius.pill)),
+        borderSide: BorderSide(color: AppColors.nightLine),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(AppRadius.pill)),
+        borderSide: BorderSide(color: AppColors.amber, width: 2),
+      ),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: AppColors.nightCard,
+      indicatorColor: AppColors.amber.withValues(alpha: 0.25),
+    ),
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: AppColors.nightCard,
+      indicatorColor: AppColors.amber.withValues(alpha: 0.25),
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(backgroundColor: AppColors.night),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.amber),
+  );
+}

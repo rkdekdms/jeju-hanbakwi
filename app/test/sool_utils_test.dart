@@ -1,0 +1,140 @@
+// web/src/lib/sool.test.ts 와 같은 경우를 앱의 sool_utils.dart 로 시험합니다(웹과 앱이 같은 답을 내는지).
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jeju_hanbakwi/models/sool.dart';
+import 'package:jeju_hanbakwi/sool_utils.dart';
+
+import 'support.dart';
+
+void main() {
+  final sample = [
+    sool('a', '탁주(고도)'),
+    sool('b', '탁주(저도)'),
+    sool('c', '약주'),
+    sool('d', '증류주', address: '제주특별자치도 서귀포시'),
+    sool('e', '과실주'),
+    sool('f', '리큐르'),
+  ];
+
+  group('groupOf', () {
+    test('원본 주종을 큰 갈래로 묶는다', () {
+      expect(groupOf('탁주(고도)'), '탁주');
+      expect(groupOf('탁주(저도)'), '탁주');
+      expect(groupOf('증류주'), '증류주');
+    });
+    test('모르는 주종은 null', () => expect(groupOf('맥주'), isNull));
+  });
+
+  group('filterByGroup', () {
+    test('고르지 않으면 전부', () => expect(filterByGroup(sample, null), hasLength(sample.length)));
+    test('탁주를 고르면 고도 · 저도가 함께 남는다', () {
+      expect(filterByGroup(sample, '탁주').map((s) => s.id), ['a', 'b']);
+    });
+    test('맞는 술이 없으면 빈 목록', () => expect(filterByGroup(const [], '약주'), isEmpty));
+  });
+
+  group('formatSpec', () {
+    test('도수와 용량을 잇는다', () => expect(formatSpec(40, 500), '40도 · 500ml'));
+    test('없는 값은 뺀다', () {
+      expect(formatSpec(40, null), '40도');
+      expect(formatSpec(null, null), '');
+    });
+    test('서버가 정수를 소수로 보내도 웹과 같은 글(25.0 → 25도, 6.5 → 6.5도)', () {
+      expect(formatSpec(25.0, null), '25도');
+      expect(formatSpec(6.5, null), '6.5도');
+    });
+  });
+
+  test('cityOf: 주소 쓰는 법이 달라도 시를 찾는다', () {
+    expect(cityOf('제주특별자치도 서귀포시 남원읍 신례천로46'), '서귀포시');
+    expect(cityOf('제주 제주시 구좌읍 종달로5길 27'), '제주시');
+    expect(cityOf('제주도 어딘가'), '');
+  });
+
+  group('photoOf', () {
+    test('갈래마다 사진과 출처가 있다', () {
+      for (final g in soolGroups) {
+        final p = photoOf(sample.firstWhere((s) => groupOf(s.kind) == g));
+        expect(p.src, startsWith('/images/sool/'));
+        expect(p.page, startsWith('https://commons.wikimedia.org/'));
+      }
+    });
+    test('모르는 주종이면 약주(항아리) 사진', () => expect(photoOf(sool('x', '맥주')).src, '/images/sool/yakju.jpg'));
+  });
+
+  group('shortBreweryName', () {
+    test('회사 형태를 뗀다', () {
+      expect(shortBreweryName('농업회사법인 주식회사 시트러스'), '시트러스');
+      expect(shortBreweryName('㈜시트러스'), '시트러스');
+      expect(shortBreweryName('농업회사법인 (주)덕두도가'), '덕두도가');
+    });
+    test('다 떼면 빈 글이 되는 이름은 그대로', () => expect(shortBreweryName('주식회사'), '주식회사'));
+  });
+
+  group('breweriesOf', () {
+    final a = sool('a', '약주', brewery: '㈜시트러스', lat: 33.3, lng: 126.6);
+    final b = sool('b', '과실주', brewery: '시트러스', lat: 33.3, lng: 126.6);
+    final c = sool('c', '증류주', brewery: '토향', lat: 33.4, lng: 126.2);
+    final noPlace = sool('d', '약주');
+
+    test('같은 좌표의 술을 한 핀으로 묶고, 가장 짧은 이름을 쓴다', () {
+      final pins = breweriesOf([a, b, c]);
+      expect(pins, hasLength(2));
+      expect(pins[0].name, '시트러스');
+      expect(pins[0].sools.map((s) => s.id), ['a', 'b']);
+    });
+    test('좌표가 없는 술은 뺀다', () => expect(breweriesOf([noPlace]), isEmpty));
+    test('핀으로 거르면 그 양조장 술만 남는다', () {
+      final citrus = breweriesOf([a, b, c]).first;
+      expect(filterByBrewery([a, b, c], citrus).map((s) => s.id), ['a', 'b']);
+      expect(filterByBrewery([a, b, c], null), hasLength(3));
+    });
+  });
+
+  group('normalizeFood', () {
+    test('앞뒤 빈칸을 지우고 가운데 빈칸은 하나로 줄인다', () => expect(normalizeFood('  광어   회 '), '광어 회'));
+    test('빈칸만 있으면 빈 값', () => expect(normalizeFood('   '), ''));
+    test('서버가 받는 30자까지만 남긴다', () => expect(normalizeFood('가' * 40), hasLength(maxFoodLength)));
+  });
+
+  group('pickNote', () {
+    final s = sool('a', '약주');
+    test("AI 가 고른 술은 'AI 추천'을 앞에 붙인다", () {
+      expect(pickNote(SoolPick(sool: s, score: 3, by: 'ai', reason: '감귤 향이 산뜻해요')), 'AI 추천 · 감귤 향이 산뜻해요');
+    });
+    test('규칙으로 고른 술은 이유만', () {
+      expect(pickNote(SoolPick(sool: s, score: 2, by: 'rule', reason: '직접 언급: 삼겹살')), '직접 언급: 삼겹살');
+    });
+  });
+
+  test('completeAnswers: 세 질문을 다 골라야 답이 완성된다', () {
+    expect(completeAnswers({'strength': 'light', 'taste': 'sweet'}), isNull);
+    final done = completeAnswers({'strength': 'light', 'taste': 'sweet', 'scent': 'any'})!;
+    expect(done.toQuery(), {'strength': 'light', 'taste': 'sweet', 'scent': 'any'});
+  });
+
+  group('nextShelfCount', () {
+    test('한 번에 9개씩 늘린다', () {
+      expect(shelfStep, 9);
+      expect(nextShelfCount(9, 40), 18);
+    });
+    test('넓은 화면은 6개씩', () => expect(nextShelfCount(gridStep, 40, step: gridStep), 12));
+    test('전체 수를 넘지 않는다', () {
+      expect(nextShelfCount(36, 40), 40);
+      expect(nextShelfCount(3, 3), 3);
+    });
+  });
+
+  group('webAssetUrl', () {
+    test('웹 경로에 웹 주소를 붙인다', () {
+      expect(
+        webAssetUrl('/images/sool/takju.jpg', 'http://localhost:3000'),
+        'http://localhost:3000/images/sool/takju.jpg',
+      );
+    });
+    test('이미 완성된 주소는 그대로, 비었으면 null', () {
+      expect(webAssetUrl('https://a.b/c.png', 'http://x'), 'https://a.b/c.png');
+      expect(webAssetUrl(null, 'http://x'), isNull);
+      expect(webAssetUrl('', 'http://x'), isNull);
+    });
+  });
+}

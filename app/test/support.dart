@@ -1,0 +1,118 @@
+import 'package:jeju_hanbakwi/api/api_client.dart';
+import 'package:jeju_hanbakwi/models/sool.dart';
+
+/// 테스트에서 쓰는 술 JSON (docs/api.md 의 Sool 모양). 진짜 40건은 서버(DB)에 있습니다.
+Map<String, dynamic> soolJson({
+  String id = 'jeju-002',
+  String name = '귀감',
+  String kind = '증류주',
+  num? abv = 25,
+  int? volumeMl = 350,
+  String intro = '제품 소개 글',
+  String brewery = '시트러스',
+  String address = '제주특별자치도 서귀포시 남원읍 신례천로46',
+  double? lat = 33.299411,
+  double? lng = 126.625653,
+  String? imageUrl = '/images/products/jeju-002.png',
+  List<String> awards = const ['2023 몽드셀렉션 금상'],
+}) => {
+  'id': id,
+  'name': name,
+  'kind': kind,
+  'abv': abv,
+  'volume_ml': volumeMl,
+  'intro': intro,
+  'feature': '특징 · 어울리는 음식',
+  'brewery': brewery,
+  'address': address,
+  'homepage': 'https://example.com',
+  'awards': awards,
+  'lat': lat,
+  'lng': lng,
+  'location_precision': '동네',
+  'image_url': imageUrl,
+  'image_source_url': 'https://thesool.com/front/find/M000000082/view.do?productId=PR00000503',
+};
+
+Sool sool(String id, String kind, {String address = '제주 제주시', String brewery = '양조장', double? lat, double? lng}) =>
+    Sool.fromJson(
+      soolJson(id: id, name: id, kind: kind, address: address, brewery: brewery, lat: lat, lng: lng, imageUrl: null),
+    );
+
+Map<String, dynamic> soolListJson(List<Map<String, dynamic>> items) => {
+  'items': items,
+  'total': items.length,
+  'source': {
+    'name': '한국농수산식품유통공사_전통주정보',
+    'url': 'https://www.data.go.kr/data/15048755/fileData.do',
+    'version': '2024-01-01',
+    'license': '이용허락범위 제한 없음',
+    'picked': '제주 양조장 40건',
+  },
+};
+
+/// 서버 없이 화면 · 컨트롤러를 시험하기 위한 가짜 ApiClient. 어떤 값으로 불렸는지 기록합니다.
+class FakeApi extends ApiClient {
+  FakeApi({List<Map<String, dynamic>>? sools, this.fail = false})
+    : sools =
+          sools ??
+          [
+            soolJson(id: 'jeju-001', name: '오메기술', kind: '약주', abv: 13, lat: 33.39, lng: 126.80),
+            soolJson(id: 'jeju-002', name: '귀감', kind: '증류주', lat: 33.299411, lng: 126.625653),
+            soolJson(id: 'jeju-003', name: '감귤 막걸리', kind: '탁주(저도)', abv: 6, lat: 33.299411, lng: 126.625653),
+          ],
+      super(baseUrl: 'http://fake');
+
+  final List<Map<String, dynamic>> sools;
+
+  /// true 면 모든 요청이 "서버에 연결할 수 없어요" 로 실패합니다(서버가 꺼진 상황).
+  bool fail;
+
+  final List<String> pairingCalls = [];
+  final List<TasteAnswers> tasteCalls = [];
+
+  void _maybeFail() {
+    if (fail) throw const ApiException('서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요.');
+  }
+
+  @override
+  Future<SoolList> getSools() async {
+    _maybeFail();
+    return SoolList.fromJson(soolListJson(sools));
+  }
+
+  @override
+  Future<SoolPairing> getPairing(String food) async {
+    pairingCalls.add(food);
+    _maybeFail();
+    final items = food == '아이스크림'
+        ? <Map<String, dynamic>>[]
+        : [
+            {'sool': sools[1], 'score': 3, 'by': 'ai', 'reason': '감귤 향이 산뜻해요'},
+            {'sool': sools[0], 'score': 2, 'by': 'rule', 'reason': '직접 언급: $food'},
+          ];
+    return SoolPairing.fromJson({
+      'food': food,
+      'mode': 'ai',
+      'families': <String>[],
+      'items': items,
+      'total': items.length,
+    });
+  }
+
+  @override
+  Future<SoolTasteResult> getTaste(TasteAnswers answers) async {
+    tasteCalls.add(answers);
+    _maybeFail();
+    return SoolTasteResult.fromJson({
+      'items': [
+        {
+          'sool': sools[1],
+          'score': 7,
+          'reasons': ['도수 25도(진하게)', "소개 글에 '깔끔'"],
+        },
+      ],
+      'total': 1,
+    });
+  }
+}
