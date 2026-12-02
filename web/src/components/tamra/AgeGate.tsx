@@ -52,14 +52,14 @@ export function AgeGate({ children }: { children: React.ReactNode }) {
                     ref={firstButton}
                     type="button"
                     onClick={confirm}
-                    className="min-h-13 flex-1 rounded-soft bg-amber font-medium text-night hover:opacity-90"
+                    className="min-h-13 flex-1 rounded-full bg-amber font-medium text-night hover:opacity-90"
                   >
                     {TAMRA.ageYes}
                   </button>
                   <button
                     type="button"
                     onClick={decline}
-                    className="min-h-13 flex-1 rounded-soft border border-night-line hover:border-amber"
+                    className="min-h-13 flex-1 rounded-full border border-night-line hover:border-amber"
                   >
                     {TAMRA.ageNo}
                   </button>

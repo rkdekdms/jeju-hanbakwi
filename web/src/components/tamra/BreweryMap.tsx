@@ -4,8 +4,19 @@
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect } from "react";
-import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
+import { MapContainer, Marker, Popup, TileLayer, ZoomControl, useMap } from "react-leaflet";
+import { TAMRA } from "@/lib/brand";
 import type { BreweryPin } from "@/lib/sool";
+
+// 지도를 제주도 둘레에 묶어 둡니다. 다른 지역까지 끌려가면 정신없어서입니다.
+// 서버 테스트가 양조장 좌표를 위도 33.0~33.7, 경도 126.0~127.0 으로 보장하므로 그보다 조금 넓게 잡았습니다.
+// 앱 brewery_map.dart 의 _jejuBounds 와 같은 값입니다.
+const JEJU_BOUNDS: L.LatLngBoundsExpression = [
+  [32.95, 125.95],
+  [33.75, 127.05],
+];
+// 이보다 더 줄이면 제주도 밖이 너무 많이 보입니다.
+const MIN_ZOOM = 9;
 
 // Leaflet 기본 핀 그림은 번들러에서 경로가 깨지기 쉬워, CSS 로 그린 핀(globals.css 의 .tamra-pin)을 씁니다.
 function pinIcon(selected: boolean, count: number) {
@@ -36,7 +47,17 @@ type Props = {
 
 export default function BreweryMap({ pins, selectedKey, onSelect }: Props) {
   return (
-    <MapContainer center={[33.38, 126.55]} zoom={10} scrollWheelZoom={false} className="z-0 h-full w-full">
+    <MapContainer
+      center={[33.38, 126.55]}
+      zoom={10}
+      minZoom={MIN_ZOOM}
+      maxBounds={JEJU_BOUNDS}
+      maxBoundsViscosity={1} // 범위 밖으로 끌면 고무줄처럼 늘어나지 않고 바로 멈춥니다
+      scrollWheelZoom={false}
+      zoomControl={false} // 기본 +/− 버튼은 영어 안내라, 아래에서 한국어 안내로 다시 답니다
+      className="z-0 h-full w-full"
+    >
+      <ZoomControl position="topleft" zoomInTitle={TAMRA.mapZoomIn} zoomOutTitle={TAMRA.mapZoomOut} />
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"

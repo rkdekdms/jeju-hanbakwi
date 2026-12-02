@@ -14,7 +14,7 @@ class AppColors {
 }
 
 class AppRadius {
-  static const double soft = 4; // 카드 · 사진 · 버튼
+  static const double soft = 4; // 카드 · 사진 (버튼은 알약 모양, buildTheme 참고)
   static const double pill = 999; // 칩 · 검색창
 }
 
@@ -37,9 +37,9 @@ ThemeData buildTheme() {
     onSurface: AppColors.ivory,
     outline: AppColors.nightLine,
   );
-  // 버튼 모서리는 design.md 의 soft(4px) 하나로 통일합니다. 채운 버튼만 알약 모양이면
-  // 나이 확인 화면처럼 두 버튼이 나란히 있을 때 동그라미 · 네모로 어긋나 보였습니다(웹도 soft).
-  const soft = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadius.soft)));
+  // 버튼은 채운 것 · 테두리만 있는 것 모두 알약(타원) 모양 하나로 맞춥니다.
+  // 둘이 다르면 나이 확인 화면처럼 나란히 있을 때 타원 · 네모로 어긋나 보였습니다(웹도 같음).
+  const pill = StadiumBorder();
   return ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
@@ -69,7 +69,7 @@ ThemeData buildTheme() {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
-        shape: const WidgetStatePropertyAll(soft),
+        shape: const WidgetStatePropertyAll(pill),
         backgroundColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.disabled) ? AppColors.amber.withValues(alpha: 0.4) : AppColors.amber,
         ),
@@ -81,7 +81,7 @@ ThemeData buildTheme() {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: ButtonStyle(
-        shape: const WidgetStatePropertyAll(soft),
+        shape: const WidgetStatePropertyAll(pill),
         side: const WidgetStatePropertyAll(BorderSide(color: AppColors.nightLine)),
         foregroundColor: const WidgetStatePropertyAll(AppColors.ivory),
         minimumSize: const WidgetStatePropertyAll(Size(64, 52)),

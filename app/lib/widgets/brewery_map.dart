@@ -154,7 +154,7 @@ class _BreweryMapState extends State<BreweryMap> {
   }
 }
 
-/// 지도 위 +/− 버튼 하나. 손가락으로 누르기 쉽게 44 크기로 만듭니다.
+/// 지도 위 +/− 버튼 하나. 지도를 덜 가리게 40 크기로 두되, 손가락으로 누를 수 있는 정도는 남깁니다.
 class _ZoomButton extends StatelessWidget {
   const _ZoomButton({required this.icon, required this.label, required this.onTap});
   final IconData icon;
@@ -172,9 +172,14 @@ class _ZoomButton extends StatelessWidget {
       child: IconButton(
         onPressed: onTap,
         tooltip: label,
-        icon: Icon(icon, color: AppColors.ivory),
-        constraints: const BoxConstraints.tightFor(width: 44, height: 44),
-        padding: EdgeInsets.zero,
+        icon: Icon(icon, color: AppColors.ivory, size: 20),
+        // 안드로이드는 누를 자리를 최소 48 로 늘리므로(tapTargetSize), 줄여 두어야 40 이 그대로 보입니다.
+        style: IconButton.styleFrom(
+          fixedSize: const Size(40, 40),
+          minimumSize: const Size(40, 40),
+          padding: EdgeInsets.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
       ),
     );
   }
