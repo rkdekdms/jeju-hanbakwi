@@ -50,7 +50,7 @@ export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
 
       <div className="flex flex-1 flex-col gap-3 p-6">
         {note && <p className="self-start rounded-soft border border-amber px-3 py-1.5 text-xs leading-relaxed text-amber">{note}</p>}
-        <p className="text-sm tracking-widest text-amber">
+        <p className="text-sm font-semibold text-amber">
           {kindLabel(sool.kind, lang)}
           {spec && <span className="text-ash"> · {spec}</span>}
         </p>

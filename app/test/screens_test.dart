@@ -33,6 +33,9 @@ Future<void> chooseLang(WidgetTester tester, AppLang lang) async {
   await tester.pumpAndSettle();
 }
 
+/// 아래 탭 줄 안의 글. 지도 탭 출처 표에도 "지도" 가 있어 탭 이름은 탭 줄 안에서만 찾습니다.
+Finder inNavBar(String text) => find.descendant(of: find.byType(NavigationBar), matching: find.text(text));
+
 /// 로고 그림: 화면 읽기 프로그램에 [name] 으로 읽히는 것.
 Finder logoNamed(String name) =>
     find.byWidgetPredicate((w) => w is Semantics && w.properties.label == name && w.child is Image);
@@ -236,7 +239,7 @@ void main() {
 
     await tester.tap(find.text(en.ageYes));
     await tester.pumpAndSettle();
-    expect(find.text(en.mapNav), findsOneWidget); // 아래 탭 이름
+    expect(inNavBar(en.mapNav), findsOneWidget); // 아래 탭 이름
     expect(find.text(en.title), findsOneWidget);
     expect(find.text('${en.groupName('탁주')} 1'), findsOneWidget); // 칩은 영어, 거르기 값은 한국어
     expect(api.langCalls, [AppLang.en]); // 처음부터 영어로 받음
@@ -246,10 +249,10 @@ void main() {
     final api = FakeApi();
     await pumpApp(tester, api);
     await passAgeGate(tester);
-    expect(find.text(ko.mapNav), findsOneWidget);
+    expect(inNavBar(ko.mapNav), findsOneWidget);
 
     await chooseLang(tester, AppLang.en);
-    expect(find.text(en.mapNav), findsOneWidget);
+    expect(inNavBar(en.mapNav), findsOneWidget);
     expect(find.text(en.title), findsOneWidget);
     expect(find.text(ko.title), findsNothing);
     expect(logoNamed(ko.name), findsOneWidget); // 서비스 이름(로고)은 그대로
@@ -308,6 +311,27 @@ void main() {
       }
     });
 
+    testWidgets('지도 탭 맨 아래 자료 출처는 이름표 + 내용 표', (tester) async {
+      await pumpApp(tester, FakeApi());
+      await passAgeGate(tester);
+      // 끌기는 가운데 지도가 받아 버리므로 목록을 맨 끝으로 바로 옮깁니다.
+      final position = tester.state<ScrollableState>(page).position;
+      for (var i = 0; i < 10; i++) {
+        position.jumpTo(position.maxScrollExtent);
+        await tester.pumpAndSettle();
+        if (position.pixels == position.maxScrollExtent) break;
+      }
+      expect(find.text(ko.sourceTitle), findsOneWidget);
+      // 이름표와 내용이 같은 줄(위쪽이 같음)에 나란히
+      for (final (label, value) in [(ko.sourceMapLabel, ko.sourceMap), (ko.sourcePhotoLabel, ko.sourcePhoto)]) {
+        final l = find.descendant(of: page, matching: find.text(label));
+        expect(tester.getTopLeft(l).dy, tester.getTopLeft(find.text(value)).dy);
+        expect(tester.getTopLeft(l).dx, lessThan(tester.getTopLeft(find.text(value)).dx));
+      }
+      expect(find.text(ko.sourceVersionLabel), findsOneWidget);
+      expect(find.text(ko.sourceLicenseLabel), findsOneWidget);
+    });
+
     Future<void> expectAboutSheet(WidgetTester tester, Strings s) async {
       await tester.tap(find.byTooltip(s.aboutOpen));
       await tester.pumpAndSettle();
@@ -317,14 +341,18 @@ void main() {
         s.footerTrade,
         '${s.footerCeo} · ${s.footerPlace}',
         s.footerHistory,
-        s.aboutData,
         s.drinkWarning,
         s.footerCopyright,
       ];
       for (final text in lines) {
         expect(find.text(text), findsOneWidget);
       }
-      // 차례: 회사 정보 → 출처 → 경고 → ©
+      // 자료 출처는 지도 탭 맨 아래 표에만: 창 안에는 겹쳐 적지 않는다
+      expect(
+        find.descendant(of: find.byType(BottomSheet), matching: find.textContaining('OpenStreetMap')),
+        findsNothing,
+      );
+      // 차례: 회사 정보 → 경고 → ©
       for (var i = 1; i < lines.length; i++) {
         expect(tester.getTopLeft(find.text(lines[i])).dy, greaterThan(tester.getTopLeft(find.text(lines[i - 1])).dy));
       }

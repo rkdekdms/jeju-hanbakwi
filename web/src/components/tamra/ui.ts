@@ -5,7 +5,7 @@ export const pageWidth = "mx-auto w-full max-w-7xl px-4 md:px-8 xl:px-12";
 
 /** 재료 칩. selected 면 감귤빛으로 채워집니다. 누르기 쉽게 높이 44px 이상. */
 export function nightChip(selected: boolean) {
-  return `inline-flex min-h-11 items-center rounded-pill border px-5 text-sm transition-colors ${
+  return `inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-pill border px-4 text-sm transition-colors sm:px-5 ${
     selected
       ? "border-amber bg-amber text-night"
       : "border-night-line text-ivory hover:border-amber"

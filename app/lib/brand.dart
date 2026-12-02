@@ -60,8 +60,15 @@ abstract class Strings {
   String pinSummary(int count, bool exact);
   String pinLabel(String name, int count);
   String get sourceTitle;
+  // 지도 탭 맨 아래 "자료 출처" 표(이름표 + 내용). 한 줄로 이어 쓰면 읽기 어려워 나눕니다(웹과 같음).
+  String get sourceDataLabel;
   String sourceLink(String name);
-  String get sourceCredits;
+  String get sourceVersionLabel;
+  String get sourceLicenseLabel;
+  String get sourceMapLabel;
+  String get sourceMap;
+  String get sourcePhotoLabel;
+  String get sourcePhoto;
   String get productPhotoCredit;
   String officialPhotoCredit(String credit);
   String placePhotoCredit(String credit, String license);
@@ -150,7 +157,6 @@ abstract class Strings {
   // 맨 위 ⓘ 로 여는 회사 소개 창(about_sheet.dart). 웹 맨 아래 정보칸과 같은 문구를 씁니다.
   // 회사 사실은 과제 소개 영상(2026년 11월)에서 확인한 것만 씁니다.
   String get aboutOpen; // ⓘ 버튼 안내(툴팁 · 화면 읽기)
-  String get aboutData; // 창 안의 짧은 자료 출처 한 줄
   String get footerCompany;
   String get footerAbout;
   String get footerTrade;

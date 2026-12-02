@@ -36,7 +36,13 @@ Map<String, String> allTexts(Strings s) {
     'pinLabel': s.pinLabel('A', 2),
     'sourceTitle': s.sourceTitle,
     'sourceLink': s.sourceLink('A'),
-    'sourceCredits': s.sourceCredits,
+    'sourceDataLabel': s.sourceDataLabel,
+    'sourceVersionLabel': s.sourceVersionLabel,
+    'sourceLicenseLabel': s.sourceLicenseLabel,
+    'sourceMapLabel': s.sourceMapLabel,
+    'sourceMap': s.sourceMap,
+    'sourcePhotoLabel': s.sourcePhotoLabel,
+    'sourcePhoto': s.sourcePhoto,
     'productPhotoCredit': s.productPhotoCredit,
     'officialPhotoCredit': s.officialPhotoCredit('A'),
     'placePhotoCredit': s.placePhotoCredit('A', 'CC'),
@@ -112,7 +118,6 @@ Map<String, String> allTexts(Strings s) {
     'footerCeo': s.footerCeo,
     'footerCopyright': s.footerCopyright,
     'aboutOpen': s.aboutOpen,
-    'aboutData': s.aboutData,
     'drinkWarning': s.drinkWarning,
   };
 }

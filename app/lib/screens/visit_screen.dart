@@ -85,10 +85,7 @@ class _ExperienceCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '${exp.place} · ${exp.area}',
-                  style: const TextStyle(fontSize: 13, letterSpacing: 1.5, color: AppColors.amber),
-                ),
+                Text('${exp.place} · ${exp.area}', style: AppText.eyebrow),
                 const SizedBox(height: 6),
                 Text(exp.title, style: AppText.section),
                 const SizedBox(height: 12),

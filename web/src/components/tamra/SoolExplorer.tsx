@@ -38,12 +38,13 @@ export function SoolExplorer() {
   return (
     <section id="map" aria-labelledby="hero-title" className="scroll-mt-6 space-y-6">
       {/* 지도가 첫 화면에 보이도록 머리말은 짧게 둡니다. */}
-      <div className="space-y-2">
-        <p className="text-sm tracking-[0.2em] text-amber">{t.eyebrow}</p>
+      {/* 한글은 글자 사이를 벌리면(자간) 낱자로 흩어져 읽기 어려워서, 작은 머리글도 자간 없이 굵게 씁니다. */}
+      <div className="space-y-3 pt-2 sm:pt-0">
+        <p className="text-sm font-semibold text-amber">{t.eyebrow}</p>
         <h1 id="hero-title" className="font-title text-3xl font-bold leading-tight md:text-5xl">
           {t.title}
         </h1>
-        <p className="text-ivory-muted">{t.lead}</p>
+        <p className="leading-relaxed text-ivory-muted">{t.lead}</p>
       </div>
 
       {state.status === "loading" && (
@@ -104,7 +105,13 @@ function Explorer({ data }: { data: SoolList }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <p className="font-title text-xl text-amber">{t.heroCount(allPins.length, sools.length)}</p>
-        <div className="flex flex-wrap gap-2" role="group" aria-label={t.filterLabel}>
+        {/* 휴대폰: 칩이 세 줄로 쌓여 지도가 밀려나서, 한 줄로 두고 옆으로 밀어 보게 합니다(화면 끝까지 닿게 좌우 여백을 넘김).
+            넓은 화면은 그대로 여러 줄. */}
+        <div
+          className="-mx-4 flex w-[calc(100%+2rem)] gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0"
+          role="group"
+          aria-label={t.filterLabel}
+        >
           <button
             type="button"
             className={nightChip(group === null && !onlyFavorites)}
@@ -165,16 +172,28 @@ function Explorer({ data }: { data: SoolList }) {
         </>
       )}
 
-      <div className="space-y-2 border-t border-night-line pt-6 text-sm text-ash">
-        <p>
-          {t.sourceLabel} ·{" "}
-          <a href={data.source.url} target="_blank" rel="noopener noreferrer" className="text-amber hover:underline">
-            {t.sourceLink(data.source.name)}
-          </a>{" "}
-          ({data.source.version}) · {data.source.license}
-        </p>
-        <p>{t.creditsLine}</p>
-      </div>
+      {/* 자료 출처: 이름표(왼쪽) + 내용(오른쪽) 표. 한 문장으로 이어 쓰던 것은 휴대폰에서 어디까지가 무엇인지 알아보기 어려웠습니다. */}
+      <section aria-labelledby="source-title" className="space-y-3 border-t border-night-line pt-6 text-sm">
+        <h2 id="source-title" className="font-semibold text-ivory-muted">
+          {t.sourceTitle}
+        </h2>
+        <dl className="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-2 text-ash">
+          <dt>{t.sourceDataLabel}</dt>
+          <dd>
+            <a href={data.source.url} target="_blank" rel="noopener noreferrer" className="text-amber hover:underline">
+              {t.sourceLink(data.source.name)}
+            </a>
+          </dd>
+          <dt>{t.sourceVersionLabel}</dt>
+          <dd>{data.source.version}</dd>
+          <dt>{t.sourceLicenseLabel}</dt>
+          <dd>{data.source.license}</dd>
+          <dt>{t.sourceMapLabel}</dt>
+          <dd>{t.sourceMap}</dd>
+          <dt>{t.sourcePhotoLabel}</dt>
+          <dd>{t.sourcePhoto}</dd>
+        </dl>
+      </section>
     </div>
   );
 }

@@ -111,7 +111,7 @@ class _SoolCardState extends State<SoolCard> {
                         ),
                     ],
                   ),
-                  style: const TextStyle(fontSize: 13, letterSpacing: 1.5, color: AppColors.amber),
+                  style: AppText.eyebrow,
                 ),
                 const SizedBox(height: 8),
                 Text(sool.name, style: AppText.section),

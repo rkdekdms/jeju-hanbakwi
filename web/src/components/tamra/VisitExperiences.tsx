@@ -32,7 +32,7 @@ export function VisitExperiences() {
             <ExperiencePhoto photo={exp.photo} place={exp.place} />
             <div className="flex flex-1 flex-col gap-4 p-6">
               <div className="space-y-1">
-                <p className="text-sm tracking-widest text-amber">
+                <p className="text-sm font-semibold text-amber">
                   {exp.place} · {exp.area}
                 </p>
                 <h2 className="font-title text-2xl font-bold">{exp.title}</h2>

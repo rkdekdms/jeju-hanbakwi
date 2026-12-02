@@ -29,7 +29,8 @@ class AppRadius {
 class AppText {
   static const title = TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.ivory, height: 1.3);
   static const section = TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ivory, height: 1.3);
-  static const eyebrow = TextStyle(fontSize: 13, letterSpacing: 2, color: AppColors.amber);
+  // 한글은 자간을 벌리면 낱자로 흩어져 읽기 어려워(웹도 같음) 자간 없이 조금 굵게 씁니다.
+  static const eyebrow = TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.amber);
   static const lead = TextStyle(fontSize: 15, color: AppColors.ivoryMuted, height: 1.5);
   static const small = TextStyle(fontSize: 13, color: AppColors.ash, height: 1.5);
 }

@@ -171,7 +171,7 @@ class _Explorer extends StatelessWidget {
   }
 }
 
-/// 화면 아래 출처: 공공데이터 · 지도 · 상품 사진.
+/// 화면 아래 "자료 출처" 표: 이름표(왼쪽) + 내용(오른쪽). 한 줄로 이어 쓰면 어디까지가 무엇인지 알아보기 어려워 나눴습니다.
 class _SourceNote extends StatelessWidget {
   const _SourceNote({required this.name, required this.url, required this.version, required this.license});
   final String name;
@@ -186,12 +186,39 @@ class _SourceNote extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(s.sourceTitle, style: AppText.small),
-        LinkText(s.sourceLink(name), url: url, fontSize: 13),
-        Text('($version) · $license', style: AppText.small),
-        const SizedBox(height: 8),
-        Text(s.sourceCredits, style: AppText.small),
+        Text(
+          s.sourceTitle,
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.ivoryMuted),
+        ),
+        const SizedBox(height: 12),
+        _SourceRow(s.sourceDataLabel, LinkText(s.sourceLink(name), url: url, fontSize: 13)),
+        _SourceRow(s.sourceVersionLabel, Text(version, style: AppText.small)),
+        _SourceRow(s.sourceLicenseLabel, Text(license, style: AppText.small)),
+        _SourceRow(s.sourceMapLabel, Text(s.sourceMap, style: AppText.small)),
+        _SourceRow(s.sourcePhotoLabel, Text(s.sourcePhoto, style: AppText.small)),
       ],
+    );
+  }
+}
+
+/// 출처 표 한 줄: 왼쪽 이름표(고정 폭) + 오른쪽 내용.
+class _SourceRow extends StatelessWidget {
+  const _SourceRow(this.label, this.value);
+  final String label;
+  final Widget value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(width: 88, child: Text(label, style: AppText.small)),
+          const SizedBox(width: 12),
+          Expanded(child: value),
+        ],
+      ),
     );
   }
 }

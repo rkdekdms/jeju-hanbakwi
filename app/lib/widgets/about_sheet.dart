@@ -21,7 +21,7 @@ class AboutButton extends StatelessWidget {
   }
 }
 
-/// 회사 소개 창: 로고 → 회사 이름 → 소개 → 대표 · 주소 → 걸어온 길 → 자료 출처 · 음주 경고 · ©.
+/// 회사 소개 창: 로고 → 회사 이름 → 소개 → 대표 · 주소 → 걸어온 길 → 음주 경고 · ©.
 Future<void> showAboutSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
@@ -62,8 +62,7 @@ class _AboutBody extends StatelessWidget {
             const SizedBox(height: 16),
             const Divider(height: 1),
             const SizedBox(height: 16),
-            Text(s.aboutData, style: _fine),
-            const SizedBox(height: 8),
+            // 자료 출처는 지도 탭 맨 아래 표에 있어 여기에는 겹쳐 적지 않습니다.
             Text(s.drinkWarning, style: _fine),
             const SizedBox(height: 8),
             Text(s.footerCopyright, style: _fine),

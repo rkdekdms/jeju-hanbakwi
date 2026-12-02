@@ -60,11 +60,23 @@ class KoStrings extends Strings {
   @override
   String pinLabel(String name, int count) => '$name, 술 $count가지';
   @override
-  String get sourceTitle => '데이터 출처';
+  String get sourceTitle => '자료 출처';
+  @override
+  String get sourceDataLabel => '술 정보';
   @override
   String sourceLink(String name) => '공공데이터포털 「$name」';
   @override
-  String get sourceCredits => '지도 · © OpenStreetMap 기여자. 상품 사진 · 더술닷컴(각 카드의 출처 링크), 학습용으로만 씀.';
+  String get sourceVersionLabel => '기준';
+  @override
+  String get sourceLicenseLabel => '이용 조건';
+  @override
+  String get sourceMapLabel => '지도';
+  @override
+  String get sourceMap => '© OpenStreetMap 기여자';
+  @override
+  String get sourcePhotoLabel => '상품 사진';
+  @override
+  String get sourcePhoto => '더술닷컴(카드마다 링크) · 학습용';
   @override
   String get productPhotoCredit => '사진 · 더술닷컴';
   @override
@@ -259,8 +271,6 @@ class KoStrings extends Strings {
   String get footerCopyright => '© 2026 탐라아라길';
   @override
   String get aboutOpen => '탐라아라길 소개';
-  @override
-  String get aboutData => '자료: 공공데이터포털 「한국농수산식품유통공사_전통주정보」 · 지도 © OpenStreetMap 기여자';
   @override
   String get drinkWarning =>
       '경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람의 생명을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아 출생 위험을 높입니다.';

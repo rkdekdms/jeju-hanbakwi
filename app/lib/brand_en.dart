@@ -95,12 +95,23 @@ class EnStrings extends Strings {
   @override
   String pinLabel(String name, int count) => '$name, ${_count(count, 'liquor', 'liquors')}';
   @override
-  String get sourceTitle => 'Data source';
+  String get sourceTitle => 'Sources';
+  @override
+  String get sourceDataLabel => 'Liquor data';
   @override
   String sourceLink(String name) => 'Public Data Portal 「$name」';
   @override
-  String get sourceCredits =>
-      'Map · © OpenStreetMap contributors. Product photos · thesool.com (source link on each card), used for learning only.';
+  String get sourceVersionLabel => 'Version';
+  @override
+  String get sourceLicenseLabel => 'Terms';
+  @override
+  String get sourceMapLabel => 'Map';
+  @override
+  String get sourceMap => '© OpenStreetMap contributors';
+  @override
+  String get sourcePhotoLabel => 'Photos';
+  @override
+  String get sourcePhoto => 'thesool.com (link on each card) · for learning';
   @override
   String get productPhotoCredit => 'Photo · thesool.com';
   @override
@@ -299,9 +310,6 @@ class EnStrings extends Strings {
   String get footerCopyright => '© 2026 Tamra Aragil';
   @override
   String get aboutOpen => 'About Tamra Aragil';
-  @override
-  String get aboutData =>
-      "Data: Public Data Portal 'aT traditional liquor information' · Map © OpenStreetMap contributors";
   @override
   String get drinkWarning =>
       'Warning: Excessive drinking can cause stroke, memory loss or dementia. '
