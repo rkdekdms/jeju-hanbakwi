@@ -21,8 +21,11 @@ Map<String, String> allTexts(Strings s) {
     'mapAll': s.mapAll,
     'mapSelected': s.mapSelected('A'),
     'mapOnlyThis': s.mapOnlyThis,
-    'mapNaverDirections': s.mapNaverDirections,
-    'mapKakaoDirections': s.mapKakaoDirections,
+    'directionsLabel': s.directionsLabel,
+    'directionsNaver': s.directionsNaver,
+    'directionsKakao': s.directionsKakao,
+    'directionsNaverA11y': s.directionsNaverA11y,
+    'directionsKakaoA11y': s.directionsKakaoA11y,
     'mapZoomIn': s.mapZoomIn,
     'mapZoomOut': s.mapZoomOut,
     'allChip': s.allChip(3),
@@ -101,6 +104,13 @@ Map<String, String> allTexts(Strings s) {
     'ageDeclinedTitle': s.ageDeclinedTitle,
     'ageDeclinedBody': s.ageDeclinedBody,
     'ageRetry': s.ageRetry,
+    'footerCompany': s.footerCompany,
+    'footerAbout': s.footerAbout,
+    'footerHistory': s.footerHistory,
+    'footerPlace': s.footerPlace,
+    'footerData': s.footerData,
+    'footerCopyright': s.footerCopyright,
+    'drinkWarning': s.drinkWarning,
   };
 }
 
@@ -174,5 +184,14 @@ void main() {
   test('영어 숫자 글: 1 이면 단수', () {
     expect(Strings.en.heroCount(1, 1), '1 brewery · 1 liquor');
     expect(Strings.en.heroCount(2, 3), '2 breweries · 3 liquors');
+  });
+
+  test('바닥글: 회사 이름 · 옛 이름(제주본초 / Jeju Boncho) · 음주 경고가 두 언어에 있다', () {
+    expect(Strings.ko.footerCompany, '탐라아라길 양조장');
+    expect(Strings.en.footerCompany, 'Tamra Aragil Brewery');
+    expect(Strings.ko.footerHistory, contains('제주본초'));
+    expect(Strings.en.footerHistory, contains("'Jeju Boncho'"));
+    expect(Strings.ko.drinkWarning, startsWith('경고:'));
+    expect(Strings.en.drinkWarning, startsWith('Warning:'));
   });
 }

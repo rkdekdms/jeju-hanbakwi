@@ -11,6 +11,12 @@ class AppColors {
   static const ivoryMuted = Color(0xFFC9C1B2); // 설명 글자
   static const ash = Color(0xFFA39C8E); // 보조 글자
   static const amber = Color(0xFFD98A4E); // 강조(감귤빛), 선택된 칩, 주요 버튼
+
+  // 지도 서비스들의 자체 브랜드 색. 핀 창 길찾기 버튼의 작은 표시(N · K)에만 씁니다.
+  // 사람들이 이미 아는 색이라 글을 읽기 전에 어느 지도 앱인지 알아보게 합니다.
+  static const naver = Color(0xFF03C75A); // 네이버 초록
+  static const kakao = Color(0xFFFEE500); // 카카오 노랑
+  static const kakaoInk = Color(0xFF191919); // 카카오 노랑 위 글자
 }
 
 class AppRadius {

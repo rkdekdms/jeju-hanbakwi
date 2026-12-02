@@ -6,6 +6,7 @@ import { useText } from "@/hooks/useLang";
 import { BrandLogo } from "./BrandLogo";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { SiteNav } from "./SiteNav";
+import { pageWidth } from "./ui";
 
 export function SiteHeader() {
   const t = useText();
@@ -13,7 +14,7 @@ export function SiteHeader() {
     <>
       <p className="bg-night-raised px-4 py-2 text-center text-sm text-ivory-muted">{t.learningNotice}</p>
 
-      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6">
+      <header className={`${pageWidth} flex flex-wrap items-center justify-between gap-4 py-6`}>
         {/* 로고를 누르면 지도(첫 화면)로 갑니다. */}
         <Link href="/" className="shrink-0">
           <BrandLogo name={t.name} className="h-12 w-auto md:h-14" />

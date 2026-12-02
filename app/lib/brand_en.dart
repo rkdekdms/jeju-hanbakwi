@@ -60,9 +60,15 @@ class EnStrings extends Strings {
   @override
   String get mapOnlyThis => "Show only this brewery's liquors";
   @override
-  String get mapNaverDirections => 'Directions in Naver Map';
+  String get directionsLabel => 'Directions';
   @override
-  String get mapKakaoDirections => 'Directions in Kakao Map';
+  String get directionsNaver => 'Naver Map';
+  @override
+  String get directionsKakao => 'Kakao Map';
+  @override
+  String get directionsNaverA11y => 'Directions in Naver Map';
+  @override
+  String get directionsKakaoA11y => 'Directions in Kakao Map';
   @override
   String get mapZoomIn => 'Zoom in';
   @override
@@ -273,4 +279,25 @@ class EnStrings extends Strings {
   String get ageDeclinedBody => 'This app introduces Korean traditional liquor, so people under 19 cannot enter.';
   @override
   String get ageRetry => 'I tapped by mistake — answer again';
+
+  // 바닥글(한국어와 같은 사실만)
+  @override
+  String get footerCompany => 'Tamra Aragil Brewery';
+  @override
+  String get footerAbout => 'The name joins Tamra, the old name of Jeju, and arak, a traditional distilled soju.';
+  @override
+  String get footerHistory =>
+      "It began as 'Jeju Boncho' in 2017 and relaunched as Tamra Aragil Agricultural Corporation in April 2026.";
+  @override
+  String get footerPlace => 'Gujwa-eup, Jeju-si, Jeju';
+  @override
+  String get footerData =>
+      "Data: Public Data Portal 'aT traditional liquor information' · Map © OpenStreetMap contributors";
+  @override
+  String get footerCopyright => '© 2026 Tamra Aragil';
+  @override
+  String get drinkWarning =>
+      'Warning: Excessive drinking can cause stroke, memory loss or dementia. '
+      'Drunk driving can endanger your life and the lives of others. '
+      'Drinking during pregnancy increases the risk of birth defects.';
 }

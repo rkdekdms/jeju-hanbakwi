@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/brand.dart';
+import 'package:jeju_hanbakwi/widgets/site_footer.dart';
 
 import 'support.dart';
 
@@ -289,5 +290,63 @@ void main() {
     await tester.pumpAndSettle();
     final items = tester.widgetList<CheckedPopupMenuItem<AppLang>>(find.byType(CheckedPopupMenuItem<AppLang>));
     expect({for (final i in items) i.value: i.checked}, {AppLang.ko: true, AppLang.en: false});
+  });
+
+  group('바닥글: 각 탭 맨 아래까지 내리면 회사 소개 · 음주 경고', () {
+    // 끌기(drag)는 지도 탭 가운데의 지도가 받아 버리므로, 목록을 맨 끝으로 바로 옮깁니다.
+    // 목록은 보이는 만큼만 만들어 끝 길이가 늘어날 수 있어, 더 늘지 않을 때까지 되풀이합니다.
+    Future<void> scrollToEnd(WidgetTester tester) async {
+      final position = tester.state<ScrollableState>(page).position;
+      for (var i = 0; i < 10; i++) {
+        position.jumpTo(position.maxScrollExtent);
+        await tester.pumpAndSettle();
+        if (position.pixels == position.maxScrollExtent) break;
+      }
+    }
+
+    Future<void> expectFooter(WidgetTester tester, Strings s) async {
+      await scrollToEnd(tester);
+      expect(find.byType(SiteFooter), findsOneWidget);
+      for (final text in [s.footerCompany, s.footerHistory, s.footerData, s.footerCopyright, s.drinkWarning]) {
+        expect(find.text(text), findsOneWidget);
+      }
+      // 맨 끝이 바닥글이다: 경고 글이 화면 안에 있고, 그 아래로는 목록이 더 없다
+      final pageBottom = tester.getBottomLeft(page).dy;
+      expect(tester.getBottomLeft(find.text(s.drinkWarning)).dy, lessThanOrEqualTo(pageBottom));
+      expect(tester.getBottomLeft(find.byType(SiteFooter)).dy, moreOrLessEquals(pageBottom));
+    }
+
+    testWidgets('지도 탭', (tester) async {
+      await pumpApp(tester, FakeApi());
+      await passAgeGate(tester);
+      await expectFooter(tester, ko);
+    });
+
+    testWidgets('추천 탭', (tester) async {
+      await pumpApp(tester, FakeApi());
+      await passAgeGate(tester);
+      await tester.tap(find.text(ko.pairingNav));
+      await tester.pumpAndSettle();
+      await expectFooter(tester, ko);
+    });
+
+    testWidgets('경험하기 탭', (tester) async {
+      await pumpApp(tester, FakeApi());
+      await passAgeGate(tester);
+      await tester.tap(find.text(ko.visitTitle).last);
+      await tester.pumpAndSettle();
+      await expectFooter(tester, ko);
+    });
+
+    testWidgets('영어로 바꾸면 바닥글도 영어(경험하기 탭)', (tester) async {
+      await pumpApp(tester, FakeApi());
+      await passAgeGate(tester);
+      await chooseLang(tester, AppLang.en);
+      await tester.tap(find.text(en.visitTitle).last);
+      await tester.pumpAndSettle();
+      await expectFooter(tester, en);
+      expect(find.text(ko.drinkWarning), findsNothing);
+      expect(find.text(en.footerPlace), findsOneWidget);
+    });
   });
 }

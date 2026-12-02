@@ -1,5 +1,8 @@
 // 탐라아라길 화면에서 반복해서 쓰는 Tailwind 클래스 묶음. 어두운 바탕용입니다.
 
+/** 머리글 · 본문 · 바닥글이 함께 쓰는 폭. 넓은 화면에서 가운데에만 몰리지 않고 가로로 넉넉히 씁니다(최대 1536px). */
+export const pageWidth = "mx-auto w-full max-w-screen-2xl px-4 md:px-8 xl:px-12";
+
 /** 재료 칩. selected 면 감귤빛으로 채워집니다. 누르기 쉽게 높이 44px 이상. */
 export function nightChip(selected: boolean) {
   return `inline-flex min-h-11 items-center rounded-pill border px-5 text-sm transition-colors ${

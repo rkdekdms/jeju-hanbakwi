@@ -156,8 +156,9 @@ describe("nextShelfCount", () => {
     expect(SHELF_STEP).toBe(9);
     expect(nextShelfCount(9, 40)).toBe(18);
   });
-  it("넓은 화면은 6개씩 늘립니다", () => {
-    expect(nextShelfCount(GRID_STEP, 40, GRID_STEP)).toBe(12);
+  it("넓은 화면은 12개씩 늘립니다(2 · 3 · 4열 모두 줄이 맞음)", () => {
+    expect(GRID_STEP % 12).toBe(0);
+    expect(nextShelfCount(GRID_STEP, 40, GRID_STEP)).toBe(24);
   });
   it("전체 수를 넘지 않습니다", () => {
     expect(nextShelfCount(36, 40)).toBe(40);

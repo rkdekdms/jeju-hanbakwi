@@ -70,18 +70,39 @@ void main() {
     expect(cameraOf(tester).zoom, 9);
   });
 
-  testWidgets('핀을 누르면 창에 "술만 보기"와 네이버 · 카카오 길찾기 버튼이 보인다', (tester) async {
+  testWidgets('핀을 누르면 창에 "술만 보기"와 길찾기 제목 · 네이버 · 카카오 버튼(N · K 표시)이 보인다', (tester) async {
     await pumpMap(tester);
     await tester.tap(find.text('0')); // 핀 안의 숫자(술 0가지)
     await tester.pumpAndSettle();
 
     expect(find.text(Strings.ko.mapOnlyThis), findsOneWidget);
-    expect(find.text(Strings.ko.mapNaverDirections), findsOneWidget);
-    expect(find.text(Strings.ko.mapKakaoDirections), findsOneWidget);
-    expect(find.byIcon(Icons.directions), findsNWidgets(2));
+    expect(find.text(Strings.ko.directionsLabel), findsOneWidget);
+    expect(find.text(Strings.ko.directionsNaver), findsOneWidget);
+    expect(find.text(Strings.ko.directionsKakao), findsOneWidget);
+    expect(find.text('N'), findsOneWidget);
+    expect(find.text('K'), findsOneWidget);
+    // 버튼 글은 짧아도 툴팁 · 화면 읽기에는 뜻을 다 알려 준다
+    expect(find.byTooltip(Strings.ko.directionsNaverA11y), findsOneWidget);
+    expect(find.byTooltip(Strings.ko.directionsKakaoA11y), findsOneWidget);
+    expect(find.bySemanticsLabel(Strings.ko.directionsNaverA11y), findsOneWidget);
   });
 
-  testWidgets('좁은 화면(320)에서도 길찾기 버튼이 넘치지 않는다', (tester) async {
+  testWidgets('창 너비 400: 길찾기 두 버튼이 같은 너비로 한 줄에 나란히', (tester) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpMap(tester);
+    await tester.tap(find.text('0'));
+    await tester.pumpAndSettle();
+
+    final naver = find.ancestor(of: find.text(Strings.ko.directionsNaver), matching: find.byType(OutlinedButton));
+    final kakao = find.ancestor(of: find.text(Strings.ko.directionsKakao), matching: find.byType(OutlinedButton));
+    expect(tester.getSize(naver).width, tester.getSize(kakao).width);
+    expect(tester.getTopLeft(naver).dy, tester.getTopLeft(kakao).dy);
+    expect(tester.getTopLeft(kakao).dx - tester.getTopRight(naver).dx, 8);
+  });
+
+  testWidgets('좁은 화면(320): 길찾기 버튼이 위아래로 쌓이고 넘치지 않는다', (tester) async {
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -90,7 +111,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.text(Strings.ko.mapKakaoDirections), findsOneWidget);
+    final naver = find.ancestor(of: find.text(Strings.ko.directionsNaver), matching: find.byType(OutlinedButton));
+    final kakao = find.ancestor(of: find.text(Strings.ko.directionsKakao), matching: find.byType(OutlinedButton));
+    expect(tester.getTopLeft(kakao).dy, greaterThan(tester.getBottomLeft(naver).dy));
+    expect(tester.getSize(naver).width, tester.getSize(kakao).width);
+    expect(tester.getSize(naver).width, 320 - 24 * 2); // 창 안쪽을 꽉 채움
   });
 
   testWidgets('지도를 멀리 끌어도 가운데가 제주도 둘레를 벗어나지 않는다', (tester) async {

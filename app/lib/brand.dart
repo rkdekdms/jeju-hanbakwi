@@ -39,8 +39,12 @@ abstract class Strings {
   String get mapAll;
   String mapSelected(String name);
   String get mapOnlyThis;
-  String get mapNaverDirections;
-  String get mapKakaoDirections;
+  // 핀 창의 길찾기: 버튼에는 짧은 이름만, 화면 읽기 프로그램 · 툴팁에는 뜻을 다 적은 글(A11y)을 씁니다.
+  String get directionsLabel;
+  String get directionsNaver;
+  String get directionsKakao;
+  String get directionsNaverA11y;
+  String get directionsKakaoA11y;
   String get mapZoomIn;
   String get mapZoomOut;
   String allChip(int count);
@@ -142,6 +146,15 @@ abstract class Strings {
   String get ageDeclinedTitle;
   String get ageDeclinedBody;
   String get ageRetry;
+
+  // 각 탭 맨 아래 바닥글(SiteFooter). 회사 사실은 여기 적은 것만 씁니다(전화 · 대표 · 사업자 번호는 넣지 않음).
+  String get footerCompany;
+  String get footerAbout;
+  String get footerHistory;
+  String get footerPlace;
+  String get footerData;
+  String get footerCopyright;
+  String get drinkWarning;
 }
 
 /// 취향 질문 하나. [key] 는 서버 쿼리 이름(strength · taste · scent).

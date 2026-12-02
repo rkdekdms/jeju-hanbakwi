@@ -12,6 +12,16 @@ export const LANG_OPTIONS = [
 export const TAMRA = {
   name: "탐라아라길",
   learningNotice: "학습용 샘플 화면입니다 · 실제 판매·예약이 아닙니다",
+  // 맨 아래 정보칸. 회사에 대해서는 과제 소개 영상(2026년 11월)에서 확인한 것만 씁니다(대표 · 전화 등은 받으면 추가).
+  footerCompany: "탐라아라길 양조장",
+  footerAbout: "제주의 옛 이름 '탐라'와 전통 증류소주 '아락'을 합친 이름입니다.",
+  footerHistory: "2017년 '제주본초'로 시작해, 2026년 4월 탐라아라길 농업회사법인(주)으로 다시 출발했습니다.",
+  footerPlace: "제주특별자치도 제주시 구좌읍",
+  footerData: "자료: 공공데이터포털 「한국농수산식품유통공사_전통주정보」 · 지도 © OpenStreetMap 기여자",
+  footerCopyright: "© 2026 탐라아라길",
+  /** 술 광고에 붙이는 경고 문구(보건복지부 고시의 문구). */
+  drinkWarning:
+    "경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람의 생명을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아 출생 위험을 높입니다.",
   eyebrow: "공공데이터로 보는 제주 양조장",
   title: "제주 양조장 지도",
   lead: "제주에서 술을 빚는 양조장과 그곳의 술을 지도에서 찾아봅니다.",
@@ -26,8 +36,11 @@ export const TAMRA = {
   mapPinInfo: (count: number, exact: boolean) => `술 ${count}가지 · ${exact ? "주소 위치" : "대략 위치"}`,
   mapOnlyThis: "이 양조장 술만 보기",
   // 길찾기: 지도 앱(사이트)으로 바로 이어집니다. 출발지는 지금 내 위치.
-  directionsNaver: "네이버 지도 길찾기",
-  directionsKakao: "카카오맵 길찾기",
+  directionsLabel: "길찾기",
+  directionsNaver: "네이버 지도",
+  directionsKakao: "카카오맵",
+  directionsNaverA11y: "네이버 지도로 길찾기 (새 창)",
+  directionsKakaoA11y: "카카오맵으로 길찾기 (새 창)",
   // 언어 · 메뉴
   langLabel: "언어",
   navLabel: "메뉴",
@@ -165,6 +178,14 @@ export const TAMRA = {
 export const TAMRA_EN: typeof TAMRA = {
   name: "Tamra Aragil",
   learningNotice: "Sample site for learning · nothing here is a real sale or reservation",
+  footerCompany: "Tamra Aragil Brewery",
+  footerAbout: "The name joins Tamra, the old name of Jeju, and arak, a traditional distilled soju.",
+  footerHistory: "It began as 'Jeju Boncho' in 2017 and relaunched as Tamra Aragil Agricultural Corporation in April 2026.",
+  footerPlace: "Gujwa-eup, Jeju-si, Jeju",
+  footerData: "Data: Public Data Portal 'aT traditional liquor information' · Map © OpenStreetMap contributors",
+  footerCopyright: "© 2026 Tamra Aragil",
+  drinkWarning:
+    "Warning: Excessive drinking can cause stroke, memory loss or dementia. Drunk driving can endanger your life and the lives of others. Drinking during pregnancy increases the risk of birth defects.",
   eyebrow: "Jeju breweries from public data",
   title: "Jeju Brewery Map",
   lead: "Find the breweries that make traditional liquor on Jeju, and the liquors they make, on a map.",
@@ -177,8 +198,11 @@ export const TAMRA_EN: typeof TAMRA = {
   mapSelected: (name: string) => `Showing liquors from ${name}`,
   mapPinInfo: (count: number, exact: boolean) => `${count} ${count === 1 ? "liquor" : "liquors"} · ${exact ? "address location" : "approximate location"}`,
   mapOnlyThis: "Show only this brewery",
-  directionsNaver: "Directions in Naver Map",
-  directionsKakao: "Directions in Kakao Map",
+  directionsLabel: "Directions",
+  directionsNaver: "Naver Map",
+  directionsKakao: "Kakao Map",
+  directionsNaverA11y: "Directions in Naver Map (new window)",
+  directionsKakaoA11y: "Directions in Kakao Map (new window)",
   langLabel: "Language",
   navLabel: "Menu",
   filterLabel: "Filter by type",

@@ -149,32 +149,119 @@ class _BreweryMapState extends State<BreweryMap> {
                   child: Text(s.mapOnlyThis),
                 ),
               ),
-              const SizedBox(height: 12),
-              // 길찾기 두 개. 좁은 화면(320)에서는 Wrap 이 두 번째 버튼을 아랫줄로 내립니다.
+              const SizedBox(height: 16),
+              Text(s.directionsLabel, style: AppText.small),
+              const SizedBox(height: 8),
+              // 길찾기 두 개는 같은 너비로 나란히 둡니다(한쪽만 커 보이면 어느 앱을 권하는 것처럼 보여서).
               // 창은 닫지 않습니다: 지도 앱에서 돌아왔을 때 다른 쪽 버튼도 바로 누를 수 있게.
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  OutlinedButton.icon(
-                    onPressed: () => openAppOrWeb(
-                      context,
-                      naverAppUri(pin.name, pin.lat, pin.lng),
-                      naverWebUri(pin.name, pin.lat, pin.lng),
-                    ),
-                    icon: const Icon(Icons.directions, size: 18),
-                    label: Text(s.mapNaverDirections),
+              _DirectionsButtons(
+                naver: _DirectionsButton(
+                  badge: const _MapBadge(letter: 'N', color: AppColors.naver, ink: Colors.white),
+                  label: s.directionsNaver,
+                  fullLabel: s.directionsNaverA11y,
+                  onPressed: () => openAppOrWeb(
+                    context,
+                    naverAppUri(pin.name, pin.lat, pin.lng),
+                    naverWebUri(pin.name, pin.lat, pin.lng),
                   ),
-                  OutlinedButton.icon(
-                    onPressed: () =>
-                        openAppOrWeb(context, kakaoAppUri(pin.lat, pin.lng), kakaoWebUri(pin.name, pin.lat, pin.lng)),
-                    icon: const Icon(Icons.directions, size: 18),
-                    label: Text(s.mapKakaoDirections),
-                  ),
-                ],
+                ),
+                kakao: _DirectionsButton(
+                  badge: const _MapBadge(letter: 'K', color: AppColors.kakao, ink: AppColors.kakaoInk),
+                  label: s.directionsKakao,
+                  fullLabel: s.directionsKakaoA11y,
+                  onPressed: () =>
+                      openAppOrWeb(context, kakaoAppUri(pin.lat, pin.lng), kakaoWebUri(pin.name, pin.lat, pin.lng)),
+                ),
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 길찾기 버튼 두 개를 같은 너비로 나란히. 창 안쪽 너비가 300 보다 좁으면(320 휴대폰 등)
+/// 나란히 두면 글이 잘리므로 위아래로 쌓고 각각 꽉 채웁니다.
+class _DirectionsButtons extends StatelessWidget {
+  const _DirectionsButtons({required this.naver, required this.kakao});
+  final Widget naver;
+  final Widget kakao;
+
+  static const _gap = 8.0;
+  static const _stackBelow = 300.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, c) {
+        if (c.maxWidth < _stackBelow) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              naver,
+              const SizedBox(height: _gap),
+              kakao,
+            ],
+          );
+        }
+        return Row(
+          children: [
+            Expanded(child: naver),
+            const SizedBox(width: _gap),
+            Expanded(child: kakao),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// 길찾기 버튼 하나: 알약 테두리(테마) + 앞의 작은 지도 앱 표시 + 짧은 이름.
+/// 버튼 글은 짧게 두되, 화면 읽기 프로그램과 툴팁에는 "…로 길찾기" 처럼 뜻을 다 알려 줍니다.
+class _DirectionsButton extends StatelessWidget {
+  const _DirectionsButton({required this.badge, required this.label, required this.fullLabel, required this.onPressed});
+  final Widget badge;
+  final String label;
+  final String fullLabel;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: fullLabel,
+      excludeFromSemantics: true, // 아래 Semantics 가 같은 글을 읽어 주므로 두 번 읽지 않게
+      child: OutlinedButton.icon(
+        onPressed: onPressed,
+        icon: badge,
+        label: Semantics(
+          label: fullLabel,
+          excludeSemantics: true,
+          child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+        ),
+      ),
+    );
+  }
+}
+
+/// 지도 앱 표시: 20×20 둥근 네모에 굵은 첫 글자(네이버 N · 카카오 K). 색은 각 서비스의 브랜드 색입니다.
+class _MapBadge extends StatelessWidget {
+  const _MapBadge({required this.letter, required this.color, required this.ink});
+  final String letter;
+  final Color color;
+  final Color ink;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: Container(
+        width: 20,
+        height: 20,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(5)),
+        child: Text(
+          letter,
+          style: TextStyle(fontSize: 12, height: 1, fontWeight: FontWeight.w800, color: ink),
         ),
       ),
     );

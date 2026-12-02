@@ -23,6 +23,10 @@
   --color-ivory-muted: #c9c1b2; /* 설명 글자 */
   --color-ash: #a39c8e; /* 보조 글자 */
   --color-amber: #d98a4e; /* 강조(감귤빛) */
+  /* 길찾기 버튼의 작은 표(N · K)에만 쓰는 지도 서비스 고유 색. 앱 theme.dart 와 같은 값 */
+  --color-naver: #03c75a;
+  --color-kakao: #fee500;
+  --color-kakao-ink: #191919;
 
   --radius-card: 16px;
   --radius-soft: 4px; /* 탐라아라길 카드·사진 모서리 */
@@ -79,34 +83,35 @@ body {
   background: var(--color-ivory);
   outline: 3px solid var(--color-amber);
 }
-/* 말풍선 안 길찾기 링크: 버튼과 같은 알약 모양, 테두리만 감귤빛 */
-.tamra-popup-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
+/* 지도 말풍선: 사이트와 같은 어두운 카드(Leaflet 기본은 흰 말풍선) */
+.tamra-popup .leaflet-popup-content-wrapper,
+.tamra-popup .leaflet-popup-tip {
+  background: var(--color-night-card);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-night-line);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
 }
-.tamra-popup-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--color-amber);
-  border-radius: var(--radius-pill);
-  color: var(--color-night) !important; /* Leaflet 기본 링크 색(파랑)을 덮음 */
-  font-size: 12px;
-  white-space: nowrap;
-  text-decoration: none;
+.tamra-popup .leaflet-popup-content-wrapper {
+  border-radius: var(--radius-soft);
+}
+.tamra-popup .leaflet-popup-content {
+  margin: 16px;
+  font-family: var(--font-sans);
+}
+.tamra-popup a.leaflet-popup-close-button {
+  color: var(--color-ash);
 }
 
+/* 말풍선 안 "이 양조장 술만 보기": 앱처럼 감귤빛으로 꽉 찬 알약 */
 .tamra-popup-btn {
-  margin-top: 6px;
-  min-height: 32px;
-  padding: 0 10px;
+  display: block;
+  width: 100%;
+  min-height: 40px;
   border-radius: var(--radius-pill);
-  background: var(--color-night);
-  color: var(--color-ivory);
-  font-size: 12px;
+  background: var(--color-amber);
+  color: var(--color-night);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 /* 누끼 상품 사진 자리: 네모 상자 대신 카드 바탕에 은은한 빛만 깔아, 어두운 병(검은 병 · 갈색 병)도 묻히지 않게 합니다. */

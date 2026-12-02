@@ -144,8 +144,8 @@ export function filterByBrewery(sools: Sool[], pin: BreweryPin | null): Sool[] {
 /** 휴대폰 진열장(3열)에서 처음 보여 줄 술 수와 "더 보기" 한 번에 늘릴 수. 3의 배수라 줄이 딱 맞습니다. */
 export const SHELF_STEP = 9;
 
-/** 넓은 화면(큰 카드 2~3열)에서 처음 보여 줄 수와 한 번에 늘릴 수. 2열 · 3열 모두 줄이 딱 맞는 6. */
-export const GRID_STEP = 6;
+/** 넓은 화면(큰 카드 2~4열)에서 처음 보여 줄 수와 한 번에 늘릴 수. 2열 · 3열 · 4열 모두 줄이 딱 맞는 12. */
+export const GRID_STEP = 12;
 
 /** "더 보기"를 눌렀을 때 보여 줄 수. 전체 수를 넘지 않습니다. */
 export function nextShelfCount(current: number, total: number, step = SHELF_STEP): number {

@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AgeGate } from "@/components/tamra/AgeGate";
 import { HtmlLang } from "@/components/tamra/HtmlLang";
+import { SiteFooter } from "@/components/tamra/SiteFooter";
 import { SiteHeader } from "@/components/tamra/SiteHeader";
+import { pageWidth } from "@/components/tamra/ui";
 import { TAMRA } from "@/lib/brand";
 
 // 상세 화면의 탭 제목이 "고소리술 | 탐라아라길" 이 되도록 틀을 정합니다.
@@ -32,7 +34,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AgeGate>
           <SiteHeader />
 
-          <main className="mx-auto w-full max-w-6xl px-4 pb-28">{children}</main>
+          <main className={`${pageWidth} pb-28`}>{children}</main>
+          <SiteFooter />
         </AgeGate>
       </body>
     </html>
