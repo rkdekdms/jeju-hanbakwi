@@ -6,7 +6,7 @@ import type { SoolGroup } from "./sool";
 // 언어 고르기 버튼의 두 칸. 지금 언어와 상관없이 늘 같은 글이라(그 언어를 읽는 사람이 알아보도록) 따로 둡니다.
 export const LANG_OPTIONS = [
   { value: "ko", label: "한국어" },
-  { value: "en", label: "EN" },
+  { value: "en", label: "English" },
 ] as const;
 
 export const TAMRA = {
