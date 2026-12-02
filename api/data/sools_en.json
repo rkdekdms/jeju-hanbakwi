@@ -1,0 +1,299 @@
+{
+  "jeju-001": {
+    "awards": [],
+    "brewery": "Suldakkeuneun-jip",
+    "feature": "Braised hairtail (galchi-jorim), stir-fried black pork (heukdwaeji-jumulleok). Omegi-sul is thick yet smooth, so you can drink it without any side dish, but it is even better with Jeju specialties. It pairs especially well with the spicy flavors of Jeju braised hairtail and stir-fried black pork.",
+    "intro": "Jeju is an island where rice paddies are scarce, so people made liquor from foxtail millet instead of rice, and they especially enjoyed making an unfiltered wine called omegi-sul. Omegi-sul takes its name from omegi-tteok, the round rice cake made for brewing it. Omegi-sul is now designated Jeju Intangible Cultural Heritage No. 3 and is produced at the Omegi-sul craft workshop of the Jeju Folk Village. Foxtail millet is a health food richer in minerals, vitamins and dietary fiber than ordinary rice, and in particular it contains more than ten times as much iron.",
+    "name": "Seongeup Folk Village Omegi-sul (Jeju millet wine)"
+  },
+  "jeju-002": {
+    "awards": [],
+    "brewery": "Citrus",
+    "feature": "A fruit spirit with an appealing, subtle tangerine aroma. Rather than the taste of alcohol, what stands out is the light citrus aroma in the mouth. A gentle sweetness comes through, and it boasts a smooth finish. However, those new to spirits are better off enjoying it on the rocks or with sparkling water rather than neat.",
+    "intro": "Gwigam is a Jeju tangerine soju made by juicing Jeju tangerines and then distilling the result. The brand name Gwigam is a shortening of 'precious tangerine'. It is made by low-temperature fermentation and low-temperature distillation, and spirits aged for more than a year in oak barrels are blended, giving it an attractive mellowness and savory depth. It uses a patented yeast developed in-house by the Jeju Citrus Research Institute, so it has a rich tangerine aroma. The maker, Citrus, is a company formed by 141 tangerine farms in Sillye-ri, one of Jeju's best-known tangerine-growing areas. To add value by processing surplus tangerines, they founded the company with government support and now brew a liquor that represents Jeju.",
+    "name": "Gwigam (Jeju tangerine soju)"
+  },
+  "jeju-003": {
+    "awards": [],
+    "brewery": "Citrus",
+    "feature": "A wine with an attractive, soft golden color, in which the fragrant aroma of tangerine stays fully alive. The refreshing aroma you feel as you swallow leaves the mouth feeling pleasant. The finish is not long, but the lingering tangerine notes quietly bring to mind Jeju's blue sea. Enjoy it with a light salad that does not interfere with its taste and aroma to best appreciate its charm.",
+    "intro": "Masyeo Blanc is a Jeju specialty white wine made from juiced Jeju Hallabong (a large Jeju citrus). It features the fragrant aroma of Hallabong, a sweet taste and a dry finish. The base ingredients and yeast are the same as the maker's Hondiju, but Hallabong juice is added for extra freshness. Made by long, low-temperature fermentation and aging, it has a sweet, smooth taste and plenty of Hallabong's distinctively refreshing aroma.",
+    "name": "Masyeo Blanc (Hallabong white wine)"
+  },
+  "jeju-004": {
+    "awards": [],
+    "brewery": "Citrus Co., Ltd.",
+    "feature": "Pasta, California rolls, sushi, canapés",
+    "intro": "The name combines the Korean word 'masida' (to drink) and the French 'blanc'. It is a tangerine wine made from Jeju tangerine and Hallabong juice with tangerine blossom honey added.",
+    "name": "Masyeo Blanc Spring"
+  },
+  "jeju-005": {
+    "awards": [],
+    "brewery": "Citrus Co., Ltd. (Agricultural Corp.)",
+    "feature": "Pork, seafood",
+    "intro": "A liquor with a fruity aroma and a clean taste, made by fermenting Jeju tangerines at low temperature and distilling them twice.",
+    "name": "Misang 25"
+  },
+  "jeju-006": {
+    "awards": [],
+    "brewery": "Citrus",
+    "feature": "Goes well with seafood such as raw fish (hoe) and grilled fish, and with meats such as boiled pork slices (suyuk) and bossam (boiled pork wraps).",
+    "intro": "A spirit made by taking only the clear top layer of a fermented base, brewed with the same ingredients and yeast as Hondiju, and distilling it at low temperature; no additives are used. It preserves the natural aroma of tangerine and is aged in oak barrels for more than a year, so you can feel the smoothness typical of brandy.",
+    "name": "Sillye Myeongju (tangerine brandy)"
+  },
+  "jeju-007": {
+    "awards": [
+      "2023 Monde Selection Gold Medal"
+    ],
+    "brewery": "Citrus",
+    "feature": "Fresh raw fish, cheese, beef tartare (yukhoe)",
+    "intro": "Sillye Myeongju is a liquor made by fermenting sparkling golden Jeju tangerines at low temperature, distilling them, and aging the spirit in oak barrels.",
+    "name": "Jeju Gamgyulju (tangerine liquor)"
+  },
+  "jeju-008": {
+    "awards": [],
+    "brewery": "Citrus Co., Ltd.",
+    "feature": "Goes well with seafood such as raw fish (hoe) and grilled fish, and with meats such as boiled pork slices (suyuk) and bossam (boiled pork wraps).",
+    "intro": "Hondiju, rich in savory depth from the balance of tangerine sweetness and acidity, is fermented with a patented yeast developed by the Citrus Research Institute. Because no nuruk (traditional fermentation starter) is used, it has none of the typical nuruk smell, and you can taste a sweet, fresh fruit aroma. One bottle of Hondiju contains the juice of three tangerines, using fresh juice rather than heat-treated concentrate.",
+    "name": "Hondiju (tangerine wine)"
+  },
+  "jeju-009": {
+    "awards": [],
+    "brewery": "Isibo Brewery",
+    "feature": "",
+    "intro": "Yeonha makgeolli is a Jeju liquor that captures the red glow of a sunset. It is characterized by a soft texture with yogurt and citrus aromas.",
+    "name": "Yeonha (makgeolli)"
+  },
+  "jeju-010": {
+    "awards": [],
+    "brewery": "Jeju Gosori-sul Ingneun-jip",
+    "feature": "Goes well with chili pepper japchae (gochu-japchae), braised short ribs (galbi-jjim), sea urchin roe dishes, and seafood such as raw yellowtail and raw tuna.",
+    "intro": "Omegi Malgeunsul is a top-quality yakju (clear rice wine) with a rich, smooth taste, sweetness and a natural fruit aroma. The maker, Jeju Sul-ingneun-jip, brews by hand with care using traditional methods passed down for four generations, without any additives.",
+    "name": "Omegi Malgeunsul (clear millet wine)"
+  },
+  "jeju-011": {
+    "awards": [],
+    "brewery": "Jeju Gosori-sul Ingneun-jip",
+    "feature": "Oily raw mackerel",
+    "intro": "Gosorisul, which represents Jeju, is a liquor introduced several hundred years after omegi-sul appeared, when Mongolians settled in Jeju during the Goryeo Dynasty. Just as in Jeju, the reason soju is still famous in Gaeseong and Andong today is that Mongol troops were stationed in those areas during the Goryeo Dynasty. The Mongol army, stationed in Jeju as a supply base for its campaign against Japan, passed on the technique of making distilled liquor; it later spread widely during the Joseon Dynasty, became established as a liquor for storage, and became Jeju's signature liquor. Jeju Gosorisul carries on this tradition, made just as in the old traditional way without artificial additives. Jeju Gosorisul was once so renowned that it was counted among Korea's three great soju, alongside Gaeseong soju and Andong soju. With its fragrant, rich taste and a gentle-seeming yet steadily rising tipsiness, it brings joy to drinking and leaves no hangover. Jeju Gosorisul is also called a liquor crafted by time. Every step is done by hand, and long aging in earthenware jars at low temperature makes it smooth and easy to swallow. Jeju Gosorisul is brewed by Grandmother Kim Eul-jeong, holder of the intangible cultural heritage for gosorisul, and her trained successors. Today, as liquor becomes standardized through mass production, and seeing the disappearance of gayangju (home-brewed liquor), a precious part of Korea's old drinking culture, Jeju Sul-ingneun-jip boldly gave up modernizing its brewing facilities and brews in the traditional way. With the motto that it is nature, not a factory, and human hands, not machines, that make liquor, it continues to brew together with nature, embracing the beauty of slowness.",
+    "name": "Jeju Sul-ingneun-jip Gosorisul (Jeju distilled soju)"
+  },
+  "jeju-012": {
+    "awards": [],
+    "brewery": "Jeju Coffee Arboretum",
+    "feature": "White fish, sushi",
+    "intro": "Made with green coffee beans grown directly in Jeju volcanic soil and Jeju volcanic water. After one month of fermentation, it is aged for another month together with volcanic scoria (hwasan-songi). Because unroasted green beans are used as they are, a sharp acidity comes through strongly along with a subtle coffee aroma. It is good for cocktails mixed with cold-brew (Dutch) coffee concentrate and ice.",
+    "name": "Jeju Monsoon Coffee-ju (coffee wine)"
+  },
+  "jeju-013": {
+    "awards": [
+      "2019 Korea Liquor Awards Grand Prize"
+    ],
+    "brewery": "Jeju Coffee Arboretum",
+    "feature": "Goes with a variety of side dishes such as grilled mackerel, white fish and spicy stir-fried pork (jeyuk-bokkeum).",
+    "intro": "The first coffee brandy, made by distilling coffee wine. Its bittersweet, tangy acidity and subtle coffee aroma are excellent, and the finish is sweet, so you can enjoy a variety of flavors in a single sip.",
+    "name": "Coffeegnac (coffee brandy)"
+  },
+  "jeju-014": {
+    "awards": [],
+    "brewery": "Jeju Coffee Arboretum",
+    "feature": "Crackers, cheese, dark chocolate",
+    "intro": "A coffee wine made by fermenting green (raw) coffee beans. Aged with Jeju volcanic scoria (hwasan-songi), it goes down smoothly, and you can taste coffee aroma and wine flavor at the same time.",
+    "name": "Coffee Wine Toksi"
+  },
+  "jeju-015": {
+    "awards": [],
+    "brewery": "Deokdu Doga Co., Ltd. (Agricultural Corp.)",
+    "feature": "Spicy or salty side dishes with some sweetness, black pork jamón, tofu with stir-fried kimchi (dubu-kimchi), duck bulgogi, chopped steak",
+    "intro": "A yakju brewed three times using only domestic ingredients, characterized by a thick texture and the rich sweetness of glutinous rice. It has a sweet, nutty aroma like bread rusks coated with caramel syrup, and fruit aromas such as Korean melon (chamoe) and banana also come through clearly.",
+    "name": "Deokdu Doga Yakju 16% (clear rice wine)"
+  },
+  "jeju-016": {
+    "awards": [],
+    "brewery": "Deokdu Doga Co., Ltd. (Agricultural Corp.)",
+    "feature": "Black pork jamón, grilled shrimp with cheese, sweet crispy tofu (dubu-gangjeong), light and refreshing side dishes",
+    "intro": "A takju brewed three times using only domestic ingredients, characterized by the deep sweetness of glutinous rice. Through 100 days of low-temperature aging, sweetness and a gentle acidity are well balanced, and it finishes with subtle fruit aromas of melon and Korean melon (chamoe) and a vanilla note.",
+    "name": "Deokdu Doga Takju 15% (unfiltered rice wine)"
+  },
+  "jeju-017": {
+    "awards": [],
+    "brewery": "Baengnok Juga",
+    "feature": "Raw fish (hoe), vegetables in vinegar dressing (cho-muchim)",
+    "intro": "A tangerine spirit that captures the fresh aroma of Jeju tangerines through atmospheric-pressure distillation.",
+    "name": "Byeolgeurian Choseolgam (tangerine spirit)"
+  },
+  "jeju-018": {
+    "awards": [],
+    "brewery": "Suldoga Jeju Badang",
+    "feature": "Goes well with seafood dishes such as raw fish (hoe) and abalone.",
+    "intro": "The brewery's signature liquor, hand-brewed from Jeju rice and traditional nuruk (fermentation starter) and aged for more than five months. Unlike ordinary yakju with strong sweetness, it has a subtle aroma and acidity.",
+    "name": "Malgeun Badang (clear rice wine)"
+  },
+  "jeju-019": {
+    "awards": [],
+    "brewery": "Suldoga Jeju Badang",
+    "feature": "Meat dishes such as beef shabu-shabu and boiled pork slices (suyuk)",
+    "intro": "A soju made by distilling fermented buckwheat wine. From the very first sip you can taste the distinctive slightly bitter aroma and flavor of buckwheat. Although high in alcohol, it drinks light and smooth and leaves a rich, lingering finish in the mouth.",
+    "name": "Memil Iseul (buckwheat soju)"
+  },
+  "jeju-020": {
+    "awards": [],
+    "brewery": "Suldoga Jeju Badang",
+    "feature": "Blanched rock octopus (dolmuneo-sukhoe), raw Spanish mackerel (samchi-hoe), turban shell (cham-sora)",
+    "intro": "Seongsanpo Soju is brewed from rice and Jeju's clear, clean volcanic bedrock water. It is characterized by the nutty flavor of rice and the deep aroma of cheongju (clear rice wine). It goes down smoothly and has a clean aftertaste, so it is easy to drink.",
+    "name": "Seongsanpo Soju"
+  },
+  "jeju-021": {
+    "awards": [],
+    "brewery": "Suldoga Jeju Badang",
+    "feature": "Meat dishes such as ginseng chicken soup (samgyetang) and spicy stir-fried duck (ori-jumulleok)",
+    "intro": "A liquor made by adding white bellflower root (baek-doraji) to a distilled soju made from 100% rice by vacuum distillation. The white bellflower root aroma spreads gently, it goes down smoothly, and you can taste its savory depth. As a strong 40% ABV liquor, it can be drunk on the rocks.",
+    "name": "Jeju Nangman (bellflower root soju)"
+  },
+  "jeju-022": {
+    "awards": [],
+    "brewery": "Suldoga Jeju Badang",
+    "feature": "Seafood dishes, including raw fish (hoe)",
+    "intro": "A spirit made from Jeju green kiwis and gold kiwis. Made using the method of schnapps, a European flavored spirit, it lets you taste the aroma of the kiwi itself, and although it is high in alcohol, its long aging gives it a fresh finish that makes it easy to drink.",
+    "name": "Kiwi-sul (kiwi spirit)"
+  },
+  "jeju-023": {
+    "awards": [],
+    "brewery": "Wangjike Brewery",
+    "feature": "Ginseng chicken soup (samgyetang), braised pig's trotters (jokbal)",
+    "intro": "Yagwanmun (Chinese bush clover) means 'the gate that unlocks the night', and it is said that if you eat it you can see light from a thousand ri away. A traditional liquor of 14% alcohol produced naturally by nuruk alone, without any chemical alcohol.",
+    "name": "Mubak Iil"
+  },
+  "jeju-024": {
+    "awards": [],
+    "brewery": "Wangjike Brewery",
+    "feature": "As its name suggests, this is a fermented liquor brewed with yagwanmun. More than the plant's unique taste or aroma, it can be said to make good use of yagwanmun's properties as a medicinal herb. It has a pale ivory color, and in the mouth it is full of herbal flavor yet feels very fresh. It is a good liquor to have with dinner any time.",
+    "intro": "Eouya is a 100% fermented liquor made with care over 45 days by a traditional method handed down for three generations, using yagwanmun (Chinese bush clover) grown in the sea breeze of Jeju. Aromas of grass, pear and cinnamon come through, and it tastes sweet and light. The taste of alcohol is mild, and the finish leaves a slight tannic feel, like wine. It is also good as a cocktail with ice and tonic.",
+    "name": "Eouya (bush clover wine)"
+  },
+  "jeju-025": {
+    "awards": [],
+    "brewery": "Jeju Gotbat",
+    "feature": "Seafood dishes",
+    "intro": "A regional specialty liquor brewed from domestic rice and Jeju citrus without artificial sweeteners. It is brewed twice with clear volcanic bedrock water slowly filtered by Jeju Island and newly harvested domestic rice, then flavored by blending in organic Jeju Hallabong, tangerines, dangyuja (a native Jeju citron) and more.",
+    "name": "Mandarin Yakju (citrus rice wine)"
+  },
+  "jeju-026": {
+    "awards": [],
+    "brewery": "Jeju Gotbat",
+    "feature": "Buckwheat crepe rolls (memil-jeonbyeong), seasoned acorn jelly (dotorimuk-muchim)",
+    "intro": "Jeju Memil Malgeunsul is a liquor brewed in the gwahaju style, adding Jeju buckwheat and a spirit distilled in-house, then filtered clear. To draw out a rich buckwheat aroma, sweet buckwheat is gently roasted. Over time, the nutty grain aroma melts into the liquor and blends well with the sweetness of the rice.",
+    "name": "Jeju Gotbat Jeju Memil Malgeunsul (clear buckwheat wine)"
+  },
+  "jeju-027": {
+    "awards": [],
+    "brewery": "Jeju Gotbat",
+    "feature": "The tangerine acidity whets the appetite, making it a good aperitif, and the tangerine blossom aroma that quietly follows is charming. The citrus aroma makes the liquor taste light and fresh, so it pairs well with spicy and oily food. Because it is not sweet, it also matches well with clean fish dishes such as Jeju raw flatfish (gwangeo-hoe).",
+    "intro": "Patch Batch Island is a brewery that makes liquor from Jeju's non-marketable produce, with the idea that one patch of field becomes one batch of liquor. 'Patch Batch Mandarin' is a takju made with tangerine juice, tangerine peel, and peel of dangyuja, a citron native to Jeju. It is a pale yellow makgeolli brewed by the iyangju (two-stage brewing) method without artificial sweeteners.",
+    "name": "Patch Batch Mandarin (citrus makgeolli)"
+  },
+  "jeju-028": {
+    "awards": [],
+    "brewery": "Jeju Boncho Cooperative Wangjike Brewery",
+    "feature": "Black pork and hairtail soup (galchi-guk)",
+    "intro": "Dongbaekkkot, Jeju, colored only by the red of camellia flowers without chemical coloring, is fermented with Jeju red nuruk. Following a traditional method handed down for three generations, it ferments naturally for 45 days with no added spirit alcohol. It has gentle natural carbonation, and you can taste a slightly bitter flavor like ginseng liquor together with the sweet scent of camellia.",
+    "name": "Dongbaekkkot, Jeju (camellia wine)"
+  },
+  "jeju-029": {
+    "awards": [],
+    "brewery": "Jeju Saemju",
+    "feature": "Chilled until icy, it can even taste like grappa. It goes well with raw fish (hoe), seafood and the like.",
+    "intro": "Jeju's first 40% distilled soju made from grain, using rice and glutinous millet (chajo). A slight nutty aroma comes through, with a finish that lingers to the end. It recalls the aroma of roasted nuts, with the toasty savoriness of nuts tinged with a burnt note.",
+    "name": "Gosorisul (Jeju distilled soju)"
+  },
+  "jeju-030": {
+    "awards": [
+      "2011 Korea Traditional Liquor Awards, Grand Prize (distilled soju category)",
+      "2012 Korea Traditional Liquor Awards, Top Excellence Award (distilled soju category)",
+      "2013 Korea Traditional Liquor Awards, Grand Prize (distilled soju category)",
+      "2014 IWSC Bronze Medal",
+      "2014 Monde Selection Gold Medal",
+      "2014 Korea Traditional Liquor Awards, Grand Prize (distilled soju category)",
+      "2015 Korea Traditional Liquor Awards, Encouragement Award"
+    ],
+    "brewery": "Jeju Saemju",
+    "feature": "Grilled meat. This distilled grain liquor, with its distinctive aroma and clean aftertaste, cleanses the palate; it is good to enjoy the nutty flavor and juices of meat as a side dish and then finish cleanly with a sip of gosorisul.",
+    "intro": "",
+    "name": "Gosorisul (Jeju distilled soju)"
+  },
+  "jeju-031": {
+    "awards": [
+      "2017 Korea Traditional Liquor Awards, Top Excellence Award (yakju/cheongju category)"
+    ],
+    "brewery": "Jeju Saemju",
+    "feature": "Goes well with oily foods such as chili shrimp, sweet crispy fried chicken (dakgangjeong), raw yellowtail in winter, and black pork belly.",
+    "intro": "Nimome (NIMOME) means 'in your heart' in the Jeju dialect. Nimome is made from Jeju rice and tangerine peel. Dried Jeju tangerine peel (jinpi) is added during fermentation, giving it a fresh, natural aroma unique to Jeju. A subtle tangerine aroma rises alongside the gentle charm characteristic of grain. As it is sweet overall, it is well worth trying even for newcomers to traditional liquor. It is well balanced overall, and the tangerine aroma and tanginess define its character.",
+    "name": "Nimome (rice wine with tangerine peel)"
+  },
+  "jeju-032": {
+    "awards": [],
+    "brewery": "Jeju Saemju",
+    "feature": "The wild ginseng root inside the glass bottle is striking; it is a deep amber liquor characterized by the aromas of ginseng and various other medicinal herbs. Being high in alcohol, it is good to keep at home and drink a glass at a time as a tonic; the palate is full of herbal aroma and it feels hot going down. It goes well with any food eaten to build up strength, such as ginseng chicken soup (samgyetang).",
+    "intro": "Se-uri is a 45% ABV spirit made with mountain-cultivated wild ginseng grown on Jeju's Hallasan, fleeceflower root (hasuo) and goji berries (gugija). The red color of goji berries, the clean taste of fleeceflower root and the aroma of wild ginseng meet Jeju's natural underground bedrock water to make a golden liquor; despite its high strength it goes down smoothly, and the distinctive flavors drawn from the ingredients are excellent.",
+    "name": "Se-uri (wild ginseng spirit)"
+  },
+  "jeju-033": {
+    "awards": [],
+    "brewery": "Jeju Saemju",
+    "feature": "Good with raw red-fleshed fish such as yellowtail, seafood and similar foods.",
+    "intro": "Omegi-sul, fermented with nuruk using omegi-tteok (millet rice cakes), is a unique traditional Jeju yakju developed by Jeju's ancestors over a long period, and it is easy to drink for people of all ages. It also has both a heavy tea-leaf aroma and citrus flavors. The harmonious sweetness and acidity, and the savory depth felt at the back of the throat, are pleasant. It is a yakju with a concentrated richness.",
+    "name": "Omegi-sul (Jeju millet wine)"
+  },
+  "jeju-034": {
+    "awards": [],
+    "brewery": "Jeju Brewery",
+    "feature": "Seafood pasta, fish dishes, steamed crab",
+    "intro": "A white wine made by fermenting and aging 100% Jeju tangerines carefully selected from Jeju tangerine farms. It has a rich aroma and a pleasant aftertaste, and is characterized by the fresh scent of tangerine leaves and peel and the sweet scent of the fruit flesh. The balance of deep sweetness and tanginess stands out.",
+    "name": "1950 See You at the Top (tangerine wine)"
+  },
+  "jeju-035": {
+    "awards": [
+      "2011 Korea Traditional Liquor Awards, Grand Prize (other liquors category)",
+      "2012 Korea Traditional Liquor Awards, Encouragement Award (other liquors category)"
+    ],
+    "brewery": "Jeju Winery",
+    "feature": "When drinking Jeju tangerine liquor, it is good with pork belly (samgyeopsal) grilled golden brown: the strong tangerine aroma removes the meaty smell, and the fresh taste cuts the greasiness of the pork belly.",
+    "intro": "Rather than a fruit liquor colored and flavored with tangerine, it is brewed using tangerines alone, hence the name 'Gyulloman' (tangerines only). It is a takju made from 100% Jeju tangerines grown in Jeju's clean air and fertile soil, fermented with clean Jeju water. Fermented only from pure 100% Jeju tangerine juice, it is rich in tangerine vitamin A, vitamin C, citric acid, calcium, potassium and more, and because the whole fruit, peel included, is ground and fermented with takju yeast, it tastes sweet and sour with a slight bitterness.",
+    "name": "Jeju Gamgyulju Gyulloman (tangerine-only wine)"
+  },
+  "jeju-036": {
+    "awards": [],
+    "brewery": "Jeju Wangjike",
+    "feature": "Nuts, fire chicken (buldak), seasoned fried chicken (yangnyeom chicken), spicy stir-fried pork (dwaejigogi duruchigi)",
+    "intro": "Jeju red beet, one of the 'four Western vegetables', is a crop grown in Jeju, enduring the sea breeze under temperatures warmer than the mainland. This traditional liquor is brewed from these red beets and Jeju red nuruk, found only in Jeju; it is a wholesome fermented liquor with an attractive red color and a clean aftertaste.",
+    "name": "Drop the Beet (red beet wine)"
+  },
+  "jeju-037": {
+    "awards": [],
+    "brewery": "Jeju Wangjike Co., Ltd. (Agricultural Corp.)",
+    "feature": "Korean pancakes (jeon), spicy stir-fried octopus (nakji-bokkeum), pork",
+    "intro": "A liquor made by fermenting Jeju camellia flowers into a camellia wine and blending in a camellia spirit made by single pot, atmospheric-pressure distillation, adding the fragrance of camellia.",
+    "name": "Seolhong (camellia spirit)"
+  },
+  "jeju-038": {
+    "awards": [],
+    "brewery": "Jeju Wangjike (Agricultural Corp.)",
+    "feature": "Steamed oysters",
+    "intro": "A liquor made from green barley grown on Gapado, a small island of Jeju. Brewed from barley grown in the nature of Gapado, famous for its green barley festival, it is characterized by a deep, nutty aroma. The first sip spreads barley's nuttiness and sweetness through the mouth, and it finishes cleanly with a sharp, tingling aftertaste.",
+    "name": "Jeju Gapado Cheongbori (green barley liquor)"
+  },
+  "jeju-039": {
+    "awards": [],
+    "brewery": "Jeju Wangjike Brewery Co., Ltd. (Agricultural Corp.)",
+    "feature": "Braised hairtail (galchi-jorim), raw deep-sea shrimp (ttaksaeu-hoe), stir-fried blood sausage (sundae-bokkeum), pork belly (samgyeopsal)",
+    "intro": "A liquor brewed from aloe, a specialty of clean Jeju. Jeju tangerine spirit is added for a clean, sweet taste. Refreshing and clean going down.",
+    "name": "Sulsup (aloe liquor)"
+  },
+  "jeju-040": {
+    "awards": [],
+    "brewery": "Tohyang",
+    "feature": "It has a clear brown color, with a fresh yet refined aroma rising gently. In the mouth, acidity first fills the whole palate, and over time a distinctive bitterness settles in. It goes well with braised fish.",
+    "intro": "Nokgo-ui Nunmul is an ogapi (acanthopanax) wine purely fermented from only the roots of Jeju's island ogapi (seom-ogapi) aged five years or more. Seom-ogapi, a medicinal herb of life shaped by water, wind and fire, is one of Jeju's ten major medicinal crops. At 16% ABV it is easy to drink, with a good balance of sweetness, acidity, spiciness and refreshing coolness, and a soft viscosity and body. It has recently drawn great attention from liquor lovers.",
+    "name": "Nokgo-ui Nunmul (Tears of Nokgo)"
+  }
+}

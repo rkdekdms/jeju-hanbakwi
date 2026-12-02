@@ -43,6 +43,13 @@ class Meta(BaseModel):
 SoolGroup = Enum("SoolGroup", {g: g for g in SOOL_GROUPS}, type=str)
 
 
+class Lang(str, Enum):
+    """술 글의 언어(docs/api.md "술 주소의 언어"). 다른 값이 오면 422."""
+
+    ko = "ko"
+    en = "en"
+
+
 class Sool(BaseModel):
     id: str
     name: str

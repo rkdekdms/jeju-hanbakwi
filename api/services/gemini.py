@@ -22,8 +22,11 @@ def ai_enabled() -> bool:
     return bool(settings.gemini_api_key)
 
 
-def ask_json(prompt: str, schema: dict) -> dict:
-    """prompt 를 보내고, schema 모양의 JSON 답을 dict 로 돌려줍니다. 실패하면 AiError."""
+def ask_json(prompt: str, schema: dict, timeout: float = TIMEOUT_SECONDS) -> dict:
+    """prompt 를 보내고, schema 모양의 JSON 답을 dict 로 돌려줍니다. 실패하면 AiError.
+
+    timeout: 화면이 기다리는 추천은 기본 12초. 사람이 돌리는 번역 도구처럼 오래 걸려도 되는 곳은 늘려 씁니다.
+    """
     if not ai_enabled():
         raise AiError("GEMINI_API_KEY 가 없습니다.")
     body = {
@@ -39,7 +42,7 @@ def ask_json(prompt: str, schema: dict) -> dict:
             API_URL.format(model=settings.gemini_model),
             headers={"x-goog-api-key": settings.gemini_api_key},
             json=body,
-            timeout=TIMEOUT_SECONDS,
+            timeout=timeout,
         )
         if res.status_code != 200:
             # 구글이 돌려준 오류 문장(키는 들어 있지 않음)을 남겨, 배포 로그만 보고도 원인을 알 수 있게 합니다.
