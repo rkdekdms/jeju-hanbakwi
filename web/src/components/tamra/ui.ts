@@ -20,4 +20,4 @@ export function navItem(current: boolean) {
 }
 
 /** 칸 제목(앱과 같은 글꼴, 굵게) */
-export const sectionTitle = "font-title text-4xl font-bold";
+export const sectionTitle = "font-title text-4xl font-normal";

@@ -39,7 +39,7 @@ export function SoolExplorer() {
       {/* 지도가 첫 화면에 보이도록 머리말은 짧게 둡니다. */}
       <div className="space-y-2">
         <p className="text-sm tracking-[0.2em] text-amber">{t.eyebrow}</p>
-        <h1 id="hero-title" className="font-title text-3xl font-bold leading-tight md:text-5xl">
+        <h1 id="hero-title" className="font-title text-3xl font-normal leading-tight md:text-5xl">
           {t.title}
         </h1>
         <p className="text-ivory-muted">{t.lead}</p>

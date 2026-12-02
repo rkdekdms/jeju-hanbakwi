@@ -33,6 +33,10 @@ Future<void> chooseLang(WidgetTester tester, AppLang lang) async {
   await tester.pumpAndSettle();
 }
 
+/// 로고 그림: 화면 읽기 프로그램에 [name] 으로 읽히는 것.
+Finder logoNamed(String name) =>
+    find.byWidgetPredicate((w) => w is Semantics && w.properties.label == name && w.child is Image);
+
 const ko = Strings.ko;
 const en = Strings.en;
 
@@ -53,7 +57,7 @@ void main() {
     await passAgeGate(tester);
     expect(find.text(ko.title), findsOneWidget);
     expect(find.text(ko.learningNotice), findsOneWidget);
-    expect(find.text(ko.name), findsOneWidget); // 맨 위 서비스 이름 줄
+    expect(logoNamed(ko.name), findsOneWidget); // 맨 위 서비스 이름 줄(로고 그림)
   });
 
   testWidgets('지도: 숫자 · 갈래 칩 · 진열장, 갈래를 누르면 목록이 준다', (tester) async {
@@ -248,7 +252,7 @@ void main() {
     expect(find.text(en.mapNav), findsOneWidget);
     expect(find.text(en.title), findsOneWidget);
     expect(find.text(ko.title), findsNothing);
-    expect(find.text(ko.name), findsOneWidget); // 서비스 이름은 그대로
+    expect(logoNamed(ko.name), findsOneWidget); // 서비스 이름(로고)은 그대로
     expect(api.langCalls, [AppLang.ko, AppLang.en]);
 
     await chooseLang(tester, AppLang.ko);

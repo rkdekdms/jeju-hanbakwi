@@ -6,6 +6,7 @@
 import { useEffect, useRef } from "react";
 import { useAgeGate } from "@/hooks/useAgeGate";
 import { useText } from "@/hooks/useLang";
+import { BrandLogo } from "./BrandLogo";
 import { LanguageSwitch } from "./LanguageSwitch";
 
 export function AgeGate({ children }: { children: React.ReactNode }) {
@@ -41,12 +42,12 @@ export function AgeGate({ children }: { children: React.ReactNode }) {
             <div className="flex justify-center">
               <LanguageSwitch />
             </div>
-            <p className="font-title text-2xl tracking-wider">{t.name}</p>
+            <BrandLogo name={t.name} className="mx-auto h-20 w-auto" />
 
             {status === "ask" ? (
               <>
                 <div className="space-y-3">
-                  <h2 id="age-gate-title" className="font-title text-3xl font-bold leading-snug">
+                  <h2 id="age-gate-title" className="font-title text-3xl font-normal leading-snug">
                     {t.ageQuestion}
                   </h2>
                   <p id="age-gate-body" className="text-sm leading-relaxed text-ash">
@@ -74,7 +75,7 @@ export function AgeGate({ children }: { children: React.ReactNode }) {
             ) : (
               <>
                 <div className="space-y-3">
-                  <h2 id="age-gate-title" className="font-title text-3xl font-bold leading-snug">
+                  <h2 id="age-gate-title" className="font-title text-3xl font-normal leading-snug">
                     {t.ageDeclinedTitle}
                   </h2>
                   <p id="age-gate-body" className="text-sm leading-relaxed text-ash">

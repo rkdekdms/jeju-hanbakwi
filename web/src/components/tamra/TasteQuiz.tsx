@@ -20,7 +20,7 @@ export function TasteQuiz() {
     <section aria-labelledby="taste-title" className="space-y-8">
       <div className={sectionHead}>
         <div className="space-y-2">
-          <h2 id="taste-title" className="font-title text-3xl font-bold md:text-4xl">
+          <h2 id="taste-title" className="font-title text-3xl font-normal md:text-4xl">
             {t.tasteTitle}
           </h2>
           <p className="text-ash">{t.tasteLead}</p>

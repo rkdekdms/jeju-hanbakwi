@@ -3,6 +3,7 @@
 // 문구가 고른 언어를 따라야 해서 layout(서버)에서 떼어 냈습니다.
 import Link from "next/link";
 import { useText } from "@/hooks/useLang";
+import { BrandLogo } from "./BrandLogo";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { SiteNav } from "./SiteNav";
 
@@ -14,8 +15,8 @@ export function SiteHeader() {
 
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6">
         {/* 로고를 누르면 지도(첫 화면)로 갑니다. */}
-        <Link href="/" className="font-title text-xl font-bold tracking-wider">
-          {t.name}
+        <Link href="/" className="shrink-0">
+          <BrandLogo name={t.name} className="h-12 w-auto md:h-14" />
         </Link>
         <div className="flex flex-wrap items-center gap-2">
           <SiteNav />

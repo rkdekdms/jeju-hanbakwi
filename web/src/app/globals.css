@@ -30,9 +30,9 @@
 
   --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI",
     "Noto Sans KR", "Malgun Gothic", sans-serif;
-  /* 제목 글꼴. 앱(Pretendard)과 같은 모양으로 보이도록 본문과 같은 글꼴을 씁니다.
-     영어 화면에서도 한 글꼴로 깔끔하게 보입니다. 제목만 다른 글꼴로 바꾸려면 여기만 고치세요. */
-  --font-title: var(--font-sans);
+  /* 제목 글꼴: 명조(Noto Serif KR). 본문(Pretendard)과 달라 제목이 눈에 띕니다.
+     불러오지 못하면 시스템 명조로 대체됩니다. 앱은 글꼴 파일을 늘리지 않으려고 Pretendard 굵게를 씁니다. */
+  --font-title: var(--font-noto-serif), "Noto Serif KR", "Batang", serif;
 }
 
 /* 사이트 전체가 탐라아라길이므로 바탕은 어두운 night, 글자는 ivory 입니다. */

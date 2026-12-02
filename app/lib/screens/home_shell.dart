@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
 import '../theme.dart';
+import '../widgets/brand_logo.dart';
 import '../widgets/language_switch.dart';
 import 'map_screen.dart';
 import 'recommend_screen.dart';
@@ -102,19 +103,8 @@ class _BrandBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                context.strings.name,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 3,
-                  color: AppColors.ivory,
-                ),
-              ),
-            ),
+          const Expanded(
+            child: Align(alignment: Alignment.centerLeft, child: BrandLogo(height: 44)),
           ),
           const LanguageSwitch(),
         ],

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_scope.dart';
 import '../controllers/age_gate_controller.dart';
 import '../theme.dart';
+import '../widgets/brand_logo.dart';
 import '../widgets/language_switch.dart';
 
 /// 앱 입구의 나이 확인(웹 AgeGate). 앱을 켤 때마다 묻습니다(답을 저장하지 않음).
@@ -51,11 +52,8 @@ class _AgeGateState extends State<AgeGate> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(
-                              s.name,
-                              style: const TextStyle(fontSize: 22, letterSpacing: 3, fontWeight: FontWeight.w700),
-                            ),
-                            const SizedBox(height: 40),
+                            const BrandLogo(height: 72),
+                            const SizedBox(height: 36),
                             Text(
                               asking ? s.ageQuestion : s.ageDeclinedTitle,
                               textAlign: TextAlign.center,

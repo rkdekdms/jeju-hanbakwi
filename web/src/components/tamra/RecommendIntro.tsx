@@ -6,7 +6,7 @@ export function RecommendIntro() {
   const t = useText();
   return (
     <header className="space-y-2">
-      <h1 className="font-title text-4xl font-bold md:text-5xl">{t.recommendTitle}</h1>
+      <h1 className="font-title text-4xl font-normal md:text-5xl">{t.recommendTitle}</h1>
       <p className="text-ivory-muted">{t.recommendLead}</p>
     </header>
   );
