@@ -147,8 +147,10 @@ abstract class Strings {
   String get ageDeclinedBody;
   String get ageRetry;
 
-  // 각 탭 맨 아래 바닥글(SiteFooter). 회사 사실은 과제 소개 영상(2026년 11월)에서 확인한 것만 씁니다.
-  // 자료 출처는 지도 탭 아래에 링크 · 판 · 이용 조건까지 있어 바닥글에 겹쳐 적지 않습니다.
+  // 맨 위 ⓘ 로 여는 회사 소개 창(about_sheet.dart). 웹 맨 아래 정보칸과 같은 문구를 씁니다.
+  // 회사 사실은 과제 소개 영상(2026년 11월)에서 확인한 것만 씁니다.
+  String get aboutOpen; // ⓘ 버튼 안내(툴팁 · 화면 읽기)
+  String get aboutData; // 창 안의 짧은 자료 출처 한 줄
   String get footerCompany;
   String get footerAbout;
   String get footerTrade;
@@ -156,7 +158,6 @@ abstract class Strings {
   String get footerCeo;
   String get footerPlace;
   String get footerCopyright;
-  String get footerMore; // 앱 바닥글: 회사 소개를 펼치는 단추 글
   String get drinkWarning;
 }
 

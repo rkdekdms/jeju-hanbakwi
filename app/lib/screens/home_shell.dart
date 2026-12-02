@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
 import '../theme.dart';
+import '../widgets/about_sheet.dart';
 import '../widgets/brand_logo.dart';
 import '../widgets/language_switch.dart';
 import 'map_screen.dart';
@@ -89,7 +90,7 @@ class _HomeShellState extends State<HomeShell> {
   }
 }
 
-/// 웹 머리글의 서비스 이름(탐라아라길) + 맨 오른쪽 언어 버튼. 어느 탭에서든 이름이 보이고 언어를 바꿀 수 있습니다.
+/// 웹 머리글의 서비스 이름(탐라아라길) + 오른쪽에 ⓘ(회사 소개) · 언어 버튼. 어느 탭에서든 이름이 보이고 언어를 바꿀 수 있습니다.
 class _BrandBar extends StatelessWidget {
   const _BrandBar();
 
@@ -106,6 +107,8 @@ class _BrandBar extends StatelessWidget {
           const Expanded(
             child: Align(alignment: Alignment.centerLeft, child: BrandLogo(height: 44)),
           ),
+          const AboutButton(),
+          const SizedBox(width: 4),
           const LanguageSwitch(),
         ],
       ),

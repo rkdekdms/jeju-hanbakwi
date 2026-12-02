@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../app_scope.dart';
 import '../controllers/pairing_controller.dart';
 import '../controllers/taste_controller.dart';
-import '../widgets/site_footer.dart';
 import '../widgets/state_views.dart';
 import 'recommend/pairing_section.dart';
 import 'recommend/taste_section.dart';
@@ -40,26 +39,20 @@ class _RecommendScreenState extends State<RecommendScreen> {
   Widget build(BuildContext context) {
     final s = context.strings;
     return ListView(
-      // 바닥글 띠가 화면 끝까지 닿도록 좌우 여백은 본문에만 줍니다.
-      padding: const EdgeInsets.only(top: 24),
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 48),
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: CenteredBody(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SectionHead(title: s.recommendTitle, lead: s.recommendLead, big: true),
-                const SizedBox(height: 40),
-                PairingSection(controller: _pairing!),
-                const SizedBox(height: 56),
-                TasteSection(controller: _taste!),
-              ],
-            ),
+        CenteredBody(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SectionHead(title: s.recommendTitle, lead: s.recommendLead, big: true),
+              const SizedBox(height: 40),
+              PairingSection(controller: _pairing!),
+              const SizedBox(height: 56),
+              TasteSection(controller: _taste!),
+            ],
           ),
         ),
-        const SizedBox(height: 48),
-        const SiteFooter(),
       ],
     );
   }

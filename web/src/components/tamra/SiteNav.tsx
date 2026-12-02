@@ -12,10 +12,10 @@ export function SiteNav() {
   const nav = [
     { href: "/", label: t.mapNav },
     { href: "/pairing", label: t.pairingNav },
-    { href: "/visit", label: t.visitTitle },
+    { href: "/visit", label: t.visitNav },
   ];
   return (
-    <nav aria-label={t.navLabel} className="flex flex-wrap gap-2">
+    <nav aria-label={t.navLabel} className="flex gap-1 sm:gap-2">
       {nav.map((item) => {
         const current = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
         return (

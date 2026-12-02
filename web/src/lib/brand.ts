@@ -127,6 +127,8 @@ export const TAMRA = {
   tasteMatch: "고른 취향과 맞음",
   tasteNote: "도수 범위 · 소개 글에 나온 맛 낱말 · 재료로 점수를 매겨 가장 높은 3가지를 보여 줍니다.",
   visitTitle: "경험하기",
+  /** 맨 위 메뉴 글. 영어는 화면 제목(Experiences)이 길어 휴대폰 한 줄에 안 들어가 짧게 씁니다. */
+  visitNav: "경험하기",
   visitLead: "제주에서 실제로 운영 중인 술 빚기 · 증류 체험",
   visitCount: (items: number, places: number) => `체험 ${items}가지 · ${places}곳`,
   visitChecked: (date: string) => `공식 안내 확인 ${date}`,
@@ -291,6 +293,7 @@ export const TAMRA_EN: typeof TAMRA = {
   tasteMatch: "Matches your answers",
   tasteNote: "Scored by alcohol range, flavor words in the description, and ingredients; the top 3 are shown.",
   visitTitle: "Experiences",
+  visitNav: "Visit",
   visitLead: "Brewing and distilling classes currently running on Jeju",
   visitCount: (items: number, places: number) => `${items} experiences · ${places} places`,
   visitChecked: (date: string) => `Official info checked ${date}`,

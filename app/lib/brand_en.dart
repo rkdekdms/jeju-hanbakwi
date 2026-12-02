@@ -298,7 +298,10 @@ class EnStrings extends Strings {
   @override
   String get footerCopyright => '© 2026 Tamra Aragil';
   @override
-  String get footerMore => 'About us';
+  String get aboutOpen => 'About Tamra Aragil';
+  @override
+  String get aboutData =>
+      "Data: Public Data Portal 'aT traditional liquor information' · Map © OpenStreetMap contributors";
   @override
   String get drinkWarning =>
       'Warning: Excessive drinking can cause stroke, memory loss or dementia. '

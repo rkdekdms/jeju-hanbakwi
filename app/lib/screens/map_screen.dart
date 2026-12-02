@@ -9,7 +9,6 @@ import '../widgets/brewery_map.dart';
 import '../widgets/links.dart';
 import '../widgets/night_chip.dart';
 import '../widgets/sool_gallery.dart';
-import '../widgets/site_footer.dart';
 import '../widgets/state_views.dart';
 
 /// 첫 탭(웹 /): 제목 → 숫자 · 갈래 칩 → 양조장 지도 → (고른 양조장 안내) → 술 목록 → 출처.
@@ -45,28 +44,22 @@ class _MapScreenState extends State<MapScreen> {
     return ListenableBuilder(
       listenable: c,
       builder: (context, _) => ListView(
-        // 바닥글 띠가 화면 끝까지 닿도록 좌우 여백은 본문에만 줍니다.
-        padding: const EdgeInsets.only(top: 24),
+        padding: const EdgeInsets.fromLTRB(16, 24, 16, 48),
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: CenteredBody(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SectionHead(eyebrow: s.eyebrow, title: s.title, lead: s.lead, big: true),
-                  const SizedBox(height: 24),
-                  switch (c.status) {
-                    LoadStatus.ready => _Explorer(c),
-                    LoadStatus.error => ErrorBox(message: s.errorMessage(c.error ?? ''), onRetry: c.load),
-                    _ => LoadingBox(message: s.soolLoading),
-                  },
-                ],
-              ),
+          CenteredBody(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SectionHead(eyebrow: s.eyebrow, title: s.title, lead: s.lead, big: true),
+                const SizedBox(height: 24),
+                switch (c.status) {
+                  LoadStatus.ready => _Explorer(c),
+                  LoadStatus.error => ErrorBox(message: s.errorMessage(c.error ?? ''), onRetry: c.load),
+                  _ => LoadingBox(message: s.soolLoading),
+                },
+              ],
             ),
           ),
-          const SizedBox(height: 48),
-          const SiteFooter(),
         ],
       ),
     );

@@ -4,7 +4,6 @@ import '../app_scope.dart';
 import '../experiences.dart';
 import '../theme.dart';
 import '../widgets/links.dart';
-import '../widgets/site_footer.dart';
 import '../widgets/state_views.dart';
 import '../widgets/web_photo.dart';
 
@@ -20,42 +19,36 @@ class VisitScreen extends StatelessWidget {
     final items = experiencesOf(s.lang);
     final places = placesOf(items);
     return ListView(
-      // 바닥글 띠가 화면 끝까지 닿도록 좌우 여백은 본문에만 줍니다.
-      padding: const EdgeInsets.only(top: 24),
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 48),
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: CenteredBody(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SectionHead(title: s.visitTitle, lead: s.visitLead, big: true),
-                const SizedBox(height: 8),
-                Text(
-                  '${s.visitCount(items.length, places.length)} · ${s.visitChecked(experiencesChecked)}',
-                  style: AppText.small,
-                ),
-                const SizedBox(height: 24),
-                LayoutBuilder(
-                  builder: (context, c) {
-                    const gap = 24.0;
-                    final columns = c.maxWidth >= 700 ? 2 : 1;
-                    final width = (c.maxWidth - gap * (columns - 1)) / columns;
-                    return Wrap(
-                      spacing: gap,
-                      runSpacing: gap,
-                      children: [for (final e in items) SizedBox(width: width, child: _ExperienceCard(e))],
-                    );
-                  },
-                ),
-                const SizedBox(height: 24),
-                Text(s.visitNotice, style: AppText.small),
-              ],
-            ),
+        CenteredBody(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SectionHead(title: s.visitTitle, lead: s.visitLead, big: true),
+              const SizedBox(height: 8),
+              Text(
+                '${s.visitCount(items.length, places.length)} · ${s.visitChecked(experiencesChecked)}',
+                style: AppText.small,
+              ),
+              const SizedBox(height: 24),
+              LayoutBuilder(
+                builder: (context, c) {
+                  const gap = 24.0;
+                  final columns = c.maxWidth >= 700 ? 2 : 1;
+                  final width = (c.maxWidth - gap * (columns - 1)) / columns;
+                  return Wrap(
+                    spacing: gap,
+                    runSpacing: gap,
+                    children: [for (final e in items) SizedBox(width: width, child: _ExperienceCard(e))],
+                  );
+                },
+              ),
+              const SizedBox(height: 24),
+              Text(s.visitNotice, style: AppText.small),
+            ],
           ),
         ),
-        const SizedBox(height: 48),
-        const SiteFooter(),
       ],
     );
   }

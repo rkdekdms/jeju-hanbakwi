@@ -88,6 +88,14 @@ class _AgeGateState extends State<AgeGate> {
                               textAlign: TextAlign.center,
                               style: const TextStyle(fontSize: 12, color: AppColors.ash),
                             ),
+                            // 술을 다루는 앱이라 들어올 때 음주 경고 문구를 보여 줍니다.
+                            // (탭 화면마다 붙이면 무거워 보여, 입구와 ⓘ 회사 소개 창에만 둡니다)
+                            const SizedBox(height: 16),
+                            Text(
+                              s.drinkWarning,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(fontSize: 12, color: AppColors.ash, height: 1.5),
+                            ),
                           ],
                         ),
                       ),

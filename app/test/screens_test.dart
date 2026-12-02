@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/brand.dart';
-import 'package:jeju_hanbakwi/widgets/site_footer.dart';
 
 import 'support.dart';
 
@@ -292,93 +291,64 @@ void main() {
     expect({for (final i in items) i.value: i.checked}, {AppLang.ko: true, AppLang.en: false});
   });
 
-  group('바닥글: 각 탭 맨 아래까지 내리면 회사 소개 · 음주 경고', () {
-    // 끌기(drag)는 지도 탭 가운데의 지도가 받아 버리므로, 목록을 맨 끝으로 바로 옮깁니다.
-    // 목록은 보이는 만큼만 만들어 끝 길이가 늘어날 수 있어, 더 늘지 않을 때까지 되풀이합니다.
-    Future<void> scrollToEnd(WidgetTester tester) async {
-      final position = tester.state<ScrollableState>(page).position;
-      for (var i = 0; i < 10; i++) {
-        position.jumpTo(position.maxScrollExtent);
+  group('회사 소개: 탭마다 붙이지 않고 맨 위 ⓘ 로 여는 창, 음주 경고는 나이 확인 화면', () {
+    testWidgets('나이 확인 화면에 음주 경고가 있다', (tester) async {
+      await pumpApp(tester, FakeApi());
+      expect(find.text(ko.drinkWarning), findsOneWidget);
+    });
+
+    testWidgets('탭 화면에는 회사 소개 · 경고가 없다(가볍게)', (tester) async {
+      await pumpApp(tester, FakeApi());
+      await passAgeGate(tester);
+      for (final nav in [ko.mapNav, ko.pairingNav, ko.visitTitle]) {
+        await tester.tap(find.text(nav).last);
         await tester.pumpAndSettle();
-        if (position.pixels == position.maxScrollExtent) break;
+        expect(find.text(ko.footerCompany), findsNothing);
+        expect(find.text(ko.drinkWarning), findsNothing);
       }
-    }
-
-    Future<void> expectFooter(WidgetTester tester, Strings s) async {
-      await scrollToEnd(tester);
-      expect(find.byType(SiteFooter), findsOneWidget);
-      final lastLine = s.footerCopyright;
-      // 학습용 안내는 맨 위 띠에만: 바닥글 안에는 겹쳐 적지 않는다
-      expect(
-        find.descendant(of: find.byType(SiteFooter), matching: find.textContaining(s.learningNotice)),
-        findsNothing,
-      );
-      final details = [s.footerAbout, s.footerTrade, s.footerHistory, '${s.footerCeo} · ${s.footerPlace}'];
-      // 처음엔 접혀 있다: 회사 이름 · "회사 소개" 단추 · 경고 · © 만 보이고 자세한 소개는 없다
-      for (final text in [s.footerCompany, s.footerMore, s.drinkWarning, lastLine]) {
-        expect(find.text(text), findsOneWidget);
-      }
-      for (final text in details) {
-        expect(find.text(text), findsNothing);
-      }
-      final closedHeight = tester.getSize(find.byType(SiteFooter)).height;
-
-      // "회사 소개"를 누르면 펼쳐진다
-      await tester.tap(find.text(s.footerMore));
-      await tester.pumpAndSettle();
-      await scrollToEnd(tester);
-      for (final text in details) {
-        expect(find.text(text), findsOneWidget);
-      }
-      expect(tester.getSize(find.byType(SiteFooter)).height, greaterThan(closedHeight));
-      // 차례: 회사 정보 → 음주 경고 → 맨 끝 ©
-      expect(
-        tester.getTopLeft(find.text(s.drinkWarning)).dy,
-        greaterThan(tester.getTopLeft(find.text(s.footerHistory)).dy),
-      );
-      expect(tester.getTopLeft(find.text(lastLine)).dy, greaterThan(tester.getTopLeft(find.text(s.drinkWarning)).dy));
-      // 맨 끝이 바닥글이다: 마지막 줄이 화면 안에 있고, 그 아래로는 목록이 더 없다
-      final pageBottom = tester.getBottomLeft(page).dy;
-      expect(tester.getBottomLeft(find.text(lastLine)).dy, lessThanOrEqualTo(pageBottom));
-      expect(tester.getBottomLeft(find.byType(SiteFooter)).dy, moreOrLessEquals(pageBottom));
-
-      // 한 번 더 누르면 다시 접힌다
-      await tester.tap(find.text(s.footerMore));
-      await tester.pumpAndSettle();
-      expect(find.text(s.footerAbout), findsNothing);
-    }
-
-    testWidgets('지도 탭', (tester) async {
-      await pumpApp(tester, FakeApi());
-      await passAgeGate(tester);
-      await expectFooter(tester, ko);
     });
 
-    testWidgets('추천 탭', (tester) async {
-      await pumpApp(tester, FakeApi());
-      await passAgeGate(tester);
-      await tester.tap(find.text(ko.pairingNav));
+    Future<void> expectAboutSheet(WidgetTester tester, Strings s) async {
+      await tester.tap(find.byTooltip(s.aboutOpen));
       await tester.pumpAndSettle();
-      await expectFooter(tester, ko);
-    });
+      final lines = [
+        s.footerCompany,
+        s.footerAbout,
+        s.footerTrade,
+        '${s.footerCeo} · ${s.footerPlace}',
+        s.footerHistory,
+        s.aboutData,
+        s.drinkWarning,
+        s.footerCopyright,
+      ];
+      for (final text in lines) {
+        expect(find.text(text), findsOneWidget);
+      }
+      // 차례: 회사 정보 → 출처 → 경고 → ©
+      for (var i = 1; i < lines.length; i++) {
+        expect(tester.getTopLeft(find.text(lines[i])).dy, greaterThan(tester.getTopLeft(find.text(lines[i - 1])).dy));
+      }
+      // 아래로 밀거나 바깥을 누르면 닫힌다
+      await tester.tapAt(const Offset(195, 20));
+      await tester.pumpAndSettle();
+      expect(find.text(s.footerCompany), findsNothing);
+    }
 
-    testWidgets('경험하기 탭', (tester) async {
+    testWidgets('ⓘ 를 누르면 회사 소개 창(지도 · 경험하기 탭 어디서든)', (tester) async {
       await pumpApp(tester, FakeApi());
       await passAgeGate(tester);
+      await expectAboutSheet(tester, ko);
       await tester.tap(find.text(ko.visitTitle).last);
       await tester.pumpAndSettle();
-      await expectFooter(tester, ko);
+      await expectAboutSheet(tester, ko);
     });
 
-    testWidgets('영어로 바꾸면 바닥글도 영어(경험하기 탭)', (tester) async {
+    testWidgets('영어로 바꾸면 창도 영어', (tester) async {
       await pumpApp(tester, FakeApi());
       await passAgeGate(tester);
       await chooseLang(tester, AppLang.en);
-      await tester.tap(find.text(en.visitTitle).last);
-      await tester.pumpAndSettle();
-      await expectFooter(tester, en);
+      await expectAboutSheet(tester, en);
       expect(find.text(ko.drinkWarning), findsNothing);
-      expect(find.text(en.footerMore), findsOneWidget); // 다시 접힌 상태: 영어 "About us" 단추
     });
   });
 }

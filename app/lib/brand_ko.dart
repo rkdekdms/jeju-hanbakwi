@@ -258,7 +258,9 @@ class KoStrings extends Strings {
   @override
   String get footerCopyright => '© 2026 탐라아라길';
   @override
-  String get footerMore => '회사 소개';
+  String get aboutOpen => '탐라아라길 소개';
+  @override
+  String get aboutData => '자료: 공공데이터포털 「한국농수산식품유통공사_전통주정보」 · 지도 © OpenStreetMap 기여자';
   @override
   String get drinkWarning =>
       '경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람의 생명을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아 출생 위험을 높입니다.';

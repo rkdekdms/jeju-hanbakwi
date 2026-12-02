@@ -17,7 +17,8 @@ export const sectionHead = "flex flex-wrap items-end justify-between gap-4 borde
 
 /** 맨 위 메뉴 한 칸. 지금 보고 있는 화면은 감귤빛으로 채워 어디에 있는지 바로 보이게 합니다. */
 export function navItem(current: boolean) {
-  return `inline-flex min-h-11 items-center rounded-pill px-5 text-base font-semibold transition-colors ${
+  // 휴대폰에서는 로고 옆 한 줄에 들어가도록 글과 좌우 여백을 줄입니다(누르는 높이 44px 는 그대로).
+  return `inline-flex min-h-11 items-center whitespace-nowrap rounded-pill px-2.5 text-sm font-semibold transition-colors sm:px-5 sm:text-base ${
     current ? "bg-amber text-night" : "text-ivory hover:bg-night-raised hover:text-amber"
   }`;
 }
