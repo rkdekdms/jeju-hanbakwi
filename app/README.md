@@ -32,6 +32,13 @@ flutter run --dart-define-from-file=env.json                 # 안드로이드 �
 
 로그인 · 비밀 키는 쓰지 않습니다(웹도 쓰지 않음).
 
+## 안드로이드 빌드가 안 될 때
+
+- 이 앱은 Flutter 3.50 기준(Gradle 9.5.0 · AGP 9.3.1 · Java 17)입니다. **JDK 17~21** 이 필요합니다.
+  Android Studio 에 딸린 Java 가 25 면 Gradle 오류가 나므로 JDK 21 을 받아 `flutter config --jdk-dir="JDK 폴더"` 로 지정하세요.
+- "NDK 28.2… not found" 가 나오면 Android Studio 의 SDK Manager(SDK Tools → NDK)에서 설치하거나
+  `%LOCALAPPDATA%\Android\Sdk\cmdline-tools\latest\bin\android.exe sdk install ndk/28.2.13676358` 를 실행하세요.
+
 ## 검사 명령
 
 ```bash

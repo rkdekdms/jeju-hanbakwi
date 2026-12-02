@@ -264,7 +264,8 @@ main 의 `app/`(관광지 · 일정 · 로그인 · 기업 주제 샘플)을 가
 
 - 찾아 고친 것: 크롬에서 지도 위로 마우스 휠을 굴리면 화면 대신 지도가 세계지도까지 줄어듦 → 휠 확대를 끔(웹도 `scrollWheelZoom={false}`). 휴대폰의 두 손가락 확대 · 끌기는 그대로.
 - 찾아 고친 것: flutter_map 기본 출처 줄이 좁은 폭에서 넘침(테스트에서 발견) → 줄어드는 출처 글자로 바꿈(누르면 OSM 저작권 쪽).
-- ⏳ 안드로이드 에뮬레이터 · 실제 폰: 이 PC 에 에뮬레이터가 없음. 디버그 APK 빌드도 이 PC 의 Java 25 와 프로젝트 Gradle 8.12 가 맞지 않아 실패(코드 문제 아님, `flutter config --jdk-dir` 로 Java 17~21 을 가리키면 됨). 링크 · 전화 열기(url_launcher)는 안드로이드에서 아직 못 눌러 봄.
+- ✅ 안드로이드 에뮬레이터(Medium Phone API 37, 2026-12-02): 디버그 APK 빌드 · `flutter run` 성공, 배포 서버 · 배포 웹 주소로 나이 확인 → 지도(양조장 16곳 · 술 40가지 · 핀 · 칩 수) → 진열장(상품 사진 · 더 보기 9/40) → 추천(삼겹살 → 3가지) 확인. ⏳ 로컬 서버(10.0.2.2:8000)로는 못 봄 — 이 PC 의 `api/.env` 에 DB 주소가 비어 있고 Docker 가 꺼져 있음. ⏳ 링크 · 전화 열기는 아직 눌러 보지 않음.
+- 안드로이드 빌드 고친 것: Flutter 3.50 은 Gradle 9.3.1 이상을 요구 → Flutter 3.50 새 프로젝트와 같게 Gradle 9.5.0 · AGP 9.3.1 · Kotlin 2.4.20, `gradle.properties` 에 `android.newDsl=false` · `android.builtInKotlin=false`, `app/build.gradle.kts` 의 `kotlinOptions`(AGP 9 에서 오류) 대신 Java · Kotlin 모두 17. 이 PC 는 Java 25 뿐이라 JDK 21 을 사용자 폴더에 두고 `flutter config --jdk-dir` 로 지정, NDK 28.2 설치.
 - ⏳ 섬 전체가 보이는 배율에서는 애월 쪽 핀(제주샘주 · 제주와이너리)이 겹쳐 아래 핀을 누르기 어려움. 확대하면 나뉨(웹 지도도 같음).
 - ⏳ 웹과 다른 점: 제목 글꼴은 명조 대신 Pretendard 굵은 글씨(글꼴 파일을 늘리지 않으려고). 공식 체험 사진 3장은 git 에 없어 웹에 파일이 있을 때만 보임(배포 웹에는 있음).
 
