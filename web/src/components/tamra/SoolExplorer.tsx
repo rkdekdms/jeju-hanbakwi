@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useSools } from "@/hooks/useSools";
 import { useLang, useText } from "@/hooks/useLang";
+import { kakaoDirectionsUrl, naverDirectionsUrl } from "@/lib/directions";
 import { filterByIds } from "@/lib/favorites";
 import { groupLabel } from "@/lib/lang";
 import {
@@ -39,7 +40,7 @@ export function SoolExplorer() {
       {/* 지도가 첫 화면에 보이도록 머리말은 짧게 둡니다. */}
       <div className="space-y-2">
         <p className="text-sm tracking-[0.2em] text-amber">{t.eyebrow}</p>
-        <h1 id="hero-title" className="font-title text-3xl font-normal leading-tight md:text-5xl">
+        <h1 id="hero-title" className="font-title text-3xl font-bold leading-tight md:text-5xl">
           {t.title}
         </h1>
         <p className="text-ivory-muted">{t.lead}</p>
@@ -136,9 +137,17 @@ function Explorer({ data }: { data: SoolList }) {
             <span className="font-title text-xl">{t.mapSelected(selected.name)}</span>
             <span className="block text-sm text-ash">{selected.address}</span>
           </p>
-          <button type="button" className={nightChip(false)} onClick={() => setSelectedKey(null)}>
-            {t.mapAll}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <a className={nightChip(false)} href={naverDirectionsUrl(selected)} target="_blank" rel="noopener noreferrer">
+              {t.directionsNaver}
+            </a>
+            <a className={nightChip(false)} href={kakaoDirectionsUrl(selected)} target="_blank" rel="noopener noreferrer">
+              {t.directionsKakao}
+            </a>
+            <button type="button" className={nightChip(false)} onClick={() => setSelectedKey(null)}>
+              {t.mapAll}
+            </button>
+          </div>
         </div>
       )}
 

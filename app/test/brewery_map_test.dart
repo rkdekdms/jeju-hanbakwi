@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/brand.dart';
@@ -68,6 +68,29 @@ void main() {
       await tester.pump();
     }
     expect(cameraOf(tester).zoom, 9);
+  });
+
+  testWidgets('핀을 누르면 창에 "술만 보기"와 네이버 · 카카오 길찾기 버튼이 보인다', (tester) async {
+    await pumpMap(tester);
+    await tester.tap(find.text('0')); // 핀 안의 숫자(술 0가지)
+    await tester.pumpAndSettle();
+
+    expect(find.text(Strings.ko.mapOnlyThis), findsOneWidget);
+    expect(find.text(Strings.ko.mapNaverDirections), findsOneWidget);
+    expect(find.text(Strings.ko.mapKakaoDirections), findsOneWidget);
+    expect(find.byIcon(Icons.directions), findsNWidgets(2));
+  });
+
+  testWidgets('좁은 화면(320)에서도 길찾기 버튼이 넘치지 않는다', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpMap(tester);
+    await tester.tap(find.text('0')); // 핀 안의 숫자(술 0가지)
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text(Strings.ko.mapKakaoDirections), findsOneWidget);
   });
 
   testWidgets('지도를 멀리 끌어도 가운데가 제주도 둘레를 벗어나지 않는다', (tester) async {

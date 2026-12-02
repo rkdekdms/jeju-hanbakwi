@@ -21,6 +21,8 @@ Map<String, String> allTexts(Strings s) {
     'mapAll': s.mapAll,
     'mapSelected': s.mapSelected('A'),
     'mapOnlyThis': s.mapOnlyThis,
+    'mapNaverDirections': s.mapNaverDirections,
+    'mapKakaoDirections': s.mapKakaoDirections,
     'mapZoomIn': s.mapZoomIn,
     'mapZoomOut': s.mapZoomOut,
     'allChip': s.allChip(3),

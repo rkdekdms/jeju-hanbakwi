@@ -1,19 +1,23 @@
 "use client";
 // 제주 양조장 지도(Leaflet + OpenStreetMap). 브라우저에서만 동작하므로 SoolExplorer 가 ssr: false 로 불러옵니다.
-// 핀 = 양조장 하나(같은 좌표). 핀을 누르면 말풍선에 양조장 이름 · 술 개수 · 대략 위치 안내, 그리고 "이 양조장 술만 보기".
+// 핀 = 양조장 하나(같은 좌표). 핀을 누르면 말풍선에 양조장 이름 · 술 개수 · 대략 위치 안내, "이 양조장 술만 보기",
+// 그리고 네이버 지도 · 카카오맵 길찾기(새 탭, 휴대폰에서는 지도 앱으로 이어짐).
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect } from "react";
 import { MapContainer, Marker, Popup, TileLayer, ZoomControl, useMap } from "react-leaflet";
 import { useText } from "@/hooks/useLang";
+import { kakaoDirectionsUrl, naverDirectionsUrl } from "@/lib/directions";
 import type { BreweryPin } from "@/lib/sool";
 
 // 지도를 제주도 둘레에 묶어 둡니다. 다른 지역까지 끌려가면 정신없어서입니다.
 // 서버 테스트가 양조장 좌표를 위도 33.0~33.7, 경도 126.0~127.0 으로 보장하므로 그보다 조금 넓게 잡았습니다.
-// 앱 brewery_map.dart 의 _jejuBounds 와 같은 값입니다.
+// 앱 brewery_map.dart 의 _jejuBounds 와 같은 값이되, 북쪽만 33.95 로 조금 더 엽니다:
+// 웹은 핀 위에 말풍선(길찾기 버튼까지)이 떠서, 맨 위쪽 핀을 누르면 지도가 위로 움직여야 말풍선이 잘리지 않습니다.
+// (앱은 아래에서 올라오는 창이라 필요 없음)
 const JEJU_BOUNDS: L.LatLngBoundsExpression = [
   [32.95, 125.95],
-  [33.75, 127.05],
+  [33.95, 127.05],
 ];
 // 이보다 더 줄이면 제주도 밖이 너무 많이 보입니다.
 const MIN_ZOOM = 9;
@@ -67,7 +71,8 @@ export default function BreweryMap({ pins, selectedKey, onSelect }: Props) {
       <FitBounds pins={pins} />
       {pins.map((pin) => (
         <Marker key={pin.key} position={[pin.lat, pin.lng]} icon={pinIcon(pin.key === selectedKey, pin.sools.length)} title={pin.name}>
-          <Popup>
+          {/* 길찾기 두 개가 한 줄에 들어가도록 너비를 넉넉히 — 말풍선이 낮아야 지도 위쪽 핀에서도 잘리지 않습니다. */}
+          <Popup minWidth={240}>
             <strong>{pin.name}</strong>
             <br />
             {t.mapPinInfo(pin.sools.length, pin.precision === "건물")}
@@ -75,6 +80,14 @@ export default function BreweryMap({ pins, selectedKey, onSelect }: Props) {
             <button type="button" className="tamra-popup-btn" onClick={() => onSelect(pin)}>
               {t.mapOnlyThis}
             </button>
+            <span className="tamra-popup-links">
+              <a className="tamra-popup-link" href={naverDirectionsUrl(pin)} target="_blank" rel="noopener noreferrer">
+                {t.directionsNaver}
+              </a>
+              <a className="tamra-popup-link" href={kakaoDirectionsUrl(pin)} target="_blank" rel="noopener noreferrer">
+                {t.directionsKakao}
+              </a>
+            </span>
           </Popup>
         </Marker>
       ))}

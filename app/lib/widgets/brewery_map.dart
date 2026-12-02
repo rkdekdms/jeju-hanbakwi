@@ -3,12 +3,14 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../app_scope.dart';
+import '../directions.dart';
 import '../sool_utils.dart';
 import '../theme.dart';
 import 'links.dart';
 
 /// 제주 양조장 지도(OpenStreetMap). 핀 = 양조장 하나(같은 좌표), 핀 안의 숫자 = 그곳 술 수.
-/// 핀을 누르면 아래 창에 양조장 이름 · 술 개수 · 대략 위치 안내와 "이 양조장 술만 보기".
+/// 핀을 누르면 아래 창에 양조장 이름 · 술 개수 · 대략 위치 안내와 "이 양조장 술만 보기",
+/// 그리고 네이버 지도 · 카카오맵 길찾기 버튼.
 /// 갈래를 바꾸면 부르는 쪽이 [key] 를 바꿔, 보이는 핀이 모두 들어오도록 지도 범위를 다시 맞춥니다.
 /// 지도는 제주도 둘레에 묶어 두고, 왼쪽 위 +/− 버튼으로 확대 · 축소합니다.
 class BreweryMap extends StatefulWidget {
@@ -146,6 +148,30 @@ class _BreweryMapState extends State<BreweryMap> {
                   },
                   child: Text(s.mapOnlyThis),
                 ),
+              ),
+              const SizedBox(height: 12),
+              // 길찾기 두 개. 좁은 화면(320)에서는 Wrap 이 두 번째 버튼을 아랫줄로 내립니다.
+              // 창은 닫지 않습니다: 지도 앱에서 돌아왔을 때 다른 쪽 버튼도 바로 누를 수 있게.
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () => openAppOrWeb(
+                      context,
+                      naverAppUri(pin.name, pin.lat, pin.lng),
+                      naverWebUri(pin.name, pin.lat, pin.lng),
+                    ),
+                    icon: const Icon(Icons.directions, size: 18),
+                    label: Text(s.mapNaverDirections),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () =>
+                        openAppOrWeb(context, kakaoAppUri(pin.lat, pin.lng), kakaoWebUri(pin.name, pin.lat, pin.lng)),
+                    icon: const Icon(Icons.directions, size: 18),
+                    label: Text(s.mapKakaoDirections),
+                  ),
+                ],
               ),
             ],
           ),

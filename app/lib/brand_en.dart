@@ -60,6 +60,10 @@ class EnStrings extends Strings {
   @override
   String get mapOnlyThis => "Show only this brewery's liquors";
   @override
+  String get mapNaverDirections => 'Directions in Naver Map';
+  @override
+  String get mapKakaoDirections => 'Directions in Kakao Map';
+  @override
   String get mapZoomIn => 'Zoom in';
   @override
   String get mapZoomOut => 'Zoom out';

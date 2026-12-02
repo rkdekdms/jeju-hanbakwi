@@ -47,7 +47,7 @@ export function AgeGate({ children }: { children: React.ReactNode }) {
             {status === "ask" ? (
               <>
                 <div className="space-y-3">
-                  <h2 id="age-gate-title" className="font-title text-3xl font-normal leading-snug">
+                  <h2 id="age-gate-title" className="font-title text-3xl font-bold leading-snug">
                     {t.ageQuestion}
                   </h2>
                   <p id="age-gate-body" className="text-sm leading-relaxed text-ash">
@@ -75,7 +75,7 @@ export function AgeGate({ children }: { children: React.ReactNode }) {
             ) : (
               <>
                 <div className="space-y-3">
-                  <h2 id="age-gate-title" className="font-title text-3xl font-normal leading-snug">
+                  <h2 id="age-gate-title" className="font-title text-3xl font-bold leading-snug">
                     {t.ageDeclinedTitle}
                   </h2>
                   <p id="age-gate-body" className="text-sm leading-relaxed text-ash">

@@ -20,6 +20,22 @@ Future<void> openLink(BuildContext context, String url) async {
   if (!ok) messenger?.showSnackBar(SnackBar(content: Text(s.cannotOpen(url))));
 }
 
+/// 지도 앱 주소([app])를 먼저 열어 보고, 앱이 없어 못 열면 같은 곳의 웹 주소([web])를 엽니다.
+/// canLaunchUrl 로 미리 묻지 않는 까닭: 안드로이드 11 부터는 묻는 데에도 manifest 등록이 필요하지만,
+/// launchUrl 은 받을 앱이 없으면 false 를 돌려주거나 예외를 내므로 그것만 보면 충분합니다.
+Future<void> openAppOrWeb(BuildContext context, Uri app, Uri web) async {
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  final s = context.strings; // 여는 동안 화면이 닫힐 수 있어 미리 꺼내 둡니다
+  for (final uri in [app, web]) {
+    try {
+      if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
+    } catch (_) {
+      // 이 주소는 못 열었으니 다음 주소로 넘어갑니다
+    }
+  }
+  messenger?.showSnackBar(SnackBar(content: Text(s.cannotOpen(web.toString()))));
+}
+
 /// 눌러서 여는 글자 링크(감귤빛).
 class LinkText extends StatelessWidget {
   const LinkText(this.label, {super.key, required this.url, this.fontSize = 14});

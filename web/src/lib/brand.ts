@@ -25,6 +25,9 @@ export const TAMRA = {
   mapSelected: (name: string) => `${name}의 술만 보는 중`,
   mapPinInfo: (count: number, exact: boolean) => `술 ${count}가지 · ${exact ? "주소 위치" : "대략 위치"}`,
   mapOnlyThis: "이 양조장 술만 보기",
+  // 길찾기: 지도 앱(사이트)으로 바로 이어집니다. 출발지는 지금 내 위치.
+  directionsNaver: "네이버 지도 길찾기",
+  directionsKakao: "카카오맵 길찾기",
   // 언어 · 메뉴
   langLabel: "언어",
   navLabel: "메뉴",
@@ -174,6 +177,8 @@ export const TAMRA_EN: typeof TAMRA = {
   mapSelected: (name: string) => `Showing liquors from ${name}`,
   mapPinInfo: (count: number, exact: boolean) => `${count} ${count === 1 ? "liquor" : "liquors"} · ${exact ? "address location" : "approximate location"}`,
   mapOnlyThis: "Show only this brewery",
+  directionsNaver: "Directions in Naver Map",
+  directionsKakao: "Directions in Kakao Map",
   langLabel: "Language",
   navLabel: "Menu",
   filterLabel: "Filter by type",

@@ -34,6 +34,10 @@ class KoStrings extends Strings {
   @override
   String get mapOnlyThis => '이 양조장 술만 보기';
   @override
+  String get mapNaverDirections => '네이버 지도 길찾기';
+  @override
+  String get mapKakaoDirections => '카카오맵 길찾기';
+  @override
   String get mapZoomIn => '지도 확대';
   @override
   String get mapZoomOut => '지도 축소';

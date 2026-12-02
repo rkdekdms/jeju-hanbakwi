@@ -30,9 +30,9 @@
 
   --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI",
     "Noto Sans KR", "Malgun Gothic", sans-serif;
-  /* 제목 글꼴: 명조(Noto Serif KR). 본문(Pretendard)과 달라 제목이 눈에 띕니다.
-     불러오지 못하면 시스템 명조로 대체됩니다. 앱은 글꼴 파일을 늘리지 않으려고 Pretendard 굵게를 씁니다. */
-  --font-title: var(--font-noto-serif), "Noto Serif KR", "Batang", serif;
+  /* 제목 글꼴. 로고(붓글씨)가 따로 눈에 띄므로 제목은 앱과 같은 Pretendard 굵게로 둡니다.
+     제목만 다른 글꼴로 바꾸려면 여기만 고치세요. */
+  --font-title: var(--font-sans);
 }
 
 /* 사이트 전체가 탐라아라길이므로 바탕은 어두운 night, 글자는 ivory 입니다. */
@@ -79,6 +79,26 @@ body {
   background: var(--color-ivory);
   outline: 3px solid var(--color-amber);
 }
+/* 말풍선 안 길찾기 링크: 버튼과 같은 알약 모양, 테두리만 감귤빛 */
+.tamra-popup-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.tamra-popup-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-amber);
+  border-radius: var(--radius-pill);
+  color: var(--color-night) !important; /* Leaflet 기본 링크 색(파랑)을 덮음 */
+  font-size: 12px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
 .tamra-popup-btn {
   margin-top: 6px;
   min-height: 32px;

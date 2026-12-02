@@ -39,6 +39,8 @@ abstract class Strings {
   String get mapAll;
   String mapSelected(String name);
   String get mapOnlyThis;
+  String get mapNaverDirections;
+  String get mapKakaoDirections;
   String get mapZoomIn;
   String get mapZoomOut;
   String allChip(int count);
