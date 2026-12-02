@@ -340,7 +340,6 @@ void main() {
         s.footerAbout,
         s.footerTrade,
         '${s.footerCeo} · ${s.footerPlace}',
-        s.footerHistory,
         s.drinkWarning,
         s.footerCopyright,
       ];

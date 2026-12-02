@@ -112,7 +112,6 @@ Map<String, String> allTexts(Strings s) {
     'ageRetry': s.ageRetry,
     'footerCompany': s.footerCompany,
     'footerAbout': s.footerAbout,
-    'footerHistory': s.footerHistory,
     'footerPlace': s.footerPlace,
     'footerTrade': s.footerTrade,
     'footerCeo': s.footerCeo,
@@ -194,11 +193,9 @@ void main() {
     expect(Strings.en.heroCount(2, 3), '2 breweries · 3 liquors');
   });
 
-  test('바닥글: 회사 이름 · 옛 이름(제주본초 / Jeju Boncho) · 음주 경고가 두 언어에 있다', () {
+  test('바닥글: 회사 이름 · 대표 · 음주 경고가 두 언어에 있다', () {
     expect(Strings.ko.footerCompany, '탐라아라길 양조장');
     expect(Strings.en.footerCompany, 'Tamra Aragil Brewery');
-    expect(Strings.ko.footerHistory, contains('제주본초'));
-    expect(Strings.en.footerHistory, contains("'Jeju Boncho'"));
     expect(Strings.ko.drinkWarning, startsWith('경고:'));
     expect(Strings.en.drinkWarning, startsWith('Warning:'));
     expect(Strings.ko.footerCeo, '대표 장미현');

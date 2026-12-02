@@ -160,7 +160,6 @@ abstract class Strings {
   String get footerCompany;
   String get footerAbout;
   String get footerTrade;
-  String get footerHistory;
   String get footerCeo;
   String get footerPlace;
   String get footerCopyright;

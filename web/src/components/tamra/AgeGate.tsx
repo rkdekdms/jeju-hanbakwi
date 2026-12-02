@@ -1,7 +1,7 @@
 "use client";
 // 사이트 입구의 나이 확인 창. 들어올 때마다 묻습니다(답을 저장하지 않음).
 // 확인 전에는 본문 위를 어두운 덮개로 가리고, 본문은 inert 로 막아 키보드로도 들어가지 못하게 합니다.
-// 맨 위에 언어 고르기를 두어, 한국어를 못 읽는 방문객도 질문을 읽기 전에 영어로 바꿀 수 있게 합니다.
+// 맨 아래에 언어 고르기를 두어, 한국어를 못 읽는 방문객도 답하기 전에 영어로 바꿀 수 있게 합니다.
 // "예" → 본문을 보여 줌 / "아니요" → 볼 수 없다는 안내 + 잘못 눌렀을 때 다시 답하기.
 import { useEffect, useRef } from "react";
 import { useAgeGate } from "@/hooks/useAgeGate";
@@ -39,9 +39,6 @@ export function AgeGate({ children }: { children: React.ReactNode }) {
             aria-describedby="age-gate-body"
             className="w-full max-w-md space-y-8 text-center"
           >
-            <div className="flex justify-center">
-              <LanguageSwitch />
-            </div>
             <BrandLogo name={t.name} className="mx-auto h-20 w-auto" />
 
             {status === "ask" ? (
@@ -94,6 +91,12 @@ export function AgeGate({ children }: { children: React.ReactNode }) {
             )}
 
             <p className="text-xs text-ash">{t.learningNotice}</p>
+
+            {/* 언어 고르기는 맨 아래에(사용자 요청: 맨 위에 있으면 질문보다 먼저 눈에 걸림).
+                창 아래쪽이라 목록은 위로 열고, 좁은 화면에서도 "한국어"처럼 지금 언어 이름을 보여 줍니다. */}
+            <div className="flex justify-center">
+              <LanguageSwitch openUp showLabel />
+            </div>
           </div>
         </div>
       )}

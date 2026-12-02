@@ -262,8 +262,6 @@ class KoStrings extends Strings {
   @override
   String get footerTrade => '전통주와 함께 제주의 농산물과 특산품을 알리고 유통합니다.';
   @override
-  String get footerHistory => "2017년 '제주본초'로 시작해, 2026년 4월 탐라아라길 농업회사법인(주)으로 다시 출발했습니다.";
-  @override
   String get footerCeo => '대표 장미현';
   @override
   String get footerPlace => '제주특별자치도 제주시 구좌읍';

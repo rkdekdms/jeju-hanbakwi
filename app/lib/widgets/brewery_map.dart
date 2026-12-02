@@ -231,13 +231,25 @@ class _DirectionsButton extends StatelessWidget {
     return Tooltip(
       message: fullLabel,
       excludeFromSemantics: true, // 아래 Semantics 가 같은 글을 읽어 주므로 두 번 읽지 않게
-      child: OutlinedButton.icon(
+      // OutlinedButton.icon 은 왼쪽 여백(16)이 오른쪽(24)보다 좁아 내용이 왼쪽으로 쏠려 보였습니다.
+      // 그래서 좌우 여백을 같게 두고, 표시 + 이름 묶음을 알약 한가운데에 놓습니다.
+      child: OutlinedButton(
         onPressed: onPressed,
-        icon: badge,
-        label: Semantics(
-          label: fullLabel,
-          excludeSemantics: true,
-          child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+        style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 16)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            badge,
+            const SizedBox(width: 8),
+            Flexible(
+              child: Semantics(
+                label: fullLabel,
+                excludeSemantics: true,
+                child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
+            ),
+          ],
         ),
       ),
     );

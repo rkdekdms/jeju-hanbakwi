@@ -6,7 +6,14 @@ import { useEffect, useRef, useState } from "react";
 import { setLang, useLang, useText } from "@/hooks/useLang";
 import { LANG_OPTIONS } from "@/lib/brand";
 
-export function LanguageSwitch() {
+type Props = {
+  /** 목록을 버튼 위로 엽니다(화면 아래쪽에 둘 때 — 나이 확인 창). */
+  openUp?: boolean;
+  /** 좁은 화면에서도 지금 언어 이름을 보여 줍니다(머리글은 자리가 좁아 지구본만). */
+  showLabel?: boolean;
+};
+
+export function LanguageSwitch({ openUp = false, showLabel = false }: Props) {
   const lang = useLang();
   const t = useText();
   const [open, setOpen] = useState(false);
@@ -37,14 +44,24 @@ export function LanguageSwitch() {
         className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-pill border border-night-line px-3 text-sm font-semibold text-ivory transition-colors hover:border-amber"
       >
         <GlobeIcon />
-        <span className="hidden sm:inline">{current.label}</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="hidden h-4 w-4 sm:block" fill="none" stroke="currentColor" strokeWidth="2">
+        <span className={showLabel ? "inline" : "hidden sm:inline"}>{current.label}</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className={`h-4 w-4 ${showLabel ? "block" : "hidden sm:block"} ${openUp ? "rotate-180" : ""}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
 
       {open && (
-        <ul role="menu" className="absolute right-0 z-[1100] mt-2 min-w-36 overflow-hidden rounded-soft border border-night-line bg-night-card py-1 shadow-lg">
+        <ul
+          role="menu"
+          className={`absolute z-[1100] min-w-36 ${openUp ? "bottom-full left-1/2 mb-2 -translate-x-1/2" : "right-0 mt-2"} overflow-hidden rounded-soft border border-night-line bg-night-card py-1 shadow-lg`}
+        >
           {LANG_OPTIONS.map((o) => {
             const on = o.value === lang;
             return (

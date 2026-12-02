@@ -22,7 +22,6 @@ export function SiteFooter() {
           <p>
             {t.footerCeo} · {t.footerPlace}
           </p>
-          <p>{t.footerHistory}</p>
         </div>
       </div>
       <div className="border-t border-night-line">

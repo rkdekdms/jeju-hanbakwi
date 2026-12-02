@@ -300,9 +300,6 @@ class EnStrings extends Strings {
   String get footerTrade =>
       "Alongside traditional liquor, it promotes and distributes Jeju's farm produce and local specialties.";
   @override
-  String get footerHistory =>
-      "It began as 'Jeju Boncho' in 2017 and relaunched as Tamra Aragil Agricultural Corporation in April 2026.";
-  @override
   String get footerCeo => 'CEO Jang Mi-hyeon';
   @override
   String get footerPlace => 'Gujwa-eup, Jeju-si, Jeju';
