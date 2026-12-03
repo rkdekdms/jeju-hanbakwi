@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import { MapContainer, Marker, Popup, TileLayer, ZoomControl, useMap } from "react-leaflet";
 import { useText } from "@/hooks/useLang";
 import type { BreweryPin } from "@/lib/sool";
+import { CallButton } from "./CallButton";
 import { CopyAddressButton } from "./CopyAddressButton";
 import { DirectionsButtons } from "./DirectionsButtons";
 
@@ -72,7 +73,10 @@ function PinMarker({ pin, selected, onSelect }: { pin: BreweryPin; selected: boo
             <p className="text-base font-bold text-ivory">{pin.name}</p>
             <p className="text-xs text-ash">{t.mapPinInfo(pin.sools.length, pin.precision === "건물")}</p>
             <p className="mt-1 text-xs text-ash">{pin.address}</p>
-            <CopyAddressButton address={pin.address} />
+            <div className="flex flex-wrap gap-x-4">
+              <CopyAddressButton address={pin.address} />
+              {pin.phone && <CallButton phone={pin.phone} />}
+            </div>
           </div>
           <button type="button" className="tamra-popup-btn" onClick={() => onSelect(pin)}>
             {t.mapOnlyThis}

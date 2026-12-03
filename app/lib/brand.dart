@@ -48,6 +48,7 @@ abstract class Strings {
   String get searchPlaceholder;
   String get copiedAddress;
   String get copyAddress;
+  String callPhone(String phone); // 전화 버튼의 툴팁 · 화면 읽기 글(버튼에는 번호만 보입니다)
   // 핀 창의 길찾기: 버튼에는 짧은 이름만, 화면 읽기 프로그램 · 툴팁에는 뜻을 다 적은 글(A11y)을 씁니다.
   String get directionsLabel;
   String get directionsNaver;

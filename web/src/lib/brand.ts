@@ -44,6 +44,7 @@ export const TAMRA = {
   searchPlaceholder: "술 이름이나 양조장으로 찾기",
   copiedAddress: "복사했어요",
   copyAddress: "주소 복사",
+  callPhone: (phone: string) => `전화 걸기: ${phone}`, // 전화 버튼의 화면 읽기 글(버튼에는 번호만 보입니다)
   // 길찾기: 지도 앱(사이트)으로 바로 이어집니다. 출발지는 지금 내 위치.
   directionsLabel: "길찾기",
   directionsNaver: "네이버 지도",
@@ -224,6 +225,7 @@ export const TAMRA_EN: typeof TAMRA = {
   searchPlaceholder: "Search by liquor or brewery",
   copiedAddress: "Copied",
   copyAddress: "Copy address",
+  callPhone: (phone: string) => `Call ${phone}`,
   directionsLabel: "Directions",
   directionsNaver: "Naver Map",
   directionsKakao: "Kakao Map",

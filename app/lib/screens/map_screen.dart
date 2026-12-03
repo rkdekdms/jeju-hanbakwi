@@ -217,7 +217,16 @@ class _Explorer extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(selected.address, style: AppText.small),
-                      Transform.translate(offset: const Offset(-8, 0), child: CopyAddressButton(selected.address)),
+                      // 버튼 글 앞의 여백만큼 왼쪽으로 당겨 주소 글과 줄을 맞춥니다. 좁은 화면에서는 전화 버튼이 아랫줄로 내려갑니다.
+                      Transform.translate(
+                        offset: const Offset(-8, 0),
+                        child: Wrap(
+                          children: [
+                            CopyAddressButton(selected.address),
+                            if (selected.phone.isNotEmpty) CallButton(selected.phone),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),

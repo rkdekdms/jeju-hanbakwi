@@ -49,6 +49,7 @@ class BreweryPin {
     required this.lng,
     required this.precision,
     required this.address,
+    this.phone = '',
     required this.sools,
   });
   final String key;
@@ -57,6 +58,7 @@ class BreweryPin {
   final double lng;
   final String precision; // 건물 · 도로 · 동네
   final String address;
+  String phone; // 묶인 술 중 처음으로 번호가 있는 것(없으면 "")
   final List<Sool> sools;
 }
 
@@ -73,6 +75,7 @@ List<BreweryPin> breweriesOf(List<Sool> sools) {
     if (pin != null) {
       pin.sools.add(s);
       if (name.length < pin.name.length) pin.name = name;
+      if (pin.phone.isEmpty) pin.phone = s.phone;
     } else {
       pins[key] = BreweryPin(
         key: key,
@@ -81,6 +84,7 @@ List<BreweryPin> breweriesOf(List<Sool> sools) {
         lng: lng,
         precision: s.locationPrecision,
         address: s.address,
+        phone: s.phone,
         sools: [s],
       );
     }

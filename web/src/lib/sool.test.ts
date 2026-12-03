@@ -4,6 +4,7 @@ import {
   numberParts,
   sameBreweryOthers,
   searchSools,
+  telHref,
   wrapAfterUnderscore,
   cityOf,
   filterByBrewery,
@@ -113,6 +114,16 @@ describe("breweriesOf", () => {
 
   it("좌표가 없는 술은 뺀다", () => {
     expect(breweriesOf([noPlace])).toEqual([]);
+  });
+
+  it("핀 전화번호는 묶인 술 중 처음으로 번호가 있는 것을 쓰고, 없으면 빈 글", () => {
+    const withPhone = { ...a, id: "e", phone: "064-767-9800" };
+    expect(breweriesOf([b, withPhone])[0].phone).toBe("064-767-9800");
+    expect(breweriesOf([c])[0].phone).toBe("");
+  });
+
+  it("telHref: 줄표를 빼고 숫자만 남긴다", () => {
+    expect(telHref("064-767-9800")).toBe("tel:0647679800");
   });
 
   it("핀으로 거르면 그 양조장 술만 남는다", () => {

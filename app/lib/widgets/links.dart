@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_scope.dart';
+import '../experiences.dart' show telUri;
 import '../theme.dart';
 
 /// 링크(출처 · 홈페이지 · 공식 안내 · 전화)를 바깥 앱으로 엽니다. 열지 못하면 화면 아래에 안내만 띄웁니다.
@@ -121,6 +122,31 @@ class _CopyAddressButtonState extends State<CopyAddressButton> {
         padding: const EdgeInsets.symmetric(horizontal: 8),
         minimumSize: const Size(0, 36),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+    );
+  }
+}
+
+/// 양조장에 전화를 거는 작은 버튼. 번호를 그대로 보여 줘서, 누르기 전에 어디로 거는지 알 수 있게 합니다.
+/// 누르면 전화 앱이 번호가 입력된 채로 열립니다(바로 걸리지는 않음).
+class CallButton extends StatelessWidget {
+  const CallButton(this.phone, {super.key});
+  final String phone;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: context.strings.callPhone(phone),
+      child: TextButton.icon(
+        onPressed: () => openLink(context, telUri(phone)),
+        icon: const Icon(Icons.call, size: 16),
+        label: Text(phone, style: const TextStyle(fontSize: 13)),
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.amber,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          minimumSize: const Size(0, 36),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
       ),
     );
   }

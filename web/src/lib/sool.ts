@@ -13,6 +13,7 @@ export type Sool = {
   brewery: string;
   address: string;
   homepage: string;
+  phone?: string; // 양조장 문의 전화(예: 064-767-9800). DB 에 칸을 더하기 전 서버는 보내지 않아 없을 수 있습니다
   awards: string[];
   lat: number | null; // 양조장 좌표(주소를 바꾼 대략 위치)
   lng: number | null;
@@ -110,6 +111,7 @@ export type BreweryPin = {
   lng: number;
   precision: string;
   address: string;
+  phone: string; // 묶인 술 중 처음으로 번호가 있는 것(없으면 "")
   sools: Sool[];
 };
 
@@ -127,8 +129,9 @@ export function breweriesOf(sools: Sool[]): BreweryPin[] {
     if (pin) {
       pin.sools.push(s);
       if (name.length < pin.name.length) pin.name = name;
+      if (!pin.phone) pin.phone = s.phone ?? "";
     } else {
-      pins.set(key, { key, name, lat: s.lat, lng: s.lng, precision: s.location_precision, address: s.address, sools: [s] });
+      pins.set(key, { key, name, lat: s.lat, lng: s.lng, precision: s.location_precision, address: s.address, phone: s.phone ?? "", sools: [s] });
     }
   }
   return [...pins.values()];
@@ -184,4 +187,9 @@ export function searchSools(sools: Sool[], query: string): Sool[] {
 /** 같은 양조장에서 빚은 다른 술(자기 자신 빼고, 목록 순서 그대로). 술 카드의 "이 양조장의 다른 술"에 씁니다. */
 export function sameBreweryOthers(all: Sool[], sool: Sool): Sool[] {
   return all.filter((s) => s.brewery === sool.brewery && s.id !== sool.id);
+}
+
+/** 전화 걸기 주소. "064-767-9800" → "tel:0647679800" (앱 experiences.dart 의 telUri 와 같음) */
+export function telHref(phone: string): string {
+  return `tel:${phone.replace(/[^0-9]/g, "")}`;
 }

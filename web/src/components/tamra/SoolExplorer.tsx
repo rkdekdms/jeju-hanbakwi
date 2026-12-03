@@ -21,6 +21,7 @@ import {
   type SoolGroup,
   type SoolList,
 } from "@/lib/sool";
+import { CallButton } from "./CallButton";
 import { CopyAddressButton } from "./CopyAddressButton";
 import { DirectionsButtons } from "./DirectionsButtons";
 import { SoolGrid } from "./SoolGrid";
@@ -209,7 +210,10 @@ function Explorer({ data }: { data: SoolList }) {
               <span className="font-title text-xl font-bold">{t.mapSelected(selected.name)}</span>
               <span className="block text-sm text-ash">{selected.address}</span>
             </p>
-            <CopyAddressButton address={selected.address} />
+            <div className="flex flex-wrap gap-x-5">
+              <CopyAddressButton address={selected.address} />
+              {selected.phone && <CallButton phone={selected.phone} />}
+            </div>
             <div className="max-w-sm">
               <DirectionsButtons place={selected} />
             </div>

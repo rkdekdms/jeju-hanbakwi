@@ -26,6 +26,7 @@ Future<void> pumpMap(WidgetTester tester) async {
                 lng: 126.5,
                 precision: '건물',
                 address: '제주시',
+                phone: '064-767-9800',
                 sools: const [],
               ),
             ],
@@ -147,6 +148,15 @@ void main() {
     expect(find.text(Strings.ko.copiedAddress), findsOneWidget);
     await tester.pump(const Duration(seconds: 2)); // 2초 뒤 원래 글로
     expect(find.text(Strings.ko.copyAddress), findsOneWidget);
+  });
+
+  testWidgets('창에 전화 버튼: 번호를 보여 주고, 툴팁에 "전화 걸기"를 알린다', (tester) async {
+    await pumpMap(tester);
+    await tester.tap(find.text('0'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('064-767-9800'), findsOneWidget);
+    expect(find.byTooltip(Strings.ko.callPhone('064-767-9800')), findsOneWidget);
   });
 
   testWidgets('핀을 누르면 그 자리로 다가간다(확대 14, 가운데 = 핀)', (tester) async {

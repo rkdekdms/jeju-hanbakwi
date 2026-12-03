@@ -78,6 +78,10 @@ void main() {
       expect(pins[0].sools.map((s) => s.id), ['a', 'b']);
     });
     test('좌표가 없는 술은 뺀다', () => expect(breweriesOf([noPlace]), isEmpty));
+    test('핀 전화번호는 묶인 술 중 처음으로 번호가 있는 것을 쓴다', () {
+      final noPhone = Sool.fromJson({...soolJson(id: 'e', lat: 33.3, lng: 126.6), 'phone': ''});
+      expect(breweriesOf([noPhone, a]).first.phone, '064-767-9800');
+    });
     test('핀으로 거르면 그 양조장 술만 남는다', () {
       final citrus = breweriesOf([a, b, c]).first;
       expect(filterByBrewery([a, b, c], citrus).map((s) => s.id), ['a', 'b']);

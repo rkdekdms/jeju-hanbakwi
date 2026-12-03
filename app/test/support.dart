@@ -27,6 +27,7 @@ Map<String, dynamic> soolJson({
   'brewery': brewery,
   'address': address,
   'homepage': 'https://example.com',
+  'phone': '064-767-9800',
   'awards': awards,
   'lat': lat,
   'lng': lng,

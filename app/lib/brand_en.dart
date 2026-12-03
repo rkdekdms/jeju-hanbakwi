@@ -75,6 +75,8 @@ class EnStrings extends Strings {
   @override
   String get copyAddress => 'Copy address';
   @override
+  String callPhone(String phone) => 'Call $phone';
+  @override
   String get directionsLabel => 'Directions';
   @override
   String get directionsNaver => 'Naver Map';

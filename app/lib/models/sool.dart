@@ -14,6 +14,7 @@ class Sool {
     required this.brewery,
     required this.address,
     required this.homepage,
+    this.phone = '',
     required this.awards,
     required this.lat,
     required this.lng,
@@ -32,6 +33,7 @@ class Sool {
   final String brewery;
   final String address;
   final String homepage;
+  final String phone; // 양조장 문의 전화(예: 064-767-9800). 없으면 ""
   final List<String> awards;
   final double? lat; // 양조장 좌표(대략 위치). 못 찾았으면 null
   final double? lng;
@@ -50,6 +52,7 @@ class Sool {
     brewery: json['brewery'] as String? ?? '',
     address: json['address'] as String? ?? '',
     homepage: json['homepage'] as String? ?? '',
+    phone: json['phone'] as String? ?? '',
     awards: [for (final a in (json['awards'] as List? ?? const [])) a as String],
     lat: (json['lat'] as num?)?.toDouble(),
     lng: (json['lng'] as num?)?.toDouble(),

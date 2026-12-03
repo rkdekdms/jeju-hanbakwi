@@ -50,6 +50,8 @@ class KoStrings extends Strings {
   @override
   String get copyAddress => '주소 복사';
   @override
+  String callPhone(String phone) => '전화 걸기: $phone';
+  @override
   String get directionsLabel => '길찾기';
   @override
   String get directionsNaver => '네이버 지도';

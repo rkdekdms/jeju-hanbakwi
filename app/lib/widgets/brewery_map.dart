@@ -155,7 +155,12 @@ class _BreweryMapState extends State<BreweryMap> {
               const SizedBox(height: 4),
               Text(pin.address, style: AppText.small),
               // 버튼 글 앞의 여백만큼 왼쪽으로 당겨, 아이콘이 주소 글과 같은 줄에 맞춰 보이게 합니다.
-              Transform.translate(offset: const Offset(-8, 0), child: CopyAddressButton(pin.address)),
+              Transform.translate(
+                offset: const Offset(-8, 0),
+                child: Wrap(
+                  children: [CopyAddressButton(pin.address), if (pin.phone.isNotEmpty) CallButton(pin.phone)],
+                ),
+              ),
               const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,

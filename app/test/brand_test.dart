@@ -29,6 +29,7 @@ Map<String, String> allTexts(Strings s) {
     'searchPlaceholder': s.searchPlaceholder,
     'copiedAddress': s.copiedAddress,
     'copyAddress': s.copyAddress,
+    'callPhone': s.callPhone('064'),
     'directionsLabel': s.directionsLabel,
     'directionsNaver': s.directionsNaver,
     'directionsKakao': s.directionsKakao,
