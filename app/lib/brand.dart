@@ -121,6 +121,12 @@ abstract class Strings {
 
   String get tasteTitle;
   String get tasteLead;
+  // 추천 탭 아래: 제주 술로 만드는 홈 칵테일
+  String get cocktailTitle;
+  String get cocktailLead;
+  String get cocktailNote;
+  String get cocktailBase;
+  String get cocktailTip;
   List<TasteQuestion> get tasteQuestions;
   String get tasteButton;
   String get tasteReset;

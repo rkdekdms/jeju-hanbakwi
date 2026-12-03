@@ -212,6 +212,17 @@ class EnStrings extends Strings {
   String get tasteLead =>
       'Answer three questions and we read the public-data descriptions to pick the 3 liquors that fit your taste best.';
   @override
+  String get cocktailTitle => 'Home cocktails with Jeju liquor';
+  @override
+  String get cocktailLead => 'Simple mixes: one Jeju liquor from our list plus everyday ingredients.';
+  @override
+  String get cocktailNote =>
+      'Not official brewery recipes: learning mixes that put Jeju liquor into well-known cocktail styles. Numbers are pouring ratios.';
+  @override
+  String get cocktailBase => 'Base';
+  @override
+  String get cocktailTip => 'Tip';
+  @override
   List<TasteQuestion> get tasteQuestions => const [
     TasteQuestion('strength', 'Which strength do you prefer?', [
       TasteOption('light', 'Light', 'under 13%'),
