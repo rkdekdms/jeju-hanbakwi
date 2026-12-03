@@ -142,6 +142,36 @@ class KoStrings extends Strings {
   String get pairingNoteAi =>
       'AI 추천 = AI 가 술 40가지의 소개 글을 읽고 고른 술(설명은 AI 가 쓴 글이라 틀릴 수 있어요) · 그 뒤는 소개 글에 그 음식이나 같은 갈래 음식이 나온 술입니다.';
   @override
+  String aiFreeLeft(int left, int total) => 'AI 추천 무료 $left번 남았어요 (기기마다 $total번)';
+  @override
+  String get aiOwnKey => '내 API 키로 AI 추천을 받았어요.';
+  @override
+  String get aiUsed => '무료 AI 추천을 다 썼어요. 지금은 AI 없이 고른 간단 추천이에요.';
+  @override
+  String get aiLimited => '오늘은 이 인터넷(같은 IP)에서 무료 AI 추천이 많이 쓰였어요. 지금은 간단 추천이에요.';
+  @override
+  String get aiKeyError => '넣은 API 키로 AI 를 부르지 못했어요. 키가 맞는지 확인해 주세요. 지금은 간단 추천이에요.';
+  @override
+  String get aiKeyTitle => '내 Gemini API 키로 AI 추천 계속 쓰기';
+  @override
+  String get aiKeyHelp => '구글 AI Studio 에서 무료로 키를 만들 수 있어요.';
+  @override
+  String get aiKeyHelpLink => '키 만들기 (aistudio.google.com)';
+  @override
+  String get aiKeyLabel => 'Gemini API 키';
+  @override
+  String get aiKeyPlaceholder => 'AIza…로 시작하는 키';
+  @override
+  String get aiKeySave => '저장';
+  @override
+  String get aiKeyBadShape => '키 모양이 아니에요. 영문 · 숫자 20자 이상을 그대로 붙여 넣어 주세요.';
+  @override
+  String aiKeySaved(String masked) => '저장한 키: $masked';
+  @override
+  String get aiKeyClear => '키 지우기';
+  @override
+  String get aiKeyPrivacy => '키는 이 기기에만 저장돼요. 추천을 찾을 때만 우리 서버를 거쳐 구글로 보내고, 서버에는 남기지 않아요.';
+  @override
   String pairingPick(SoolPick pick) => pickNote(pick);
 
   @override

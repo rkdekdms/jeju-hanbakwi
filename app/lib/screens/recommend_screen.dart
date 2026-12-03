@@ -24,7 +24,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final scope = AppScope.of(context);
-    _pairing ??= PairingController(scope.api, scope.language);
+    _pairing ??= PairingController(scope.api, scope.language, scope.aiKey);
     _taste ??= TasteController(scope.api, scope.language);
   }
 

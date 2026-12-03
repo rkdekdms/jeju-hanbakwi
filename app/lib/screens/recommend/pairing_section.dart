@@ -7,6 +7,7 @@ import '../../controllers/load_status.dart';
 import '../../controllers/pairing_controller.dart';
 import '../../sool_utils.dart';
 import '../../theme.dart';
+import '../../widgets/ai_quota_note.dart';
 import '../../widgets/night_chip.dart';
 import '../../widgets/state_views.dart';
 import 'pick_cards.dart';
@@ -104,7 +105,23 @@ class _PairingSectionState extends State<PairingSection> {
         return ErrorBox(message: s.errorMessage(c.error ?? ''), onRetry: c.retry);
       case LoadStatus.ready:
         final data = c.data!;
-        if (data.total == 0 || data.items.isEmpty) return NoticeBox(message: s.pairingEmpty(data.food));
+        // AI 를 몇 번 더 쓸 수 있는지 · 내 키 칸. 결과가 없어도 보여 줍니다(키가 틀렸다는 안내 등).
+        final quota = data.quota;
+        final note = quota == null
+            ? const SizedBox.shrink()
+            : Padding(
+                padding: const EdgeInsets.only(top: 24),
+                child: AiQuotaNote(quota: quota, onRetry: c.retry),
+              );
+        if (data.total == 0 || data.items.isEmpty) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              NoticeBox(message: s.pairingEmpty(data.food)),
+              note,
+            ],
+          );
+        }
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -116,6 +133,7 @@ class _PairingSectionState extends State<PairingSection> {
             Text(data.mode == 'ai' ? s.pairingNoteAi : s.pairingNote, style: AppText.small),
             const SizedBox(height: 20),
             PickCards(picks: [for (final p in data.items) (sool: p.sool, note: s.pairingPick(p))]),
+            note,
           ],
         );
     }

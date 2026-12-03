@@ -173,6 +173,37 @@ class EnStrings extends Strings {
       'AI pick = chosen by AI after reading the descriptions of all 40 liquors (it may be wrong). '
       'The rest mention this dish or a similar kind of food in their description.';
   @override
+  String aiFreeLeft(int left, int total) => '$left free AI ${left == 1 ? 'pick' : 'picks'} left ($total per device)';
+  @override
+  String get aiOwnKey => 'AI picks made with your API key.';
+  @override
+  String get aiUsed => "You've used your free AI picks. These are simple picks made without AI.";
+  @override
+  String get aiLimited => 'Free AI picks from this network (same IP) are used up for today. These are simple picks.';
+  @override
+  String get aiKeyError => "Your API key didn't work. Please check it. These are simple picks.";
+  @override
+  String get aiKeyTitle => 'Keep using AI picks with your own Gemini API key';
+  @override
+  String get aiKeyHelp => 'You can create a free key in Google AI Studio.';
+  @override
+  String get aiKeyHelpLink => 'Create a key (aistudio.google.com)';
+  @override
+  String get aiKeyLabel => 'Gemini API key';
+  @override
+  String get aiKeyPlaceholder => 'Key starting with AIza…';
+  @override
+  String get aiKeySave => 'Save';
+  @override
+  String get aiKeyBadShape => "That doesn't look like a key. Paste the whole key (20+ letters and numbers).";
+  @override
+  String aiKeySaved(String masked) => 'Saved key: $masked';
+  @override
+  String get aiKeyClear => 'Remove key';
+  @override
+  String get aiKeyPrivacy =>
+      "Your key stays on this device. It goes to Google through our server only when you search, and our server doesn't keep it.";
+  @override
   String pairingPick(SoolPick pick) => pick.byAi ? 'AI pick' : 'Mentioned in its description';
 
   @override

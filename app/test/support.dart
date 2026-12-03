@@ -71,6 +71,12 @@ class FakeApi extends ApiClient {
   bool fail;
 
   final List<String> pairingCalls = [];
+
+  /// 음식 추천을 부를 때 받은 기기 번호 · 내 키(헤더로 갈 값)
+  final List<({String? deviceId, String? apiKey})> pairingAuth = [];
+
+  /// 음식 추천 응답에 넣을 quota. null 이면 넣지 않음(옛 서버처럼)
+  Map<String, dynamic>? quota;
   final List<TasteAnswers> tasteCalls = [];
 
   /// 술 주소를 부를 때마다 받은 언어(언어를 바꾸면 다시 부르는지 볼 때 씀)
@@ -88,9 +94,10 @@ class FakeApi extends ApiClient {
   }
 
   @override
-  Future<SoolPairing> getPairing(String food, {AppLang lang = AppLang.ko}) async {
+  Future<SoolPairing> getPairing(String food, {AppLang lang = AppLang.ko, String? deviceId, String? apiKey}) async {
     langCalls.add(lang);
     pairingCalls.add(food);
+    pairingAuth.add((deviceId: deviceId, apiKey: apiKey));
     _maybeFail();
     final items = food == '아이스크림'
         ? <Map<String, dynamic>>[]
@@ -104,6 +111,7 @@ class FakeApi extends ApiClient {
       'families': <String>[],
       'items': items,
       'total': items.length,
+      'quota': ?quota,
     });
   }
 

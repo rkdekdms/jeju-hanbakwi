@@ -119,6 +119,30 @@ class SoolPick {
 }
 
 /// GET /sools/pairing 응답. [mode] 가 "ai" 면 결과에 AI 추천이 들어 있습니다.
+/// AI 추천을 얼마나 더 쓸 수 있는지(docs/api.md "AI 사용 횟수").
+class AiQuota {
+  const AiQuota({
+    required this.freeTotal,
+    required this.freeLeft,
+    required this.ownKey,
+    this.keyError = false,
+    this.limited = false,
+  });
+  final int freeTotal; // 기기마다 무료 횟수(3)
+  final int freeLeft; // 남은 무료 횟수
+  final bool ownKey; // 이번에 내 키를 썼나
+  final bool keyError; // 내 키가 틀려 AI 를 못 씀
+  final bool limited; // 같은 IP 하루 한도를 넘음
+
+  factory AiQuota.fromJson(Map<String, dynamic> json) => AiQuota(
+    freeTotal: (json['free_total'] as num?)?.toInt() ?? 3,
+    freeLeft: (json['free_left'] as num?)?.toInt() ?? 0,
+    ownKey: json['own_key'] as bool? ?? false,
+    keyError: json['key_error'] as bool? ?? false,
+    limited: json['limited'] as bool? ?? false,
+  );
+}
+
 class SoolPairing {
   const SoolPairing({
     required this.food,
@@ -126,12 +150,14 @@ class SoolPairing {
     required this.families,
     required this.items,
     required this.total,
+    this.quota,
   });
   final String food;
   final String mode;
   final List<String> families;
   final List<SoolPick> items;
   final int total;
+  final AiQuota? quota; // 옛 서버는 보내지 않아 없을 수 있음
 
   factory SoolPairing.fromJson(Map<String, dynamic> json) => SoolPairing(
     food: json['food'] as String? ?? '',
@@ -139,6 +165,7 @@ class SoolPairing {
     families: [for (final f in (json['families'] as List? ?? const [])) f as String],
     items: [for (final e in json['items'] as List) SoolPick.fromJson(e as Map<String, dynamic>)],
     total: (json['total'] as num).toInt(),
+    quota: json['quota'] is Map<String, dynamic> ? AiQuota.fromJson(json['quota'] as Map<String, dynamic>) : null,
   );
 }
 

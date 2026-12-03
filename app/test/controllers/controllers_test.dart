@@ -19,7 +19,7 @@ class SlowApi extends FakeApi {
   final pending = <String, Completer<SoolPairing>>{};
 
   @override
-  Future<SoolPairing> getPairing(String food, {AppLang lang = AppLang.ko}) {
+  Future<SoolPairing> getPairing(String food, {AppLang lang = AppLang.ko, String? deviceId, String? apiKey}) {
     pairingCalls.add(food);
     return (pending[food] = Completer<SoolPairing>()).future;
   }

@@ -42,9 +42,16 @@ class ApiClient {
       Sool.fromJson(await _get('/sools/${Uri.encodeComponent(id)}', query: _langQuery(lang)) as Map<String, dynamic>);
 
   /// 음식에 어울리는 술 (GET /sools/pairing?food=). 음식 이름은 normalizeFood 로 다듬어서 넘깁니다.
-  Future<SoolPairing> getPairing(String food, {AppLang lang = AppLang.ko}) async => SoolPairing.fromJson(
-    await _get('/sools/pairing', query: {'food': food, ..._langQuery(lang)}) as Map<String, dynamic>,
-  );
+  /// [deviceId] 는 무료 AI 횟수를 세는 기기 번호, [apiKey] 는 사용자가 넣은 자기 키. 둘 다 헤더로 보냅니다(주소에 키가 남지 않게).
+  Future<SoolPairing> getPairing(String food, {AppLang lang = AppLang.ko, String? deviceId, String? apiKey}) async =>
+      SoolPairing.fromJson(
+        await _get(
+              '/sools/pairing',
+              query: {'food': food, ..._langQuery(lang)},
+              headers: {'X-Device-Id': ?deviceId, 'X-Gemini-Key': ?apiKey},
+            )
+            as Map<String, dynamic>,
+      );
 
   /// 취향으로 고른 술 (GET /sools/taste?strength=&taste=&scent=)
   Future<SoolTasteResult> getTaste(TasteAnswers answers, {AppLang lang = AppLang.ko}) async => SoolTasteResult.fromJson(
@@ -56,13 +63,15 @@ class ApiClient {
   /// 한국어는 서버의 기본값이라 붙이지 않습니다(주소가 예전과 같아 캐시 · 로그를 그대로 씀). 영어만 `lang=en`.
   Map<String, String> _langQuery(AppLang lang) => lang == AppLang.ko ? const {} : {'lang': lang.name};
 
-  Future<dynamic> _get(String path, {Map<String, String>? query}) async {
+  Future<dynamic> _get(String path, {Map<String, String>? query, Map<String, String> headers = const {}}) async {
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: (query == null || query.isEmpty) ? null : query);
 
     final http.Response response;
     try {
       // AI 추천은 서버에서 12초까지 걸릴 수 있어 넉넉히 기다립니다.
-      response = await _client.get(uri, headers: {'Accept': 'application/json'}).timeout(const Duration(seconds: 30));
+      response = await _client
+          .get(uri, headers: {'Accept': 'application/json', ...headers})
+          .timeout(const Duration(seconds: 30));
     } catch (_) {
       // 서버가 꺼져 있거나 주소가 틀린 경우. 앱이 죽지 않고 안내 문구를 보여 주게 합니다.
       throw const ApiException('서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요.');

@@ -99,6 +99,22 @@ abstract class Strings {
   String pairingResult(String food, int total);
   String get pairingNote;
   String get pairingNoteAi;
+  // AI 사용 횟수 · 내 API 키(docs/api.md "AI 사용 횟수"). 무료 3번 뒤에는 간단 추천만, 내 키를 넣으면 AI 추천.
+  String aiFreeLeft(int left, int total);
+  String get aiOwnKey;
+  String get aiUsed;
+  String get aiLimited;
+  String get aiKeyError;
+  String get aiKeyTitle;
+  String get aiKeyHelp;
+  String get aiKeyHelpLink;
+  String get aiKeyLabel;
+  String get aiKeyPlaceholder;
+  String get aiKeySave;
+  String get aiKeyBadShape;
+  String aiKeySaved(String masked);
+  String get aiKeyClear;
+  String get aiKeyPrivacy;
 
   /// 추천 카드에 붙일 이유 글. 서버의 이유는 한국어뿐이라, 영어에서는 짧은 꼬리표만 붙입니다.
   String pairingPick(SoolPick pick);

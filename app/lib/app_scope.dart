@@ -2,14 +2,21 @@ import 'package:flutter/material.dart';
 
 import 'api/api_client.dart';
 import 'brand.dart';
+import 'controllers/ai_key_controller.dart';
 import 'controllers/favorites_controller.dart';
 import 'controllers/language_controller.dart';
 
 /// 화면 어디서든 api · 즐겨찾기 · 언어를 꺼내 쓰게 해 주는 통로.
 /// (provider 같은 패키지 없이 Flutter 기본 InheritedWidget 만 씁니다.)
 class AppScope extends InheritedWidget {
-  AppScope({super.key, required this.api, required this.favorites, required this.language, required super.child})
-    : strings = language.strings;
+  AppScope({
+    super.key,
+    required this.api,
+    required this.favorites,
+    required this.language,
+    required this.aiKey,
+    required super.child,
+  }) : strings = language.strings;
 
   final ApiClient api;
 
@@ -18,6 +25,9 @@ class AppScope extends InheritedWidget {
 
   /// 화면 언어. 언어 버튼이 여기에 고른 값을 알립니다.
   final LanguageController language;
+
+  /// AI 추천에 붙일 기기 번호 · 내 Gemini API 키(이 기기에만 저장).
+  final AiKeyController aiKey;
 
   /// 이 AppScope 를 만들 때의 언어 문구. app.dart 가 언어가 바뀔 때마다 새로 만듭니다.
   final Strings strings;
