@@ -169,6 +169,16 @@ export const TAMRA = {
   visitBooking: "예약",
   visitContact: "문의",
   visitAddress: "주소",
+  // 곳 카드를 펼치면 보이는 체험 프로그램 · 편의 정보(원문에 있는 곳만)
+  visitPrograms: (count: number) => `체험 프로그램 ${count}가지 보기`,
+  visitHomepage: "홈페이지",
+  visitInstagram: "인스타그램",
+  visitAmenities: "편의 정보",
+  visitFacilities: "편의시설",
+  visitKids: "키즈존",
+  visitSameDay: "당일 예약",
+  visitAccessible: "장애인 편의",
+  visitLanguage: "외국어 안내",
   visitNotice:
     "요금 · 시간 · 운영 여부는 바뀔 수 있습니다. 가기 전에 각 곳의 공식 안내나 전화로 꼭 확인하고 예약하세요. 양조장 견학은 첫 화면의 지도에서 찾을 수 있습니다.",
   // 즐겨찾기(이 브라우저에만 저장)
@@ -363,6 +373,15 @@ export const TAMRA_EN: typeof TAMRA = {
   visitBooking: "Booking",
   visitContact: "Contact",
   visitAddress: "Address",
+  visitPrograms: (count: number) => `See ${count} ${count === 1 ? "program" : "programs"}`,
+  visitHomepage: "Website",
+  visitInstagram: "Instagram",
+  visitAmenities: "Facilities & access",
+  visitFacilities: "Facilities",
+  visitKids: "Kids",
+  visitSameDay: "Same-day booking",
+  visitAccessible: "Accessibility",
+  visitLanguage: "Languages",
   visitNotice:
     "Prices, hours and availability may change. Before you go, confirm and book through each place's official info or by phone. Brewery tours can be found on the map on the first page.",
   favoriteChip: (count: number) => `♥ Saved ${count}`,
