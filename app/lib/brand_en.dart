@@ -274,26 +274,6 @@ class EnStrings extends Strings {
   String get visitContact => 'Contact';
   @override
   String get visitAddress => 'Address';
-  @override
-  String get cocktailTitle => 'Jeju liquor cocktail recipes';
-  @override
-  String get cocktailLead =>
-      'Cocktail recipes based on Jeju liquors, as published in the press by bartenders and a hotel.';
-  @override
-  String cocktailChecked(int count, String date) => '$count recipes · sources checked $date';
-  @override
-  String get cocktailBy => 'By';
-  @override
-  String get cocktailGlass => 'Glass';
-  @override
-  String get cocktailIngredients => 'Ingredients';
-  @override
-  String get cocktailSteps => 'Steps';
-  @override
-  String cocktailSource(String outlet, String date) => 'See source · $outlet $date →';
-  @override
-  String get cocktailNotice =>
-      'For adults aged 19 and over. Amounts are copied from the source; steps are rewritten in our own words.';
 
   // 술 카드
   @override
