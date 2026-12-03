@@ -423,7 +423,7 @@ main 의 `app/`(관광지 · 일정 · 로그인 · 기업 주제 샘플)을 가
   lint · tsc · npm test 58건 · build 통과. 로컬 폭 375(배포 서버 데이터)에서 "전통주정보」" 한 줄 · 머리글 · 숫자 칸 확인
   (로컬 api 8000 은 500 오류라 브라우저에서 요청 주소만 배포 서버로 돌려 확인).
 - ✅ 배포 웹 반영(2026-12-03): `web/` 에서 `npx vercel deploy --prod` → https://jeju-hanbakwi-web-nu.vercel.app 폭 375 에서 숫자 칸 두 개 · 머리글 · 출처 "전통주정보」" 한 줄 확인.
-- ⏳ 배포 웹 반영(2026-12-03 오후): 조합 놀이 빼기 · 가운데 창 · 한 줄 3개 · 드랍더비트 밀크 · 칵테일 사진 칸 고정을 `web/` 에서 `npx vercel deploy --prod` 로 올리려 했으나 Vercel 무료 한도(하루 배포 100번)에 걸려 실패('24시간 뒤 다시'). 다음 날 같은 명령으로 다시 올리고 /pairing · 지도에서 확인할 것. 이 PC 에서 올려야 git 에 없는 사진(cocktails/jeju-036.png 등)도 함께 올라감.
+- ✅ 배포 웹 반영(2026-12-03 오후): 사용자가 16:42 에 `web/` 에서 `npx vercel deploy --prod` 로 올림(그 뒤 제 재시도는 하루 배포 100번 한도로 실패). 새 배포에 고정 주소가 자동으로 붙지 않아 `npx vercel alias set <새 배포> jeju-hanbakwi-web-nu.vercel.app` 로 연결(빌드 없음). 확인: /pairing 홈 칵테일에 드랍더비트 밀크 · `cocktails/jeju-036.png` 사진, 조합 놀이 · 몬순 없음 / 지도 넓은 화면(1006px) 3열 · 자세히 보기 가운데 창.
 - ✅ 앱 릴리스 APK(2026-12-03): `flutter build apk --dart-define-from-file=env.json`(API_URL · WEB_URL = 배포 주소) → `app/build/app/outputs/flutter-apk/app-release.apk`(52.6MB, 디버그 키 서명 · 학습용). 에뮬레이터에 설치: 지도 양조장 16곳 · 술 40가지, 추천 탭 드랍더비트 밀크 카드(사진은 배포 웹의 상품 누끼로 대신 나옴 — 칵테일 사진은 웹 재배포 뒤에 바뀜).
 - ✅ 작은 머리글 "공공데이터로 보는 제주 양조장" → "공공데이터로 만든"(사용자 요청 — 제목 "제주 양조장 지도"와 말이 겹침, 영어 "Built on public data"). 웹 · 앱 함께. 웹 lint · tsc · test 58 · build, 앱 analyze · test 116 통과, 배포 웹에서 확인.
 - ✅ 작은 머리글 앞 감귤색 짧은 줄 뺌(사용자: 시선이 흩어짐). 웹 · 앱 함께, 검사 통과 · 배포 웹에서 확인.
