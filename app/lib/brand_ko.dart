@@ -239,6 +239,24 @@ class KoStrings extends Strings {
   String get visitContact => '문의';
   @override
   String get visitAddress => '주소';
+  @override
+  String get cocktailTitle => '제주 술 칵테일 레시피';
+  @override
+  String get cocktailLead => '바텐더와 호텔이 언론에 공개한, 제주 술을 바탕으로 한 칵테일 배합입니다.';
+  @override
+  String cocktailChecked(int count, String date) => '레시피 $count가지 · 원문 확인 $date';
+  @override
+  String get cocktailBy => '만든 곳';
+  @override
+  String get cocktailGlass => '잔';
+  @override
+  String get cocktailIngredients => '재료';
+  @override
+  String get cocktailSteps => '만드는 순서';
+  @override
+  String cocktailSource(String outlet, String date) => '원문 보기 · $outlet $date →';
+  @override
+  String get cocktailNotice => '만 19세 이상을 위한 정보입니다. 분량은 원문 숫자 그대로, 순서는 우리 말로 다시 적었습니다.';
 
   // 술 카드
   @override

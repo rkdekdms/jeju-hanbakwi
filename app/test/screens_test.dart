@@ -272,6 +272,11 @@ void main() {
     expect(find.text('오메기술 빚기'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('쉰다리 · 고소리술 칵테일 체험'), 300);
     expect(find.text(ko.visitSource), findsWidgets);
+    // 체험 아래 칵테일 레시피: 이름 · 재료 분량 · 원문 링크
+    await tester.scrollUntilVisible(find.text('고소리술 네그로니 하이볼'), 300);
+    expect(find.text(ko.cocktailChecked(3, '2026-12-03')), findsOneWidget);
+    await tester.scrollUntilVisible(find.text(ko.cocktailSource('GQ Korea', '2023-01-25')), 300);
+    expect(find.text('60ml'), findsWidgets);
   });
 
   testWidgets('넓은 화면: 왼쪽 메뉴와 큰 카드(6개씩)', (tester) async {

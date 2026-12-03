@@ -143,6 +143,16 @@ abstract class Strings {
   String get visitBooking;
   String get visitContact;
   String get visitAddress;
+  // 제주 술 칵테일 레시피(cocktails.dart). 권하는 말 없이 재료 · 사람 · 과정만 설명합니다(과제 조건).
+  String get cocktailTitle;
+  String get cocktailLead;
+  String cocktailChecked(int count, String date);
+  String get cocktailBy;
+  String get cocktailGlass;
+  String get cocktailIngredients;
+  String get cocktailSteps;
+  String cocktailSource(String outlet, String date);
+  String get cocktailNotice;
 
   // 술 카드
   String get soolNoIntro;

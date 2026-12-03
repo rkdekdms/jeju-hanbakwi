@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_scope.dart';
 import '../experiences.dart';
 import '../theme.dart';
+import '../widgets/cocktail_recipes.dart';
 import '../widgets/links.dart';
 import '../widgets/state_views.dart';
 import '../widgets/web_photo.dart';
@@ -46,6 +47,8 @@ class VisitScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Text(s.visitNotice, style: AppText.small),
+              const SizedBox(height: 48),
+              const CocktailRecipes(),
             ],
           ),
         ),
