@@ -43,16 +43,19 @@ function CocktailCard({ cocktail: c }: { cocktail: Cocktail }) {
   return (
     <article className="flex h-full overflow-hidden rounded-soft border border-night-line bg-night-card">
       {photoStep < 2 && (
-        <div className="tamra-bottle-stage relative w-32 shrink-0">
-          <Image
-            key={photo}
-            src={photo}
-            alt={c.soolName}
-            fill
-            sizes="128px"
-            className="object-contain px-2 py-5"
-            onError={() => setPhotoStep((s) => s + 1)}
-          />
+        <div className="tamra-bottle-stage flex w-32 shrink-0 items-center">
+          {/* 사진 칸 높이를 정해 둡니다. 카드 높이(글 길이)를 따라가면 글이 긴 카드의 길쭉한 병만 커 보여서입니다. */}
+          <div className="relative h-52 w-full">
+            <Image
+              key={photo}
+              src={photo}
+              alt={c.soolName}
+              fill
+              sizes="128px"
+              className="object-contain px-2"
+              onError={() => setPhotoStep((s) => s + 1)}
+            />
+          </div>
         </div>
       )}
       <div className="flex flex-1 flex-col gap-3 p-5">
