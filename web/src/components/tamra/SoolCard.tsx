@@ -11,6 +11,7 @@ import { useLang, useText } from "@/hooks/useLang";
 import { cityLabel, kindLabel, textFor } from "@/lib/lang";
 import { formatSpec, sameBreweryOthers, type Sool } from "@/lib/sool";
 import { FavoriteButton } from "./FavoriteButton";
+import { MyRating } from "./MyRating";
 import { nightChip } from "./ui";
 
 const SIZES = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
@@ -66,6 +67,7 @@ export function SoolCard({ sool, note, all = [], detailed = false, onOpenOther }
         <p className="text-sm text-ivory-muted">
           {sool.brewery} · {cityLabel(sool.address, lang)}
         </p>
+        <MyRating soolId={sool.id} soolName={sool.name} />
         {/* 창 안에서는 아래 "소개"에 같은 글이 전부 나오므로, 세 줄 요약은 목록 카드에서만 보여 줍니다. */}
         {!detailed && <p className="line-clamp-3 leading-relaxed text-ivory-muted">{sool.intro || sool.feature || t.soolNoIntro}</p>}
 

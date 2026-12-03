@@ -5,10 +5,12 @@
 import dynamic from "next/dynamic";
 import { Fragment, useMemo, useState } from "react";
 import { useFavorites } from "@/hooks/useFavorites";
+import { useRatings } from "@/hooks/useRatings";
 import { useSools } from "@/hooks/useSools";
 import { useLang, useText } from "@/hooks/useLang";
 import { filterByIds } from "@/lib/favorites";
 import { groupLabel } from "@/lib/lang";
+import { sortByMyRating } from "@/lib/ratings";
 import {
   SOOL_GROUPS,
   breweriesOf,
@@ -79,19 +81,22 @@ export function SoolExplorer() {
 function Explorer({ data }: { data: SoolList }) {
   const [group, setGroup] = useState<SoolGroup | null>(null);
   const [onlyFavorites, setOnlyFavorites] = useState(false); // true = 즐겨찾기한 술만(이때 group 은 null)
+  const [onlyRated, setOnlyRated] = useState(false); // true = 내 별점을 매긴 술만, 높은 순(이때 group 은 null)
   // 고른 양조장은 열쇠만 기억합니다. 언어를 바꿔 목록을 새로 받으면 핀도 새로 만들어지는데, 그때 새 이름을 따라가게 하려고요.
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [query, setQuery] = useState(""); // 술 이름 · 양조장 검색어(갈래와 함께 걸러짐)
   const favorites = useFavorites();
+  const { ratings } = useRatings();
   const lang = useLang();
   const t = useText();
 
   const sools = data.items;
   const favoriteSools = useMemo(() => filterByIds(sools, favorites.ids), [sools, favorites.ids]);
+  const ratedSools = useMemo(() => sortByMyRating(sools, ratings), [sools, ratings]);
   const allPins = useMemo(() => breweriesOf(sools), [sools]);
   const byGroup = useMemo(
-    () => (onlyFavorites ? favoriteSools : filterByGroup(sools, group)),
-    [sools, group, onlyFavorites, favoriteSools],
+    () => (onlyRated ? ratedSools : onlyFavorites ? favoriteSools : filterByGroup(sools, group)),
+    [sools, group, onlyFavorites, favoriteSools, onlyRated, ratedSools],
   );
   // 검색어도 지도 핀에 반영해, 찾은 술이 어느 양조장에 있는지 지도에서 바로 보이게 합니다.
   const searched = useMemo(() => searchSools(byGroup, query), [byGroup, query]);
@@ -99,7 +104,7 @@ function Explorer({ data }: { data: SoolList }) {
   const selected: BreweryPin | null = allPins.find((p) => p.key === selectedKey) ?? null;
   const shown = filterByBrewery(searched, selected);
   // 갈래 · 양조장 · 검색어가 바뀌면 목록을 처음 개수부터 다시 보여 주는 열쇠
-  const viewKey = `${onlyFavorites ? "favorites" : (group ?? "all")}-${selected?.key ?? "all"}-${query}`;
+  const viewKey = `${onlyRated ? "rated" : onlyFavorites ? "favorites" : (group ?? "all")}-${selected?.key ?? "all"}-${query}`;
 
   function search(text: string) {
     setQuery(text);
@@ -109,12 +114,21 @@ function Explorer({ data }: { data: SoolList }) {
   function chooseGroup(g: SoolGroup | null) {
     setGroup(g);
     setOnlyFavorites(false);
+    setOnlyRated(false);
     setSelectedKey(null); // 갈래를 바꾸면 고른 양조장은 풉니다(그 갈래에 없을 수 있어서)
   }
 
   function chooseFavorites() {
     setGroup(null);
     setOnlyFavorites(true);
+    setOnlyRated(false);
+    setSelectedKey(null);
+  }
+
+  function chooseRated() {
+    setGroup(null);
+    setOnlyFavorites(false);
+    setOnlyRated(true);
     setSelectedKey(null);
   }
 
@@ -179,8 +193,8 @@ function Explorer({ data }: { data: SoolList }) {
         >
           <button
             type="button"
-            className={nightChip(group === null && !onlyFavorites)}
-            aria-pressed={group === null && !onlyFavorites}
+            className={nightChip(group === null && !onlyFavorites && !onlyRated)}
+            aria-pressed={group === null && !onlyFavorites && !onlyRated}
             onClick={() => chooseGroup(null)}
           >
             {t.filterAll(sools.length)}
@@ -192,6 +206,9 @@ function Explorer({ data }: { data: SoolList }) {
           ))}
           <button type="button" className={nightChip(onlyFavorites)} aria-pressed={onlyFavorites} onClick={chooseFavorites}>
             {t.favoriteChip(favoriteSools.length)}
+          </button>
+          <button type="button" className={nightChip(onlyRated)} aria-pressed={onlyRated} onClick={chooseRated}>
+            {t.ratingChip(ratedSools.length)}
           </button>
         </div>
       </div>
@@ -225,9 +242,10 @@ function Explorer({ data }: { data: SoolList }) {
       )}
 
       {onlyFavorites && <p className="text-sm text-ash">{t.favoriteNote}</p>}
+      {onlyRated && <p className="text-sm text-ash">{t.ratingNote}</p>}
 
       {shown.length === 0 ? (
-        <p className={notice}>{query.trim() ? t.searchEmpty(query.trim()) : onlyFavorites ? t.favoriteEmpty : t.soolEmpty}</p>
+        <p className={notice}>{query.trim() ? t.searchEmpty(query.trim()) : onlyRated ? t.ratingEmpty : onlyFavorites ? t.favoriteEmpty : t.soolEmpty}</p>
       ) : (
         <>
           {/* 휴대폰: 3열 작은 카드 진열장(9개씩). 갈래 · 양조장을 바꾸면 key 가 바뀌어 처음 9개부터 다시 보여 줍니다. */}

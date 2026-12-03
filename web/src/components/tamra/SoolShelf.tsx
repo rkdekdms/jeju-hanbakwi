@@ -8,6 +8,7 @@ import { useLang, useText } from "@/hooks/useLang";
 import { kindLabel, textFor } from "@/lib/lang";
 import { SHELF_STEP, nextShelfCount, type Sool } from "@/lib/sool";
 import { FavoriteMark } from "./FavoriteButton";
+import { RatingMark } from "./MyRating";
 import { SoolDetailSheet } from "./SoolCard";
 import { nightChip } from "./ui";
 
@@ -60,6 +61,7 @@ function MiniCard({ sool, onOpen }: { sool: Sool; onOpen: () => void }) {
           <span className="grid h-full place-items-center font-title text-sm text-ash">{kindLabel(sool.kind, lang)}</span>
         )}
         <FavoriteMark soolId={sool.id} />
+        <RatingMark soolId={sool.id} />
       </div>
       <p className="line-clamp-2 break-keep text-xs leading-snug group-active:text-amber">{sool.name}</p>
     </button>
