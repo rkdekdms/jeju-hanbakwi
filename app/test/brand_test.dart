@@ -229,7 +229,7 @@ void main() {
 
   test('영어 숫자 글: 1 이면 단수', () {
     expect(Strings.en.heroBreweries(1), '1 brewery');
-    expect(Strings.en.heroSools(3), '3 liquors');
+    expect(Strings.en.heroSools(3), '3 traditional liquors');
   });
 
   test('바닥글: 회사 이름 · 대표 · 음주 경고가 두 언어에 있다', () {

@@ -48,7 +48,7 @@ class EnStrings extends Strings {
   @override
   String heroBreweries(int count) => _count(count, 'brewery', 'breweries');
   @override
-  String heroSools(int count) => _count(count, 'liquor', 'liquors');
+  String heroSools(int count) => _count(count, 'traditional liquor', 'traditional liquors');
   @override
   String get mapNav => 'Map';
   @override

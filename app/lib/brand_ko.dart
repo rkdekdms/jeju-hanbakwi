@@ -24,7 +24,7 @@ class KoStrings extends Strings {
   @override
   String heroBreweries(int count) => '양조장 $count곳';
   @override
-  String heroSools(int count) => '술 $count가지';
+  String heroSools(int count) => '전통주 $count가지';
   @override
   String get mapNav => '지도';
   @override
