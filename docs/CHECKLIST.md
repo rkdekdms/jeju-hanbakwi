@@ -447,6 +447,8 @@ main 의 `app/`(관광지 · 일정 · 로그인 · 기업 주제 샘플)을 가
 - ✅ 연결 확인(사용자 요청, 2026-12-03): 앱 `env.json` 의 API_URL = 배포 API(Vercel). 배포 API `/health` ok, `/sools` 40건(ko · en) · `/sools/jeju-011` 200 · `/sools/taste` · `/spots` 200. Vercel 로그에서 API 가 Supabase(`sools` 표)를 읽는 것 확인.
   에뮬레이터(Medium Phone API 37)에서 `flutter run --dart-define-from-file=env.json` → 지도 양조장 16곳 · 술 40가지, 추천 탭 "치킨" → AI 추천 카드 확인.
   ⏳ Supabase `ai_usage` 표 없음(로그에 404) — AI 횟수는 서버 메모리로 셈. `supabase/migrations/005_ai_usage.sql` 을 실행하면 해결. ⏳ 앱 추천 아래 "무료 N번 남았어요" 줄은 에뮬레이터에서 스크롤로 찾지 못함(위젯 테스트로만 확인).
+- ✅ 웹: 내 위치에서 가까운 양조장(사용자 요청, 2026-12-03). 지도 아래 버튼 → 브라우저 위치 → 지금 지도의 양조장(갈래 · 검색 반영)을 직선거리 순 5곳, 누르면 그 양조장 선택. 위치는 서버로 보내지 않음.
+  lint · tsc · test 79(거리 11 추가) · build 통과, 로컬 웹에 가짜 위치(제주시청)로 백록주가 3.1km 등 5곳 · 선택 · 거절 안내 확인, 배포함. ⏳ 실제 휴대폰 GPS 로는 못 봄. ⏳ 앱은 위치 패키지(geolocator) 설치 허락을 기다림.
 
 ## 확인하다 찾아 고친 것
 
