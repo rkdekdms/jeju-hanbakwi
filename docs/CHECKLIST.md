@@ -419,6 +419,9 @@ main 의 `app/`(관광지 · 일정 · 로그인 · 기업 주제 샘플)을 가
 - ✅ 작은 머리글 "공공데이터로 보는 제주 양조장" → "공공데이터로 만든"(사용자 요청 — 제목 "제주 양조장 지도"와 말이 겹침, 영어 "Built on public data"). 웹 · 앱 함께. 웹 lint · tsc · test 58 · build, 앱 analyze · test 116 통과, 배포 웹에서 확인.
 - ✅ 작은 머리글 앞 감귤색 짧은 줄 뺌(사용자: 시선이 흩어짐). 웹 · 앱 함께, 검사 통과 · 배포 웹에서 확인.
 - ✅ 짧은 줄 다시 넣음(사용자: 보고 나니 선 있는 쪽이 더 나음). 웹 · 앱 함께 되돌림, 검사 통과 · 배포 웹에서 확인.
+- ✅ 연결 점검(2026-12-03): 앱 → Vercel API → Supabase. 배포 API `/sools` 40건 · `?lang=en` · `/sools/{id}` · 없는 id 404 · `/sools/taste` 3건 · `/sools/pairing?food=흑돼지` AI 추천 3건.
+  앱의 ApiClient 를 env.json 설정으로 부른 임시 테스트에서 같은 결과, 에뮬레이터(`flutter run --dart-define-from-file=env.json`)에서 지도 탭 숫자 칸 · 핀 · 머리글 확인(앞의 에뮬레이터 ⏳ 해결).
+  "서버 오류 (500)"는 env.json 없이 켜서 로컬 서버(api/.env 의 Supabase 값이 비어 있음)를 부른 것이었음.
 
 ## 확인하다 찾아 고친 것
 
