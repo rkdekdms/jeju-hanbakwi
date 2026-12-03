@@ -281,7 +281,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('칵테일 만들기'), 300);
     await tester.scrollUntilVisible(find.text('지원 불가(통역사와 함께 오면 가능)'), 300);
-    expect(find.text(ko.visitInstagram), findsWidgets);
+    expect(find.bySemanticsLabel(ko.visitInstagram), findsWidgets); // 글자 대신 로고
+    expect(find.text(ko.visitInstagram), findsNothing);
     expect(find.text(ko.visitSource), findsWidgets);
   });
 

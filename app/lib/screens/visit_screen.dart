@@ -138,15 +138,101 @@ class _PlaceCardState extends State<_PlaceCard> {
                   if (place.amenities != null) _AmenitiesBox(place.amenities!),
                 ],
                 const Divider(height: 1),
-                Wrap(
-                  spacing: 20,
+                const SizedBox(height: 12),
+                // 홈페이지 · 인스타그램은 글자 대신 로고 버튼(웹 PlaceLinks 와 같은 모양)
+                Row(
                   children: [
-                    if (place.homepage.isNotEmpty) LinkText(s.visitHomepage, url: place.homepage),
-                    if (place.instagram.isNotEmpty) LinkText(s.visitInstagram, url: place.instagram),
+                    if (place.homepage.isNotEmpty)
+                      _LogoButton(
+                        label: s.visitHomepage,
+                        url: place.homepage,
+                        child: const Icon(Icons.language, size: 22),
+                      ),
+                    if (place.instagram.isNotEmpty)
+                      _LogoButton(label: s.visitInstagram, url: place.instagram, child: const _InstagramLogo()),
+                    const Spacer(),
                     LinkText(s.visitSource, url: place.source),
                   ],
                 ),
               ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 동그란 로고 버튼. 화면 읽기 프로그램에는 label("홈페이지" 등)을 읽어 줍니다.
+class _LogoButton extends StatelessWidget {
+  const _LogoButton({required this.label, required this.url, required this.child});
+  final String label;
+  final String url;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 12),
+      child: Tooltip(
+        message: label,
+        child: Semantics(
+          label: label,
+          button: true,
+          excludeSemantics: true,
+          child: OutlinedButton(
+            onPressed: () => openLink(context, url),
+            style: OutlinedButton.styleFrom(
+              shape: const CircleBorder(),
+              fixedSize: const Size(44, 44),
+              minimumSize: const Size(44, 44),
+              padding: EdgeInsets.zero,
+              foregroundColor: AppColors.ivoryMuted,
+              side: const BorderSide(color: AppColors.nightLine),
+            ),
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 인스타그램 로고: 둥근 네모 + 동그라미 + 오른쪽 위 점. 패키지를 더하지 않으려고 위젯으로 그립니다.
+class _InstagramLogo extends StatelessWidget {
+  const _InstagramLogo();
+
+  @override
+  Widget build(BuildContext context) {
+    final color = IconTheme.of(context).color ?? AppColors.ivoryMuted;
+    return SizedBox(
+      width: 20,
+      height: 20,
+      child: Stack(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(color: color, width: 1.8),
+              borderRadius: BorderRadius.circular(6),
+            ),
+          ),
+          Center(
+            child: Container(
+              width: 9,
+              height: 9,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: color, width: 1.8),
+              ),
+            ),
+          ),
+          Positioned(
+            right: 4,
+            top: 4,
+            child: Container(
+              width: 2.4,
+              height: 2.4,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
             ),
           ),
         ],

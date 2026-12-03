@@ -152,12 +152,12 @@ const experiencePlaces = [
     instagram: 'https://www.instagram.com/jeju_island_brewery/',
     source: gosoriSource,
     photo: ExperiencePhoto(
-      kind: 'product',
-      src: '/images/products/jeju-011.png',
-      alt: '제주술익는집 고소리술 병',
-      credit: '더술닷컴',
-      license: '상품 사진',
-      page: 'https://thesool.com/front/find/M000000082/view.do?productId=PR00000560',
+      kind: 'official',
+      src: '/images/official/gosori-place.png',
+      alt: '제주고소리술익는집 마당의 고소리(소줏고리) 모양 간판과 돌담 너머 건물',
+      credit: '찾아가는 양조장',
+      license: '공식 사진(학습용)',
+      page: 'https://thesooltourism.com/brewery/list/detail.do?seq=B0000141',
     ),
     programs: [
       ExperienceProgram(
@@ -188,11 +188,11 @@ const experiencePlaces = [
     source: gottbattSource,
     photo: ExperiencePhoto(
       kind: 'official',
-      src: '/images/official/gottbatt-gin.jpg',
-      alt: '제주곶밭 진 증류 클래스에서 작은 구리 증류기로 진을 내리는 참가자들',
+      src: '/images/official/gottbatt-place.jpg',
+      alt: '아치 창이 줄지어 난 붉은 벽돌 2층 건물, 제주곶밭 양조장',
       credit: '제주곶밭 공식 홈페이지',
       license: '공식 사진(학습용)',
-      page: gottbattSource,
+      page: 'https://www.jejugottbatt.com/space',
     ),
     programs: [
       ExperienceProgram(
@@ -224,11 +224,11 @@ const experiencePlaces = [
     source: saemjuSource,
     photo: ExperiencePhoto(
       kind: 'official',
-      src: '/images/official/saemju-cocktail.jpg',
-      alt: '제주샘주 칵테일 체험에서 얼음 잔에 고소리술 칵테일을 만드는 모습',
-      credit: '제주샘주 공식 홈페이지',
+      src: '/images/official/saemju-place.png',
+      alt: '돌담 옆에 선 "제주샘酒 찾아가는 양조장" 나무 간판과 작은 건물',
+      credit: '찾아가는 양조장',
       license: '공식 사진(학습용)',
-      page: 'http://www.jejusaemju.co.kr/experience',
+      page: 'https://thesooltourism.com/brewery/list/detail.do?seq=B0000144',
     ),
     programs: [
       ExperienceProgram(

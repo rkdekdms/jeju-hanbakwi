@@ -51,7 +51,7 @@ void main() {
     }
   });
 
-  test('사진: 장소는 위키미디어 CC, 공식은 official 폴더 + 공식 홈페이지 출처, 상품은 더술닷컴', () {
+  test('사진: 장소는 위키미디어 CC, 공식은 official 폴더 + 출처 이름 · 원문 링크, 상품은 더술닷컴', () {
     for (final p in experiencePlaces) {
       final photo = p.photo;
       switch (photo.kind) {
@@ -60,7 +60,8 @@ void main() {
           expect(photo.page, startsWith('https://commons.wikimedia.org/'), reason: p.name);
         case 'official':
           expect(photo.src, startsWith('/images/official/'), reason: p.name);
-          expect(photo.credit, contains('공식 홈페이지'), reason: p.name);
+          expect(photo.credit, isNotEmpty, reason: p.name);
+          expect(photo.page, startsWith('https://'), reason: p.name);
         case 'product':
           expect(photo.src, matches(RegExp(r'^/images/products/jeju-\d{3}\.png$')), reason: p.name);
           expect(photo.page, startsWith('https://thesool.com/'), reason: p.name);

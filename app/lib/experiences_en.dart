@@ -56,12 +56,13 @@ const experiencePlacesEn = [
     instagram: 'https://www.instagram.com/jeju_island_brewery/',
     source: gosoriSource,
     photo: ExperiencePhoto(
-      kind: 'product',
-      src: '/images/products/jeju-011.png',
-      alt: 'A bottle of Jeju Gosori-sul from Jeju Gosorisul Ikneunjip',
-      credit: 'The Sool',
-      license: 'Product photo',
-      page: 'https://thesool.com/front/find/M000000082/view.do?productId=PR00000560',
+      kind: 'official',
+      src: '/images/official/gosori-place.png',
+      alt:
+          'The gosori (still) shaped sign in the yard of Jeju Gosorisul Ikneunjip, with its buildings behind a stone wall',
+      credit: 'The Sool Tourism',
+      license: 'Official photo (for learning)',
+      page: 'https://thesooltourism.com/brewery/list/detail.do?seq=B0000141',
     ),
     programs: [
       ExperienceProgram(
@@ -92,11 +93,11 @@ const experiencePlacesEn = [
     source: gottbattSource,
     photo: ExperiencePhoto(
       kind: 'official',
-      src: '/images/official/gottbatt-gin.jpg',
-      alt: 'Participants of the Jeju Gottbatt gin class distilling gin with a small copper still',
+      src: '/images/official/gottbatt-place.jpg',
+      alt: 'The two-story red-brick building with rows of arched windows that houses Jeju Gottbatt',
       credit: 'Jeju Gottbatt official website',
       license: 'Official photo (for learning)',
-      page: gottbattSource,
+      page: 'https://www.jejugottbatt.com/space',
     ),
     programs: [
       ExperienceProgram(
@@ -128,11 +129,11 @@ const experiencePlacesEn = [
     source: saemjuSource,
     photo: ExperiencePhoto(
       kind: 'official',
-      src: '/images/official/saemju-cocktail.jpg',
-      alt: 'Making a Gosori-sul cocktail in an ice glass at the Jeju Saemju cocktail class',
-      credit: 'Jeju Saemju official website',
+      src: '/images/official/saemju-place.png',
+      alt: 'The wooden "Jeju Saemju" brewery sign and a small building beside a stone wall',
+      credit: 'The Sool Tourism',
       license: 'Official photo (for learning)',
-      page: 'http://www.jejusaemju.co.kr/experience',
+      page: 'https://thesooltourism.com/brewery/list/detail.do?seq=B0000144',
     ),
     programs: [
       ExperienceProgram(
