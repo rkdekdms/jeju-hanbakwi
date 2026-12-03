@@ -66,7 +66,7 @@ class _MapScreenState extends State<MapScreen> {
   }
 }
 
-/// 지도 탭 맨 위 머리글: 작은 머리글(감귤색 짧은 줄 + 글) → 큰 제목 → 설명.
+/// 지도 탭 맨 위 머리글: 작은 머리글 → 큰 제목 → 설명. 머리글 앞 꾸밈 줄은 시선을 흩뜨려 뺐습니다.
 /// 다른 탭의 SectionHead 보다 한 단계 크고 간격이 넓어, 첫 화면에서 무엇을 하는 곳인지 먼저 읽히게 합니다.
 class _HeroHead extends StatelessWidget {
   const _HeroHead({required this.eyebrow, required this.title, required this.lead});
@@ -79,14 +79,7 @@ class _HeroHead extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            // 짧은 줄은 꾸밈이라 화면 읽기에서 뺍니다.
-            const ExcludeSemantics(child: SizedBox(width: 20, height: 2, child: ColoredBox(color: AppColors.amber))),
-            const SizedBox(width: 8),
-            Flexible(child: Text(keepWords(eyebrow), style: AppText.eyebrow)),
-          ],
-        ),
+        Text(keepWords(eyebrow), style: AppText.eyebrow),
         const SizedBox(height: 12),
         Text(title, style: AppText.heroTitle),
         const SizedBox(height: 10),

@@ -41,12 +41,9 @@ export function SoolExplorer() {
     <section id="map" aria-labelledby="hero-title" className="scroll-mt-6 space-y-6">
       {/* 지도가 첫 화면에 보이도록 머리말은 짧게 둡니다. */}
       {/* 한글은 글자 사이를 벌리면(자간) 낱자로 흩어져 읽기 어려워서, 작은 머리글도 자간 없이 굵게 씁니다. */}
-      {/* 작은 머리글(감귤색 짧은 줄 + 글) → 큰 제목 → 설명. 설명은 한 단계 크게, 줄 간격을 넉넉히 해 두 줄이어도 읽기 쉽게. */}
+      {/* 작은 머리글 → 큰 제목 → 설명. 머리글 앞 꾸밈 줄은 시선을 흩뜨려 뺐습니다. 설명은 한 단계 크게, 줄 간격을 넉넉히 해 두 줄이어도 읽기 쉽게. */}
       <div className="pt-2 sm:pt-0">
-        <p className="flex items-center gap-2 text-sm font-semibold text-amber">
-          <span aria-hidden="true" className="h-0.5 w-5 shrink-0 bg-amber" />
-          {t.eyebrow}
-        </p>
+        <p className="text-sm font-semibold text-amber">{t.eyebrow}</p>
         <h1 id="hero-title" className="mt-3 font-title text-[1.75rem] font-bold leading-tight md:text-5xl">
           {t.title}
         </h1>
