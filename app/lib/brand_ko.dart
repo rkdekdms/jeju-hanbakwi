@@ -32,30 +32,6 @@ class KoStrings extends Strings {
   @override
   String get mapAll => '전체 보기';
   @override
-  String get nearbyButton => '📍 내 위치에서 가까운 양조장';
-  @override
-  String get nearbyLoading => '위치를 찾는 중…';
-  @override
-  String get nearbyPrivacy => '위치는 거리 계산에만 쓰고 저장하거나 서버로 보내지 않아요.';
-  @override
-  String get nearbyTitle => '내 위치에서 가까운 양조장';
-  @override
-  String get nearbyClose => '닫기';
-  @override
-  String get nearbyDenied => '위치 권한이 꺼져 있어요. 휴대폰 설정에서 이 앱의 위치를 허용해 주세요.';
-  @override
-  String get nearbyUnavailable => '지금 위치를 찾지 못했어요. 위치 기능이 켜져 있는지 확인해 주세요.';
-  @override
-  String get nearbyRetry => '다시 찾기';
-  @override
-  String get nearbyOutside => '지금 제주 밖에 계셔서 거리가 멀게 나와요.';
-  @override
-  String get nearbyEmpty => '지금 지도에 보이는 양조장이 없어요. 갈래나 검색어를 바꿔 보세요.';
-  @override
-  String nearbyPick(String name, String distance) => '$name, $distance — 지도에서 보기';
-  @override
-  String get nearbyNote => '길 따라 가는 거리가 아닌 직선거리예요. 핀도 주소로 찾은 대략 위치예요.';
-  @override
   String mapSelected(String name) => '$name의 술만 보는 중';
   @override
   String get mapOnlyThis => '이 양조장 술만 보기';

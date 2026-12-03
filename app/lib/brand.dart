@@ -39,19 +39,6 @@ abstract class Strings {
   String get mapNav;
   String get mapNote;
   String get mapAll;
-  // 내 위치에서 가까운 양조장(nearby.dart). 위치는 기기 안에서만 씁니다.
-  String get nearbyButton;
-  String get nearbyLoading;
-  String get nearbyPrivacy;
-  String get nearbyTitle;
-  String get nearbyClose;
-  String get nearbyDenied;
-  String get nearbyUnavailable;
-  String get nearbyRetry;
-  String get nearbyOutside;
-  String get nearbyEmpty;
-  String nearbyPick(String name, String distance);
-  String get nearbyNote;
   String mapSelected(String name);
   String get mapOnlyThis;
   String get soolSameBrewery;

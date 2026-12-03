@@ -57,30 +57,6 @@ class EnStrings extends Strings {
   @override
   String get mapAll => 'Show all';
   @override
-  String get nearbyButton => '📍 Breweries near me';
-  @override
-  String get nearbyLoading => 'Finding your location…';
-  @override
-  String get nearbyPrivacy => 'Your location is only used to measure distance. It is not saved or sent to our server.';
-  @override
-  String get nearbyTitle => 'Breweries near me';
-  @override
-  String get nearbyClose => 'Close';
-  @override
-  String get nearbyDenied => "Location access is off. Please allow location for this app in your phone's settings.";
-  @override
-  String get nearbyUnavailable => "We couldn't find your location. Please check that location is turned on.";
-  @override
-  String get nearbyRetry => 'Try again';
-  @override
-  String get nearbyOutside => "You're outside Jeju, so the distances are long.";
-  @override
-  String get nearbyEmpty => 'No breweries are on the map right now. Try another type or search.';
-  @override
-  String nearbyPick(String name, String distance) => '$name, $distance — show on map';
-  @override
-  String get nearbyNote => 'Straight-line distance, not by road. Pins are also approximate, based on addresses.';
-  @override
   String mapSelected(String name) => 'Showing liquors from $name';
   @override
   String get mapOnlyThis => "Show only this brewery's liquors";
