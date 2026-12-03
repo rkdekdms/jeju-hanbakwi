@@ -4,6 +4,7 @@
 import { useLang } from "@/hooks/useLang";
 import { textFor } from "@/lib/lang";
 import { EXPERIENCES_CHECKED, experiencesFor, placesOf } from "@/lib/experiences";
+import { CocktailRecipes } from "./CocktailRecipes";
 import { ExperiencePhoto } from "./ExperiencePhoto";
 import { sectionHead, sectionTitle } from "./ui";
 
@@ -72,6 +73,8 @@ export function VisitExperiences() {
       </ul>
 
       <p className="text-sm text-ash">{t.visitNotice}</p>
+
+      <CocktailRecipes />
     </section>
   );
 }
