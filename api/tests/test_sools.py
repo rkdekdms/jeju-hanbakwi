@@ -5,7 +5,7 @@ def test_sools_all(client):
     body = client.get("/sools").json()
     assert body["total"] == 5 and len(body["items"]) == 5
     assert set(body["items"][0]) == {
-        "id", "name", "kind", "abv", "volume_ml", "intro", "feature", "brewery", "address", "homepage", "awards",
+        "id", "name", "kind", "abv", "volume_ml", "intro", "feature", "brewery", "address", "homepage", "phone", "awards",
         "lat", "lng", "location_precision", "image_url", "image_source_url",
     }
     assert body["source"]["url"].startswith("https://www.data.go.kr/")

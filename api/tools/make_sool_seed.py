@@ -31,6 +31,7 @@ def read_rows() -> list[dict]:
             "brewery": r["양조장"],
             "address": r["양조장주소"],
             "homepage": r["홈페이지"],
+            "phone": r["문의전화"],
             # 수상내역은 "2011 …, 2012 …" 처럼 쉼표로 이어져 있어, 쉼표 뒤가 연도로 시작할 때만 나눕니다.
             "awards": [a.strip() for a in _split_awards(r["수상내역"]) if a.strip()],
             "sort_order": int(r["번호"]),
@@ -89,6 +90,7 @@ def row_sql(item: dict) -> str:
         sql_text(item["brewery"]),
         sql_text(item["address"]),
         sql_text(item["homepage"]),
+        sql_text(item["phone"]),
         sql_array(item["awards"]),
         str(item["sort_order"]),
         sql_number(item["lat"]),
@@ -105,14 +107,14 @@ def build(items: list[dict]) -> str:
     return f"""-- seed_sools.sql — 제주의 술 {len(items)}건 (내 과제 탐라아라길)
 -- 이 파일은 api/tools/make_sool_seed.py 가 supabase/data/jeju-sool-public.csv 에서 만든 것입니다. 직접 고치지 말고 CSV 를 고친 뒤 다시 만드세요.
 -- 출처: 공공데이터포털 「한국농수산식품유통공사_전통주정보」 https://www.data.go.kr/data/15048755/fileData.do
--- 003_sools.sql · 004_sool_location_photo.sql 다음에 실행합니다. 표를 비우고 다시 넣으므로 여러 번 실행해도 결과가 같습니다.
+-- 003_sools.sql · 004_sool_location_photo.sql · 005_sool_phone.sql 다음에 실행합니다. 표를 비우고 다시 넣으므로 여러 번 실행해도 결과가 같습니다.
 
 begin;
 
 delete from public.sools;
 
 insert into public.sools
-  (id, name, kind, abv, volume_ml, intro, feature, brewery, address, homepage, awards, sort_order,
+  (id, name, kind, abv, volume_ml, intro, feature, brewery, address, homepage, phone, awards, sort_order,
    lat, lng, location_precision, image_url, image_source_url)
 values
 {rows};

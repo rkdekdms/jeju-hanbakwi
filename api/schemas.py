@@ -61,6 +61,7 @@ class Sool(BaseModel):
     brewery: str
     address: str = ""
     homepage: str = ""
+    phone: str = ""                # 양조장 문의 전화 (예: "064-767-9800")
     awards: list[str] = []
     lat: float | None = None               # 양조장 좌표 (주소를 바꾼 값)
     lng: float | None = None

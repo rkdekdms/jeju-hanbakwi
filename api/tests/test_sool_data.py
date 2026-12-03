@@ -3,6 +3,7 @@
 왜: 화면은 서버(DB)에서 술을 받으므로, 데이터가 틀리면 화면 테스트로는 잡히지 않습니다.
 """
 
+import re
 from pathlib import Path
 
 from constants import SOOL_GROUPS
@@ -44,6 +45,12 @@ def test_every_item_has_jeju_coordinates_and_precision():
         assert item["lat"] and item["lng"], item["id"]
         assert 33.0 < float(item["lat"]) < 33.7 and 126.0 < float(item["lng"]) < 127.0, item["id"]
         assert item["location_precision"] in ("건물", "도로", "동네"), item["id"]
+
+
+def test_every_item_has_a_phone_number():
+    """전화 걸기 버튼이 바로 쓸 수 있게 "064-767-9800" 모양만 받습니다(지역번호 · 휴대폰 · 070)."""
+    for item in ITEMS:
+        assert re.fullmatch(r"0\d{1,2}-\d{3,4}-\d{4}", item["phone"]), item["id"]
 
 
 def test_photo_paths_and_sources():

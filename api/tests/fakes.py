@@ -51,6 +51,7 @@ def make_sool(sool_id: str, name: str, kind: str, abv: float | None, volume_ml: 
         "brewery": "테스트 양조장",
         "address": "제주 제주시",
         "homepage": "",
+        "phone": "064-000-0000",
         "awards": [],
         "lat": 33.5,
         "lng": 126.5,
