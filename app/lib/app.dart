@@ -6,6 +6,7 @@ import 'controllers/ai_key_controller.dart';
 import 'controllers/cocktail_notes_controller.dart';
 import 'controllers/favorites_controller.dart';
 import 'controllers/language_controller.dart';
+import 'controllers/ratings_controller.dart';
 import 'screens/age_gate.dart';
 import 'screens/home_shell.dart';
 import 'theme.dart';
@@ -19,6 +20,7 @@ class TamraApp extends StatefulWidget {
     this.languageStorage,
     this.aiKeyStorage,
     this.noteStorage,
+    this.ratingStorage,
   });
   final ApiClient api;
 
@@ -34,6 +36,9 @@ class TamraApp extends StatefulWidget {
   /// 내 칵테일 노트를 둘 곳. 주지 않으면 메모리에만 둡니다(테스트).
   final NoteStorage? noteStorage;
 
+  /// 내 별점을 둘 곳. 주지 않으면 메모리에만 둡니다(테스트).
+  final RatingStorage? ratingStorage;
+
   @override
   State<TamraApp> createState() => _TamraAppState();
 }
@@ -43,6 +48,7 @@ class _TamraAppState extends State<TamraApp> {
     ..load();
   late final CocktailNotesController _notes = CocktailNotesController(widget.noteStorage ?? MemoryNoteStorage())
     ..load();
+  late final RatingsController _ratings = RatingsController(widget.ratingStorage ?? MemoryRatingStorage())..load();
   late final AiKeyController _aiKey = AiKeyController(widget.aiKeyStorage ?? MemoryAiKeyStorage())..load();
   late final LanguageController _language = LanguageController(widget.languageStorage ?? MemoryLanguageStorage())
     ..load();
@@ -53,6 +59,7 @@ class _TamraAppState extends State<TamraApp> {
     _language.dispose();
     _aiKey.dispose();
     _notes.dispose();
+    _ratings.dispose();
     super.dispose();
   }
 
@@ -68,6 +75,7 @@ class _TamraAppState extends State<TamraApp> {
         language: _language,
         aiKey: _aiKey,
         notes: _notes,
+        ratings: _ratings,
         child: MaterialApp(
           title: _language.strings.name,
           debugShowCheckedModeBanner: false,

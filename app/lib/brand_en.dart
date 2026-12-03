@@ -397,6 +397,21 @@ class EnStrings extends Strings {
   String get favoriteEmpty => 'No favorites yet. Tap ♡ on a liquor card to collect it here.';
   @override
   String get favoriteNote => 'Favorites are saved only on this device.';
+  @override
+  String get ratingMine => 'My rating';
+  @override
+  String ratingLabel(String name) => 'My rating for $name';
+  @override
+  String ratingStar(int n) => n == 1 ? '1 star' : '$n stars';
+  @override
+  String ratingMark(int n) => 'My rating $n';
+  @override
+  String ratingChip(int count) => '★ My top rated $count';
+  @override
+  String get ratingEmpty => 'No ratings yet. Tap the stars on a liquor card to collect them here, highest first.';
+  @override
+  String get ratingNote =>
+      'Your ratings are a private record kept only on this device. Tap the same star again to clear it.';
 
   // 나이 확인(한국 법 기준 만 19세)
   @override

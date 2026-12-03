@@ -5,6 +5,7 @@ import '../models/sool.dart';
 import '../sool_utils.dart';
 import '../theme.dart';
 import 'favorite_button.dart';
+import 'my_rating.dart';
 import 'night_chip.dart';
 import 'sool_card.dart';
 
@@ -118,6 +119,7 @@ class _MiniCard extends StatelessWidget {
                   children: [
                     SoolPhoto(sool: sool, showCredit: false, compact: true),
                     Positioned(top: 6, right: 6, child: FavoriteMark(soolId: sool.id)),
+                    Positioned(top: 6, left: 6, child: RatingMark(soolId: sool.id)),
                   ],
                 ),
               ),

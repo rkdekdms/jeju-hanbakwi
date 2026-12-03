@@ -28,7 +28,7 @@ class _MapScreenState extends State<MapScreen> {
     super.didChangeDependencies();
     // AppScope 는 initState 에서 꺼낼 수 없어 여기서 한 번만 만듭니다.
     final scope = AppScope.of(context);
-    _controller ??= SoolsController(scope.api, scope.favorites, scope.language)..load();
+    _controller ??= SoolsController(scope.api, scope.favorites, scope.language, scope.ratings)..load();
   }
 
   @override
@@ -138,7 +138,7 @@ class _Explorer extends StatelessWidget {
     final shown = c.shown;
     final selected = c.selected;
     // 갈래 · 양조장이 바뀌면 목록을 처음 개수부터, 지도를 새 범위로 다시 그리게 하는 열쇠
-    final groupKey = c.onlyFavorites ? 'favorites' : (c.group ?? 'all');
+    final groupKey = c.onlyRated ? 'rated' : (c.onlyFavorites ? 'favorites' : (c.group ?? 'all'));
     // 검색어가 바뀌어도 지도를 새로 그려, 찾은 양조장들이 모두 보이게 범위를 다시 맞춥니다.
     final mapKey = '$groupKey-${c.query.trim()}';
     final viewKey = '$mapKey-${selected?.key ?? 'all'}';
@@ -171,7 +171,7 @@ class _Explorer extends StatelessWidget {
             children: [
               NightChip(
                 label: s.allChip(c.all.length),
-                selected: c.group == null && !c.onlyFavorites,
+                selected: c.group == null && !c.onlyFavorites && !c.onlyRated,
                 onTap: () => c.chooseGroup(null),
               ),
               // 거르기는 한국어 갈래 값(g)으로 하고, 칩에는 지금 언어의 이름만 보여 줍니다.
@@ -182,6 +182,7 @@ class _Explorer extends StatelessWidget {
                   onTap: () => c.chooseGroup(g),
                 ),
               NightChip(label: s.favoriteChip(c.favoriteCount), selected: c.onlyFavorites, onTap: c.chooseFavorites),
+              NightChip(label: s.ratingChip(c.ratedSools.length), selected: c.onlyRated, onTap: c.chooseRated),
             ],
           ),
         ),
@@ -242,11 +243,12 @@ class _Explorer extends StatelessWidget {
         ],
         const SizedBox(height: 24),
         if (c.onlyFavorites) ...[Text(s.favoriteNote, style: AppText.small), const SizedBox(height: 12)],
+        if (c.onlyRated) ...[Text(s.ratingNote, style: AppText.small), const SizedBox(height: 12)],
         if (shown.isEmpty)
           NoticeBox(
             message: c.query.trim().isNotEmpty
                 ? s.searchEmpty(c.query.trim())
-                : (c.onlyFavorites ? s.favoriteEmpty : s.soolEmpty),
+                : (c.onlyRated ? s.ratingEmpty : (c.onlyFavorites ? s.favoriteEmpty : s.soolEmpty)),
           )
         else
           SoolGallery(key: ValueKey(viewKey), sools: shown, all: c.all),

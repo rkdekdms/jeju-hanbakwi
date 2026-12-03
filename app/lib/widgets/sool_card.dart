@@ -5,6 +5,7 @@ import '../models/sool.dart';
 import '../sool_utils.dart';
 import '../theme.dart';
 import 'favorite_button.dart';
+import 'my_rating.dart';
 import 'links.dart';
 import 'night_chip.dart';
 import 'web_photo.dart';
@@ -126,6 +127,7 @@ class SoolCard extends StatelessWidget {
                   city.isEmpty ? sool.brewery : '${sool.brewery} · $city',
                   style: const TextStyle(fontSize: 13, color: AppColors.ivoryMuted),
                 ),
+                MyRating(soolId: sool.id, soolName: sool.name),
                 // 창 안에서는 아래 "소개"에 같은 글이 전부 나오므로, 세 줄 요약은 목록 카드에서만 보여 줍니다.
                 if (!detailed) ...[
                   const SizedBox(height: 10),

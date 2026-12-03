@@ -6,6 +6,7 @@ import 'controllers/ai_key_controller.dart';
 import 'controllers/cocktail_notes_controller.dart';
 import 'controllers/favorites_controller.dart';
 import 'controllers/language_controller.dart';
+import 'controllers/ratings_controller.dart';
 
 /// 화면 어디서든 api · 즐겨찾기 · 언어를 꺼내 쓰게 해 주는 통로.
 /// (provider 같은 패키지 없이 Flutter 기본 InheritedWidget 만 씁니다.)
@@ -17,6 +18,7 @@ class AppScope extends InheritedWidget {
     required this.language,
     required this.aiKey,
     required this.notes,
+    required this.ratings,
     required super.child,
   }) : strings = language.strings;
 
@@ -33,6 +35,9 @@ class AppScope extends InheritedWidget {
 
   /// 내 칵테일 노트(이 기기에만 저장). 탭을 오가도 남도록 앱 뿌리에서 한 번 만듭니다.
   final CocktailNotesController notes;
+
+  /// 내 별점(각자 기록용, 이 기기에만 저장).
+  final RatingsController ratings;
 
   /// 이 AppScope 를 만들 때의 언어 문구. app.dart 가 언어가 바뀔 때마다 새로 만듭니다.
   final Strings strings;

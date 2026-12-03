@@ -362,6 +362,20 @@ class KoStrings extends Strings {
   String get favoriteEmpty => '아직 즐겨찾기한 술이 없어요. 술 카드의 ♡ 를 누르면 여기에 모입니다.';
   @override
   String get favoriteNote => '즐겨찾기는 이 기기에만 저장됩니다.';
+  @override
+  String get ratingMine => '내 별점';
+  @override
+  String ratingLabel(String name) => '$name 내 별점';
+  @override
+  String ratingStar(int n) => '별 $n개';
+  @override
+  String ratingMark(int n) => '내 별점 $n';
+  @override
+  String ratingChip(int count) => '★ 내 별점 높은 순 $count';
+  @override
+  String get ratingEmpty => '아직 별점을 매긴 술이 없어요. 술 카드의 별을 누르면 여기에 높은 순으로 모입니다.';
+  @override
+  String get ratingNote => '내 별점은 이 기기에만 저장되는 나만의 기록입니다. 같은 별을 다시 누르면 지워집니다.';
 
   // 나이 확인
   @override

@@ -190,6 +190,42 @@ void main() {
     expect(find.text(ko.favoriteEmpty), findsOneWidget);
   });
 
+  testWidgets('내 별점: 창에서 별을 매기면 "내 별점 높은 순" 칩에 모이고, 같은 별을 다시 누르면 빈 안내', (tester) async {
+    await pumpApp(tester, FakeApi());
+    await passAgeGate(tester);
+    expect(find.text(ko.ratingChip(0)), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('귀감'), 300, scrollable: page);
+    await tester.ensureVisible(find.text('귀감'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('귀감'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(ko.ratingStar(4)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.sheetClose));
+    await tester.pumpAndSettle();
+    expect(find.text('★4'), findsOneWidget); // 진열장 작은 카드의 표시
+
+    await tester.scrollUntilVisible(find.text(ko.ratingChip(1)), -300, scrollable: page);
+    await tester.ensureVisible(find.text(ko.ratingChip(1)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.ratingChip(1)));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('귀감'), 300, scrollable: page);
+    expect(find.text('오메기술'), findsNothing);
+    expect(find.text(ko.ratingNote), findsOneWidget);
+
+    await tester.ensureVisible(find.text('귀감'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('귀감'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(ko.ratingStar(4)));
+    await tester.tap(find.text(ko.sheetClose));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text(ko.ratingEmpty), 300, scrollable: page);
+    expect(find.text(ko.ratingEmpty), findsOneWidget);
+  });
+
   testWidgets('지도: 서버가 꺼져 있으면 오류 + 다시 불러오기 → 서버를 켜면 목록', (tester) async {
     final api = FakeApi(fail: true);
     await pumpApp(tester, api);

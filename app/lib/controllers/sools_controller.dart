@@ -2,16 +2,20 @@ import 'package:flutter/foundation.dart';
 
 import '../api/api_client.dart';
 import '../models/sool.dart';
+import '../ratings.dart';
 import '../sool_utils.dart';
 import 'favorites_controller.dart';
 import 'language_controller.dart';
 import 'load_status.dart';
+import 'ratings_controller.dart';
 import 'safe_notifier.dart';
 
 /// 지도 탭의 상태: 술 목록 불러오기 + 고른 갈래(또는 즐겨찾기) + 고른 양조장(핀).
 /// 거르기 · 양조장 묶기는 sool_utils.dart 의 순수 함수가 하고, 여기는 무엇을 골랐는지만 기억합니다.
 class SoolsController extends ChangeNotifier with SafeNotifier {
-  SoolsController(this._api, this._favorites, this._language) {
+  SoolsController(this._api, this._favorites, this._language, [this._ratings]) {
+    // 별점을 바꾸면 '내 별점 높은 순' 목록 · 칩 숫자도 바로 바뀌게 합니다.
+    _ratings?.addListener(notifyListeners);
     // 즐겨찾기 화면에서 하트를 빼면 목록에서도 바로 빠지도록 즐겨찾기 바뀜을 따라 다시 알립니다.
     _favorites.addListener(notifyListeners);
     // 술 이름 · 소개는 서버가 언어별로 주므로, 언어를 바꾸면 새 언어로 다시 받아 옵니다.
@@ -20,6 +24,7 @@ class SoolsController extends ChangeNotifier with SafeNotifier {
   final ApiClient _api;
   final FavoritesController _favorites;
   final LanguageController _language;
+  final RatingsController? _ratings; // 없으면(옛 테스트) 별점 칩은 0
 
   LoadStatus status = LoadStatus.loading;
   String? error;
@@ -27,6 +32,7 @@ class SoolsController extends ChangeNotifier with SafeNotifier {
 
   String? group; // null = 전체
   bool onlyFavorites = false; // true = 즐겨찾기한 술만(이때 group 은 null)
+  bool onlyRated = false; // true = 내 별점을 매긴 술만, 높은 순(이때 group 은 null)
   BreweryPin? selected; // null = 모든 양조장
   String query = ''; // 술 이름 · 양조장 검색어(갈래와 함께 걸러짐)
 
@@ -60,7 +66,11 @@ class SoolsController extends ChangeNotifier with SafeNotifier {
   List<BreweryPin> get allPins => breweriesOf(all);
 
   /// 고른 갈래의 술(즐겨찾기를 골랐으면 즐겨찾기한 술)
-  List<Sool> get byGroup => onlyFavorites ? filterByIds(all, _favorites.ids) : filterByGroup(all, group);
+  List<Sool> get byGroup =>
+      onlyRated ? ratedSools : (onlyFavorites ? filterByIds(all, _favorites.ids) : filterByGroup(all, group));
+
+  /// 내 별점을 매긴 술, 높은 순(칩 숫자 · '내 별점 높은 순' 목록)
+  List<Sool> get ratedSools => sortByMyRating(all, _ratings?.ratings ?? const {});
 
   /// 즐겨찾기한 술 가운데 지금 목록에 있는 것의 수(칩 숫자)
   int get favoriteCount => filterByIds(all, _favorites.ids).length;
@@ -79,6 +89,7 @@ class SoolsController extends ChangeNotifier with SafeNotifier {
   void chooseGroup(String? g) {
     group = g;
     onlyFavorites = false;
+    onlyRated = false;
     selected = null; // 갈래를 바꾸면 고른 양조장은 풉니다(그 갈래에 없을 수 있어서)
     notifyListeners();
   }
@@ -86,6 +97,15 @@ class SoolsController extends ChangeNotifier with SafeNotifier {
   void chooseFavorites() {
     group = null;
     onlyFavorites = true;
+    onlyRated = false;
+    selected = null;
+    notifyListeners();
+  }
+
+  void chooseRated() {
+    group = null;
+    onlyFavorites = false;
+    onlyRated = true;
     selected = null;
     notifyListeners();
   }
@@ -93,6 +113,7 @@ class SoolsController extends ChangeNotifier with SafeNotifier {
   @override
   void dispose() {
     _favorites.removeListener(notifyListeners);
+    _ratings?.removeListener(notifyListeners);
     _language.removeListener(load);
     super.dispose();
   }

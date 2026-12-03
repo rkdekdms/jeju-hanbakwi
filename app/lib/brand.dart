@@ -210,6 +210,14 @@ abstract class Strings {
   String get favoriteMark;
   String get favoriteEmpty;
   String get favoriteNote;
+  // 내 별점(각자 기록용, 이 기기에만 저장. 다른 사람의 별점 · 평균은 없음)
+  String get ratingMine;
+  String ratingLabel(String name);
+  String ratingStar(int n);
+  String ratingMark(int n);
+  String ratingChip(int count);
+  String get ratingEmpty;
+  String get ratingNote;
 
   // 나이 확인
   String get ageQuestion;
