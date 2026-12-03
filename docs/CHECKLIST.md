@@ -444,6 +444,9 @@ main 의 `app/`(관광지 · 일정 · 로그인 · 기업 주제 샘플)을 가
   pytest 68 · 웹 lint · tsc · test 68 · build · 앱 flutter test 135 통과. 배포 서버에 새 기기 번호로 불러 남은 수 2 → 1 → 0 → 4번째는 간단 추천, 틀린 키는 `key_error` 확인. 배포 웹 추천 탭에서 "무료 2번 남았어요" 확인.
   ⏳ Supabase 에 `ai_usage` 표(`supabase/migrations/005_ai_usage.sql`)를 아직 만들지 않음 — 그동안은 서버 메모리에서 세어, 서버가 다시 켜지면 횟수가 처음으로 돌아감. ⏳ 웹의 키 넣기 → 다시 찾기는 로컬에서 가짜 응답으로만 봄(실제 키는 넣지 않음). ⏳ 에뮬레이터 화면은 아직 못 봄(다시 시작 R 필요).
 - 경험하기 아래 "제주 술 칵테일 레시피"(2026-12-03): 웹 · 앱에 3가지를 넣었다가 사용자 요청으로 뺌(되돌림 커밋). 양조장 공식 레시피가 없고 기사 배합만 있어 어색했음.
+- ✅ 연결 확인(사용자 요청, 2026-12-03): 앱 `env.json` 의 API_URL = 배포 API(Vercel). 배포 API `/health` ok, `/sools` 40건(ko · en) · `/sools/jeju-011` 200 · `/sools/taste` · `/spots` 200. Vercel 로그에서 API 가 Supabase(`sools` 표)를 읽는 것 확인.
+  에뮬레이터(Medium Phone API 37)에서 `flutter run --dart-define-from-file=env.json` → 지도 양조장 16곳 · 술 40가지, 추천 탭 "치킨" → AI 추천 카드 확인.
+  ⏳ Supabase `ai_usage` 표 없음(로그에 404) — AI 횟수는 서버 메모리로 셈. `supabase/migrations/005_ai_usage.sql` 을 실행하면 해결. ⏳ 앱 추천 아래 "무료 N번 남았어요" 줄은 에뮬레이터에서 스크롤로 찾지 못함(위젯 테스트로만 확인).
 
 ## 확인하다 찾아 고친 것
 
