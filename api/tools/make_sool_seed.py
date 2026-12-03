@@ -1,17 +1,20 @@
-"""supabase/data/jeju-sool-public.csv → supabase/seed_sools.sql 을 만듭니다.
+"""supabase/data/jeju-sool-public.csv → supabase/seed_sools.sql 과 api/data/sool_phones.json 을 만듭니다.
 
 왜: 공공데이터에서 정제한 제주 술 40건을 손으로 SQL 에 옮겨 적으면 따옴표 하나에도 틀리기 쉽습니다.
 CSV 를 고친 뒤 이 파일을 다시 실행하면 SQL 이 새로 만들어집니다.
+전화번호는 DB 칸 대신 서버 파일(sool_phones.json)에 둡니다 — services/sool_phone.py 의 설명 참고.
 
 실행 (저장소 폴더에서):  api\\.venv\\Scripts\\python.exe api/tools/make_sool_seed.py
 """
 
 import csv
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "supabase" / "data" / "jeju-sool-public.csv"
 TARGET = ROOT / "supabase" / "seed_sools.sql"
+PHONES = ROOT / "api" / "data" / "sool_phones.json"
 PRODUCT_URL = "https://thesool.com/front/find/M000000082/view.do?productId={pid}"
 
 
@@ -90,7 +93,6 @@ def row_sql(item: dict) -> str:
         sql_text(item["brewery"]),
         sql_text(item["address"]),
         sql_text(item["homepage"]),
-        sql_text(item["phone"]),
         sql_array(item["awards"]),
         str(item["sort_order"]),
         sql_number(item["lat"]),
@@ -107,14 +109,14 @@ def build(items: list[dict]) -> str:
     return f"""-- seed_sools.sql — 제주의 술 {len(items)}건 (내 과제 탐라아라길)
 -- 이 파일은 api/tools/make_sool_seed.py 가 supabase/data/jeju-sool-public.csv 에서 만든 것입니다. 직접 고치지 말고 CSV 를 고친 뒤 다시 만드세요.
 -- 출처: 공공데이터포털 「한국농수산식품유통공사_전통주정보」 https://www.data.go.kr/data/15048755/fileData.do
--- 003_sools.sql · 004_sool_location_photo.sql · 005_sool_phone.sql 다음에 실행합니다. 표를 비우고 다시 넣으므로 여러 번 실행해도 결과가 같습니다.
+-- 003_sools.sql · 004_sool_location_photo.sql 다음에 실행합니다. 표를 비우고 다시 넣으므로 여러 번 실행해도 결과가 같습니다.
 
 begin;
 
 delete from public.sools;
 
 insert into public.sools
-  (id, name, kind, abv, volume_ml, intro, feature, brewery, address, homepage, phone, awards, sort_order,
+  (id, name, kind, abv, volume_ml, intro, feature, brewery, address, homepage, awards, sort_order,
    lat, lng, location_precision, image_url, image_source_url)
 values
 {rows};
@@ -123,7 +125,14 @@ commit;
 """
 
 
+def build_phones(items: list[dict]) -> str:
+    """{술 id: 문의 전화} JSON 글. 번호가 빈 술은 넣지 않습니다."""
+    phones = {item["id"]: item["phone"] for item in items if item["phone"]}
+    return json.dumps(phones, ensure_ascii=False, indent=2) + "\n"
+
+
 if __name__ == "__main__":
     items = read_rows()
     TARGET.write_text(build(items), encoding="utf-8", newline="\n")
-    print(f"{TARGET.relative_to(ROOT)} 에 {len(items)}건을 썼습니다.")
+    PHONES.write_text(build_phones(items), encoding="utf-8", newline="\n")
+    print(f"{TARGET.relative_to(ROOT)} · {PHONES.relative_to(ROOT)} 에 {len(items)}건을 썼습니다.")

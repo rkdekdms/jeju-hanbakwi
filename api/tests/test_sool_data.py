@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 from constants import SOOL_GROUPS
-from tools.make_sool_seed import TARGET, build, read_rows
+from tools.make_sool_seed import PHONES, TARGET, build, build_phones, read_rows
 
 ITEMS = read_rows()
 
@@ -38,6 +38,11 @@ def test_awards_are_split_by_year():
 def test_seed_sql_is_up_to_date():
     """CSV 를 고치고 seed 를 다시 만들지 않았으면 실패합니다. → api/tools/make_sool_seed.py 실행"""
     assert Path(TARGET).read_text(encoding="utf-8") == build(ITEMS)
+
+
+def test_phone_file_is_up_to_date():
+    """CSV 의 문의전화를 고치고 api/data/sool_phones.json 을 다시 만들지 않았으면 실패합니다."""
+    assert Path(PHONES).read_text(encoding="utf-8") == build_phones(ITEMS)
 
 
 def test_every_item_has_jeju_coordinates_and_precision():

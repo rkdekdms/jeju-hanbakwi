@@ -43,7 +43,7 @@ class SupabaseRepo:
 
     # ---------- 제주의 술 (내 과제) ----------
     SOOL_COLUMNS = (
-        "id,name,kind,abv,volume_ml,intro,feature,brewery,address,homepage,phone,awards,"
+        "id,name,kind,abv,volume_ml,intro,feature,brewery,address,homepage,awards,"
         "lat,lng,location_precision,image_url,image_source_url"
     )
 
