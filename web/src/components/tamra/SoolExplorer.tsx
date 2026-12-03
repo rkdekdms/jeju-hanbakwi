@@ -24,6 +24,7 @@ import {
 import { CallButton } from "./CallButton";
 import { CopyAddressButton } from "./CopyAddressButton";
 import { DirectionsButtons } from "./DirectionsButtons";
+import { NearbyBreweries } from "./NearbyBreweries";
 import { SoolGrid } from "./SoolGrid";
 import { SoolShelf } from "./SoolShelf";
 import { nightChip } from "./ui";
@@ -202,6 +203,9 @@ function Explorer({ data }: { data: SoolList }) {
         </div>
         <p className="text-sm text-ash">{t.mapNote}</p>
       </div>
+
+      {/* 지금 지도에 있는 핀(갈래 · 검색어 반영) 중 가까운 곳. 누르면 지도에서 고른 것과 같습니다. */}
+      <NearbyBreweries pins={pins} onSelect={(pin) => setSelectedKey(pin.key)} />
 
       {selected && (
         <div className="grid gap-4 rounded-soft border border-amber px-5 py-4 md:grid-cols-[1fr_auto] md:items-end">
