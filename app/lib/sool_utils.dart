@@ -134,3 +134,18 @@ String? webAssetUrl(String? path, String webUrl) {
   if (path.startsWith('http://') || path.startsWith('https://')) return path;
   return '$webUrl${path.startsWith('/') ? '' : '/'}$path';
 }
+
+/// 한글 낱말이 글자 중간에서 끊기지 않게 합니다("전통주정 / 보" 방지).
+/// 앱 글자 줄바꿈은 한글을 아무 글자 사이에서나 끊어서, 글자 사이에 보이지 않는 "끊지 마" 표시(U+2060)를 넣습니다.
+/// 띄어쓰기와 "_" 뒤에서는 그대로 끊을 수 있게 둡니다(긴 이름이 좁은 폭에서 넘치지 않게). 웹의 word-break: keep-all 과 같은 일입니다.
+String keepWords(String text) {
+  const joiner = '\u2060';
+  final out = StringBuffer();
+  String? prev;
+  for (final ch in text.runes.map(String.fromCharCode)) {
+    if (prev != null && prev.trim().isNotEmpty && ch.trim().isNotEmpty && prev != '_') out.write(joiner);
+    out.write(ch);
+    prev = ch;
+  }
+  return out.toString();
+}

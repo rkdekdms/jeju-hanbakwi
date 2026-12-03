@@ -50,8 +50,8 @@ class _MapScreenState extends State<MapScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SectionHead(eyebrow: s.eyebrow, title: s.title, lead: s.lead, big: true),
-                const SizedBox(height: 24),
+                _HeroHead(eyebrow: s.eyebrow, title: s.title, lead: s.lead),
+                const SizedBox(height: 20),
                 switch (c.status) {
                   LoadStatus.ready => _Explorer(c),
                   LoadStatus.error => ErrorBox(message: s.errorMessage(c.error ?? ''), onRetry: c.load),
@@ -62,6 +62,68 @@ class _MapScreenState extends State<MapScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// 지도 탭 맨 위 머리글: 작은 머리글(감귤색 짧은 줄 + 글) → 큰 제목 → 설명.
+/// 다른 탭의 SectionHead 보다 한 단계 크고 간격이 넓어, 첫 화면에서 무엇을 하는 곳인지 먼저 읽히게 합니다.
+class _HeroHead extends StatelessWidget {
+  const _HeroHead({required this.eyebrow, required this.title, required this.lead});
+  final String eyebrow;
+  final String title;
+  final String lead;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            // 짧은 줄은 꾸밈이라 화면 읽기에서 뺍니다.
+            const ExcludeSemantics(child: SizedBox(width: 20, height: 2, child: ColoredBox(color: AppColors.amber))),
+            const SizedBox(width: 8),
+            Flexible(child: Text(keepWords(eyebrow), style: AppText.eyebrow)),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Text(title, style: AppText.heroTitle),
+        const SizedBox(height: 10),
+        Text(keepWords(lead), style: AppText.heroLead),
+      ],
+    );
+  }
+}
+
+/// 숫자 요약 칸 하나("양조장 16곳"). 숫자만 크게 감귤색으로 보여 줍니다.
+/// 아래 갈래 칩(누르는 알약 모양)과 헷갈리지 않게 모서리가 덜 둥근 칸으로, 테두리 없이 바탕색만 둡니다.
+class _StatTile extends StatelessWidget {
+  const _StatTile(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    // 문구를 숫자와 낱말로 나눠 숫자에만 강조 글꼴을 씁니다. 문구 순서는 언어마다 달라 그대로 따릅니다.
+    final spans = <TextSpan>[];
+    text.splitMapJoin(
+      RegExp(r'\d+'),
+      onMatch: (m) {
+        spans.add(TextSpan(text: m[0], style: AppText.statNumber));
+        return '';
+      },
+      onNonMatch: (t) {
+        if (t.isNotEmpty) spans.add(TextSpan(text: t, style: AppText.statWord));
+        return '';
+      },
+    );
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.nightCard,
+        borderRadius: BorderRadius.circular(AppRadius.soft),
+      ),
+      child: Text.rich(TextSpan(children: spans)),
     );
   }
 }
@@ -82,11 +144,12 @@ class _Explorer extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          s.heroCount(c.allPins.length, c.all.length),
-          style: const TextStyle(fontSize: 18, color: AppColors.amber, fontWeight: FontWeight.w700),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [_StatTile(s.heroBreweries(c.allPins.length)), _StatTile(s.heroSools(c.all.length))],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 24),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -191,9 +254,10 @@ class _SourceNote extends StatelessWidget {
           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.ivoryMuted),
         ),
         const SizedBox(height: 12),
-        _SourceRow(s.sourceDataLabel, LinkText(s.sourceLink(name), url: url, fontSize: 13)),
+        // 「…전통주정보」가 "전통주정 / 보"로 끊기지 않게 낱말 단위로만 줄을 바꿉니다.
+        _SourceRow(s.sourceDataLabel, LinkText(keepWords(s.sourceLink(name)), url: url, fontSize: 13)),
         _SourceRow(s.sourceVersionLabel, Text(version, style: AppText.small)),
-        _SourceRow(s.sourceLicenseLabel, Text(license, style: AppText.small)),
+        _SourceRow(s.sourceLicenseLabel, Text(keepWords(license), style: AppText.small)),
         _SourceRow(s.sourceMapLabel, Text(s.sourceMap, style: AppText.small)),
         _SourceRow(s.sourcePhotoLabel, Text(s.sourcePhoto, style: AppText.small)),
       ],

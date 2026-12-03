@@ -46,8 +46,9 @@ class EnStrings extends Strings {
   @override
   String get lead => 'Find the breweries that make traditional liquor in Jeju, and what they make, on the map.';
   @override
-  String heroCount(int breweries, int sools) =>
-      '${_count(breweries, 'brewery', 'breweries')} · ${_count(sools, 'liquor', 'liquors')}';
+  String heroBreweries(int count) => _count(count, 'brewery', 'breweries');
+  @override
+  String heroSools(int count) => _count(count, 'liquor', 'liquors');
   @override
   String get mapNav => 'Map';
   @override

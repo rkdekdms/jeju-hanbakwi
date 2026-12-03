@@ -22,7 +22,9 @@ class KoStrings extends Strings {
   @override
   String get lead => '제주에서 술을 빚는 양조장과 그곳의 술을 지도에서 찾아봅니다.';
   @override
-  String heroCount(int breweries, int sools) => '양조장 $breweries곳 · 술 $sools가지';
+  String heroBreweries(int count) => '양조장 $count곳';
+  @override
+  String heroSools(int count) => '술 $count가지';
   @override
   String get mapNav => '지도';
   @override

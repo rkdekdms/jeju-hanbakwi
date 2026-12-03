@@ -67,7 +67,8 @@ void main() {
     await pumpApp(tester, FakeApi());
     await passAgeGate(tester);
 
-    expect(find.text(ko.heroCount(2, 3)), findsOneWidget);
+    expect(find.text(ko.heroBreweries(2)), findsOneWidget);
+    expect(find.text(ko.heroSools(3)), findsOneWidget);
     expect(find.text('전체 3'), findsOneWidget);
     expect(find.text('탁주 1'), findsOneWidget);
     expect(find.text('리큐르 0'), findsOneWidget);
@@ -154,7 +155,8 @@ void main() {
     api.fail = false;
     await tester.tap(find.text(ko.soolRetry));
     await tester.pumpAndSettle();
-    expect(find.text(ko.heroCount(2, 3)), findsOneWidget);
+    expect(find.text(ko.heroBreweries(2)), findsOneWidget);
+    expect(find.text(ko.heroSools(3)), findsOneWidget);
   });
 
   testWidgets('추천: 예시 칩으로 음식 추천 → AI 추천 이유가 붙은 카드', (tester) async {

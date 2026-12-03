@@ -15,7 +15,8 @@ Map<String, String> allTexts(Strings s) {
     'eyebrow': s.eyebrow,
     'title': s.title,
     'lead': s.lead,
-    'heroCount': s.heroCount(2, 3),
+    'heroBreweries': s.heroBreweries(2),
+    'heroSools': s.heroSools(3),
     'mapNav': s.mapNav,
     'mapNote': s.mapNote,
     'mapAll': s.mapAll,
@@ -189,8 +190,8 @@ void main() {
   });
 
   test('영어 숫자 글: 1 이면 단수', () {
-    expect(Strings.en.heroCount(1, 1), '1 brewery · 1 liquor');
-    expect(Strings.en.heroCount(2, 3), '2 breweries · 3 liquors');
+    expect(Strings.en.heroBreweries(1), '1 brewery');
+    expect(Strings.en.heroSools(3), '3 liquors');
   });
 
   test('바닥글: 회사 이름 · 대표 · 음주 경고가 두 언어에 있다', () {

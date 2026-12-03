@@ -33,7 +33,9 @@ abstract class Strings {
   String get eyebrow;
   String get title;
   String get lead;
-  String heroCount(int breweries, int sools);
+  // 머리글 아래 숫자 요약 칩 두 개. 숫자는 화면이 감귤색으로 강조합니다.
+  String heroBreweries(int count);
+  String heroSools(int count);
   String get mapNav;
   String get mapNote;
   String get mapAll;

@@ -132,4 +132,13 @@ void main() {
       expect(webAssetUrl('', 'http://x'), isNull);
     });
   });
+
+  test('keepWords: 낱말 안에만 끊지 마 표시, 띄어쓰기 · _ 뒤는 끊을 수 있게', () {
+    const j = '\u2060';
+    expect(keepWords('전통주정보'), ['전', '통', '주', '정', '보'].join(j));
+    expect(keepWords('가나 다'), ['가', '나 다'].join(j));
+    expect(keepWords('가_나'), ['가', '_나'].join(j));
+    // 표시를 빼면 원래 글과 같아야 합니다(뜻이 바뀌지 않음).
+    expect(keepWords('공공데이터포털 「한국농수산식품유통공사_전통주정보」').replaceAll(j, ''), '공공데이터포털 「한국농수산식품유통공사_전통주정보」');
+  });
 }

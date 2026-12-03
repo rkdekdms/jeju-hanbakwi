@@ -33,6 +33,12 @@ class AppText {
   static const eyebrow = TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.amber);
   static const lead = TextStyle(fontSize: 15, color: AppColors.ivoryMuted, height: 1.5);
   static const small = TextStyle(fontSize: 13, color: AppColors.ash, height: 1.5);
+  // 지도 탭 맨 위 머리글. 다른 탭보다 한 단계 크게, 설명은 줄 간격을 넉넉히 해 두 줄이어도 읽기 쉽게 합니다.
+  static const heroTitle = TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: AppColors.ivory, height: 1.25);
+  static const heroLead = TextStyle(fontSize: 16, color: AppColors.ivoryMuted, height: 1.6);
+  // 숫자 요약 칸: 숫자만 크게 감귤색으로, 나머지 낱말은 본문 크기로 둬 숫자가 먼저 눈에 들어오게 합니다.
+  static const statNumber = TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.amber, height: 1.2);
+  static const statWord = TextStyle(fontSize: 14, color: AppColors.ivory, height: 1.2);
 }
 
 ThemeData buildTheme() {
