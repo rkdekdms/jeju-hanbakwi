@@ -71,19 +71,6 @@ export function SoolCard({ sool, note, others = [], onOpenOther }: Props) {
           </p>
         )}
 
-        {others.length > 0 && onOpenOther && (
-          <div className="space-y-2">
-            <p className="text-xs text-ash">{t.soolSameBrewery}</p>
-            <div className="flex flex-wrap gap-2">
-              {others.map((other) => (
-                <button key={other.id} type="button" className={`${nightChip(false)} !min-h-9 !px-3 !text-xs`} onClick={() => onOpenOther(other)}>
-                  {other.name}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
         <details
           className="mt-auto border-t border-night-line pt-4 text-sm text-ivory-muted"
           onToggle={(e) => setOpen(e.currentTarget.open)}
@@ -105,6 +92,19 @@ export function SoolCard({ sool, note, others = [], onOpenOther }: Props) {
               </div>
             )}
           </dl>
+          {/* 같은 양조장의 다른 술은 "자세히 보기"를 펼쳤을 때만 보여 줍니다(사용자 요청: 접힌 카드는 짧게). */}
+          {others.length > 0 && onOpenOther && (
+            <div className="mt-4 space-y-2">
+              <p className="text-xs text-ash">{t.soolSameBrewery}</p>
+              <div className="flex flex-wrap gap-2">
+                {others.map((other) => (
+                  <button key={other.id} type="button" className={`${nightChip(false)} !min-h-9 !px-3 !text-xs`} onClick={() => onOpenOther(other)}>
+                    {other.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </details>
       </div>
       <FavoriteButton soolId={sool.id} soolName={sool.name} />

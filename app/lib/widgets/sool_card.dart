@@ -139,19 +139,6 @@ class _SoolCardState extends State<SoolCard> {
                   const SizedBox(height: 8),
                   Text(s.awardsCount(sool.awards.length), style: const TextStyle(fontSize: 13, color: AppColors.amber)),
                 ],
-                if (widget.others.isNotEmpty && widget.onOpenOther != null) ...[
-                  const SizedBox(height: 16),
-                  Text(s.soolSameBrewery, style: const TextStyle(fontSize: 12, color: AppColors.ash)),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final other in widget.others)
-                        NightChip(label: other.name, selected: false, onTap: () => widget.onOpenOther!(other)),
-                    ],
-                  ),
-                ],
                 const SizedBox(height: 12),
                 const Divider(height: 1),
                 InkWell(
@@ -168,6 +155,20 @@ class _SoolCardState extends State<SoolCard> {
                   ),
                 ),
                 if (_open) _Details(sool: sool),
+                // 같은 양조장의 다른 술은 "자세히 보기"를 펼쳤을 때만 보여 줍니다(사용자 요청: 접힌 카드는 짧게).
+                if (_open && widget.others.isNotEmpty && widget.onOpenOther != null) ...[
+                  Text(s.soolSameBrewery, style: const TextStyle(fontSize: 12, color: AppColors.ash)),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final other in widget.others)
+                        NightChip(label: other.name, selected: false, onTap: () => widget.onOpenOther!(other)),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                ],
               ],
             ),
           ),

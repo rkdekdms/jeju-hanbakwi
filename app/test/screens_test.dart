@@ -121,6 +121,14 @@ void main() {
     await tester.tap(find.text('귀감'));
     await tester.pumpAndSettle();
 
+    // 다른 술은 "자세히 보기"를 펼쳐야 보입니다.
+    expect(find.text(ko.soolSameBrewery), findsNothing);
+    final more = find.descendant(of: find.byType(BottomSheet), matching: find.text(ko.soolMore));
+    await tester.ensureVisible(more);
+    await tester.pumpAndSettle();
+    await tester.tap(more);
+    await tester.pumpAndSettle();
+
     // 시험 술 셋은 모두 같은 양조장(시트러스)이라, 귀감 창에는 나머지 둘이 나옵니다.
     expect(find.text(ko.soolSameBrewery), findsOneWidget);
     expect(find.widgetWithText(NightChip, '감귤 막걸리'), findsOneWidget);
