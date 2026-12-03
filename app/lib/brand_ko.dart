@@ -267,6 +267,8 @@ class KoStrings extends Strings {
   String get visitAccessible => '장애인 편의';
   @override
   String get visitLanguage => '외국어 안내';
+  @override
+  String get visitProgramsTitle => '체험 프로그램';
 
   // 술 카드
   @override

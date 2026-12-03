@@ -85,5 +85,8 @@ const cocktails = [
 /// 지금 화면 언어의 칵테일 목록(영어는 cocktails_en.dart).
 List<Cocktail> cocktailsOf(AppLang lang) => lang == AppLang.en ? cocktailsEn : cocktails;
 
-/// 바탕 술의 상품 사진 경로(웹이 가진 목록 사진과 같은 파일).
-String cocktailPhoto(Cocktail c) => '/images/products/${c.soolId}.png';
+/// 칵테일 카드의 바탕 술 사진: 병만 크게 보이도록 다듬은 누끼(웹 /images/cocktails/, git 제외).
+/// 웹에 그 파일이 없으면(배포 전) 목록과 같은 상품 사진 [cocktailFallbackPhoto] 를 씁니다.
+String cocktailPhoto(Cocktail c) => '/images/cocktails/${c.soolId}.png';
+
+String cocktailFallbackPhoto(Cocktail c) => '/images/products/${c.soolId}.png';

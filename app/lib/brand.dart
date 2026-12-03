@@ -159,6 +159,7 @@ abstract class Strings {
   String get visitSameDay;
   String get visitAccessible;
   String get visitLanguage;
+  String get visitProgramsTitle; // 자세히 보기의 "체험 프로그램" 제목
 
   // 술 카드
   String get soolNoIntro;

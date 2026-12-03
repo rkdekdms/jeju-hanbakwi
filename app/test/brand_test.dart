@@ -120,6 +120,7 @@ Map<String, String> allTexts(Strings s) {
     'visitSameDay': s.visitSameDay,
     'visitAccessible': s.visitAccessible,
     'visitLanguage': s.visitLanguage,
+    'visitProgramsTitle': s.visitProgramsTitle,
     'soolNoIntro': s.soolNoIntro,
     'soolAwards': s.soolAwards,
     'awardsCount': s.awardsCount(1),

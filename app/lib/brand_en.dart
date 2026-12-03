@@ -303,6 +303,8 @@ class EnStrings extends Strings {
   String get visitAccessible => 'Accessibility';
   @override
   String get visitLanguage => 'Languages';
+  @override
+  String get visitProgramsTitle => 'Programs';
 
   // 술 카드
   @override

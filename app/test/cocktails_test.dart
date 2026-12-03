@@ -37,6 +37,7 @@ void main() {
   test('cocktailsOf · cocktailPhoto', () {
     expect(cocktailsOf(AppLang.ko), same(cocktails));
     expect(cocktailsOf(AppLang.en), same(cocktailsEn));
-    expect(cocktailPhoto(cocktails.first), '/images/products/jeju-030.png');
+    expect(cocktailPhoto(cocktails.first), '/images/cocktails/jeju-030.png');
+    expect(cocktailFallbackPhoto(cocktails.first), '/images/products/jeju-030.png');
   });
 }

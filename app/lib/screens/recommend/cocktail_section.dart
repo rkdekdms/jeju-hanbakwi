@@ -53,10 +53,10 @@ class _CocktailCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 바탕 술 사진(웹에서 받음). 못 받으면 빈 칸 대신 칸을 아예 그리지 않습니다.
+          // 바탕 술 사진(웹에서 받음): 다듬은 누끼 → 없으면 목록 상품 사진 → 그것도 없으면 빈 칸.
           SizedBox(
-            width: 88,
-            height: 168,
+            width: 120,
+            height: 180,
             child: ColoredBox(
               color: AppColors.nightRaised,
               child: Padding(
@@ -65,7 +65,12 @@ class _CocktailCard extends StatelessWidget {
                   path: cocktailPhoto(c),
                   fit: BoxFit.contain,
                   semanticLabel: c.soolName,
-                  fallback: const SizedBox.shrink(),
+                  fallback: WebPhoto(
+                    path: cocktailFallbackPhoto(c),
+                    fit: BoxFit.contain,
+                    semanticLabel: c.soolName,
+                    fallback: const SizedBox.shrink(),
+                  ),
                 ),
               ),
             ),
