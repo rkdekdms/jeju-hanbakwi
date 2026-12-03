@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { errorMessage, getPairing } from "@/lib/api";
 import { normalizeFood, type SoolPairing } from "@/lib/sool";
+import { readAiKey, readDeviceId } from "./useAiKey";
 import { useLang } from "./useLang";
 
 type State =
@@ -26,7 +27,8 @@ export function usePairing() {
     // 빨리 두 번 찾거나 언어를 바꾸면 앞의 응답이 늦게 올 수 있어, 마지막 것만 화면에 반영합니다.
     let alive = true;
     const k = `${lang}-${query.attempt}`;
-    getPairing(query.food, lang)
+    // 기기 번호 · 내 키는 찾을 때마다 저장소에서 읽습니다(키를 넣으면 다음 찾기부터 그 키로).
+    getPairing(query.food, lang, { deviceId: readDeviceId(), apiKey: readAiKey() })
       .then((data) => alive && setResult({ key: k, data }))
       .catch((error) => alive && setResult({ key: k, error }));
     return () => {

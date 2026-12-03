@@ -7,6 +7,7 @@ import { usePairing } from "@/hooks/usePairing";
 import { useLang } from "@/hooks/useLang";
 import { pairingNoteFor, textFor } from "@/lib/lang";
 import { MAX_FOOD_LENGTH, normalizeFood } from "@/lib/sool";
+import { AiQuotaNote } from "./AiQuotaNote";
 import { SoolCard } from "./SoolCard";
 import { nightChip, sectionHead } from "./ui";
 
@@ -103,6 +104,13 @@ export function PairingSearch() {
                 <SoolCard key={pickItem.sool.id} sool={pickItem.sool} note={pairingNoteFor(pickItem, lang)} />
               ))}
             </div>
+          </div>
+        )}
+
+        {/* AI 를 몇 번 더 쓸 수 있는지 · 내 키 칸. 결과가 없어도 보여 줍니다(키가 틀렸다는 안내 등). */}
+        {state.status === "ready" && state.data.quota && (
+          <div className="mt-6">
+            <AiQuotaNote quota={state.data.quota} onRetry={() => search(state.data.food)} />
           </div>
         )}
       </div>

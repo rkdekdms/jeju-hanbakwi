@@ -39,10 +39,10 @@ export function soolsPath(path: string, params: Record<string, string>, lang: La
   return text ? `${path}?${text}` : path;
 }
 
-async function request<T>(path: string): Promise<T> {
+async function request<T>(path: string, headers: Record<string, string> = {}): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`${API_URL}${path}`);
+    res = await fetch(`${API_URL}${path}`, { headers });
   } catch {
     // 서버가 꺼져 있으면 fetch 자체가 실패합니다. 화면이 죽지 않도록 알아볼 수 있는 오류(status 0)로 바꿉니다.
     throw new ApiError(0, TAMRA.errorOffline);
@@ -60,9 +60,19 @@ export function getSools(lang: Lang): Promise<SoolList> {
   return request<SoolList>(soolsPath("/sools", {}, lang));
 }
 
+/** AI 횟수를 세는 기기 번호와 내 API 키(있으면). 둘 다 헤더로 보냅니다(주소에 키가 남지 않게). */
+export type AiAuth = { deviceId: string | null; apiKey: string | null };
+
+export function aiHeaders({ deviceId, apiKey }: AiAuth): Record<string, string> {
+  const headers: Record<string, string> = {};
+  if (deviceId) headers["X-Device-Id"] = deviceId;
+  if (apiKey) headers["X-Gemini-Key"] = apiKey;
+  return headers;
+}
+
 /** 음식에 어울리는 술 (GET /sools/pairing?food=). 음식 이름은 normalizeFood 로 다듬어서 넘깁니다. */
-export function getPairing(food: string, lang: Lang): Promise<SoolPairing> {
-  return request<SoolPairing>(soolsPath("/sools/pairing", { food }, lang));
+export function getPairing(food: string, lang: Lang, auth: AiAuth = { deviceId: null, apiKey: null }): Promise<SoolPairing> {
+  return request<SoolPairing>(soolsPath("/sools/pairing", { food }, lang), aiHeaders(auth));
 }
 
 /** 취향으로 고른 술 (GET /sools/taste?strength=&taste=&scent=) */

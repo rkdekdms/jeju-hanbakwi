@@ -32,7 +32,10 @@ export type SoolList = { items: Sool[]; total: number; source: SoolSource };
  * by = 누가 골랐나("ai" | "rule"), mode = 이번 결과에 AI 추천이 들어갔는지.
  */
 export type SoolPick = { sool: Sool; score: number; by: "ai" | "rule"; reason: string };
-export type SoolPairing = { food: string; mode: "ai" | "rule"; families: string[]; items: SoolPick[]; total: number };
+/** AI 추천을 얼마나 더 쓸 수 있는지(docs/api.md "AI 사용 횟수"). 옛 서버는 보내지 않아 없을 수 있습니다. */
+export type AiQuota = { free_total: number; free_left: number; own_key: boolean; key_error: boolean; limited: boolean };
+
+export type SoolPairing = { food: string; mode: "ai" | "rule"; families: string[]; items: SoolPick[]; total: number; quota?: AiQuota };
 
 /** 카드에 붙일 이유 글. AI 가 고른 술은 앞에 "AI 추천"을 붙여 사람이 쓴 글과 구별합니다. */
 export function pickNote(pick: SoolPick): string {
