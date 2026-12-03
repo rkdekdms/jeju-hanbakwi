@@ -88,7 +88,16 @@ class _PlaceCard extends StatelessWidget {
                     ),
                   ],
                   const SizedBox(height: 12),
-                  Wrap(spacing: 8, runSpacing: 8, children: [for (final k in place.kinds) PlaceTag(k)]),
+                  // 체험 종류는 테두리 없는 한 줄 글로: 위 글과 왼쪽 끝이 맞고, 길면 글자를 줄여 한 줄에 둡니다.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      place.kinds.join('  ·  '),
+                      maxLines: 1,
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.ivory),
+                    ),
+                  ),
                   const SizedBox(height: 16),
                   Text(
                     '${s.visitPrograms(place.programs.length)} →',

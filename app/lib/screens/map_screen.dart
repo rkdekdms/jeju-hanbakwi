@@ -162,24 +162,28 @@ class _Explorer extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            NightChip(
-              label: s.allChip(c.all.length),
-              selected: c.group == null && !c.onlyFavorites,
-              onTap: () => c.chooseGroup(null),
-            ),
-            // 거르기는 한국어 갈래 값(g)으로 하고, 칩에는 지금 언어의 이름만 보여 줍니다.
-            for (final g in soolGroups)
+        // 칩은 한 줄로 두고 옆으로 밀어 봅니다(여러 줄로 들쭉날쭉 쌓이면 어수선해서).
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
+            spacing: 8,
+            children: [
               NightChip(
-                label: '${s.groupName(g)} ${c.countOf(g)}',
-                selected: c.group == g,
-                onTap: () => c.chooseGroup(g),
+                label: s.allChip(c.all.length),
+                selected: c.group == null && !c.onlyFavorites,
+                onTap: () => c.chooseGroup(null),
               ),
-            NightChip(label: s.favoriteChip(c.favoriteCount), selected: c.onlyFavorites, onTap: c.chooseFavorites),
-          ],
+              // 거르기는 한국어 갈래 값(g)으로 하고, 칩에는 지금 언어의 이름만 보여 줍니다.
+              for (final g in soolGroups)
+                NightChip(
+                  label: '${s.groupName(g)} ${c.countOf(g)}',
+                  selected: c.group == g,
+                  onTap: () => c.chooseGroup(g),
+                ),
+              NightChip(label: s.favoriteChip(c.favoriteCount), selected: c.onlyFavorites, onTap: c.chooseFavorites),
+            ],
+          ),
         ),
         const SizedBox(height: 20),
         ClipRRect(

@@ -283,8 +283,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('${ko.visitCount(8, 4)} · ${ko.visitChecked('2026-12-03')}'), findsOneWidget);
     expect(find.text('성읍민속마을 체험공방'), findsWidgets); // 사진 자리(대체 그림)에도 이름이 있음
-    // 목록에는 꼬리표만 있고 프로그램 설명 · 로고는 없습니다.
-    expect(find.text('오메기술 빚기'), findsOneWidget);
+    // 목록에는 체험 종류 한 줄만 있고 프로그램 설명 · 로고는 없습니다.
+    expect(find.textContaining('오메기술 빚기'), findsOneWidget);
     expect(find.textContaining('좁쌀 술인 오메기술'), findsNothing);
     expect(find.bySemanticsLabel(ko.visitInstagram), findsNothing);
     final open = find.text('${ko.visitPrograms(3)} →');
