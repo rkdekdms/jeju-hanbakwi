@@ -3,7 +3,7 @@
 // 데이터는 서버(GET /sools)에서 hooks/useSools.ts 로 받고, 거르기 · 양조장 묶기는 lib/sool.ts 의 순수 함수가 합니다.
 // 불러오는 중 · 오류(서버 꺼짐) · 결과 없음을 모두 따로 보여 줍니다.
 import dynamic from "next/dynamic";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useSools } from "@/hooks/useSools";
 import { useLang, useText } from "@/hooks/useLang";
@@ -14,6 +14,8 @@ import {
   breweriesOf,
   filterByBrewery,
   filterByGroup,
+  numberParts,
+  wrapAfterUnderscore,
   type BreweryPin,
   type SoolGroup,
   type SoolList,
@@ -39,12 +41,16 @@ export function SoolExplorer() {
     <section id="map" aria-labelledby="hero-title" className="scroll-mt-6 space-y-6">
       {/* 지도가 첫 화면에 보이도록 머리말은 짧게 둡니다. */}
       {/* 한글은 글자 사이를 벌리면(자간) 낱자로 흩어져 읽기 어려워서, 작은 머리글도 자간 없이 굵게 씁니다. */}
-      <div className="space-y-3 pt-2 sm:pt-0">
-        <p className="text-sm font-semibold text-amber">{t.eyebrow}</p>
-        <h1 id="hero-title" className="font-title text-3xl font-bold leading-tight md:text-5xl">
+      {/* 작은 머리글(감귤색 짧은 줄 + 글) → 큰 제목 → 설명. 설명은 한 단계 크게, 줄 간격을 넉넉히 해 두 줄이어도 읽기 쉽게. */}
+      <div className="pt-2 sm:pt-0">
+        <p className="flex items-center gap-2 text-sm font-semibold text-amber">
+          <span aria-hidden="true" className="h-0.5 w-5 shrink-0 bg-amber" />
+          {t.eyebrow}
+        </p>
+        <h1 id="hero-title" className="mt-3 font-title text-[1.75rem] font-bold leading-tight md:text-5xl">
           {t.title}
         </h1>
-        <p className="leading-relaxed text-ivory-muted">{t.lead}</p>
+        <p className="mt-3 max-w-2xl text-base leading-[1.6] text-ivory-muted md:text-lg">{t.lead}</p>
       </div>
 
       {state.status === "loading" && (
@@ -104,7 +110,22 @@ function Explorer({ data }: { data: SoolList }) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <p className="font-title text-xl text-amber">{t.heroCount(allPins.length, sools.length)}</p>
+        {/* 숫자 요약 칸: 숫자만 크게 감귤색으로. 옆 갈래 칩(누르는 알약)과 헷갈리지 않게 모서리 덜 둥근 칸, 테두리 없이 바탕색만. */}
+        <ul className="flex gap-2">
+          {[t.heroBreweries(allPins.length), t.heroSools(sools.length)].map((text) => (
+            <li key={text} className="rounded-soft bg-night-card px-4 py-2 text-sm text-ivory">
+              {numberParts(text).map((part, i) =>
+                part.isNumber ? (
+                  <strong key={i} className="font-title text-[1.375rem] font-bold text-amber">
+                    {part.text}
+                  </strong>
+                ) : (
+                  <span key={i}>{part.text}</span>
+                ),
+              )}
+            </li>
+          ))}
+        </ul>
         {/* 휴대폰: 칩이 세 줄로 쌓여 지도가 밀려나서, 한 줄로 두고 옆으로 밀어 보게 합니다(화면 끝까지 닿게 좌우 여백을 넘김).
             넓은 화면은 그대로 여러 줄. */}
         <div
@@ -181,7 +202,13 @@ function Explorer({ data }: { data: SoolList }) {
           <dt>{t.sourceDataLabel}</dt>
           <dd>
             <a href={data.source.url} target="_blank" rel="noopener noreferrer" className="text-amber hover:underline">
-              {t.sourceLink(data.source.name)}
+              {/* 긴 이름이 "전통주정 / 보"처럼 글자 중간에서 끊기지 않게 "_" 뒤에 줄바꿈 자리를 둡니다. */}
+              {wrapAfterUnderscore(t.sourceLink(data.source.name)).map((piece, i) => (
+                <Fragment key={i}>
+                  {i > 0 && <wbr />}
+                  {piece}
+                </Fragment>
+              ))}
             </a>
           </dd>
           <dt>{t.sourceVersionLabel}</dt>

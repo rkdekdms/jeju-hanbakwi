@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   breweriesOf,
+  numberParts,
+  wrapAfterUnderscore,
   cityOf,
   filterByBrewery,
   filterByGroup,
@@ -163,5 +165,28 @@ describe("nextShelfCount", () => {
   it("전체 수를 넘지 않습니다", () => {
     expect(nextShelfCount(36, 40)).toBe(40);
     expect(nextShelfCount(3, 3)).toBe(3);
+  });
+});
+
+describe("numberParts", () => {
+  it("숫자와 낱말을 나눕니다(한국어 · 영어 순서 그대로)", () => {
+    expect(numberParts("양조장 16곳")).toEqual([
+      { text: "양조장 ", isNumber: false },
+      { text: "16", isNumber: true },
+      { text: "곳", isNumber: false },
+    ]);
+    expect(numberParts("40 liquors")).toEqual([
+      { text: "40", isNumber: true },
+      { text: " liquors", isNumber: false },
+    ]);
+  });
+});
+
+describe("wrapAfterUnderscore", () => {
+  it("_ 뒤에서 나누고, 이어 붙이면 원래 이름", () => {
+    const name = "한국농수산식품유통공사_전통주정보";
+    expect(wrapAfterUnderscore(name)).toEqual(["한국농수산식품유통공사_", "전통주정보"]);
+    expect(wrapAfterUnderscore(name).join("")).toBe(name);
+    expect(wrapAfterUnderscore("전통주정보")).toEqual(["전통주정보"]);
   });
 });

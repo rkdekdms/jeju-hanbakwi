@@ -26,8 +26,9 @@ export const TAMRA = {
   eyebrow: "공공데이터로 보는 제주 양조장",
   title: "제주 양조장 지도",
   lead: "제주에서 술을 빚는 양조장과 그곳의 술을 지도에서 찾아봅니다.",
-  /** 첫 화면 숫자 줄. 숫자는 서버에서 받은 데이터로 셉니다. */
-  heroCount: (breweries: number, sools: number) => `양조장 ${breweries}곳 · 술 ${sools}가지`,
+  /** 첫 화면 숫자 요약 칸 두 개. 숫자는 서버에서 받은 데이터로 세고, 화면이 숫자만 크게 강조합니다(앱과 같음). */
+  heroBreweries: (count: number) => `양조장 ${count}곳`,
+  heroSools: (count: number) => `술 ${count}가지`,
   mapNav: "지도",
   mapNote: "핀은 양조장 주소를 OpenStreetMap 으로 바꾼 대략 위치입니다. 찾아가기 전에 양조장에 확인하세요.",
   mapAll: "전체 보기",
@@ -199,7 +200,8 @@ export const TAMRA_EN: typeof TAMRA = {
   eyebrow: "Jeju breweries from public data",
   title: "Jeju Brewery Map",
   lead: "Find the breweries that make traditional liquor on Jeju, and the liquors they make, on a map.",
-  heroCount: (breweries: number, sools: number) => `${breweries} breweries · ${sools} liquors`,
+  heroBreweries: (count: number) => `${count} ${count === 1 ? "brewery" : "breweries"}`,
+  heroSools: (count: number) => `${count} ${count === 1 ? "liquor" : "liquors"}`,
   mapNav: "Map",
   mapNote: "Pins are approximate locations converted from brewery addresses with OpenStreetMap. Please check with the brewery before visiting.",
   mapAll: "Show all",

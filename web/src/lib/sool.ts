@@ -151,3 +151,20 @@ export const GRID_STEP = 12;
 export function nextShelfCount(current: number, total: number, step = SHELF_STEP): number {
   return Math.min(current + step, total);
 }
+
+/** "양조장 16곳" → [{text:"양조장 "}, {text:"16", isNumber:true}, {text:"곳"}]. 숫자 요약 칸에서 숫자만 크게 보이려고 나눕니다. */
+export function numberParts(text: string): { text: string; isNumber: boolean }[] {
+  return text
+    .split(/(\d+)/)
+    .filter((t) => t !== "")
+    .map((t) => ({ text: t, isNumber: /^\d+$/.test(t) }));
+}
+
+/**
+ * 띄어쓰기 없는 긴 이름("한국농수산식품유통공사_전통주정보")을 "_" 뒤에서 나눕니다.
+ * 본문은 띄어쓰기에서만 줄을 바꿔서(keep-all), 이 이름은 넘칠 때 아무 글자에서나 끊겨 "전통주정 / 보"가 됐습니다.
+ * 나눈 조각 사이에 줄바꿈 자리(<wbr>)를 넣으면 "_" 뒤에서 줄이 바뀝니다.
+ */
+export function wrapAfterUnderscore(name: string): string[] {
+  return name.split(/(?<=_)/);
+}
