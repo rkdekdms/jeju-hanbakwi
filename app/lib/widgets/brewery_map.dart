@@ -32,8 +32,6 @@ class _BreweryMapState extends State<BreweryMap> {
   static final _jejuBounds = LatLngBounds(const LatLng(32.95, 125.95), const LatLng(33.75, 127.05));
   static const _minZoom = 9.0; // 이보다 더 줄이면 제주도 밖이 너무 많이 보입니다
   static const _maxZoom = 18.0;
-  // 핀을 누르면 이 정도까지 다가갑니다(동네 길이 보이는 정도). 이미 더 가까우면 그대로 둡니다. 웹과 같은 값.
-  static const _focusZoom = 14.0;
 
   final _map = MapController();
 
@@ -41,12 +39,6 @@ class _BreweryMapState extends State<BreweryMap> {
   void dispose() {
     _map.dispose();
     super.dispose();
-  }
-
-  /// 핀을 누르면 그 자리로 다가가 어디쯤인지 바로 보이게 합니다. 창은 아래에서 올라오므로 핀은 가운데에 둡니다.
-  void _focus(BreweryPin pin) {
-    final zoom = _map.camera.zoom < _focusZoom ? _focusZoom : _map.camera.zoom;
-    _map.move(LatLng(pin.lat, pin.lng), zoom);
   }
 
   void _zoomBy(double step) {
@@ -93,10 +85,8 @@ class _BreweryMapState extends State<BreweryMap> {
                 child: _Pin(
                   pin: pin,
                   selected: pin.key == widget.selectedKey,
-                  onTap: () {
-                    _focus(pin);
-                    _showPin(context, pin);
-                  },
+                  // 누르면 창만 띄우고 지도 확대는 그대로 둡니다(사용자 요청 — 웹과 같음).
+                  onTap: () => _showPin(context, pin),
                 ),
               ),
           ],

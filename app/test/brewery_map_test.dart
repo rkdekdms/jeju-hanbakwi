@@ -159,14 +159,12 @@ void main() {
     expect(find.byTooltip(Strings.ko.callPhone('064-767-9800')), findsOneWidget);
   });
 
-  testWidgets('핀을 누르면 그 자리로 다가간다(확대 14, 가운데 = 핀)', (tester) async {
+  testWidgets('핀을 눌러도 지도 확대는 그대로(창만 뜬다)', (tester) async {
     await pumpMap(tester);
     expect(cameraOf(tester).zoom, 12); // 핀 하나일 때 처음 확대 정도
     await tester.tap(find.text('0'));
     await tester.pumpAndSettle();
-    final camera = cameraOf(tester);
-    expect(camera.zoom, 14);
-    expect(camera.center.latitude, closeTo(33.5, 1e-6));
-    expect(camera.center.longitude, closeTo(126.5, 1e-6));
+    expect(cameraOf(tester).zoom, 12);
+    expect(find.text(Strings.ko.mapOnlyThis), findsOneWidget);
   });
 }
