@@ -171,16 +171,6 @@ export const TAMRA = {
   visitAddress: "주소",
   visitNotice:
     "요금 · 시간 · 운영 여부는 바뀔 수 있습니다. 가기 전에 각 곳의 공식 안내나 전화로 꼭 확인하고 예약하세요. 양조장 견학은 첫 화면의 지도에서 찾을 수 있습니다.",
-  // 제주 술 칵테일 레시피(lib/cocktails.ts). 권하는 말 없이 재료 · 사람 · 과정만 설명합니다(과제 조건).
-  cocktailTitle: "제주 술 칵테일 레시피",
-  cocktailLead: "바텐더와 호텔이 언론에 공개한, 제주 술을 바탕으로 한 칵테일 배합입니다.",
-  cocktailChecked: (count: number, date: string) => `레시피 ${count}가지 · 원문 확인 ${date}`,
-  cocktailBy: "만든 곳",
-  cocktailGlass: "잔",
-  cocktailIngredients: "재료",
-  cocktailSteps: "만드는 순서",
-  cocktailSource: (outlet: string, date: string) => `원문 보기 · ${outlet} ${date} →`,
-  cocktailNotice: "만 19세 이상을 위한 정보입니다. 분량은 원문 숫자 그대로, 순서는 우리 말로 다시 적었습니다.",
   // 즐겨찾기(이 브라우저에만 저장)
   favoriteChip: (count: number) => `♥ 즐겨찾기 ${count}`,
   favoriteAdd: (name: string) => `${name} 즐겨찾기에 넣기`,
@@ -375,15 +365,6 @@ export const TAMRA_EN: typeof TAMRA = {
   visitAddress: "Address",
   visitNotice:
     "Prices, hours and availability may change. Before you go, confirm and book through each place's official info or by phone. Brewery tours can be found on the map on the first page.",
-  cocktailTitle: "Jeju liquor cocktail recipes",
-  cocktailLead: "Cocktail recipes based on Jeju liquors, as published in the press by bartenders and a hotel.",
-  cocktailChecked: (count: number, date: string) => `${count} recipes · sources checked ${date}`,
-  cocktailBy: "By",
-  cocktailGlass: "Glass",
-  cocktailIngredients: "Ingredients",
-  cocktailSteps: "Steps",
-  cocktailSource: (outlet: string, date: string) => `See source · ${outlet} ${date} →`,
-  cocktailNotice: "For adults aged 19 and over. Amounts are copied from the source; steps are rewritten in our own words.",
   favoriteChip: (count: number) => `♥ Saved ${count}`,
   favoriteAdd: (name: string) => `Save ${name}`,
   favoriteRemove: (name: string) => `Remove ${name} from saved`,
