@@ -4,6 +4,7 @@ import 'api/api_client.dart';
 import 'brand.dart';
 import 'controllers/ai_key_controller.dart';
 import 'controllers/favorites_controller.dart';
+import 'controllers/nearby_controller.dart';
 import 'controllers/language_controller.dart';
 
 /// 화면 어디서든 api · 즐겨찾기 · 언어를 꺼내 쓰게 해 주는 통로.
@@ -15,6 +16,7 @@ class AppScope extends InheritedWidget {
     required this.favorites,
     required this.language,
     required this.aiKey,
+    required this.locator,
     required super.child,
   }) : strings = language.strings;
 
@@ -28,6 +30,9 @@ class AppScope extends InheritedWidget {
 
   /// AI 추천에 붙일 기기 번호 · 내 Gemini API 키(이 기기에만 저장).
   final AiKeyController aiKey;
+
+  /// 지금 위치를 한 번 읽는 곳("내 위치에서 가까운 양조장").
+  final Locator locator;
 
   /// 이 AppScope 를 만들 때의 언어 문구. app.dart 가 언어가 바뀔 때마다 새로 만듭니다.
   final Strings strings;

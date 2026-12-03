@@ -42,6 +42,8 @@ dependencies:
   url_launcher: ^6.3.2
   # 술 즐겨찾기를 이 기기에 저장합니다(로그인 없이 쓰는 앱이라 서버 대신 기기에 둡니다).
   shared_preferences: ^2.5.6
+  # "내 위치에서 가까운 양조장": 버튼을 눌렀을 때만 대략 위치를 한 번 읽습니다(저장 · 전송하지 않음).
+  geolocator: ^14.1.2
 
 dev_dependencies:
   flutter_test:

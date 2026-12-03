@@ -7,6 +7,7 @@ import '../sool_utils.dart';
 import '../theme.dart';
 import '../widgets/brewery_map.dart';
 import '../widgets/links.dart';
+import '../widgets/nearby_breweries.dart';
 import '../widgets/night_chip.dart';
 import '../widgets/sool_gallery.dart';
 import '../widgets/state_views.dart';
@@ -197,6 +198,9 @@ class _Explorer extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(s.mapNote, style: AppText.small),
+        const SizedBox(height: 16),
+        // 지금 지도에 있는 핀(갈래 · 검색 반영) 중 가까운 곳. 누르면 지도에서 고른 것과 같습니다.
+        NearbyBreweries(pins: c.pins, onSelect: c.select),
         if (selected != null) ...[
           const SizedBox(height: 20),
           Container(
