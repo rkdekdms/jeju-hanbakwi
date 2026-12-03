@@ -415,6 +415,7 @@ main 의 `app/`(관광지 · 일정 · 로그인 · 기업 주제 샘플)을 가
   머리글은 감귤색 짧은 줄 · 제목 1.75rem · 설명 16px 줄 간격 1.6, 숫자 요약은 칸 두 개(`numberParts` 로 숫자만 크게). 문구 heroCount → heroBreweries · heroSools.
   lint · tsc · npm test 58건 · build 통과. 로컬 폭 375(배포 서버 데이터)에서 "전통주정보」" 한 줄 · 머리글 · 숫자 칸 확인
   (로컬 api 8000 은 500 오류라 브라우저에서 요청 주소만 배포 서버로 돌려 확인).
+- ✅ 배포 웹 반영(2026-12-03): `web/` 에서 `npx vercel deploy --prod` → https://jeju-hanbakwi-web-nu.vercel.app 폭 375 에서 숫자 칸 두 개 · 머리글 · 출처 "전통주정보」" 한 줄 확인.
 
 ## 확인하다 찾아 고친 것
 
