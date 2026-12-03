@@ -9,7 +9,6 @@
 library;
 
 import 'app_lang.dart';
-import 'cocktail_mix.dart';
 import 'brand_en.dart';
 import 'brand_ko.dart';
 import 'models/sool.dart';
@@ -128,19 +127,6 @@ abstract class Strings {
   String get cocktailNote;
   String get cocktailBase;
   String get cocktailTip;
-  // 홈 칵테일 조합 놀이(AI 없이 정해 둔 6가지 배합만 정답). 술을 권하지 않고 재료 고르기 놀이로만 씁니다.
-  String get mixTitle;
-  String get mixLead;
-  String get mixStepSool;
-  String get mixStepMixer;
-  String get mixStepFinish;
-  String mixMixer(Mixer m);
-  String mixFinish(Finish f);
-  String get mixGlass;
-  String get mixWaiting;
-  String mixDone(String name);
-  String mixNear(String name);
-  String get mixReset;
   List<TasteQuestion> get tasteQuestions;
   String get tasteButton;
   String get tasteReset;

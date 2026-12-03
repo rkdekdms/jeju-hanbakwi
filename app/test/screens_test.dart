@@ -249,32 +249,6 @@ void main() {
     expect(find.text('연하 막걸리 라떼'), findsOneWidget);
   });
 
-  testWidgets('추천: 칵테일 조합 놀이 — 정답이면 완성, 없는 조합이면 고른 술의 레시피 안내, 다시 고르기', (tester) async {
-    await pumpApp(tester, FakeApi());
-    await passAgeGate(tester);
-    await tester.tap(find.text(ko.pairingNav));
-    await tester.pumpAndSettle();
-    // 추천 화면은 한 덩어리 목록이라 칩이 이미 만들어져 있습니다. 화면 안으로 옮긴 뒤 누릅니다.
-    Future<void> tapChip(String label) async {
-      final chip = find.widgetWithText(ChoiceChip, label);
-      await tester.ensureVisible(chip);
-      await tester.pumpAndSettle();
-      await tester.tap(chip);
-      await tester.pumpAndSettle();
-    }
-
-    expect(find.text(ko.mixWaiting), findsOneWidget);
-    for (final label in ['귀감', '감귤 주스', '석류 시럽']) {
-      await tapChip(label);
-    }
-    expect(find.text(ko.mixDone('귀감 선라이즈')), findsOneWidget);
-    // 술만 고소리술로 바꾸면 없는 조합 → 고소리 토닉 안내
-    await tapChip('고소리술');
-    expect(find.text(ko.mixNear('고소리 토닉')), findsOneWidget);
-    await tapChip(ko.mixReset);
-    expect(find.text(ko.mixWaiting), findsOneWidget);
-  });
-
   testWidgets('추천: 취향 세 개를 다 골라야 추천 받기가 켜지고, 결과에 이유가 보인다', (tester) async {
     final api = FakeApi();
     await pumpApp(tester, api);

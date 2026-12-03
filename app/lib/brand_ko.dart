@@ -1,7 +1,6 @@
 // 한국어 문구. 뼈대(멤버 목록)는 brand.dart 의 Strings 입니다.
 import 'app_lang.dart';
 import 'brand.dart';
-import 'cocktail_mix.dart';
 import 'models/sool.dart';
 import 'sool_utils.dart';
 
@@ -192,41 +191,6 @@ class KoStrings extends Strings {
   String get cocktailBase => '바탕 술';
   @override
   String get cocktailTip => '팁';
-  @override
-  String get mixTitle => '조합 놀이: 잔을 채워 보세요';
-  @override
-  String get mixLead => '술 하나, 섞을 것 하나, 마무리 하나를 고르면 잔 색이 바뀌어요. 아래 6가지 배합 중 하나를 맞혀 보세요.';
-  @override
-  String get mixStepSool => '① 술';
-  @override
-  String get mixStepMixer => '② 섞을 것';
-  @override
-  String get mixStepFinish => '③ 마무리';
-  @override
-  String mixMixer(Mixer m) => switch (m) {
-    Mixer.tonic => '토닉워터',
-    Mixer.soda => '탄산수',
-    Mixer.juice => '감귤 주스',
-    Mixer.milk => '우유',
-  };
-  @override
-  String mixFinish(Finish f) => switch (f) {
-    Finish.lemon => '레몬',
-    Finish.tangerine => '귤 조각',
-    Finish.grenadine => '석류 시럽',
-    Finish.honey => '꿀',
-    Finish.ice => '얼음만',
-  };
-  @override
-  String get mixGlass => '고른 재료로 채운 잔 그림';
-  @override
-  String get mixWaiting => '세 가지를 모두 고르면 결과가 나와요.';
-  @override
-  String mixDone(String name) => '$name 완성!';
-  @override
-  String mixNear(String name) => "없는 조합이에요. 이 술에는 '$name' 배합이 잘 어울려요";
-  @override
-  String get mixReset => '다시 고르기';
   @override
   List<TasteQuestion> get tasteQuestions => const [
     TasteQuestion('strength', '술을 얼마나 즐기세요?', [
