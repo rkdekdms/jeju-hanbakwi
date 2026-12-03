@@ -36,6 +36,14 @@ class KoStrings extends Strings {
   @override
   String get mapOnlyThis => '이 양조장 술만 보기';
   @override
+  String get searchClear => '검색어 지우기';
+  @override
+  String searchEmpty(String query) => '“$query”에 맞는 술이 없어요. 이름 일부만 넣어 보세요.';
+  @override
+  String searchFound(int count) => '술 $count가지를 찾았어요 · 지도 아래 목록';
+  @override
+  String get searchPlaceholder => '술 이름이나 양조장으로 찾기';
+  @override
   String get copiedAddress => '복사했어요';
   @override
   String get copyAddress => '주소 복사';

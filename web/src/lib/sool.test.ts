@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   breweriesOf,
   numberParts,
+  searchSools,
   wrapAfterUnderscore,
   cityOf,
   filterByBrewery,
@@ -188,5 +189,23 @@ describe("wrapAfterUnderscore", () => {
     expect(wrapAfterUnderscore(name)).toEqual(["한국농수산식품유통공사_", "전통주정보"]);
     expect(wrapAfterUnderscore(name).join("")).toBe(name);
     expect(wrapAfterUnderscore("전통주정보")).toEqual(["전통주정보"]);
+  });
+});
+
+describe("searchSools", () => {
+  const list = [
+    sool("a", "탁주", undefined, { name: "감귤 막걸리", brewery: "제주샘주" }),
+    sool("b", "증류주", undefined, { name: "고소리술", brewery: "제주고소리술익는집" }),
+    sool("c", "약주", undefined, { name: "Omegi", brewery: "Seongeup" }),
+  ];
+  it("술 이름 · 양조장 이름으로 찾고, 띄어쓰기 · 대소문자는 무시합니다", () => {
+    expect(searchSools(list, "막걸리").map((s) => s.id)).toEqual(["a"]);
+    expect(searchSools(list, "제주 샘주").map((s) => s.id)).toEqual(["a"]);
+    expect(searchSools(list, "고소리").map((s) => s.id)).toEqual(["b"]);
+    expect(searchSools(list, "omegi").map((s) => s.id)).toEqual(["c"]);
+  });
+  it("검색어가 비면 전부, 맞는 것이 없으면 빈 목록", () => {
+    expect(searchSools(list, "  ")).toHaveLength(3);
+    expect(searchSools(list, "없는술")).toEqual([]);
   });
 });

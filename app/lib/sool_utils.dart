@@ -149,3 +149,13 @@ String keepWords(String text) {
   }
   return out.toString();
 }
+
+/// 검색어 비교용: 대소문자 · 띄어쓰기를 무시합니다("제주 샘주" 로 찾아도 "제주샘주" 가 나오게).
+String _squash(String text) => text.toLowerCase().replaceAll(RegExp(r'\s+'), '');
+
+/// 술 이름이나 양조장 이름에 검색어가 들어간 술만. 검색어가 비면 전부 돌려줍니다(웹 sool.ts 의 searchSools 와 같음).
+List<Sool> searchSools(List<Sool> sools, String query) {
+  final q = _squash(query);
+  if (q.isEmpty) return sools;
+  return sools.where((s) => _squash(s.name).contains(q) || _squash(s.brewery).contains(q)).toList();
+}

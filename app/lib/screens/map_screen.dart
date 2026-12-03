@@ -82,7 +82,9 @@ class _HeroHead extends StatelessWidget {
         Row(
           children: [
             // 짧은 줄은 꾸밈이라 화면 읽기에서 뺍니다.
-            const ExcludeSemantics(child: SizedBox(width: 20, height: 2, child: ColoredBox(color: AppColors.amber))),
+            const ExcludeSemantics(
+              child: SizedBox(width: 20, height: 2, child: ColoredBox(color: AppColors.amber)),
+            ),
             const SizedBox(width: 8),
             Flexible(child: Text(keepWords(eyebrow), style: AppText.eyebrow)),
           ],
@@ -119,10 +121,7 @@ class _StatTile extends StatelessWidget {
     );
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      decoration: BoxDecoration(
-        color: AppColors.nightCard,
-        borderRadius: BorderRadius.circular(AppRadius.soft),
-      ),
+      decoration: BoxDecoration(color: AppColors.nightCard, borderRadius: BorderRadius.circular(AppRadius.soft)),
       child: Text.rich(TextSpan(children: spans)),
     );
   }
@@ -140,7 +139,9 @@ class _Explorer extends StatelessWidget {
     final selected = c.selected;
     // 갈래 · 양조장이 바뀌면 목록을 처음 개수부터, 지도를 새 범위로 다시 그리게 하는 열쇠
     final groupKey = c.onlyFavorites ? 'favorites' : (c.group ?? 'all');
-    final viewKey = '$groupKey-${selected?.key ?? 'all'}';
+    // 검색어가 바뀌어도 지도를 새로 그려, 찾은 양조장들이 모두 보이게 범위를 다시 맞춥니다.
+    final mapKey = '$groupKey-${c.query.trim()}';
+    final viewKey = '$mapKey-${selected?.key ?? 'all'}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -149,7 +150,18 @@ class _Explorer extends StatelessWidget {
           runSpacing: 8,
           children: [_StatTile(s.heroBreweries(c.allPins.length)), _StatTile(s.heroSools(c.all.length))],
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 20),
+        // 검색창: 칩보다 먼저 둬서 "이름을 알면 바로 찾기"가 눈에 띄게 합니다.
+        _SearchBox(onChanged: c.search),
+        // 목록은 지도 아래라 바로 안 보여서, 몇 가지를 찾았는지 검색창 바로 아래에 알려 줍니다.
+        if (c.query.trim().isNotEmpty && shown.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(s.searchFound(shown.length), style: const TextStyle(fontSize: 13, color: AppColors.amber)),
+          ),
+        ],
+        const SizedBox(height: 16),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -176,7 +188,7 @@ class _Explorer extends StatelessWidget {
             height: 360,
             decoration: BoxDecoration(border: Border.all(color: AppColors.nightLine)),
             child: BreweryMap(
-              key: ValueKey('map-$groupKey'),
+              key: ValueKey('map-$mapKey'),
               pins: c.pins,
               selectedKey: selected?.key,
               onSelect: c.select,
@@ -218,7 +230,11 @@ class _Explorer extends StatelessWidget {
         const SizedBox(height: 24),
         if (c.onlyFavorites) ...[Text(s.favoriteNote, style: AppText.small), const SizedBox(height: 12)],
         if (shown.isEmpty)
-          NoticeBox(message: c.onlyFavorites ? s.favoriteEmpty : s.soolEmpty)
+          NoticeBox(
+            message: c.query.trim().isNotEmpty
+                ? s.searchEmpty(c.query.trim())
+                : (c.onlyFavorites ? s.favoriteEmpty : s.soolEmpty),
+          )
         else
           SoolGallery(key: ValueKey(viewKey), sools: shown),
         const SizedBox(height: 32),
@@ -231,6 +247,56 @@ class _Explorer extends StatelessWidget {
           license: data.source.license,
         ),
       ],
+    );
+  }
+}
+
+/// 술 이름 · 양조장 검색창. 글자를 칠 때마다 바로 거르고, 글이 있으면 오른쪽에 지우기(✕) 버튼이 나옵니다.
+/// 입력 중인 글은 이 위젯이 들고 있고(TextEditingController), 거르기는 컨트롤러의 search 가 합니다.
+class _SearchBox extends StatefulWidget {
+  const _SearchBox({required this.onChanged});
+  final ValueChanged<String> onChanged;
+
+  @override
+  State<_SearchBox> createState() => _SearchBoxState();
+}
+
+class _SearchBoxState extends State<_SearchBox> {
+  final _input = TextEditingController();
+
+  @override
+  void dispose() {
+    _input.dispose();
+    super.dispose();
+  }
+
+  void _clear() {
+    _input.clear();
+    widget.onChanged('');
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.strings;
+    return TextField(
+      controller: _input,
+      textInputAction: TextInputAction.search,
+      onChanged: (text) {
+        widget.onChanged(text);
+        setState(() {}); // 지우기 버튼 보이기 · 숨기기
+      },
+      decoration: InputDecoration(
+        hintText: s.searchPlaceholder,
+        prefixIcon: const Icon(Icons.search, color: AppColors.ash),
+        suffixIcon: _input.text.isEmpty
+            ? null
+            : IconButton(
+                onPressed: _clear,
+                tooltip: s.searchClear,
+                icon: const Icon(Icons.close, color: AppColors.ash),
+              ),
+      ),
     );
   }
 }

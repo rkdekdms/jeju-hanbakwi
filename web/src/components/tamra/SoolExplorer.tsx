@@ -15,6 +15,7 @@ import {
   filterByBrewery,
   filterByGroup,
   numberParts,
+  searchSools,
   wrapAfterUnderscore,
   type BreweryPin,
   type SoolGroup,
@@ -79,6 +80,7 @@ function Explorer({ data }: { data: SoolList }) {
   const [onlyFavorites, setOnlyFavorites] = useState(false); // true = 즐겨찾기한 술만(이때 group 은 null)
   // 고른 양조장은 열쇠만 기억합니다. 언어를 바꿔 목록을 새로 받으면 핀도 새로 만들어지는데, 그때 새 이름을 따라가게 하려고요.
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [query, setQuery] = useState(""); // 술 이름 · 양조장 검색어(갈래와 함께 걸러짐)
   const favorites = useFavorites();
   const lang = useLang();
   const t = useText();
@@ -90,11 +92,18 @@ function Explorer({ data }: { data: SoolList }) {
     () => (onlyFavorites ? favoriteSools : filterByGroup(sools, group)),
     [sools, group, onlyFavorites, favoriteSools],
   );
-  const pins = useMemo(() => breweriesOf(byGroup), [byGroup]);
+  // 검색어도 지도 핀에 반영해, 찾은 술이 어느 양조장에 있는지 지도에서 바로 보이게 합니다.
+  const searched = useMemo(() => searchSools(byGroup, query), [byGroup, query]);
+  const pins = useMemo(() => breweriesOf(searched), [searched]);
   const selected: BreweryPin | null = allPins.find((p) => p.key === selectedKey) ?? null;
-  const shown = filterByBrewery(byGroup, selected);
-  // 갈래 · 양조장이 바뀌면 목록을 처음 개수부터 다시 보여 주는 열쇠
-  const viewKey = `${onlyFavorites ? "favorites" : (group ?? "all")}-${selected?.key ?? "all"}`;
+  const shown = filterByBrewery(searched, selected);
+  // 갈래 · 양조장 · 검색어가 바뀌면 목록을 처음 개수부터 다시 보여 주는 열쇠
+  const viewKey = `${onlyFavorites ? "favorites" : (group ?? "all")}-${selected?.key ?? "all"}-${query}`;
+
+  function search(text: string) {
+    setQuery(text);
+    setSelectedKey(null); // 고른 양조장에 찾는 술이 없을 수 있어서 풉니다
+  }
 
   function chooseGroup(g: SoolGroup | null) {
     setGroup(g);
@@ -127,6 +136,39 @@ function Explorer({ data }: { data: SoolList }) {
             </li>
           ))}
         </ul>
+        {/* 검색창: 칩보다 먼저 둬서 "이름을 알면 바로 찾기"가 눈에 띄게 합니다. 넓은 화면에서도 한 줄을 다 차지합니다. */}
+        <div className="w-full">
+          <div className="relative">
+            <span aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ash">
+              ⌕
+            </span>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => search(e.target.value)}
+              placeholder={t.searchPlaceholder}
+              aria-label={t.searchPlaceholder}
+              autoComplete="off"
+              className="min-h-12 w-full min-w-0 rounded-pill border border-night-line bg-night-card pr-12 pl-10 text-ivory placeholder:text-ash focus:border-amber focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => search("")}
+                aria-label={t.searchClear}
+                className="absolute top-1/2 right-2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-pill text-ash hover:text-amber"
+              >
+                ✕
+              </button>
+            )}
+          </div>
+          {/* 목록은 지도 아래라 바로 안 보여서, 몇 가지를 찾았는지 검색창 바로 아래에 알려 줍니다. */}
+          {query.trim() && shown.length > 0 && (
+            <p role="status" className="mt-2 px-4 text-sm text-amber">
+              {t.searchFound(shown.length)}
+            </p>
+          )}
+        </div>
         {/* 휴대폰: 칩이 세 줄로 쌓여 지도가 밀려나서, 한 줄로 두고 옆으로 밀어 보게 합니다(화면 끝까지 닿게 좌우 여백을 넘김).
             넓은 화면은 그대로 여러 줄. */}
         <div
@@ -181,7 +223,7 @@ function Explorer({ data }: { data: SoolList }) {
       {onlyFavorites && <p className="text-sm text-ash">{t.favoriteNote}</p>}
 
       {shown.length === 0 ? (
-        <p className={notice}>{onlyFavorites ? t.favoriteEmpty : t.soolEmpty}</p>
+        <p className={notice}>{query.trim() ? t.searchEmpty(query.trim()) : onlyFavorites ? t.favoriteEmpty : t.soolEmpty}</p>
       ) : (
         <>
           {/* 휴대폰: 3열 작은 카드 진열장(9개씩). 갈래 · 양조장을 바꾸면 key 가 바뀌어 처음 9개부터 다시 보여 줍니다. */}

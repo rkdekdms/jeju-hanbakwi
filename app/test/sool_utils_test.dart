@@ -141,4 +141,19 @@ void main() {
     // 표시를 빼면 원래 글과 같아야 합니다(뜻이 바뀌지 않음).
     expect(keepWords('공공데이터포털 「한국농수산식품유통공사_전통주정보」').replaceAll(j, ''), '공공데이터포털 「한국농수산식품유통공사_전통주정보」');
   });
+
+  test('searchSools: 술 이름 · 양조장 이름으로 찾고, 띄어쓰기 · 대소문자는 무시', () {
+    final list = [
+      Sool.fromJson(soolJson(id: 'a', name: '감귤 막걸리', brewery: '제주샘주')),
+      Sool.fromJson(soolJson(id: 'b', name: '고소리술', brewery: '제주고소리술익는집')),
+      Sool.fromJson(soolJson(id: 'c', name: 'Omegi', brewery: 'Seongeup')),
+    ];
+    List<String> ids(String q) => searchSools(list, q).map((s) => s.id).toList();
+    expect(ids('막걸리'), ['a']);
+    expect(ids('제주 샘주'), ['a']);
+    expect(ids('고소리'), ['b']);
+    expect(ids('omegi'), ['c']);
+    expect(ids('  '), ['a', 'b', 'c']); // 검색어가 비면 전부
+    expect(ids('없는술'), isEmpty);
+  });
 }

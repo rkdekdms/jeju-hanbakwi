@@ -41,6 +41,10 @@ abstract class Strings {
   String get mapAll;
   String mapSelected(String name);
   String get mapOnlyThis;
+  String get searchClear;
+  String searchEmpty(String query);
+  String searchFound(int count); // 검색창 아래: 찾은 술 수(목록이 지도 아래라 바로 안 보여서)
+  String get searchPlaceholder;
   String get copiedAddress;
   String get copyAddress;
   // 핀 창의 길찾기: 버튼에는 짧은 이름만, 화면 읽기 프로그램 · 툴팁에는 뜻을 다 적은 글(A11y)을 씁니다.

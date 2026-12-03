@@ -61,6 +61,14 @@ class EnStrings extends Strings {
   @override
   String get mapOnlyThis => "Show only this brewery's liquors";
   @override
+  String get searchClear => 'Clear search';
+  @override
+  String searchEmpty(String query) => 'No liquor matches “$query”. Try part of the name.';
+  @override
+  String searchFound(int count) => 'Found ${_count(count, 'liquor', 'liquors')} · list below the map';
+  @override
+  String get searchPlaceholder => 'Search by liquor or brewery';
+  @override
   String get copiedAddress => 'Copied';
   @override
   String get copyAddress => 'Copy address';

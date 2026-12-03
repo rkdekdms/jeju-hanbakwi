@@ -72,26 +72,26 @@ void main() {
     expect(find.text('전체 3'), findsOneWidget);
     expect(find.text('탁주 1'), findsOneWidget);
     expect(find.text('리큐르 0'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('감귤 막걸리'), 300);
+    await tester.scrollUntilVisible(find.text('감귤 막걸리'), 300, scrollable: page);
     expect(find.text('오메기술'), findsOneWidget);
 
-    await tester.scrollUntilVisible(find.text('탁주 1'), -300);
+    await tester.scrollUntilVisible(find.text('탁주 1'), -300, scrollable: page);
     await tester.tap(find.text('탁주 1'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('감귤 막걸리'), 300);
+    await tester.scrollUntilVisible(find.text('감귤 막걸리'), 300, scrollable: page);
     expect(find.text('오메기술'), findsNothing);
 
-    await tester.scrollUntilVisible(find.text('리큐르 0'), -300);
+    await tester.scrollUntilVisible(find.text('리큐르 0'), -300, scrollable: page);
     await tester.tap(find.text('리큐르 0'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text(ko.soolEmpty), 300);
+    await tester.scrollUntilVisible(find.text(ko.soolEmpty), 300, scrollable: page);
     expect(find.text(ko.soolEmpty), findsOneWidget);
   });
 
   testWidgets('지도: 진열장 카드를 누르면 아래 창에 자세한 카드, 닫기로 닫힘', (tester) async {
     await pumpApp(tester, FakeApi());
     await passAgeGate(tester);
-    await tester.scrollUntilVisible(find.text('귀감'), 300);
+    await tester.scrollUntilVisible(find.text('귀감'), 300, scrollable: page);
     await tester.ensureVisible(find.text('귀감')); // 아래 탭 막대에 가리지 않게 위로 올림
     await tester.pumpAndSettle();
     await tester.tap(find.text('귀감'));
@@ -110,12 +110,32 @@ void main() {
     expect(find.text('증류주 · 25도 · 350ml'), findsNothing);
   });
 
+  testWidgets('지도: 검색창에 술 이름을 치면 그 술만, 맞는 것이 없으면 안내, ✕ 로 지우면 전부', (tester) async {
+    await pumpApp(tester, FakeApi());
+    await passAgeGate(tester);
+
+    await tester.enterText(find.byType(TextField), '귀감');
+    await tester.pumpAndSettle();
+    expect(find.text(ko.searchFound(1)), findsOneWidget);
+    expect(find.text('귀감'), findsNWidgets(2)); // 검색창 글 + 목록의 술(목록은 한 덩어리라 화면 밖이어도 만들어져 있음)
+    expect(find.text('감귤 막걸리'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), '없는술');
+    await tester.pumpAndSettle();
+    expect(find.text(ko.searchEmpty('없는술')), findsOneWidget);
+
+    await tester.tap(find.byTooltip(ko.searchClear));
+    await tester.pumpAndSettle();
+    expect(find.text(ko.searchFound(3)), findsNothing); // 검색어가 없으면 찾은 수 안내도 없음
+    expect(find.text('감귤 막걸리'), findsOneWidget);
+  });
+
   testWidgets('즐겨찾기: 카드의 하트로 넣으면 즐겨찾기 칩에 모이고, 빼면 빈 안내', (tester) async {
     await pumpApp(tester, FakeApi());
     await passAgeGate(tester);
     expect(find.text(ko.favoriteChip(0)), findsOneWidget);
 
-    await tester.scrollUntilVisible(find.text('귀감'), 300);
+    await tester.scrollUntilVisible(find.text('귀감'), 300, scrollable: page);
     await tester.ensureVisible(find.text('귀감'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('귀감'));
@@ -227,7 +247,7 @@ void main() {
     await pumpApp(tester, FakeApi(), size: const Size(1280, 900));
     await passAgeGate(tester);
     expect(find.byType(NavigationRail), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('제품 소개 글').first, 300);
+    await tester.scrollUntilVisible(find.text('제품 소개 글').first, 300, scrollable: page);
     expect(find.text(ko.soolMore), findsNWidgets(3)); // 큰 카드에만 있는 "자세히 보기"
   });
 

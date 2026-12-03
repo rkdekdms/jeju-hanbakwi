@@ -168,3 +168,15 @@ export function numberParts(text: string): { text: string; isNumber: boolean }[]
 export function wrapAfterUnderscore(name: string): string[] {
   return name.split(/(?<=_)/);
 }
+
+/** 검색어 비교용: 대소문자 · 띄어쓰기를 무시합니다("제주 샘주" 로 찾아도 "제주샘주" 가 나오게). */
+function squash(text: string): string {
+  return text.toLowerCase().replace(/\s+/g, "");
+}
+
+/** 술 이름이나 양조장 이름에 검색어가 들어간 술만. 검색어가 비면 전부 돌려줍니다(앱 sool_utils.dart 의 searchSools 와 같음). */
+export function searchSools(sools: Sool[], query: string): Sool[] {
+  const q = squash(query);
+  if (!q) return sools;
+  return sools.filter((s) => squash(s.name).includes(q) || squash(s.brewery).includes(q));
+}

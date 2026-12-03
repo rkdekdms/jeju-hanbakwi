@@ -28,6 +28,7 @@ class SoolsController extends ChangeNotifier with SafeNotifier {
   String? group; // null = 전체
   bool onlyFavorites = false; // true = 즐겨찾기한 술만(이때 group 은 null)
   BreweryPin? selected; // null = 모든 양조장
+  String query = ''; // 술 이름 · 양조장 검색어(갈래와 함께 걸러짐)
 
   // 언어를 빨리 두 번 바꾸면 앞의 응답이 늦게 올 수 있어, 마지막으로 부른 것만 반영합니다.
   int _ticket = 0;
@@ -64,11 +65,14 @@ class SoolsController extends ChangeNotifier with SafeNotifier {
   /// 즐겨찾기한 술 가운데 지금 목록에 있는 것의 수(칩 숫자)
   int get favoriteCount => filterByIds(all, _favorites.ids).length;
 
-  /// 지도에 그릴 핀(고른 갈래 안에서)
-  List<BreweryPin> get pins => breweriesOf(byGroup);
+  /// 고른 갈래 안에서 검색어에 맞는 술. 검색어도 지도 핀에 반영해 찾은 술의 양조장이 지도에서 바로 보이게 합니다.
+  List<Sool> get searched => searchSools(byGroup, query);
 
-  /// 아래 목록에 보여 줄 술(갈래 + 양조장)
-  List<Sool> get shown => filterByBrewery(byGroup, selected);
+  /// 지도에 그릴 핀(고른 갈래 + 검색어)
+  List<BreweryPin> get pins => breweriesOf(searched);
+
+  /// 아래 목록에 보여 줄 술(갈래 + 검색어 + 양조장)
+  List<Sool> get shown => filterByBrewery(searched, selected);
 
   int countOf(String? g) => filterByGroup(all, g).length;
 
@@ -91,6 +95,12 @@ class SoolsController extends ChangeNotifier with SafeNotifier {
     _favorites.removeListener(notifyListeners);
     _language.removeListener(load);
     super.dispose();
+  }
+
+  void search(String text) {
+    query = text;
+    selected = null; // 고른 양조장에 찾는 술이 없을 수 있어서 풉니다
+    notifyListeners();
   }
 
   void select(BreweryPin? pin) {
