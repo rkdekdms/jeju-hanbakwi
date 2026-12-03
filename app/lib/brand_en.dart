@@ -274,6 +274,24 @@ class EnStrings extends Strings {
   String get visitContact => 'Contact';
   @override
   String get visitAddress => 'Address';
+  @override
+  String visitPrograms(int count) => 'See $count ${count == 1 ? 'program' : 'programs'}';
+  @override
+  String get visitHomepage => 'Website';
+  @override
+  String get visitInstagram => 'Instagram';
+  @override
+  String get visitAmenities => 'Facilities & access';
+  @override
+  String get visitFacilities => 'Facilities';
+  @override
+  String get visitKids => 'Kids';
+  @override
+  String get visitSameDay => 'Same-day booking';
+  @override
+  String get visitAccessible => 'Accessibility';
+  @override
+  String get visitLanguage => 'Languages';
 
   // 술 카드
   @override

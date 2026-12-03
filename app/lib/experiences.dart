@@ -1,14 +1,15 @@
-// 경험하기 탭의 임시 데이터: 제주에서 실제로 운영 중인 술 빚기 · 증류 체험.
-// 웹 web/src/lib/experiences.ts 와 같은 내용입니다(각 곳의 공식 안내를 옮겨 적고 확인한 날을 함께 적음).
-// 요금 · 시간은 바뀔 수 있어 화면에 "확인한 날"과 원문 링크를 꼭 보여 줍니다.
+// 경험하기 탭의 임시 데이터: 제주에서 실제로 운영 중인 술 빚기 · 증류 체험을 "곳"별로 묶은 것.
+// 웹 web/src/lib/experiences.ts 와 같은 내용입니다(각 곳의 공식 안내 · 농식품부 "찾아가는 양조장"을 옮겨 적고 확인한 날을 함께 적음).
+// 같은 곳의 체험은 카드 하나에 모으고, 눌러 펼치면 프로그램 · 편의 정보를 보여 줍니다. 원문에 없는 정보는 비워 두고 그리지 않습니다.
 // 서버로 옮기기 전까지는 웹과 앱 두 곳을 함께 고쳐야 합니다.
 
 import 'app_lang.dart';
 import 'experiences_en.dart';
 
-/// 체험 카드 사진.
+/// 카드 사진.
 /// - official: 업체 공식 홈페이지 사진(저작권이 업체에 있어 git 에 없고, 웹 public/images/official/ 에만 있음. 학습용)
 /// - place: 위키미디어 공용 사진(CC 라이선스) — 저작자 · 라이선스 · 원본 링크를 꼭 보여 줍니다.
+/// - product: 그 양조장 술의 누끼 상품 사진(더술닷컴, git 에 없음)
 class ExperiencePhoto {
   const ExperiencePhoto({
     required this.kind,
@@ -18,7 +19,7 @@ class ExperiencePhoto {
     required this.license,
     required this.page,
   });
-  final String kind; // official · place
+  final String kind; // official · place · product
   final String src; // 웹이 가진 경로
   final String alt;
   final String credit;
@@ -26,68 +27,92 @@ class ExperiencePhoto {
   final String page; // 원본 쪽 주소
 }
 
-class Experience {
-  const Experience({
+/// 체험 프로그램 하나
+class ExperienceProgram {
+  const ExperienceProgram({
     required this.title,
-    required this.place,
-    required this.area,
     required this.what,
     required this.duration,
     required this.price,
-    required this.booking,
-    required this.contact,
-    required this.address,
-    required this.source,
-    required this.photo,
+    this.booking = '',
+    this.contact = '',
   });
-  final String title; // 체험 이름
-  final String place; // 운영하는 곳
-  final String area; // 지역(시 · 읍면)
+  final String title;
   final String what; // 무엇을 하나
   final String duration;
   final String price; // 원문 그대로
-  final String booking; // 예약 방법 · 조건
-  final String contact; // 문의 전화(원문 그대로)
-  final String address; // 원문에 없으면 ""
-  final String source; // 원문(공식 안내) 주소
+  final String booking; // 이 프로그램만의 예약 조건. 없으면 ''
+  final String contact; // 이 프로그램만의 문의 전화(성읍마을처럼 체험마다 전화가 다른 곳). 없으면 ''
+}
+
+/// 편의 정보("찾아가는 양조장" 안내에 있는 곳만). 원문 그대로 적습니다.
+class ExperienceAmenities {
+  const ExperienceAmenities({
+    required this.facilities,
+    required this.kids,
+    required this.sameDay,
+    required this.accessible,
+    required this.language,
+  });
+  final List<String> facilities; // 편의시설
+  final String kids; // 키즈존
+  final String sameDay; // 당일 예약
+  final String accessible; // 장애인 편의시설
+  final String language; // 외국어 안내
+}
+
+/// 체험을 운영하는 곳 하나 = 카드 하나
+class ExperiencePlace {
+  const ExperiencePlace({
+    required this.name,
+    required this.area,
+    required this.kinds,
+    required this.intro,
+    required this.address,
+    required this.contact,
+    required this.booking,
+    required this.homepage,
+    required this.instagram,
+    required this.source,
+    required this.photo,
+    required this.programs,
+    this.amenities,
+  });
+  final String name;
+  final String area;
+  final List<String> kinds; // 무슨 체험을 하는지 짧게(카드 앞면 꼬리표)
+  final String intro; // 없으면 ''
+  final String address; // 원문에 없으면 ''
+  final String contact; // 대표 문의 전화. 체험마다 다르면 '' (프로그램 쪽에 적음)
+  final String booking;
+  final String homepage; // 없으면 ''
+  final String instagram; // 없으면 ''
+  final String source; // 프로그램 · 요금을 옮긴 원문 주소
   final ExperiencePhoto photo;
+  final List<ExperienceProgram> programs;
+  final ExperienceAmenities? amenities; // 원문에 없으면 null
 }
 
 /// 원문을 확인한 날. 바꾸면 화면의 "확인한 날"도 바뀝니다.
-const experiencesChecked = '2026-12-01';
+const experiencesChecked = '2026-12-03';
 
-const experiences = [
-  Experience(
-    title: '오메기술 빚기',
-    place: '성읍민속마을 체험공방',
+const seongeupSource = 'https://www.jeju.go.kr/seongeup/program/info.htm';
+const gosoriSource = 'https://thesooltourism.com/brewery/list/detail.do?seq=B0000141';
+const gottbattSource = 'https://www.jejugottbatt.com/classinfo';
+const saemjuSource = 'https://thesooltourism.com/brewery/list/detail.do?seq=B0000144';
+
+const experiencePlaces = [
+  ExperiencePlace(
+    name: '성읍민속마을 체험공방',
     area: '서귀포시 표선면',
-    what: '제주 좁쌀 술인 오메기술을 빚고 맛보며, 전통 누룩도 만들어 봅니다.',
-    duration: '1~2시간',
-    price: '30,000~50,000원',
-    booking: '연중무휴 · 사전예약 필수',
-    contact: '010-6640-1559',
+    kinds: ['오메기술 빚기', '고소리술 빚기', '누룩 만들기'],
+    intro: '제주 민속마을 안 체험공방에서 제주 전통술을 빚습니다.',
     address: '',
-    source: 'https://www.jeju.go.kr/seongeup/program/info.htm',
-    photo: ExperiencePhoto(
-      kind: 'place',
-      src: '/images/visit/omegi.jpg',
-      alt: '오메기술을 빚으려고 좁쌀 반죽으로 만든 오메기떡을 가마솥에 삶는 모습',
-      credit: 'Republic of Korea',
-      license: 'CC BY-SA 2.0',
-      page: 'https://commons.wikimedia.org/wiki/File:Omegi-tteok_preparation.jpg',
-    ),
-  ),
-  Experience(
-    title: '고소리술 빚기',
-    place: '성읍민속마을 체험공방',
-    area: '서귀포시 표선면',
-    what: '제주 증류주 고소리술을 빚고 맛보며, 전통 누룩과 손막걸리도 만들어 봅니다.',
-    duration: '4시간',
-    price: '25,000원 이내',
-    booking: '사전예약제',
-    contact: '010-8664-3276',
-    address: '',
-    source: 'https://www.jeju.go.kr/seongeup/program/info.htm',
+    contact: '',
+    booking: '사전 예약',
+    homepage: '',
+    instagram: '',
+    source: seongeupSource,
     photo: ExperiencePhoto(
       kind: 'place',
       src: '/images/visit/seongeup.jpg',
@@ -96,58 +121,107 @@ const experiences = [
       license: 'CC BY-SA 4.0',
       page: 'https://commons.wikimedia.org/wiki/File:Seongeup_Historic_Village.jpg',
     ),
+    programs: [
+      ExperienceProgram(
+        title: '오메기술 빚기',
+        what: '제주 좁쌀 술인 오메기술을 빚고 맛보며, 전통 누룩도 만들어 봅니다.',
+        duration: '1~2시간',
+        price: '30,000~50,000원',
+        booking: '연중무휴 · 사전예약 필수',
+        contact: '010-6640-1559',
+      ),
+      ExperienceProgram(
+        title: '고소리술 빚기',
+        what: '제주 증류주 고소리술을 빚고 맛보며, 전통 누룩과 손막걸리도 만들어 봅니다.',
+        duration: '4시간',
+        price: '25,000원 이내',
+        booking: '사전예약제',
+        contact: '010-8664-3276',
+      ),
+    ],
   ),
-  Experience(
-    title: '진(GIN) 증류 클래스',
-    place: '제주곶밭',
+  ExperiencePlace(
+    name: '제주고소리술익는집',
+    area: '서귀포시 표선면',
+    kinds: ['누룩 만들기', '쉰다리 빚기'],
+    intro: '식품명인 제84호 · 제주 무형문화재 제11호 김희숙 명인과 전수자들이 제주 술을 옛 방식으로 빚는 곳입니다.',
+    address: '서귀포시 표선면 중산간동로 4726',
+    contact: '064-787-5046',
+    booking: '2~50명 · 휴무는 그때그때 달라 미리 문의',
+    homepage: 'https://www.jejugosorisul.com/index.php',
+    instagram: 'https://www.instagram.com/jeju_island_brewery/',
+    source: gosoriSource,
+    photo: ExperiencePhoto(
+      kind: 'product',
+      src: '/images/products/jeju-011.png',
+      alt: '제주술익는집 고소리술 병',
+      credit: '더술닷컴',
+      license: '상품 사진',
+      page: 'https://thesool.com/front/find/M000000082/view.do?productId=PR00000560',
+    ),
+    programs: [
+      ExperienceProgram(
+        title: '누룩 만들기 & 쉰다리 빚기',
+        what: '전통 방식으로 누룩 빚는 법을 식품명인에게 배웁니다.',
+        duration: '1시간 20분',
+        price: '40,000원',
+      ),
+    ],
+    amenities: ExperienceAmenities(
+      facilities: ['화장실', '와이파이', '카페', '에어컨', '금연'],
+      kids: '입장 가능',
+      sameDay: '불가능',
+      accessible: '별도 시설 없음',
+      language: '지원 불가',
+    ),
+  ),
+  ExperiencePlace(
+    name: '제주곶밭',
     area: '서귀포시 중문(상예동)',
-    what: '제주 재료로 진을 직접 증류하고, 만든 진(375ml) 2병을 가져갑니다.',
-    duration: '2시간 내외',
-    price: '99,000원',
-    booking: '상시 · 홈페이지 예약(당일 예약은 전화) · 화 · 수 휴무',
-    contact: '064-739-1254',
+    kinds: ['진 증류', '감귤 막걸리 빚기'],
+    intro: '감귤밭 옆 양조장에서 제주 재료로 술을 내리고 빚습니다.',
     address: '서귀포시 일주서로 1262',
-    source: 'https://www.jejugottbatt.com/classinfo',
+    contact: '064-739-1254',
+    booking: '홈페이지 예약(당일 예약은 전화) · 화 · 수 휴무',
+    homepage: 'https://www.jejugottbatt.com',
+    instagram: '',
+    source: gottbattSource,
     photo: ExperiencePhoto(
       kind: 'official',
       src: '/images/official/gottbatt-gin.jpg',
       alt: '제주곶밭 진 증류 클래스에서 작은 구리 증류기로 진을 내리는 참가자들',
       credit: '제주곶밭 공식 홈페이지',
       license: '공식 사진(학습용)',
-      page: 'https://www.jejugottbatt.com/classinfo',
+      page: gottbattSource,
     ),
+    programs: [
+      ExperienceProgram(
+        title: '진(GIN) 증류 클래스',
+        what: '제주 재료로 진을 직접 증류하고, 만든 진(375ml) 2병을 가져갑니다.',
+        duration: '2시간 내외',
+        price: '99,000원',
+        booking: '상시',
+      ),
+      ExperienceProgram(
+        title: '감귤 막걸리 빚기',
+        what: '감귤 막걸리를 빚습니다. 천혜향 막걸리도 있습니다.',
+        duration: '1시간 내외',
+        price: '감귤 50,000원 · 천혜향 60,000원',
+        booking: '감귤 철(겨울~봄)에만',
+      ),
+    ],
   ),
-  Experience(
-    title: '감귤 막걸리 빚기',
-    place: '제주곶밭',
-    area: '서귀포시 중문(상예동)',
-    what: '감귤밭 옆 양조장에서 감귤 막걸리를 빚습니다. 천혜향 막걸리도 있습니다.',
-    duration: '1시간 내외',
-    price: '감귤 50,000원 · 천혜향 60,000원',
-    booking: '감귤 철(겨울~봄)에만 · 홈페이지 예약 · 화 · 수 휴무',
-    contact: '064-739-1254',
-    address: '서귀포시 일주서로 1262',
-    source: 'https://www.jejugottbatt.com/classinfo',
-    photo: ExperiencePhoto(
-      kind: 'official',
-      src: '/images/official/gottbatt-gyul.jpg',
-      alt: '감귤나무 앞에서 천을 덮은 막걸리 항아리를 든 모습',
-      credit: '제주곶밭 공식 홈페이지',
-      license: '공식 사진(학습용)',
-      page: 'https://www.jejugottbatt.com/classinfo',
-    ),
-  ),
-  Experience(
-    title: '쉰다리 · 고소리술 칵테일 체험',
-    place: '제주샘주',
+  ExperiencePlace(
+    name: '제주샘주',
     area: '제주시 애월읍',
-    what: '제주의 발효 음료 쉰다리를 만들거나, 고소리술로 칵테일을 만들어 봅니다. (칵테일은 성인만)',
-    duration: '약 1시간',
-    price: '1인 30,000원',
-    booking: '최소 10인 이상 · 3일 전까지 홈페이지 예약',
-    contact: '064-799-4225',
+    kinds: ['쉰다리 만들기', '오메기떡 만들기', '고소리술 칵테일'],
+    intro: '고소리술 · 오메기술을 화산 암반수와 제주 농산물로 빚는 양조장입니다.',
     address: '제주시 애월읍 애원로 283',
-    source: 'http://www.jejusaemju.co.kr/experience',
+    contact: '064-799-4225',
+    booking: '10~50명 · 체험은 평일 10~16시 · 휴무는 그때그때 달라 미리 문의',
+    homepage: 'https://www.jejusaemju.co.kr',
+    instagram: 'https://www.instagram.com/jejusaemju/',
+    source: saemjuSource,
     photo: ExperiencePhoto(
       kind: 'official',
       src: '/images/official/saemju-cocktail.jpg',
@@ -156,14 +230,36 @@ const experiences = [
       license: '공식 사진(학습용)',
       page: 'http://www.jejusaemju.co.kr/experience',
     ),
+    programs: [
+      ExperienceProgram(
+        title: '쉰다리 만들기',
+        what: '쉰 밥을 헹궈 누룩과 섞어 발효시키던 제주의 여름 음료 쉰다리를 만듭니다.',
+        duration: '40분',
+        price: '20,000원',
+      ),
+      ExperienceProgram(title: '오메기떡 만들기', what: '오메기술의 바탕이 되는 오메기떡을 직접 빚습니다.', duration: '40분', price: '20,000원'),
+      ExperienceProgram(
+        title: '칵테일 만들기',
+        what: '제주샘주의 고소리술로 양조장 레시피를 따라 칵테일을 만들고 맛봅니다. (성인만)',
+        duration: '1시간',
+        price: '30,000원',
+      ),
+    ],
+    amenities: ExperienceAmenities(
+      facilities: ['주차장', '화장실', '흡연구역', '와이파이', '에어컨'],
+      kids: '입장 가능',
+      sameDay: '불가능',
+      accessible: '휠체어 출입구',
+      language: '지원 불가(통역사와 함께 오면 가능)',
+    ),
   ),
 ];
 
-/// 지금 화면 언어의 체험 목록(영어는 experiences_en.dart).
-List<Experience> experiencesOf(AppLang lang) => lang == AppLang.en ? experiencesEn : experiences;
+/// 지금 화면 언어의 곳 목록(영어는 experiences_en.dart).
+List<ExperiencePlace> experiencesOf(AppLang lang) => lang == AppLang.en ? experiencePlacesEn : experiencePlaces;
 
-/// 체험을 운영하는 곳 목록(겹치지 않게, 처음 나온 순서). 화면 위쪽 요약에 씁니다.
-List<String> placesOf(List<Experience> items) => {for (final e in items) e.place}.toList();
+/// 프로그램을 모두 합친 수. 화면 위쪽 요약("체험 8가지 · 4곳")에 씁니다.
+int programCount(List<ExperiencePlace> places) => places.fold(0, (sum, p) => sum + p.programs.length);
 
 /// 전화 걸기 주소. "010-6640-1559" → "tel:01066401559"
 String telUri(String contact) => 'tel:${contact.replaceAll(RegExp(r'[^0-9]'), '')}';

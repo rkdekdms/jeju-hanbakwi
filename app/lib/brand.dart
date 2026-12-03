@@ -143,6 +143,16 @@ abstract class Strings {
   String get visitBooking;
   String get visitContact;
   String get visitAddress;
+  // 곳 카드를 펼치면 보이는 체험 프로그램 · 편의 정보(원문에 있는 곳만)
+  String visitPrograms(int count);
+  String get visitHomepage;
+  String get visitInstagram;
+  String get visitAmenities;
+  String get visitFacilities;
+  String get visitKids;
+  String get visitSameDay;
+  String get visitAccessible;
+  String get visitLanguage;
 
   // 술 카드
   String get soolNoIntro;

@@ -239,6 +239,24 @@ class KoStrings extends Strings {
   String get visitContact => '문의';
   @override
   String get visitAddress => '주소';
+  @override
+  String visitPrograms(int count) => '체험 프로그램 $count가지 보기';
+  @override
+  String get visitHomepage => '홈페이지';
+  @override
+  String get visitInstagram => '인스타그램';
+  @override
+  String get visitAmenities => '편의 정보';
+  @override
+  String get visitFacilities => '편의시설';
+  @override
+  String get visitKids => '키즈존';
+  @override
+  String get visitSameDay => '당일 예약';
+  @override
+  String get visitAccessible => '장애인 편의';
+  @override
+  String get visitLanguage => '외국어 안내';
 
   // 술 카드
   @override

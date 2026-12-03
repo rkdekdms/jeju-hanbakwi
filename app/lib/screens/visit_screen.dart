@@ -7,17 +7,16 @@ import '../widgets/links.dart';
 import '../widgets/state_views.dart';
 import '../widgets/web_photo.dart';
 
-/// 경험하기 탭(웹 /visit): 제주에서 실제로 운영 중인 술 빚기 · 증류 체험을 공식 안내 그대로 보여 줍니다.
+/// 경험하기 탭(웹 /visit): 제주에서 실제로 운영 중인 술 빚기 · 증류 체험을 "곳"마다 카드 하나로 보여 줍니다.
+/// 카드 앞면은 무슨 체험을 하는지(꼬리표) · 문의 · 예약 · 링크, "체험 프로그램 N가지 보기"를 누르면 프로그램과 편의 정보.
 /// 데이터는 앱 안의 임시 데이터(experiences.dart · experiences_en.dart)라 서버를 부르지 않습니다.
-/// 요금 · 시간은 바뀔 수 있어 카드마다 원문 링크를, 위에는 확인한 날을 둡니다.
 class VisitScreen extends StatelessWidget {
   const VisitScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final s = context.strings;
-    final items = experiencesOf(s.lang);
-    final places = placesOf(items);
+    final places = experiencesOf(s.lang);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 24, 16, 48),
       children: [
@@ -28,7 +27,7 @@ class VisitScreen extends StatelessWidget {
               SectionHead(title: s.visitTitle, lead: s.visitLead, big: true),
               const SizedBox(height: 8),
               Text(
-                '${s.visitCount(items.length, places.length)} · ${s.visitChecked(experiencesChecked)}',
+                '${s.visitCount(programCount(places), places.length)} · ${s.visitChecked(experiencesChecked)}',
                 style: AppText.small,
               ),
               const SizedBox(height: 24),
@@ -40,7 +39,7 @@ class VisitScreen extends StatelessWidget {
                   return Wrap(
                     spacing: gap,
                     runSpacing: gap,
-                    children: [for (final e in items) SizedBox(width: width, child: _ExperienceCard(e))],
+                    children: [for (final p in places) SizedBox(width: width, child: _PlaceCard(p))],
                   );
                 },
               ),
@@ -54,28 +53,43 @@ class VisitScreen extends StatelessWidget {
   }
 }
 
-class _ExperienceCard extends StatelessWidget {
-  const _ExperienceCard(this.exp);
-  final Experience exp;
+class _PlaceCard extends StatefulWidget {
+  const _PlaceCard(this.place);
+  final ExperiencePlace place;
+
+  @override
+  State<_PlaceCard> createState() => _PlaceCardState();
+}
+
+class _PlaceCardState extends State<_PlaceCard> {
+  bool _open = false;
 
   @override
   Widget build(BuildContext context) {
     final s = context.strings;
-    final photo = exp.photo;
-    final credit = photo.kind == 'official'
-        ? s.officialPhotoCredit(photo.credit)
-        : s.placePhotoCredit(photo.credit, photo.license);
+    final place = widget.place;
+    final photo = place.photo;
+    final credit = switch (photo.kind) {
+      'official' => s.officialPhotoCredit(photo.credit),
+      'product' => s.productPhotoCredit,
+      _ => s.placePhotoCredit(photo.credit, photo.license),
+    };
     return Card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // 공식 사진은 git 에 없어 웹에 파일이 없을 수 있습니다. 그때는 사진 자리에 곳 이름만 보여 줍니다.
+          // 공식 · 상품 사진은 git 에 없어 웹에 파일이 없을 수 있습니다. 그때는 사진 자리에 곳 이름만 보여 줍니다.
           SizedBox(
             height: 220,
             child: Stack(
               fit: StackFit.expand,
               children: [
-                WebPhoto(path: photo.src, semanticLabel: photo.alt, fallback: PhotoPlaceholder(exp.place)),
+                WebPhoto(
+                  path: photo.src,
+                  semanticLabel: photo.alt,
+                  fit: photo.kind == 'product' ? BoxFit.contain : BoxFit.cover,
+                  fallback: PhotoPlaceholder(place.name),
+                ),
                 PhotoBadge(credit, url: photo.page),
               ],
             ),
@@ -85,20 +99,53 @@ class _ExperienceCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${exp.place} · ${exp.area}', style: AppText.eyebrow),
+                Text(place.area, style: AppText.eyebrow),
                 const SizedBox(height: 6),
-                Text(exp.title, style: AppText.section),
+                Text(place.name, style: AppText.section),
+                if (place.intro.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Text(place.intro, style: const TextStyle(color: AppColors.ivoryMuted, height: 1.6)),
+                ],
                 const SizedBox(height: 12),
-                Text(exp.what, style: const TextStyle(color: AppColors.ivoryMuted, height: 1.6)),
+                // 무슨 체험을 하는지 한눈에
+                Wrap(spacing: 8, runSpacing: 8, children: [for (final k in place.kinds) _Tag(k)]),
                 const SizedBox(height: 16),
-                _Info(s.visitDuration, Text(exp.duration)),
-                _Info(s.visitPrice, Text(exp.price)),
-                _Info(s.visitBooking, Text(exp.booking)),
-                _Info(s.visitContact, LinkText(exp.contact, url: telUri(exp.contact))),
-                if (exp.address.isNotEmpty) _Info(s.visitAddress, Text(exp.address)),
-                const SizedBox(height: 8),
+                if (place.contact.isNotEmpty)
+                  _Info(s.visitContact, LinkText(place.contact, url: telUri(place.contact))),
+                _Info(s.visitBooking, Text(place.booking)),
+                if (place.address.isNotEmpty) _Info(s.visitAddress, Text(place.address)),
+                const SizedBox(height: 4),
                 const Divider(height: 1),
-                LinkText(s.visitSource, url: exp.source),
+                InkWell(
+                  onTap: () => setState(() => _open = !_open),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            s.visitPrograms(place.programs.length),
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                        Icon(_open ? Icons.expand_less : Icons.expand_more, color: AppColors.ash),
+                      ],
+                    ),
+                  ),
+                ),
+                if (_open) ...[
+                  for (final p in place.programs) _ProgramBox(p),
+                  if (place.amenities != null) _AmenitiesBox(place.amenities!),
+                ],
+                const Divider(height: 1),
+                Wrap(
+                  spacing: 20,
+                  children: [
+                    if (place.homepage.isNotEmpty) LinkText(s.visitHomepage, url: place.homepage),
+                    if (place.instagram.isNotEmpty) LinkText(s.visitInstagram, url: place.instagram),
+                    LinkText(s.visitSource, url: place.source),
+                  ],
+                ),
               ],
             ),
           ),
@@ -108,11 +155,89 @@ class _ExperienceCard extends StatelessWidget {
   }
 }
 
+class _Tag extends StatelessWidget {
+  const _Tag(this.label);
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.nightLine),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+      ),
+      child: Text(label, style: const TextStyle(fontSize: 14, color: AppColors.ivoryMuted)),
+    );
+  }
+}
+
+class _ProgramBox extends StatelessWidget {
+  const _ProgramBox(this.program);
+  final ExperienceProgram program;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.strings;
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+      decoration: BoxDecoration(color: AppColors.nightRaised, borderRadius: BorderRadius.circular(AppRadius.soft)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(program.title, style: const TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 6),
+          Text(program.what, style: const TextStyle(fontSize: 14, color: AppColors.ivoryMuted, height: 1.5)),
+          const SizedBox(height: 8),
+          _Info(s.visitDuration, Text(program.duration)),
+          _Info(s.visitPrice, Text(program.price)),
+          if (program.booking.isNotEmpty) _Info(s.visitBooking, Text(program.booking)),
+          if (program.contact.isNotEmpty)
+            _Info(s.visitContact, LinkText(program.contact, url: telUri(program.contact))),
+        ],
+      ),
+    );
+  }
+}
+
+class _AmenitiesBox extends StatelessWidget {
+  const _AmenitiesBox(this.amenities);
+  final ExperienceAmenities amenities;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.strings;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            s.visitAmenities,
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.ash),
+          ),
+          const SizedBox(height: 8),
+          _Info(s.visitFacilities, Text(amenities.facilities.join(' · ')), labelWidth: 100),
+          _Info(s.visitKids, Text(amenities.kids), labelWidth: 100),
+          _Info(s.visitSameDay, Text(amenities.sameDay), labelWidth: 100),
+          _Info(s.visitAccessible, Text(amenities.accessible), labelWidth: 100),
+          _Info(s.visitLanguage, Text(amenities.language), labelWidth: 100),
+        ],
+      ),
+    );
+  }
+}
+
 /// 왼쪽 이름 · 오른쪽 값 한 줄(웹의 dl 표).
 class _Info extends StatelessWidget {
-  const _Info(this.label, this.value);
+  const _Info(this.label, this.value, {this.labelWidth = 72});
   final String label;
   final Widget value;
+
+  // 영어 이름(Booking · Contact)도 한 줄에 들어가도록 한국어 때보다 조금 넓게 둡니다. 편의 정보 이름은 더 길어 더 넓게.
+  final double labelWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -121,9 +246,8 @@ class _Info extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 영어 이름(Booking · Contact)도 한 줄에 들어가도록 한국어 때보다 조금 넓게 둡니다.
           SizedBox(
-            width: 72,
+            width: labelWidth,
             child: Text(label, style: const TextStyle(fontSize: 14, color: AppColors.ash)),
           ),
           Expanded(

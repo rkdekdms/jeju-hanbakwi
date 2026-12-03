@@ -263,14 +263,25 @@ void main() {
     expect(find.text("도수 25도(진하게) · 소개 글에 '깔끔'"), findsOneWidget);
   });
 
-  testWidgets('경험하기: 요약 줄과 체험 카드, 공식 안내 링크', (tester) async {
+  testWidgets('경험하기: 곳마다 카드 하나, 누르면 체험 프로그램 · 편의 정보', (tester) async {
     await pumpApp(tester, FakeApi());
     await passAgeGate(tester);
     await tester.tap(find.text(ko.visitTitle).last);
     await tester.pumpAndSettle();
-    expect(find.text('${ko.visitCount(5, 3)} · ${ko.visitChecked('2026-12-01')}'), findsOneWidget);
+    expect(find.text('${ko.visitCount(8, 4)} · ${ko.visitChecked('2026-12-03')}'), findsOneWidget);
+    expect(find.text('성읍민속마을 체험공방'), findsWidgets); // 사진 자리(대체 그림)에도 이름이 있음
+    // 접혀 있을 때는 꼬리표만 보이고 프로그램 설명은 안 보입니다.
     expect(find.text('오메기술 빚기'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('쉰다리 · 고소리술 칵테일 체험'), 300);
+    expect(find.textContaining('좁쌀 술인 오메기술'), findsNothing);
+    final open = find.text(ko.visitPrograms(3));
+    await tester.scrollUntilVisible(open, 300);
+    await tester.ensureVisible(open);
+    await tester.pumpAndSettle();
+    await tester.tap(open);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('칵테일 만들기'), 300);
+    await tester.scrollUntilVisible(find.text('지원 불가(통역사와 함께 오면 가능)'), 300);
+    expect(find.text(ko.visitInstagram), findsWidgets);
     expect(find.text(ko.visitSource), findsWidgets);
   });
 
