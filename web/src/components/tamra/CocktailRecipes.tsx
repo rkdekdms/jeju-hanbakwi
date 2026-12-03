@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useLang } from "@/hooks/useLang";
 import { textFor } from "@/lib/lang";
 import { cocktailFallbackPhoto, cocktailPhoto, cocktailsFor, type Cocktail } from "@/lib/cocktails";
+import { CocktailMixer } from "./CocktailMixer";
 import { sectionHead } from "./ui";
 
 export function CocktailRecipes() {
@@ -23,6 +24,7 @@ export function CocktailRecipes() {
           <p className="text-ash">{t.cocktailLead}</p>
         </div>
       </div>
+      <CocktailMixer />
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {cocktails.map((c) => (
           <li key={c.soolId}>
@@ -35,7 +37,8 @@ export function CocktailRecipes() {
   );
 }
 
-function CocktailCard({ cocktail: c }: { cocktail: Cocktail }) {
+// 조합 놀이(CocktailMixer)의 결과 카드로도 씁니다.
+export function CocktailCard({ cocktail: c }: { cocktail: Cocktail }) {
   const t = textFor(useLang());
   // 0: 다듬은 누끼 → 1: 목록 상품 사진 → 2: 사진 칸 없이 글만
   const [photoStep, setPhotoStep] = useState(0);

@@ -131,6 +131,19 @@ export const TAMRA = {
     "양조장 공식 레시피가 아니라, 널리 알려진 칵테일 모양에 제주 술을 넣어 본 학습용 배합입니다. 숫자는 잔에 붓는 비율입니다.",
   cocktailBase: "바탕 술",
   cocktailTip: "팁",
+  // 홈 칵테일 조합 놀이(AI 없이 정해 둔 6가지 배합만 정답). 술을 권하지 않고 재료 고르기 놀이로만 씁니다.
+  mixTitle: "조합 놀이: 잔을 채워 보세요",
+  mixLead: "술 하나, 섞을 것 하나, 마무리 하나를 고르면 잔 색이 바뀌어요. 아래 6가지 배합 중 하나를 맞혀 보세요.",
+  mixStepSool: "① 술",
+  mixStepMixer: "② 섞을 것",
+  mixStepFinish: "③ 마무리",
+  mixMixers: { tonic: "토닉워터", soda: "탄산수", juice: "감귤 주스", milk: "우유" },
+  mixFinishes: { lemon: "레몬", tangerine: "귤 조각", grenadine: "석류 시럽", honey: "꿀", ice: "얼음만" },
+  mixGlass: "고른 재료로 채운 잔 그림",
+  mixWaiting: "세 가지를 모두 고르면 결과가 나와요.",
+  mixDone: (name: string) => `${name} 완성!`,
+  mixNear: (name: string) => `없는 조합이에요. 이 술에는 '${name}' 배합이 잘 어울려요`,
+  mixReset: "다시 고르기",
   tasteQuestions: [
     {
       key: "strength" as const,
@@ -344,6 +357,18 @@ export const TAMRA_EN: typeof TAMRA = {
     "Not official brewery recipes: learning mixes that put Jeju liquor into well-known cocktail styles. Numbers are pouring ratios.",
   cocktailBase: "Base",
   cocktailTip: "Tip",
+  mixTitle: "Mix game: fill the glass",
+  mixLead: "Pick one liquor, one mixer and one finish to change the glass color. Try to match one of the 6 mixes below.",
+  mixStepSool: "1. Liquor",
+  mixStepMixer: "2. Mixer",
+  mixStepFinish: "3. Finish",
+  mixMixers: { tonic: "Tonic water", soda: "Soda water", juice: "Tangerine juice", milk: "Milk" },
+  mixFinishes: { lemon: "Lemon", tangerine: "Tangerine wedge", grenadine: "Grenadine", honey: "Honey", ice: "Ice only" },
+  mixGlass: "Glass filled with your picks",
+  mixWaiting: "Pick all three to see the result.",
+  mixDone: (name: string) => `${name} complete!`,
+  mixNear: (name: string) => `Not one of our mixes. This liquor goes well in the ${name}.`,
+  mixReset: "Start over",
   tasteQuestions: [
     {
       key: "strength",

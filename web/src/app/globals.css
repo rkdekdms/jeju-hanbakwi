@@ -23,6 +23,13 @@
   --color-ivory-muted: #c9c1b2; /* 설명 글자 */
   --color-ash: #a39c8e; /* 보조 글자 */
   --color-amber: #d98a4e; /* 강조(감귤빛) */
+  /* 홈 칵테일 조합 놀이의 잔 색(lib/cocktailMix.ts 의 DrinkColor). 앱 theme.dart 와 같은 값 */
+  --color-drink-clear: #cfe4e0; /* 투명한 술 · 탄산 */
+  --color-drink-citrus: #f2a541; /* 감귤빛 술 · 주스 */
+  --color-drink-milk: #f3ece0; /* 우유 · 막걸리 */
+  --color-drink-coffee: #6b4226; /* 커피술 */
+  --color-drink-sunset: #c4453b; /* 가라앉은 석류 시럽 */
+  --color-drink-lemon: #ead66b; /* 레몬 조각 */
   /* 길찾기 버튼의 작은 표(N · K)에만 쓰는 지도 서비스 고유 색. 앱 theme.dart 와 같은 값 */
   --color-naver: #03c75a;
   --color-kakao: #fee500;
