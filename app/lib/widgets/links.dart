@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_scope.dart';
@@ -82,6 +83,44 @@ class PhotoBadge extends StatelessWidget {
       child: Align(
         alignment: Alignment.bottomLeft,
         child: link == null ? badge : GestureDetector(onTap: () => openLink(context, link), child: badge),
+      ),
+    );
+  }
+}
+
+/// 주소를 클립보드에 복사하는 작은 버튼. 누르면 2초 동안 "복사했어요"로 바뀝니다.
+/// 내비 앱에 주소를 붙여 넣는 사람이 많아서 둡니다. 아래 창 위에서는 스낵바가 창에 가려 보이지 않아, 버튼 글 자체를 바꿉니다.
+class CopyAddressButton extends StatefulWidget {
+  const CopyAddressButton(this.address, {super.key});
+  final String address;
+
+  @override
+  State<CopyAddressButton> createState() => _CopyAddressButtonState();
+}
+
+class _CopyAddressButtonState extends State<CopyAddressButton> {
+  bool _copied = false;
+
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: widget.address));
+    if (!mounted) return;
+    setState(() => _copied = true);
+    await Future<void>.delayed(const Duration(seconds: 2));
+    if (mounted) setState(() => _copied = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.strings;
+    return TextButton.icon(
+      onPressed: _copy,
+      icon: Icon(_copied ? Icons.check : Icons.content_copy, size: 16),
+      label: Text(_copied ? s.copiedAddress : s.copyAddress, style: const TextStyle(fontSize: 13)),
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.amber,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        minimumSize: const Size(0, 36),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
     );
   }

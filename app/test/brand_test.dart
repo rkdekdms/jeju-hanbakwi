@@ -22,6 +22,8 @@ Map<String, String> allTexts(Strings s) {
     'mapAll': s.mapAll,
     'mapSelected': s.mapSelected('A'),
     'mapOnlyThis': s.mapOnlyThis,
+    'copiedAddress': s.copiedAddress,
+    'copyAddress': s.copyAddress,
     'directionsLabel': s.directionsLabel,
     'directionsNaver': s.directionsNaver,
     'directionsKakao': s.directionsKakao,

@@ -32,6 +32,8 @@ class _BreweryMapState extends State<BreweryMap> {
   static final _jejuBounds = LatLngBounds(const LatLng(32.95, 125.95), const LatLng(33.75, 127.05));
   static const _minZoom = 9.0; // 이보다 더 줄이면 제주도 밖이 너무 많이 보입니다
   static const _maxZoom = 18.0;
+  // 핀을 누르면 이 정도까지 다가갑니다(동네 길이 보이는 정도). 이미 더 가까우면 그대로 둡니다. 웹과 같은 값.
+  static const _focusZoom = 14.0;
 
   final _map = MapController();
 
@@ -39,6 +41,12 @@ class _BreweryMapState extends State<BreweryMap> {
   void dispose() {
     _map.dispose();
     super.dispose();
+  }
+
+  /// 핀을 누르면 그 자리로 다가가 어디쯤인지 바로 보이게 합니다. 창은 아래에서 올라오므로 핀은 가운데에 둡니다.
+  void _focus(BreweryPin pin) {
+    final zoom = _map.camera.zoom < _focusZoom ? _focusZoom : _map.camera.zoom;
+    _map.move(LatLng(pin.lat, pin.lng), zoom);
   }
 
   void _zoomBy(double step) {
@@ -82,7 +90,14 @@ class _BreweryMapState extends State<BreweryMap> {
                 width: 36,
                 height: 36,
                 alignment: Alignment.topCenter, // 핀 끝이 좌표를 가리키도록
-                child: _Pin(pin: pin, selected: pin.key == widget.selectedKey, onTap: () => _showPin(context, pin)),
+                child: _Pin(
+                  pin: pin,
+                  selected: pin.key == widget.selectedKey,
+                  onTap: () {
+                    _focus(pin);
+                    _showPin(context, pin);
+                  },
+                ),
               ),
           ],
         ),
@@ -127,7 +142,8 @@ class _BreweryMapState extends State<BreweryMap> {
     showModalBottomSheet<void>(
       context: context,
       builder: (sheet) => SafeArea(
-        child: Padding(
+        // 낮은 화면(가로로 돌린 휴대폰 등)에서는 창이 화면 높이를 넘을 수 있어 굴려 보게 합니다.
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -138,7 +154,9 @@ class _BreweryMapState extends State<BreweryMap> {
               Text(s.pinSummary(pin.sools.length, pin.precision == '건물'), style: AppText.small),
               const SizedBox(height: 4),
               Text(pin.address, style: AppText.small),
-              const SizedBox(height: 20),
+              // 버튼 글 앞의 여백만큼 왼쪽으로 당겨, 아이콘이 주소 글과 같은 줄에 맞춰 보이게 합니다.
+              Transform.translate(offset: const Offset(-8, 0), child: CopyAddressButton(pin.address)),
+              const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(

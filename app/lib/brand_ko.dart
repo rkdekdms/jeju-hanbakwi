@@ -36,6 +36,10 @@ class KoStrings extends Strings {
   @override
   String get mapOnlyThis => '이 양조장 술만 보기';
   @override
+  String get copiedAddress => '복사했어요';
+  @override
+  String get copyAddress => '주소 복사';
+  @override
   String get directionsLabel => '길찾기';
   @override
   String get directionsNaver => '네이버 지도';

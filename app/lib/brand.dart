@@ -41,6 +41,8 @@ abstract class Strings {
   String get mapAll;
   String mapSelected(String name);
   String get mapOnlyThis;
+  String get copiedAddress;
+  String get copyAddress;
   // 핀 창의 길찾기: 버튼에는 짧은 이름만, 화면 읽기 프로그램 · 툴팁에는 뜻을 다 적은 글(A11y)을 씁니다.
   String get directionsLabel;
   String get directionsNaver;

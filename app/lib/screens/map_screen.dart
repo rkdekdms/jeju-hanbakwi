@@ -205,6 +205,7 @@ class _Explorer extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(selected.address, style: AppText.small),
+                      Transform.translate(offset: const Offset(-8, 0), child: CopyAddressButton(selected.address)),
                     ],
                   ),
                 ),

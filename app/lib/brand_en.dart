@@ -61,6 +61,10 @@ class EnStrings extends Strings {
   @override
   String get mapOnlyThis => "Show only this brewery's liquors";
   @override
+  String get copiedAddress => 'Copied';
+  @override
+  String get copyAddress => 'Copy address';
+  @override
   String get directionsLabel => 'Directions';
   @override
   String get directionsNaver => 'Naver Map';

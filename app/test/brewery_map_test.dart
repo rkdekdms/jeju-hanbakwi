@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/brand.dart';
@@ -127,5 +128,35 @@ void main() {
     final center = cameraOf(tester).center;
     expect(center.latitude, inInclusiveRange(32.95, 33.75));
     expect(center.longitude, inInclusiveRange(125.95, 127.05));
+  });
+
+  testWidgets('창의 "주소 복사"를 누르면 주소가 클립보드에 들어가고 버튼 글이 "복사했어요"로 바뀐다', (tester) async {
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String;
+      return null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    await pumpMap(tester);
+    await tester.tap(find.text('0'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(Strings.ko.copyAddress));
+    await tester.pump();
+    expect(copied, '제주시');
+    expect(find.text(Strings.ko.copiedAddress), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2)); // 2초 뒤 원래 글로
+    expect(find.text(Strings.ko.copyAddress), findsOneWidget);
+  });
+
+  testWidgets('핀을 누르면 그 자리로 다가간다(확대 14, 가운데 = 핀)', (tester) async {
+    await pumpMap(tester);
+    expect(cameraOf(tester).zoom, 12); // 핀 하나일 때 처음 확대 정도
+    await tester.tap(find.text('0'));
+    await tester.pumpAndSettle();
+    final camera = cameraOf(tester);
+    expect(camera.zoom, 14);
+    expect(camera.center.latitude, closeTo(33.5, 1e-6));
+    expect(camera.center.longitude, closeTo(126.5, 1e-6));
   });
 }
