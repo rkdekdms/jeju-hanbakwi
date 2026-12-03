@@ -23,7 +23,7 @@ export const TAMRA = {
   /** 술 광고에 붙이는 경고 문구(보건복지부 고시의 문구). */
   drinkWarning:
     "경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 음주운전은 자신과 다른 사람의 생명을 위태롭게 할 수 있습니다. 임신 중 음주는 기형아 출생 위험을 높입니다.",
-  eyebrow: "공공데이터로 보는 제주 양조장",
+  eyebrow: "공공데이터로 만든",
   title: "제주 양조장 지도",
   lead: "제주에서 술을 빚는 양조장과 그곳의 술을 지도에서 찾아봅니다.",
   /** 첫 화면 숫자 요약 칸 두 개. 숫자는 서버에서 받은 데이터로 세고, 화면이 숫자만 크게 강조합니다(앱과 같음). */
@@ -197,7 +197,7 @@ export const TAMRA_EN: typeof TAMRA = {
   footerCopyright: "© 2026 Tamra Aragil",
   drinkWarning:
     "Warning: Excessive drinking can cause stroke, memory loss or dementia. Drunk driving can endanger your life and the lives of others. Drinking during pregnancy increases the risk of birth defects.",
-  eyebrow: "Jeju breweries from public data",
+  eyebrow: "Built on public data",
   title: "Jeju Brewery Map",
   lead: "Find the breweries that make traditional liquor on Jeju, and the liquors they make, on a map.",
   heroBreweries: (count: number) => `${count} ${count === 1 ? "brewery" : "breweries"}`,

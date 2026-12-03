@@ -40,7 +40,7 @@ class EnStrings extends Strings {
 
   // 지도(첫 탭)
   @override
-  String get eyebrow => 'Jeju breweries from public data';
+  String get eyebrow => 'Built on public data';
   @override
   String get title => 'Jeju Brewery Map';
   @override

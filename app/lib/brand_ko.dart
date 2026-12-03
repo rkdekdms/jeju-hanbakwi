@@ -16,7 +16,7 @@ class KoStrings extends Strings {
 
   // 지도(첫 탭)
   @override
-  String get eyebrow => '공공데이터로 보는 제주 양조장';
+  String get eyebrow => '공공데이터로 만든';
   @override
   String get title => '제주 양조장 지도';
   @override
