@@ -134,7 +134,14 @@ export function cocktailsFor(lang: Lang): Cocktail[] {
   return lang === "en" ? COCKTAILS_EN : COCKTAILS;
 }
 
-/** 바탕 술의 상품 사진 주소(목록 사진과 같은 파일). */
+/**
+ * 칵테일 카드의 바탕 술 사진. 병만 크게 보이도록 다듬은 누끼를 /images/cocktails/ 에 둡니다(git 제외, 배포 때만 올림).
+ * 그 파일이 없으면(다른 PC · 배포 전) 목록과 같은 상품 사진(cocktailFallbackPhoto)을 씁니다.
+ */
 export function cocktailPhoto(c: Cocktail): string {
+  return `/images/cocktails/${c.soolId}.png`;
+}
+
+export function cocktailFallbackPhoto(c: Cocktail): string {
   return `/images/products/${c.soolId}.png`;
 }

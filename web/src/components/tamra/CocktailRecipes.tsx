@@ -1,12 +1,12 @@
 "use client";
 // 추천 화면 맨 아래: 제주 술로 만드는 홈 칵테일 카드(이름 · 바탕 술 사진 · 재료 비율 · 만드는 법 · 팁).
 // 데이터는 lib/cocktails.ts(앱 안 임시 데이터)라 서버를 부르지 않습니다. 고른 언어를 따라야 해서 브라우저에서 그립니다.
-// 상품 사진은 git 에 없어 없는 PC 에서는 못 불러올 수 있습니다. 그때는 사진 칸을 빼고 글만 보여 줍니다.
+// 사진은 git 에 없어 없는 PC 에서는 못 불러올 수 있습니다. 다듬은 누끼 → 목록 상품 사진 → 사진 칸 없이 글만 순서로 물러납니다.
 import Image from "next/image";
 import { useState } from "react";
 import { useLang } from "@/hooks/useLang";
 import { textFor } from "@/lib/lang";
-import { cocktailPhoto, cocktailsFor, type Cocktail } from "@/lib/cocktails";
+import { cocktailFallbackPhoto, cocktailPhoto, cocktailsFor, type Cocktail } from "@/lib/cocktails";
 import { sectionHead } from "./ui";
 
 export function CocktailRecipes() {
@@ -37,18 +37,21 @@ export function CocktailRecipes() {
 
 function CocktailCard({ cocktail: c }: { cocktail: Cocktail }) {
   const t = textFor(useLang());
-  const [photoFailed, setPhotoFailed] = useState(false);
+  // 0: 다듬은 누끼 → 1: 목록 상품 사진 → 2: 사진 칸 없이 글만
+  const [photoStep, setPhotoStep] = useState(0);
+  const photo = photoStep === 0 ? cocktailPhoto(c) : cocktailFallbackPhoto(c);
   return (
     <article className="flex h-full overflow-hidden rounded-soft border border-night-line bg-night-card">
-      {!photoFailed && (
-        <div className="tamra-bottle-stage relative w-24 shrink-0">
+      {photoStep < 2 && (
+        <div className="tamra-bottle-stage relative w-32 shrink-0">
           <Image
-            src={cocktailPhoto(c)}
+            key={photo}
+            src={photo}
             alt={c.soolName}
             fill
-            sizes="96px"
-            className="object-contain px-2 py-4"
-            onError={() => setPhotoFailed(true)}
+            sizes="128px"
+            className="object-contain px-2 py-5"
+            onError={() => setPhotoStep((s) => s + 1)}
           />
         </div>
       )}

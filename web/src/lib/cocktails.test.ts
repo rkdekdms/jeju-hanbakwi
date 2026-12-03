@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COCKTAILS, COCKTAILS_EN, cocktailPhoto, cocktailsFor } from "./cocktails";
+import { COCKTAILS, COCKTAILS_EN, cocktailFallbackPhoto, cocktailPhoto, cocktailsFor } from "./cocktails";
 
 describe("COCKTAILS", () => {
   it("모든 칵테일에 바탕 술 id · 재료(비율 숫자 포함) · 만드는 법이 있다", () => {
@@ -22,8 +22,9 @@ describe("COCKTAILS", () => {
     }
   });
 
-  it("cocktailPhoto: 목록 상품 사진과 같은 주소", () => {
-    expect(cocktailPhoto(COCKTAILS[0])).toBe("/images/products/jeju-030.png");
+  it("cocktailPhoto: 다듬은 누끼, 없으면 목록 상품 사진", () => {
+    expect(cocktailPhoto(COCKTAILS[0])).toBe("/images/cocktails/jeju-030.png");
+    expect(cocktailFallbackPhoto(COCKTAILS[0])).toBe("/images/products/jeju-030.png");
   });
 });
 

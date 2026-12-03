@@ -40,6 +40,8 @@ yarn-error.log*
 /public/images/products/
 # 체험 업체의 공식 홈페이지 사진: 저작권이 업체에 있어 git 에 올리지 않고, 내 PC 에서 배포할 때만 함께 올립니다.
 /public/images/official/
+# 홈 칵테일 카드의 바탕 술 누끼(상품 사진 · 제주샘주 홈페이지 사진을 다듬은 것). 위와 같은 까닭으로 올리지 않습니다.
+/public/images/cocktails/
 
 # vercel
 .vercel
