@@ -9,39 +9,56 @@ import { useState } from "react";
 import { useText } from "@/hooks/useLang";
 import type { ExperiencePhoto as Photo } from "@/lib/experiences";
 
-export function ExperiencePhoto({ photo, place }: { photo: Photo; place: string }) {
+// tall: 자세히 보기의 큰 사진. creditLink=false: 카드 전체가 링크일 때(링크 안에 링크를 둘 수 없어 출처를 글자로만 적음)
+export function ExperiencePhoto({
+  photo,
+  place,
+  tall = false,
+  creditLink = true,
+}: {
+  photo: Photo;
+  place: string;
+  tall?: boolean;
+  creditLink?: boolean;
+}) {
   const [failed, setFailed] = useState(false);
   const t = useText();
+  const height = tall ? "h-64 md:h-96" : "h-56";
 
   if (failed) {
     return (
-      <div className="flex h-56 items-center justify-center bg-night-raised font-title text-2xl text-ash">{place}</div>
+      <div className={`flex ${height} items-center justify-center bg-night-raised font-title text-2xl text-ash`}>{place}</div>
     );
   }
 
   const isPlace = photo.kind !== "product"; // 공식 · 장소 사진은 칸을 꽉 채웁니다
   return (
-    <div className={`relative h-56 ${isPlace ? "bg-night-raised" : "tamra-bottle-stage"}`}>
+    <div className={`relative ${height} ${isPlace ? "bg-night-raised" : "tamra-bottle-stage"}`}>
       <Image
         src={photo.src}
         alt={photo.alt}
         fill
-        sizes="(min-width: 768px) 50vw, 100vw"
+        sizes={tall ? "(min-width: 768px) 768px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
         className={isPlace ? "object-cover" : "object-contain px-4 pt-5 pb-10"}
         onError={() => setFailed(true)}
       />
-      <a
-        href={photo.page}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute bottom-3 left-3 rounded-pill bg-night/80 px-3 py-1 text-xs text-ivory-muted hover:text-amber"
-      >
+      {creditLink ? (
+        <a href={photo.page} target="_blank" rel="noopener noreferrer" className="absolute bottom-3 left-3 rounded-pill bg-night/80 px-3 py-1 text-xs text-ivory-muted hover:text-amber">
         {photo.kind === "official"
           ? t.officialPhotoCredit(photo.credit)
           : isPlace
             ? t.placePhotoCredit(photo.credit, photo.license)
             : t.productPhotoCredit}
-      </a>
+        </a>
+      ) : (
+        <span className="absolute bottom-3 left-3 rounded-pill bg-night/80 px-3 py-1 text-xs text-ivory-muted">
+        {photo.kind === "official"
+          ? t.officialPhotoCredit(photo.credit)
+          : isPlace
+            ? t.placePhotoCredit(photo.credit, photo.license)
+            : t.productPhotoCredit}
+        </span>
+      )}
     </div>
   );
 }

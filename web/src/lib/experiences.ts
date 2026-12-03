@@ -1,5 +1,5 @@
 // 경험하기 화면(/visit)의 임시 데이터: 제주에서 실제로 운영 중인 술 빚기 · 증류 체험을 "곳"별로 묶은 것.
-// 같은 곳의 체험은 카드 하나에 모으고(무슨 체험을 하는지 짧게), 눌러 펼치면 프로그램 · 편의 정보를 보여 줍니다.
+// 같은 곳의 체험은 카드 하나에 모으고(무슨 체험을 하는지 짧게), 카드를 누르면 그 곳의 자세히 보기(/visit/slug)에서 프로그램 · 편의 정보를 보여 줍니다.
 // 각 곳의 공식 안내(제주도청 성읍마을 · 양조장 홈페이지 · 농식품부 "찾아가는 양조장" thesooltourism.com)에 적힌 그대로 옮겼고,
 // 확인한 날을 함께 적습니다. 원문에 없는 정보(편의시설 등)는 비워 두고 화면에서 그리지 않습니다.
 // 영어판(EXPERIENCE_PLACES_EN)은 같은 순서 · 같은 사실(요금 · 시간 · 전화 · 링크 · 사진)을 영어로만 옮긴 것입니다. 한쪽을 고치면 다른 쪽도 고칩니다.
@@ -42,6 +42,7 @@ export type ExperienceAmenities = {
 
 /** 체험을 운영하는 곳 하나 = 카드 하나 */
 export type ExperiencePlace = {
+  slug: string; // 자세히 보기 주소(/visit/slug). 한국어 · 영어가 같음
   name: string; // 운영하는 곳
   area: string; // 지역(시 · 읍면)
   kinds: string[]; // 무슨 체험을 하는지 짧게(카드 앞면 꼬리표)
@@ -67,6 +68,7 @@ const SAEMJU = "https://thesooltourism.com/brewery/list/detail.do?seq=B0000144";
 
 export const EXPERIENCE_PLACES: ExperiencePlace[] = [
   {
+    slug: "seongeup",
     name: "성읍민속마을 체험공방",
     area: "서귀포시 표선면",
     kinds: ["오메기술 빚기", "고소리술 빚기", "누룩 만들기"],
@@ -106,6 +108,7 @@ export const EXPERIENCE_PLACES: ExperiencePlace[] = [
     amenities: null,
   },
   {
+    slug: "gosori",
     name: "제주고소리술익는집",
     area: "서귀포시 표선면",
     kinds: ["누룩 만들기", "쉰다리 빚기"],
@@ -117,12 +120,12 @@ export const EXPERIENCE_PLACES: ExperiencePlace[] = [
     instagram: "https://www.instagram.com/jeju_island_brewery/",
     source: GOSORI,
     photo: {
-      kind: "product",
-      src: "/images/products/jeju-011.png",
-      alt: "제주술익는집 고소리술 병",
-      credit: "더술닷컴",
-      license: "상품 사진",
-      page: "https://thesool.com/front/find/M000000082/view.do?productId=PR00000560",
+      kind: "official",
+      src: "/images/official/gosori-place.png",
+      alt: "제주고소리술익는집 마당의 고소리(소줏고리) 모양 간판과 돌담 너머 건물",
+      credit: "찾아가는 양조장",
+      license: "공식 사진(학습용)",
+      page: "https://thesooltourism.com/brewery/list/detail.do?seq=B0000141",
     },
     programs: [
       {
@@ -143,6 +146,7 @@ export const EXPERIENCE_PLACES: ExperiencePlace[] = [
     },
   },
   {
+    slug: "gottbatt",
     name: "제주곶밭",
     area: "서귀포시 중문(상예동)",
     kinds: ["진 증류", "감귤 막걸리 빚기"],
@@ -155,11 +159,11 @@ export const EXPERIENCE_PLACES: ExperiencePlace[] = [
     source: GOTTBATT,
     photo: {
       kind: "official",
-      src: "/images/official/gottbatt-gin.jpg",
-      alt: "제주곶밭 진 증류 클래스에서 작은 구리 증류기로 진을 내리는 참가자들",
+      src: "/images/official/gottbatt-place.jpg",
+      alt: "아치 창이 줄지어 난 붉은 벽돌 2층 건물, 제주곶밭 양조장",
       credit: "제주곶밭 공식 홈페이지",
       license: "공식 사진(학습용)",
-      page: GOTTBATT,
+      page: "https://www.jejugottbatt.com/space",
     },
     programs: [
       {
@@ -182,6 +186,7 @@ export const EXPERIENCE_PLACES: ExperiencePlace[] = [
     amenities: null,
   },
   {
+    slug: "saemju",
     name: "제주샘주",
     area: "제주시 애월읍",
     kinds: ["쉰다리 만들기", "오메기떡 만들기", "고소리술 칵테일"],
@@ -194,11 +199,11 @@ export const EXPERIENCE_PLACES: ExperiencePlace[] = [
     source: SAEMJU,
     photo: {
       kind: "official",
-      src: "/images/official/saemju-cocktail.jpg",
-      alt: "제주샘주 칵테일 체험에서 얼음 잔에 고소리술 칵테일을 만드는 모습",
-      credit: "제주샘주 공식 홈페이지",
+      src: "/images/official/saemju-place.png",
+      alt: "돌담 옆에 선 \"제주샘酒 찾아가는 양조장\" 나무 간판과 작은 건물",
+      credit: "찾아가는 양조장",
       license: "공식 사진(학습용)",
-      page: "http://www.jejusaemju.co.kr/experience",
+      page: "https://thesooltourism.com/brewery/list/detail.do?seq=B0000144",
     },
     programs: [
       {
@@ -239,6 +244,7 @@ export const EXPERIENCE_PLACES: ExperiencePlace[] = [
 // 영어 화면용. 이름 · 설명만 옮기고, 숫자 · 전화 · 링크 · 사진 파일은 한국어판과 똑같이 둡니다(테스트가 확인).
 export const EXPERIENCE_PLACES_EN: ExperiencePlace[] = [
   {
+    slug: "seongeup",
     name: "Seongeup Folk Village workshop",
     area: "Pyoseon-myeon, Seogwipo",
     kinds: ["Brewing Omegi-sul", "Brewing Gosori-sul", "Making nuruk"],
@@ -278,6 +284,7 @@ export const EXPERIENCE_PLACES_EN: ExperiencePlace[] = [
     amenities: null,
   },
   {
+    slug: "gosori",
     name: "Jeju Gosorisul Ikneunjip",
     area: "Pyoseon-myeon, Seogwipo",
     kinds: ["Making nuruk", "Brewing swindari"],
@@ -290,12 +297,12 @@ export const EXPERIENCE_PLACES_EN: ExperiencePlace[] = [
     instagram: "https://www.instagram.com/jeju_island_brewery/",
     source: GOSORI,
     photo: {
-      kind: "product",
-      src: "/images/products/jeju-011.png",
-      alt: "A bottle of Jeju Gosori-sul from Jeju Gosorisul Ikneunjip",
-      credit: "더술닷컴",
-      license: "상품 사진",
-      page: "https://thesool.com/front/find/M000000082/view.do?productId=PR00000560",
+      kind: "official",
+      src: "/images/official/gosori-place.png",
+      alt: "The gosori (still) shaped sign in the yard of Jeju Gosorisul Ikneunjip, with its buildings behind a stone wall",
+      credit: "The Sool Tourism",
+      license: "Official photo (for learning)",
+      page: "https://thesooltourism.com/brewery/list/detail.do?seq=B0000141",
     },
     programs: [
       {
@@ -316,6 +323,7 @@ export const EXPERIENCE_PLACES_EN: ExperiencePlace[] = [
     },
   },
   {
+    slug: "gottbatt",
     name: "Jeju Gottbatt",
     area: "Jungmun (Sangye-dong), Seogwipo",
     kinds: ["Distilling gin", "Brewing tangerine makgeolli"],
@@ -328,11 +336,11 @@ export const EXPERIENCE_PLACES_EN: ExperiencePlace[] = [
     source: GOTTBATT,
     photo: {
       kind: "official",
-      src: "/images/official/gottbatt-gin.jpg",
-      alt: "Participants of the Jeju Gottbatt gin class distilling gin with a small copper still",
+      src: "/images/official/gottbatt-place.jpg",
+      alt: "The two-story red-brick building with rows of arched windows that houses Jeju Gottbatt",
       credit: "Jeju Gottbatt official website",
       license: "Official photo (for learning)",
-      page: GOTTBATT,
+      page: "https://www.jejugottbatt.com/space",
     },
     programs: [
       {
@@ -355,6 +363,7 @@ export const EXPERIENCE_PLACES_EN: ExperiencePlace[] = [
     amenities: null,
   },
   {
+    slug: "saemju",
     name: "Jeju Saemju",
     area: "Aewol-eup, Jeju City",
     kinds: ["Making swindari", "Making omegi rice cakes", "Gosori-sul cocktail"],
@@ -367,11 +376,11 @@ export const EXPERIENCE_PLACES_EN: ExperiencePlace[] = [
     source: SAEMJU,
     photo: {
       kind: "official",
-      src: "/images/official/saemju-cocktail.jpg",
-      alt: "Making a Gosori-sul cocktail in an ice glass at the Jeju Saemju cocktail class",
-      credit: "Jeju Saemju official website",
+      src: "/images/official/saemju-place.png",
+      alt: "The wooden \"Jeju Saemju\" brewery sign and a small building beside a stone wall",
+      credit: "The Sool Tourism",
       license: "Official photo (for learning)",
-      page: "http://www.jejusaemju.co.kr/experience",
+      page: "https://thesooltourism.com/brewery/list/detail.do?seq=B0000144",
     },
     programs: [
       {
@@ -417,4 +426,9 @@ export function experiencesFor(lang: Lang): ExperiencePlace[] {
 /** 프로그램을 모두 합친 수. 화면 위쪽 요약("체험 8가지 · 4곳")에 씁니다. */
 export function programCount(places: ExperiencePlace[]): number {
   return places.reduce((sum, p) => sum + p.programs.length, 0);
+}
+
+/** 자세히 보기 주소로 곳 하나를 찾습니다. 없으면 null(없는 주소 → 404). */
+export function placeBySlug(places: ExperiencePlace[], slug: string): ExperiencePlace | null {
+  return places.find((p) => p.slug === slug) ?? null;
 }

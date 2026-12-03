@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { EXPERIENCE_PLACES, EXPERIENCE_PLACES_EN, EXPERIENCES_CHECKED, experiencesFor, programCount } from "./experiences";
+import {
+  EXPERIENCE_PLACES,
+  EXPERIENCE_PLACES_EN,
+  EXPERIENCES_CHECKED,
+  experiencesFor,
+  placeBySlug,
+  programCount,
+} from "./experiences";
 
 describe("EXPERIENCE_PLACES", () => {
   it("모든 곳에 원문 링크 · 체험 꼬리표 · 프로그램이 있고, 프로그램마다 요금 · 시간이 있다(실제 정보만 싣기 위해)", () => {
@@ -14,9 +21,17 @@ describe("EXPERIENCE_PLACES", () => {
     }
   });
 
-  it("같은 곳은 한 번만 나온다(곳마다 카드 하나)", () => {
+  it("같은 곳은 한 번만 나온다(곳마다 카드 하나), 자세히 보기 주소도 겹치지 않는 영문 소문자", () => {
     const names = EXPERIENCE_PLACES.map((p) => p.name);
     expect(new Set(names).size).toBe(names.length);
+    const slugs = EXPERIENCE_PLACES.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const s of slugs) expect(s).toMatch(/^[a-z-]+$/);
+  });
+
+  it("placeBySlug: 주소로 곳을 찾고, 없으면 null", () => {
+    expect(placeBySlug(EXPERIENCE_PLACES, "gosori")?.name).toBe("제주고소리술익는집");
+    expect(placeBySlug(EXPERIENCE_PLACES, "nowhere")).toBeNull();
   });
 
   it("곳의 대표 전화가 없으면 프로그램마다 전화가 있다", () => {
@@ -41,7 +56,7 @@ describe("EXPERIENCE_PLACES", () => {
     }
   });
 
-  it("장소 사진은 위키미디어 공용 CC 사진, 공식 사진은 official 폴더(git 제외) + 공식 홈페이지 출처", () => {
+  it("장소 사진은 위키미디어 공용 CC 사진, 공식 사진은 official 폴더(git 제외) + 출처 이름과 원문 링크", () => {
     for (const p of EXPERIENCE_PLACES) {
       if (p.photo.kind === "place") {
         expect(p.photo.license, p.name).toMatch(/^CC/);
@@ -49,7 +64,8 @@ describe("EXPERIENCE_PLACES", () => {
       }
       if (p.photo.kind === "official") {
         expect(p.photo.src, p.name).toMatch(/^\/images\/official\//);
-        expect(p.photo.credit, p.name).toContain("공식 홈페이지");
+        expect(p.photo.credit, p.name).not.toBe("");
+        expect(p.photo.page, p.name).toMatch(/^https:\/\//);
       }
       if (p.photo.kind === "product") {
         expect(p.photo.src, p.name).toMatch(/^\/images\/products\/jeju-\d{3}\.png$/);
@@ -77,6 +93,7 @@ describe("EXPERIENCE_PLACES_EN", () => {
     expect(EXPERIENCE_PLACES_EN).toHaveLength(EXPERIENCE_PLACES.length);
     EXPERIENCE_PLACES.forEach((ko, i) => {
       const en = EXPERIENCE_PLACES_EN[i];
+      expect(en.slug, ko.name).toBe(ko.slug);
       expect(en.contact, ko.name).toBe(ko.contact);
       expect(en.source, ko.name).toBe(ko.source);
       expect(en.homepage, ko.name).toBe(ko.homepage);
