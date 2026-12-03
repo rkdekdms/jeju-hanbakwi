@@ -65,17 +65,13 @@ class _SoolGalleryState extends State<SoolGallery> {
         for (final s in visible)
           SizedBox(
             width: cardWidth,
-            child: SoolCard(
-              sool: s,
-              others: sameBreweryOthers(widget.all, s),
-              onOpenOther: (other) => showSoolSheet(context, other, all: widget.all),
-            ),
+            child: SoolCard(sool: s, all: widget.all),
           ),
       ],
     );
   }
 
-  /// 휴대폰 진열장: 3열 작은 카드(사진 + 이름). 누르면 아래에서 올라오는 창에 자세한 카드.
+  /// 휴대폰 진열장: 3열 작은 카드(사진 + 이름). 누르면 화면 가운데 창에 자세한 카드.
   Widget _shelf(List<Sool> visible, double width) {
     const gap = 8.0;
     final cardWidth = (width - gap * 2) / 3;
@@ -139,37 +135,4 @@ class _MiniCard extends StatelessWidget {
       ),
     );
   }
-}
-
-/// 아래에서 올라오는 창에 술 카드 한 장. 바깥을 누르거나 아래로 끌거나 "닫기"로 닫힙니다.
-/// [all] 을 주면 카드에 "이 양조장의 다른 술"이 나오고, 누르면 이 창을 닫고 그 술의 창을 엽니다.
-Future<void> showSoolSheet(BuildContext context, Sool sool, {List<Sool> all = const []}) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
-    builder: (sheet) => FractionallySizedBox(
-      heightFactor: 0.88,
-      child: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: NightChip(label: sheet.strings.sheetClose, selected: false, onTap: () => Navigator.of(sheet).pop()),
-          ),
-          const SizedBox(height: 12),
-          SoolCard(
-            sool: sool,
-            others: sameBreweryOthers(all, sool),
-            onOpenOther: (other) {
-              Navigator.of(sheet).pop();
-              // 창을 연 화면(context)으로 새 창을 엽니다. 닫힌 창의 context 는 더 쓸 수 없어서입니다.
-              showSoolSheet(context, other, all: all);
-            },
-          ),
-        ],
-      ),
-    ),
-  );
 }

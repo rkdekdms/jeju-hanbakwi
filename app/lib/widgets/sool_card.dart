@@ -43,28 +43,32 @@ class SoolPhoto extends StatelessWidget {
   }
 }
 
-/// 공공데이터 술 카드 한 장: 사진 → (추천 이유) → 주종 · 도수 → 이름 → 양조장 → 소개(세 줄) → 자세히(펼치기).
+/// 공공데이터 술 카드 한 장: 사진 → (추천 이유) → 주종 · 도수 → 이름 → 양조장 → 소개(세 줄) → 자세히 보기.
+/// "자세히 보기"는 카드 안에서 펼치지 않고 화면 가운데 창([showSoolSheet])으로 띄웁니다(사용자 요청: 새 창 느낌, 웹과 같음).
 /// [note] 는 추천 화면에서 "왜 이 술인지"(서버가 준 이유)를 보여 줄 때 씁니다.
-class SoolCard extends StatefulWidget {
-  const SoolCard({super.key, required this.sool, this.note, this.others = const [], this.onOpenOther});
+class SoolCard extends StatelessWidget {
+  const SoolCard({
+    super.key,
+    required this.sool,
+    this.note,
+    this.all = const [],
+    this.detailed = false,
+    this.onOpenOther,
+  });
   final Sool sool;
   final String? note;
 
-  /// 같은 양조장의 다른 술(지도 탭). 이름을 누르면 [onOpenOther] 로 그 술 카드를 엽니다. 비어 있으면 그 칸을 그리지 않습니다.
-  final List<Sool> others;
+  /// 지도 탭의 술 전부. 창에서 "이 양조장의 다른 술"을 찾는 데 씁니다(추천 화면처럼 비어 있으면 그 칸을 그리지 않음).
+  final List<Sool> all;
+
+  /// 창 안에서 쓰는 모양(소개 · 특징 · 주소 · 수상 · 홈페이지 · 다른 술). 다른 술을 누르면 [onOpenOther] 를 부릅니다.
+  final bool detailed;
   final ValueChanged<Sool>? onOpenOther;
-
-  @override
-  State<SoolCard> createState() => _SoolCardState();
-}
-
-class _SoolCardState extends State<SoolCard> {
-  bool _open = false;
 
   @override
   Widget build(BuildContext context) {
     final s = context.strings;
-    final sool = widget.sool;
+    final others = sameBreweryOthers(all, sool);
     final spec = formatSpec(sool.abv, sool.volumeMl);
     final city = s.cityName(cityOf(sool.address));
     final summary = sool.intro.isNotEmpty ? sool.intro : (sool.feature.isNotEmpty ? sool.feature : s.soolNoIntro);
@@ -91,17 +95,14 @@ class _SoolCardState extends State<SoolCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (widget.note != null) ...[
+                if (note != null) ...[
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
                       border: Border.all(color: AppColors.amber),
                       borderRadius: BorderRadius.circular(AppRadius.soft),
                     ),
-                    child: Text(
-                      widget.note!,
-                      style: const TextStyle(fontSize: 12, color: AppColors.amber, height: 1.5),
-                    ),
+                    child: Text(note!, style: const TextStyle(fontSize: 12, color: AppColors.amber, height: 1.5)),
                   ),
                   const SizedBox(height: 12),
                 ],
@@ -125,8 +126,8 @@ class _SoolCardState extends State<SoolCard> {
                   city.isEmpty ? sool.brewery : '${sool.brewery} · $city',
                   style: const TextStyle(fontSize: 13, color: AppColors.ivoryMuted),
                 ),
-                // 펼치면 아래 "소개"에 같은 글이 전부 나오므로, 세 줄 요약은 접혀 있을 때만 보여 줍니다.
-                if (!_open) ...[
+                // 창 안에서는 아래 "소개"에 같은 글이 전부 나오므로, 세 줄 요약은 목록 카드에서만 보여 줍니다.
+                if (!detailed) ...[
                   const SizedBox(height: 10),
                   Text(
                     summary,
@@ -141,30 +142,31 @@ class _SoolCardState extends State<SoolCard> {
                 ],
                 const SizedBox(height: 12),
                 const Divider(height: 1),
-                InkWell(
-                  onTap: () => setState(() => _open = !_open),
-                  child: SizedBox(
-                    height: 48,
-                    child: Row(
-                      children: [
-                        Text(s.soolMore, style: const TextStyle(fontSize: 14)),
-                        const Spacer(),
-                        Icon(_open ? Icons.expand_less : Icons.expand_more, color: AppColors.ash),
-                      ],
+                if (!detailed)
+                  InkWell(
+                    onTap: () => showSoolSheet(context, sool, all: all),
+                    child: SizedBox(
+                      height: 48,
+                      child: Row(
+                        children: [
+                          Text(s.soolMore, style: const TextStyle(fontSize: 14)),
+                          const Spacer(),
+                          const Icon(Icons.open_in_full, size: 18, color: AppColors.ash),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                if (_open) _Details(sool: sool),
-                // 같은 양조장의 다른 술은 "자세히 보기"를 펼쳤을 때만 보여 줍니다(사용자 요청: 접힌 카드는 짧게).
-                if (_open && widget.others.isNotEmpty && widget.onOpenOther != null) ...[
+                if (detailed) ...[const SizedBox(height: 16), _Details(sool: sool)],
+                // 같은 양조장의 다른 술은 창 안에서만 보여 줍니다(사용자 요청: 목록 카드는 짧게).
+                if (detailed && others.isNotEmpty && onOpenOther != null) ...[
                   Text(s.soolSameBrewery, style: const TextStyle(fontSize: 12, color: AppColors.ash)),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      for (final other in widget.others)
-                        NightChip(label: other.name, selected: false, onTap: () => widget.onOpenOther!(other)),
+                      for (final other in others)
+                        NightChip(label: other.name, selected: false, onTap: () => onOpenOther!(other)),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -176,6 +178,50 @@ class _SoolCardState extends State<SoolCard> {
       ),
     );
   }
+}
+
+/// 화면 가운데 창에 자세한 술 카드 한 장. 바깥을 누르거나 "닫기"로 닫힙니다(웹 SoolDetailSheet).
+/// [all] 을 주면 카드에 "이 양조장의 다른 술"이 나오고, 누르면 이 창을 닫고 그 술의 창을 엽니다.
+Future<void> showSoolSheet(BuildContext context, Sool sool, {List<Sool> all = const []}) {
+  return showDialog<void>(
+    context: context,
+    builder: (sheet) => Dialog(
+      backgroundColor: AppColors.night,
+      insetPadding: const EdgeInsets.all(16),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: ConstrainedBox(
+        // 화면 높이의 88% 까지만 차고, 넘치면 창 안에서 굴려 봅니다. 넓은 화면에서는 너무 퍼지지 않게 560 폭.
+        constraints: BoxConstraints(maxWidth: 560, maxHeight: MediaQuery.sizeOf(sheet).height * 0.88),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: NightChip(
+                  label: sheet.strings.sheetClose,
+                  selected: false,
+                  onTap: () => Navigator.of(sheet).pop(),
+                ),
+              ),
+              const SizedBox(height: 12),
+              SoolCard(
+                sool: sool,
+                all: all,
+                detailed: true,
+                onOpenOther: (other) {
+                  Navigator.of(sheet).pop();
+                  // 창을 연 화면(context)으로 새 창을 엽니다. 닫힌 창의 context 는 더 쓸 수 없어서입니다.
+                  showSoolSheet(context, other, all: all);
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _Details extends StatelessWidget {

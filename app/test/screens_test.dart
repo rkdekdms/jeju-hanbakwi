@@ -99,14 +99,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('귀감'));
     await tester.pumpAndSettle();
+    // 화면 가운데 창(Dialog)에 자세한 카드가 바로 펼쳐진 모양으로 나옵니다.
+    expect(find.byType(Dialog), findsOneWidget);
     expect(find.text('증류주 · 25도 · 350ml'), findsOneWidget);
     expect(find.text(ko.awardsCount(1)), findsOneWidget);
-    expect(find.text('제품 소개 글'), findsOneWidget); // 접혀 있을 때는 세 줄 요약
-
-    await tester.tap(find.text(ko.soolMore));
-    await tester.pumpAndSettle();
     expect(find.text('특징 · 어울리는 음식'), findsWidgets);
-    expect(find.text('제품 소개 글'), findsOneWidget); // 펼치면 요약은 숨고 "소개"에 한 번만
+    expect(find.text('제품 소개 글'), findsOneWidget); // 세 줄 요약은 숨고 "소개"에 한 번만
+    expect(find.text(ko.soolMore), findsNothing);
 
     await tester.tap(find.text(ko.sheetClose));
     await tester.pumpAndSettle();
@@ -120,14 +119,6 @@ void main() {
     await tester.ensureVisible(find.text('귀감'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('귀감'));
-    await tester.pumpAndSettle();
-
-    // 다른 술은 "자세히 보기"를 펼쳐야 보입니다.
-    expect(find.text(ko.soolSameBrewery), findsNothing);
-    final more = find.descendant(of: find.byType(BottomSheet), matching: find.text(ko.soolMore));
-    await tester.ensureVisible(more);
-    await tester.pumpAndSettle();
-    await tester.tap(more);
     await tester.pumpAndSettle();
 
     // 시험 술 셋은 모두 같은 양조장(시트러스)이라, 귀감 창에는 나머지 둘이 나옵니다.
@@ -311,6 +302,16 @@ void main() {
     expect(find.byType(NavigationRail), findsOneWidget);
     await tester.scrollUntilVisible(find.text('제품 소개 글').first, 300, scrollable: page);
     expect(find.text(ko.soolMore), findsNWidgets(3)); // 큰 카드에만 있는 "자세히 보기"
+    // 자세히 보기 → 화면 가운데 창에 같은 술의 자세한 카드
+    await tester.ensureVisible(find.text(ko.soolMore).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.soolMore).first);
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(find.descendant(of: find.byType(Dialog), matching: find.text('특징 · 어울리는 음식')), findsWidgets);
+    await tester.tap(find.text(ko.sheetClose));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsNothing);
   });
 
   testWidgets('언어: 나이 확인에서 EN 을 누르면 영어 질문, 들어가면 영어 탭 이름 · 영어로 받은 술', (tester) async {
