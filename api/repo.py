@@ -8,6 +8,8 @@
   get_spot(spot_id) → 한 곳 또는 None
   list_sools(group) → 술 목록 (group 이 None 이면 전부)
   get_sool(sool_id) → 술 하나 또는 None
+  get_ai_usage(subject) → 그 대상이 AI 추천을 받은 횟수(없으면 0)
+  add_ai_usage(subject) → 횟수 1 늘리기
 """
 
 from functools import lru_cache
@@ -57,6 +59,17 @@ class SupabaseRepo:
     def get_sool(self, sool_id: str):
         result = self.db.table("sools").select(self.SOOL_COLUMNS).eq("id", sool_id).limit(1).execute()
         return result.data[0] if result.data else None
+
+
+    # ---------- AI 사용 횟수 (supabase/migrations/005_ai_usage.sql) ----------
+    def get_ai_usage(self, subject: str) -> int:
+        result = self.db.table("ai_usage").select("used").eq("subject", subject).limit(1).execute()
+        return result.data[0]["used"] if result.data else 0
+
+    def add_ai_usage(self, subject: str) -> None:
+        # 읽고 1 더해 덮어씁니다. 동시에 두 번 오면 한 번만 셀 수 있지만, 무료 3번을 세는 데는 충분합니다.
+        used = self.get_ai_usage(subject) + 1
+        self.db.table("ai_usage").upsert({"subject": subject, "used": used, "updated_at": "now()"}).execute()
 
 
 def get_repo() -> SupabaseRepo:

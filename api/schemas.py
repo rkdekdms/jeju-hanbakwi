@@ -91,12 +91,23 @@ class SoolPick(BaseModel):
     reason: str                    # 화면에 그대로 보여 줄 이유 문장
 
 
+class AiQuota(BaseModel):
+    """AI 음식 추천을 얼마나 더 쓸 수 있는지(docs/api.md "AI 사용 횟수")."""
+
+    free_total: int                # 기기마다 무료 횟수(3)
+    free_left: int                 # 남은 무료 횟수
+    own_key: bool                  # 이번 요청에 사용자 자기 키를 썼나
+    key_error: bool = False        # 자기 키가 틀려 AI 를 못 씀
+    limited: bool = False          # 같은 IP 하루 한도를 넘어 무료 AI 를 못 씀
+
+
 class SoolPairing(BaseModel):
     food: str
     mode: str                      # "ai" = AI 추천이 들어감, "rule" = 규칙으로만 고름
     families: list[str]            # 음식이 속한 갈래 (예: ["해산물"])
     items: list[SoolPick]
     total: int
+    quota: AiQuota | None = None
 
 
 class SoolTastePick(BaseModel):

@@ -74,6 +74,7 @@ class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
         self.sools = [dict(sool) for sool in SOOLS]
+        self.ai_usage: dict[str, int] = {}
 
     def list_spots(self, page=1, size=20):
         start = (page - 1) * size
@@ -89,3 +90,9 @@ class FakeRepo:
 
     def get_sool(self, sool_id):
         return next((s for s in self.sools if s["id"] == sool_id), None)
+
+    def get_ai_usage(self, subject):
+        return self.ai_usage.get(subject, 0)
+
+    def add_ai_usage(self, subject):
+        self.ai_usage[subject] = self.ai_usage.get(subject, 0) + 1

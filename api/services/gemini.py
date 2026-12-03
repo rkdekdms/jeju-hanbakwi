@@ -18,16 +18,22 @@ class AiError(Exception):
     """AI 를 쓸 수 없을 때(키 없음 · 네트워크 · 시간 초과 · 이상한 답). 부르는 쪽은 규칙으로 돌아갑니다."""
 
 
+class AiKeyError(AiError):
+    """키가 틀렸을 때(구글이 400 · 401 · 403). 사용자가 넣은 자기 키가 틀렸다고 화면에 알리려고 따로 둡니다."""
+
+
 def ai_enabled() -> bool:
     return bool(settings.gemini_api_key)
 
 
-def ask_json(prompt: str, schema: dict, timeout: float = TIMEOUT_SECONDS) -> dict:
+def ask_json(prompt: str, schema: dict, timeout: float = TIMEOUT_SECONDS, api_key: str | None = None) -> dict:
     """prompt 를 보내고, schema 모양의 JSON 답을 dict 로 돌려줍니다. 실패하면 AiError.
 
     timeout: 화면이 기다리는 추천은 기본 12초. 사람이 돌리는 번역 도구처럼 오래 걸려도 되는 곳은 늘려 씁니다.
+    api_key: 사용자가 화면에 넣은 자기 키(무료 3번을 다 쓴 뒤). 없으면 서버 키. 받은 키는 이번 한 번만 쓰고 어디에도 남기지 않습니다.
     """
-    if not ai_enabled():
+    key = api_key or settings.gemini_api_key
+    if not key:
         raise AiError("GEMINI_API_KEY 가 없습니다.")
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -40,13 +46,15 @@ def ask_json(prompt: str, schema: dict, timeout: float = TIMEOUT_SECONDS) -> dic
     try:
         res = httpx.post(
             API_URL.format(model=settings.gemini_model),
-            headers={"x-goog-api-key": settings.gemini_api_key},
+            headers={"x-goog-api-key": key},
             json=body,
             timeout=timeout,
         )
         if res.status_code != 200:
             # 구글이 돌려준 오류 문장(키는 들어 있지 않음)을 남겨, 배포 로그만 보고도 원인을 알 수 있게 합니다.
             reason = res.json().get("error", {}).get("message", "") if "json" in res.headers.get("content-type", "") else ""
+            if res.status_code in (400, 401, 403) and ("API key" in reason or res.status_code != 400):
+                raise AiKeyError(f"HTTP {res.status_code} 키가 맞지 않음")
             raise AiError(f"HTTP {res.status_code} {reason[:160]}")
         text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
         return json.loads(text)

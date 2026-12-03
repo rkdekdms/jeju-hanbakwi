@@ -3,14 +3,14 @@
 모든 주소가 lang(ko · en)을 받습니다. 고르기는 한국어 원본으로 하고, 돌려주기 직전에만 영어로 바꿉니다.
 """
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 
 from constants import SOOL_SOURCE
 from repo import get_repo
 from schemas import Lang, Sool, SoolGroup, SoolList, SoolPairing, SoolTasteResult
 from services.sool_i18n import localize, localize_list, localize_picks
 from services.sool_pairing import MAX_FOOD_LENGTH
-from services.sool_pairing_ai import recommend_with_ai
+from services.ai_quota import TooManyRequests, client_ip, pair_with_quota
 from services.sool_phone import with_phone, with_phones
 from services.sool_taste import Scent, Strength, Taste, recommend_by_taste
 
@@ -26,10 +26,22 @@ def list_sools(group: SoolGroup | None = None, lang: Lang = Lang.ko, repo=Depend
 # /sools/{sool_id} 보다 먼저 두어야 "pairing" 이 술 id 로 읽히지 않습니다.
 @router.get("/sools/pairing", response_model=SoolPairing)
 def pair_sools(
-    food: str = Query(max_length=MAX_FOOD_LENGTH, pattern=r"\S"), lang: Lang = Lang.ko, repo=Depends(get_repo)
+    request: Request,
+    food: str = Query(max_length=MAX_FOOD_LENGTH, pattern=r"\S"),
+    lang: Lang = Lang.ko,
+    repo=Depends(get_repo),
+    x_device_id: str | None = Header(default=None),
+    x_gemini_key: str | None = Header(default=None),
 ):
-    # pattern: 빈칸만 있는 값은 422 로 돌려보냅니다.
-    return localize_picks(recommend_with_ai(food, with_phones(repo.list_sools(group=None))), lang.value)
+    # pattern: 빈칸만 있는 값은 422 로 돌려보냅니다. 횟수 세기 · 자기 키는 services/ai_quota.py 가 맡습니다.
+    ip = client_ip(request.headers, request.client.host if request.client else "")
+    try:
+        result = pair_with_quota(
+            food, with_phones(repo.list_sools(group=None)), repo, device_id=x_device_id, ip=ip, own_key=x_gemini_key
+        )
+    except TooManyRequests:
+        raise HTTPException(status_code=429, detail="너무 자주 찾았어요. 1분 뒤에 다시 해 주세요.")
+    return localize_picks(result, lang.value)
 
 
 # 이것도 /sools/{sool_id} 보다 먼저. 세 값은 정해진 값만 받습니다(그 밖은 422).

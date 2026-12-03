@@ -21,6 +21,15 @@ def no_real_keys(monkeypatch):
     monkeypatch.setattr(settings, "gemini_api_key", "")
 
 
+@pytest.fixture(autouse=True)
+def fresh_ai_quota():
+    """AI 사용 횟수 · 1분 호출 수는 서버 메모리에도 남으므로, 테스트마다 비웁니다."""
+    from services import ai_quota
+
+    ai_quota._memory_usage.clear()
+    ai_quota._recent_calls.clear()
+
+
 @pytest.fixture
 def repo():
     return FakeRepo()

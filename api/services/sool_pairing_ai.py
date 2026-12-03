@@ -77,13 +77,19 @@ def recommend_with_ai(food: str, sools: list[dict], ask=gemini.ask_json, enabled
     result = recommend(food, sools)
     rule_items = [{**item, "by": "rule"} for item in result["items"]]
 
-    picks = []
+    picks, key_error = [], False
     if enabled():
         try:
             picks = ai_picks(result["food"], sools, ask=ask)
+        except gemini.AiKeyError as error:
+            key_error = True
+            log.warning("AI 키가 맞지 않아 규칙으로 돌아감: %s", error)
         except gemini.AiError as error:
             log.warning("AI 추천 실패, 규칙으로 돌아감: %s", error)
 
     chosen = {p["sool"]["id"] for p in picks}
     items = (picks + [item for item in rule_items if item["sool"]["id"] not in chosen])[:MAX_ITEMS]
-    return {**result, "mode": "ai" if picks else "rule", "items": items, "total": len(items)}
+    out = {**result, "mode": "ai" if picks else "rule", "items": items, "total": len(items)}
+    if key_error:
+        out["key_error"] = True  # services/ai_quota.py 가 꺼내 화면에 알립니다
+    return out
