@@ -2,6 +2,7 @@
 // 한국어와 같은 사실만 옮기고, 술을 권하는 말 없이 재료 · 사람 · 과정을 설명합니다.
 import 'app_lang.dart';
 import 'brand.dart';
+import 'cocktail_mix.dart';
 import 'models/sool.dart';
 
 /// 1 이면 단수, 아니면 복수 낱말을 붙입니다(영어만 필요).
@@ -222,6 +223,42 @@ class EnStrings extends Strings {
   String get cocktailBase => 'Base';
   @override
   String get cocktailTip => 'Tip';
+  @override
+  String get mixTitle => 'Mix game: fill the glass';
+  @override
+  String get mixLead =>
+      'Pick one liquor, one mixer and one finish to change the glass color. Try to match one of the 6 mixes below.';
+  @override
+  String get mixStepSool => '1. Liquor';
+  @override
+  String get mixStepMixer => '2. Mixer';
+  @override
+  String get mixStepFinish => '3. Finish';
+  @override
+  String mixMixer(Mixer m) => switch (m) {
+    Mixer.tonic => 'Tonic water',
+    Mixer.soda => 'Soda water',
+    Mixer.juice => 'Tangerine juice',
+    Mixer.milk => 'Milk',
+  };
+  @override
+  String mixFinish(Finish f) => switch (f) {
+    Finish.lemon => 'Lemon',
+    Finish.tangerine => 'Tangerine wedge',
+    Finish.grenadine => 'Grenadine',
+    Finish.honey => 'Honey',
+    Finish.ice => 'Ice only',
+  };
+  @override
+  String get mixGlass => 'Glass filled with your picks';
+  @override
+  String get mixWaiting => 'Pick all three to see the result.';
+  @override
+  String mixDone(String name) => '$name complete!';
+  @override
+  String mixNear(String name) => 'Not one of our mixes. This liquor goes well in the $name.';
+  @override
+  String get mixReset => 'Start over';
   @override
   List<TasteQuestion> get tasteQuestions => const [
     TasteQuestion('strength', 'Which strength do you prefer?', [

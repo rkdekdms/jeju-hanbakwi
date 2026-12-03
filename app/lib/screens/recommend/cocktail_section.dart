@@ -5,6 +5,7 @@ import '../../cocktails.dart';
 import '../../theme.dart';
 import '../../widgets/state_views.dart';
 import '../../widgets/web_photo.dart';
+import 'cocktail_mixer.dart';
 
 /// 추천 탭 맨 아래: 제주 술로 만드는 홈 칵테일 카드(웹 CocktailRecipes 와 같은 내용).
 /// 데이터는 앱 안 임시 데이터(cocktails.dart)라 서버를 부르지 않습니다.
@@ -20,6 +21,8 @@ class CocktailSection extends StatelessWidget {
       children: [
         SectionHead(title: s.cocktailTitle, lead: s.cocktailLead),
         const SizedBox(height: 24),
+        const CocktailMixer(),
+        const SizedBox(height: 24),
         LayoutBuilder(
           builder: (context, c) {
             const gap = 16.0;
@@ -28,7 +31,7 @@ class CocktailSection extends StatelessWidget {
             return Wrap(
               spacing: gap,
               runSpacing: gap,
-              children: [for (final item in items) SizedBox(width: width, child: _CocktailCard(item))],
+              children: [for (final item in items) SizedBox(width: width, child: CocktailCard(item))],
             );
           },
         ),
@@ -39,8 +42,9 @@ class CocktailSection extends StatelessWidget {
   }
 }
 
-class _CocktailCard extends StatelessWidget {
-  const _CocktailCard(this.cocktail);
+/// 칵테일 카드 한 장. 조합 놀이(CocktailMixer)의 결과 카드로도 씁니다.
+class CocktailCard extends StatelessWidget {
+  const CocktailCard(this.cocktail, {super.key});
   final Cocktail cocktail;
 
   @override

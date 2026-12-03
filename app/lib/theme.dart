@@ -17,6 +17,14 @@ class AppColors {
   static const naver = Color(0xFF03C75A); // 네이버 초록
   static const kakao = Color(0xFFFEE500); // 카카오 노랑
   static const kakaoInk = Color(0xFF191919); // 카카오 노랑 위 글자
+
+  // 홈 칵테일 조합 놀이의 잔 색(cocktail_mix.dart 의 DrinkColor). 웹 globals.css --color-drink-* 와 같은 값
+  static const drinkClear = Color(0xFFCFE4E0); // 투명한 술 · 탄산
+  static const drinkCitrus = Color(0xFFF2A541); // 감귤빛 술 · 주스
+  static const drinkMilk = Color(0xFFF3ECE0); // 우유 · 막걸리
+  static const drinkCoffee = Color(0xFF6B4226); // 커피술
+  static const drinkSunset = Color(0xFFC4453B); // 가라앉은 석류 시럽
+  static const drinkLemon = Color(0xFFEAD66B); // 레몬 조각
 }
 
 class AppRadius {

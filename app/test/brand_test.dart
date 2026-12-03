@@ -2,6 +2,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/brand.dart';
+import 'package:jeju_hanbakwi/cocktail_mix.dart';
 import 'package:jeju_hanbakwi/models/sool.dart';
 
 import 'support.dart';
@@ -92,6 +93,18 @@ Map<String, String> allTexts(Strings s) {
     'cocktailNote': s.cocktailNote,
     'cocktailBase': s.cocktailBase,
     'cocktailTip': s.cocktailTip,
+    'mixTitle': s.mixTitle,
+    'mixLead': s.mixLead,
+    'mixStepSool': s.mixStepSool,
+    'mixStepMixer': s.mixStepMixer,
+    'mixStepFinish': s.mixStepFinish,
+    for (final m in Mixer.values) 'mixMixer.${m.name}': s.mixMixer(m),
+    for (final f in Finish.values) 'mixFinish.${f.name}': s.mixFinish(f),
+    'mixGlass': s.mixGlass,
+    'mixWaiting': s.mixWaiting,
+    'mixDone': s.mixDone('A'),
+    'mixNear': s.mixNear('A'),
+    'mixReset': s.mixReset,
     'tasteButton': s.tasteButton,
     'tasteReset': s.tasteReset,
     'tasteNeedAll': s.tasteNeedAll,
