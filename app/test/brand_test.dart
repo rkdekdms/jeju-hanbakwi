@@ -210,11 +210,12 @@ void main() {
   test('갈래 · 주종 · 도시 이름: 영어로 바꾸고, 모르는 값은 그대로', () {
     expect(Strings.en.groupName('증류주'), 'Distilled');
     expect(Strings.en.kindName('탁주(저도)'), 'Takju (lower ABV)');
+    expect(Strings.ko.groupName('탁주'), '막걸리'); // 칩은 익숙한 이름
+    expect(Strings.ko.groupName('증류주'), '소주·증류주');
     expect(Strings.en.kindName('약주'), 'Yakju');
     expect(Strings.en.kindName('기타주'), '기타주');
     expect(Strings.en.cityName('서귀포시'), 'Seogwipo City');
     expect(Strings.en.cityName('제주시'), 'Jeju City');
-    expect(Strings.ko.groupName('증류주'), '증류주');
   });
 
   test('추천 이유: 한국어는 서버 이유 그대로, 영어는 한국어 이유 대신 짧은 꼬리표', () {

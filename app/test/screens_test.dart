@@ -73,13 +73,13 @@ void main() {
     expect(find.text(ko.heroBreweries(2)), findsOneWidget);
     expect(find.text(ko.heroSools(3)), findsOneWidget);
     expect(find.text('전체 3'), findsOneWidget);
-    expect(find.text('탁주 1'), findsOneWidget);
+    expect(find.text('${ko.groupName('탁주')} 1'), findsOneWidget);
     expect(find.text('리큐르 0'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('감귤 막걸리'), 300, scrollable: page);
     expect(find.text('오메기술'), findsOneWidget);
 
-    await tester.scrollUntilVisible(find.text('탁주 1'), -300, scrollable: page);
-    await tester.tap(find.text('탁주 1'));
+    await tester.scrollUntilVisible(find.text('${ko.groupName('탁주')} 1'), -300, scrollable: page);
+    await tester.tap(find.text('${ko.groupName('탁주')} 1'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('감귤 막걸리'), 300, scrollable: page);
     expect(find.text('오메기술'), findsNothing);

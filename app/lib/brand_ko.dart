@@ -68,7 +68,10 @@ class KoStrings extends Strings {
   @override
   String allChip(int count) => '전체 $count';
   @override
-  String groupName(String group) => group;
+  String groupName(String group) => _groups[group] ?? group;
+
+  // 칩은 익숙한 이름으로(탁주→막걸리 등). 카드의 주종은 원본 법적 분류를 그대로 보여 줍니다.
+  static const _groups = {'탁주': '막걸리', '약주': '약주·청주', '증류주': '소주·증류주', '과실주': '과실주·와인', '리큐르': '리큐르'};
   @override
   String kindName(String kind) => kind;
   @override

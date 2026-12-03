@@ -46,12 +46,14 @@ describe("parseLang · textFor", () => {
 });
 
 describe("갈래 · 도시 · 주종 이름", () => {
-  it("모든 갈래에 두 언어 이름이 있고, 한국어 이름은 거르는 값 그대로", () => {
+  it("모든 갈래에 두 언어 이름이 있고, 한국어 칩은 익숙한 이름", () => {
     for (const g of SOOL_GROUPS) {
-      expect(groupLabel(g, "ko")).toBe(g);
+      expect(groupLabel(g, "ko")).toBeTruthy();
       expect(groupLabel(g, "en")).toMatch(/^[A-Za-z]/);
     }
     expect(groupLabel("증류주", "en")).toBe("Spirits");
+    expect(groupLabel("탁주", "ko")).toBe("막걸리");
+    expect(groupLabel("증류주", "ko")).toBe("소주·증류주");
   });
 
   it("주소에서 도시를 찾아 언어에 맞게 보여 준다", () => {
