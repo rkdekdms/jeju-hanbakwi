@@ -3,19 +3,31 @@ import 'package:flutter/material.dart';
 import '../../app_scope.dart';
 import '../../cocktails.dart';
 import '../../theme.dart';
+import '../../widgets/night_chip.dart';
 import '../../widgets/state_views.dart';
 import '../../widgets/web_photo.dart';
 import 'cocktail_notes_section.dart';
 
 /// 추천 탭 맨 아래: 제주 술로 만드는 홈 칵테일 카드(웹 CocktailRecipes 와 같은 내용).
 /// 데이터는 앱 안 임시 데이터(cocktails.dart)라 서버를 부르지 않습니다.
-class CocktailSection extends StatelessWidget {
+/// 휴대폰에서는 카드가 한 줄에 하나라 6장이 너무 길어, 처음엔 [firstCount]장만 보이고 "더 보기"로 나머지를 엽니다.
+class CocktailSection extends StatefulWidget {
   const CocktailSection({super.key});
+
+  static const firstCount = 3;
+
+  @override
+  State<CocktailSection> createState() => _CocktailSectionState();
+}
+
+class _CocktailSectionState extends State<CocktailSection> {
+  bool _showAll = false;
 
   @override
   Widget build(BuildContext context) {
     final s = context.strings;
-    final items = cocktailsOf(s.lang);
+    final all = cocktailsOf(s.lang);
+    final items = _showAll ? all : all.take(CocktailSection.firstCount).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -33,6 +45,16 @@ class CocktailSection extends StatelessWidget {
             );
           },
         ),
+        if (items.length < all.length) ...[
+          const SizedBox(height: 16),
+          Center(
+            child: NightChip(
+              label: s.shelfMore(items.length, all.length),
+              selected: false,
+              onTap: () => setState(() => _showAll = true),
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         Text(s.cocktailNote, style: AppText.small),
         const SizedBox(height: 32),
