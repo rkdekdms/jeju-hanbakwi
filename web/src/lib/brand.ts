@@ -118,6 +118,12 @@ export const TAMRA = {
   // 취향 추천(이름은 아직 정하지 않아 임시로 둡니다. 여기만 바꾸면 화면이 바뀝니다)
   tasteTitle: "나에게 맞는 제주 술",
   tasteLead: "세 가지만 고르면, 공공데이터 소개 글을 읽고 내 취향에 가장 잘 맞는 술 3가지를 골라 드립니다.",
+  cocktailTitle: "제주 술로 만드는 홈 칵테일",
+  cocktailLead: "목록에 있는 제주 술 하나에 집에 흔한 재료만 더하는 간단한 배합입니다.",
+  cocktailNote:
+    "양조장 공식 레시피가 아니라, 널리 알려진 칵테일 모양에 제주 술을 넣어 본 학습용 배합입니다. 숫자는 잔에 붓는 비율입니다.",
+  cocktailBase: "바탕 술",
+  cocktailTip: "팁",
   tasteQuestions: [
     {
       key: "strength" as const,
@@ -325,6 +331,12 @@ export const TAMRA_EN: typeof TAMRA = {
   aiKeyPrivacy: "Your key stays in this browser. It goes to Google through our server only when you search, and our server doesn't keep it.",
   tasteTitle: "Jeju liquor for your taste",
   tasteLead: "Answer three questions and we read the public-data descriptions to pick the 3 liquors closest to your taste.",
+  cocktailTitle: "Home cocktails with Jeju liquor",
+  cocktailLead: "Simple mixes: one Jeju liquor from our list plus everyday ingredients.",
+  cocktailNote:
+    "Not official brewery recipes: learning mixes that put Jeju liquor into well-known cocktail styles. Numbers are pouring ratios.",
+  cocktailBase: "Base",
+  cocktailTip: "Tip",
   tasteQuestions: [
     {
       key: "strength",
