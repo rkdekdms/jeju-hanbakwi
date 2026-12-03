@@ -5,6 +5,7 @@ import '../../cocktails.dart';
 import '../../theme.dart';
 import '../../widgets/state_views.dart';
 import '../../widgets/web_photo.dart';
+import 'cocktail_notes_section.dart';
 
 /// 추천 탭 맨 아래: 제주 술로 만드는 홈 칵테일 카드(웹 CocktailRecipes 와 같은 내용).
 /// 데이터는 앱 안 임시 데이터(cocktails.dart)라 서버를 부르지 않습니다.
@@ -34,6 +35,8 @@ class CocktailSection extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(s.cocktailNote, style: AppText.small),
+        const SizedBox(height: 32),
+        const CocktailNotesSection(),
       ],
     );
   }

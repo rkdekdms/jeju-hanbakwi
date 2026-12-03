@@ -5,6 +5,7 @@ import 'package:jeju_hanbakwi/screens/visit_place_screen.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/brand.dart';
+import 'package:jeju_hanbakwi/controllers/cocktail_notes_controller.dart';
 
 import 'package:jeju_hanbakwi/widgets/night_chip.dart';
 
@@ -238,6 +239,46 @@ void main() {
     expect(find.text('고소리술 1 · 토닉워터 3 · 얼음 · 레몬 슬라이스'), findsOneWidget);
     await tester.scrollUntilVisible(find.text(ko.cocktailNote), 300, scrollable: page);
     expect(find.text('연하 막걸리 라떼'), findsOneWidget);
+  });
+
+  testWidgets('추천: 내 칵테일 노트 — 빈 칸이면 저장하지 않고, 저장된 노트는 카드로 보이며 지울 수 있다', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final storage = MemoryNoteStorage(
+      '[{"id":"a","soolId":"jeju-030","soolName":"고소리술","name":"나의 토닉","ingredients":"고소리술 1","rating":3}]',
+    );
+    await tester.pumpWidget(TamraApp(api: FakeApi(), noteStorage: storage));
+    await tester.pump();
+    await passAgeGate(tester);
+    await tester.tap(find.text(ko.pairingNav));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('나의 토닉'), 300, scrollable: page);
+    expect(find.text(ko.notesBadge), findsOneWidget);
+
+    // 새로 적기: 아무것도 고르지 않고 저장하면 바탕 술을 고르라는 안내
+    await tester.ensureVisible(find.text(ko.notesAdd));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.notesAdd));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(ko.notesSave));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.notesSave));
+    await tester.pumpAndSettle();
+    expect(find.text(ko.notesErrSool), findsOneWidget);
+    await tester.tap(find.text(ko.notesCancel));
+    await tester.pumpAndSettle();
+
+    // 지우기: 확인 창에서 지우면 빈 안내가 보이고 저장소에서도 빠진다
+    await tester.ensureVisible(find.text(ko.notesDelete));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.notesDelete));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text(ko.notesDelete)));
+    await tester.pumpAndSettle();
+    expect(find.text('나의 토닉'), findsNothing);
+    expect(find.text(ko.notesEmpty), findsOneWidget);
+    expect(await storage.read(), '[]');
   });
 
   testWidgets('추천: 취향 세 개를 다 골라야 추천 받기가 켜지고, 결과에 이유가 보인다', (tester) async {

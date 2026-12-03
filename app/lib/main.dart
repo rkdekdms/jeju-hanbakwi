@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'api/api_client.dart';
 import 'app.dart';
 import 'controllers/ai_key_controller.dart';
+import 'controllers/cocktail_notes_controller.dart';
 import 'controllers/favorites_controller.dart';
 import 'controllers/language_controller.dart';
 
@@ -22,6 +23,7 @@ Future<void> main() async {
       favoriteStorage: DeviceFavoriteStorage(),
       languageStorage: DeviceLanguageStorage(),
       aiKeyStorage: DeviceAiKeyStorage(),
+      noteStorage: DeviceNoteStorage(),
     ),
   );
 }

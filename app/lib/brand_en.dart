@@ -223,6 +223,50 @@ class EnStrings extends Strings {
   @override
   String get cocktailTip => 'Tip';
   @override
+  String get notesTitle => 'My cocktail notes';
+  @override
+  String get notesLead => 'Write down mixes you\'ve tried. Saved only on this device and never shown to anyone else.';
+  @override
+  String get notesBadge => 'My own mix · ratios not checked';
+  @override
+  String get notesEmpty => 'No notes yet. Start from a home cocktail above and write your own ratios.';
+  @override
+  String get notesAdd => 'Write a note';
+  @override
+  String get notesSool => 'Base liquor';
+  @override
+  String get notesSoolPick => 'Pick a liquor';
+  @override
+  String get notesName => 'Name';
+  @override
+  String get notesIngredients => 'Ingredients and ratios (one per line)';
+  @override
+  String get notesIngredientsHint => 'e.g. Gosori 1\nTonic water 3\nA slice of lemon';
+  @override
+  String get notesMemo => 'Memo (optional)';
+  @override
+  String get notesRating => 'My rating';
+  @override
+  String get notesFromRecipe => 'Start from this liquor\'s home cocktail';
+  @override
+  String get notesSave => 'Save';
+  @override
+  String get notesCancel => 'Cancel';
+  @override
+  String get notesEdit => 'Edit';
+  @override
+  String get notesDelete => 'Delete';
+  @override
+  String get notesDeleteConfirm => 'Delete this note? This can\'t be undone.';
+  @override
+  String get notesErrSool => 'Pick a base liquor.';
+  @override
+  String get notesErrName => 'Write a name.';
+  @override
+  String get notesErrIngredients => 'Write the ingredients and ratios.';
+  @override
+  String get notesErrFull => 'You can keep up to 50 notes. Delete ones you don\'t use.';
+  @override
   List<TasteQuestion> get tasteQuestions => const [
     TasteQuestion('strength', 'Which strength do you prefer?', [
       TasteOption('light', 'Light', 'under 13%'),

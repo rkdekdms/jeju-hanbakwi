@@ -192,6 +192,50 @@ class KoStrings extends Strings {
   @override
   String get cocktailTip => '팁';
   @override
+  String get notesTitle => '내 칵테일 노트';
+  @override
+  String get notesLead => '직접 만들어 본 배합을 적어 두세요. 이 기기에만 저장되고 다른 사람에게는 보이지 않습니다.';
+  @override
+  String get notesBadge => '내가 적은 배합 · 확인되지 않은 비율';
+  @override
+  String get notesEmpty => '아직 적은 노트가 없습니다. 위 홈 칵테일에서 시작해 나만의 비율을 적어 보세요.';
+  @override
+  String get notesAdd => '노트 적기';
+  @override
+  String get notesSool => '바탕 술';
+  @override
+  String get notesSoolPick => '술을 고르세요';
+  @override
+  String get notesName => '이름';
+  @override
+  String get notesIngredients => '재료와 비율(줄마다 하나)';
+  @override
+  String get notesIngredientsHint => '예) 고소리술 1\n토닉워터 3\n레몬 한 조각';
+  @override
+  String get notesMemo => '메모(선택)';
+  @override
+  String get notesRating => '내 별점';
+  @override
+  String get notesFromRecipe => '이 술의 홈 칵테일 배합에서 시작하기';
+  @override
+  String get notesSave => '저장';
+  @override
+  String get notesCancel => '취소';
+  @override
+  String get notesEdit => '고치기';
+  @override
+  String get notesDelete => '지우기';
+  @override
+  String get notesDeleteConfirm => '이 노트를 지울까요? 되돌릴 수 없습니다.';
+  @override
+  String get notesErrSool => '바탕 술을 골라 주세요.';
+  @override
+  String get notesErrName => '이름을 적어 주세요.';
+  @override
+  String get notesErrIngredients => '재료와 비율을 적어 주세요.';
+  @override
+  String get notesErrFull => '노트는 50개까지 적을 수 있습니다. 안 쓰는 노트를 지워 주세요.';
+  @override
   List<TasteQuestion> get tasteQuestions => const [
     TasteQuestion('strength', '술을 얼마나 즐기세요?', [
       TasteOption('light', '가볍게', '13도 아래'),
