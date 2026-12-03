@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useLang } from "@/hooks/useLang";
 import { textFor } from "@/lib/lang";
 import { cocktailFallbackPhoto, cocktailPhoto, cocktailsFor, type Cocktail } from "@/lib/cocktails";
+import { CocktailNotes } from "./CocktailNotes";
 import { sectionHead } from "./ui";
 
 export function CocktailRecipes() {
@@ -31,6 +32,7 @@ export function CocktailRecipes() {
         ))}
       </ul>
       <p className="text-sm text-ash">{t.cocktailNote}</p>
+      <CocktailNotes />
     </section>
   );
 }
