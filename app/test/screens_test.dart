@@ -5,6 +5,8 @@ import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/brand.dart';
 
+import 'package:jeju_hanbakwi/widgets/night_chip.dart';
+
 import 'support.dart';
 
 /// 휴대폰 크기(390 × 844)로 앱을 띄웁니다.
@@ -108,6 +110,27 @@ void main() {
     await tester.tap(find.text(ko.sheetClose));
     await tester.pumpAndSettle();
     expect(find.text('증류주 · 25도 · 350ml'), findsNothing);
+  });
+
+  testWidgets('지도: 술 창의 "이 양조장의 다른 술"을 누르면 그 술의 창으로 바뀐다', (tester) async {
+    await pumpApp(tester, FakeApi());
+    await passAgeGate(tester);
+    await tester.scrollUntilVisible(find.text('귀감'), 300, scrollable: page);
+    await tester.ensureVisible(find.text('귀감'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('귀감'));
+    await tester.pumpAndSettle();
+
+    // 시험 술 셋은 모두 같은 양조장(시트러스)이라, 귀감 창에는 나머지 둘이 나옵니다.
+    expect(find.text(ko.soolSameBrewery), findsOneWidget);
+    expect(find.widgetWithText(NightChip, '감귤 막걸리'), findsOneWidget);
+    final other = find.widgetWithText(NightChip, '오메기술');
+    await tester.ensureVisible(other);
+    await tester.pumpAndSettle();
+    await tester.tap(other);
+    await tester.pumpAndSettle();
+    expect(find.text('약주 · 13도 · 350ml'), findsOneWidget); // 오메기술 카드
+    expect(find.text('증류주 · 25도 · 350ml'), findsNothing); // 귀감 창은 닫힘
   });
 
   testWidgets('지도: 검색창에 술 이름을 치면 그 술만, 맞는 것이 없으면 안내, ✕ 로 지우면 전부', (tester) async {

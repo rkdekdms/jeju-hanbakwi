@@ -159,3 +159,7 @@ List<Sool> searchSools(List<Sool> sools, String query) {
   if (q.isEmpty) return sools;
   return sools.where((s) => _squash(s.name).contains(q) || _squash(s.brewery).contains(q)).toList();
 }
+
+/// 같은 양조장에서 빚은 다른 술(자기 자신 빼고, 목록 순서 그대로). 술 카드의 "이 양조장의 다른 술"에 씁니다(웹과 같음).
+List<Sool> sameBreweryOthers(List<Sool> all, Sool sool) =>
+    all.where((s) => s.brewery == sool.brewery && s.id != sool.id).toList();

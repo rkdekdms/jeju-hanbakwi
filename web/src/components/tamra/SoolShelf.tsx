@@ -6,12 +6,13 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useLang, useText } from "@/hooks/useLang";
 import { kindLabel, textFor } from "@/lib/lang";
-import { SHELF_STEP, nextShelfCount, type Sool } from "@/lib/sool";
+import { SHELF_STEP, nextShelfCount, sameBreweryOthers, type Sool } from "@/lib/sool";
 import { FavoriteMark } from "./FavoriteButton";
 import { SoolCard } from "./SoolCard";
 import { nightChip } from "./ui";
 
-export function SoolShelf({ sools }: { sools: Sool[] }) {
+// all: 지도 탭의 술 전부. 카드의 "이 양조장의 다른 술"을 찾는 데 씁니다.
+export function SoolShelf({ sools, all }: { sools: Sool[]; all: Sool[] }) {
   const [count, setCount] = useState(SHELF_STEP);
   const [opened, setOpened] = useState<Sool | null>(null);
   const t = useText();
@@ -33,7 +34,8 @@ export function SoolShelf({ sools }: { sools: Sool[] }) {
           </button>
         </div>
       )}
-      {opened && <SoolSheet sool={opened} onClose={() => setOpened(null)} />}
+      {/* key: 다른 술로 바꾸면 창을 새로 만들어 맨 위부터 보이게 합니다. */}
+      {opened && <SoolSheet key={opened.id} sool={opened} all={all} onOpen={setOpened} onClose={() => setOpened(null)} />}
     </div>
   );
 }
@@ -65,8 +67,9 @@ function MiniCard({ sool, onOpen }: { sool: Sool; onOpen: () => void }) {
   );
 }
 
-/** 아래에서 올라오는 창. 바깥(어두운 막)을 누르거나 Esc 를 누르면 닫힙니다. */
-function SoolSheet({ sool, onClose }: { sool: Sool; onClose: () => void }) {
+/** 아래에서 올라오는 창. 바깥(어두운 막)을 누르거나 Esc 를 누르면 닫힙니다. 넓은 화면에서는 너무 퍼지지 않게 가운데 2xl 폭.
+ *  카드의 "이 양조장의 다른 술"을 누르면 [onOpen] 으로 창 안의 술을 바꿉니다(큰 카드 목록 SoolGrid 도 함께 씀). */
+export function SoolSheet({ sool, all, onOpen, onClose }: { sool: Sool; all: Sool[]; onOpen: (sool: Sool) => void; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
@@ -85,7 +88,7 @@ function SoolSheet({ sool, onClose }: { sool: Sool; onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label={sool.name}
-        className="max-h-[88vh] w-full space-y-3 overflow-y-auto rounded-t-card bg-night p-4"
+        className="mx-auto max-h-[88vh] w-full max-w-2xl space-y-3 overflow-y-auto rounded-t-card bg-night p-4"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-end">
@@ -93,7 +96,7 @@ function SoolSheet({ sool, onClose }: { sool: Sool; onClose: () => void }) {
             {t.sheetClose}
           </button>
         </div>
-        <SoolCard sool={sool} />
+        <SoolCard sool={sool} others={sameBreweryOthers(all, sool)} onOpenOther={onOpen} />
       </div>
     </div>
   );

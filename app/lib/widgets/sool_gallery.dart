@@ -11,8 +11,11 @@ import 'sool_card.dart';
 /// 술 목록. 좁은 화면(휴대폰)은 3열 진열장 9개씩, 넓은 화면은 큰 카드 2~3열 6개씩(웹 SoolShelf · SoolGrid).
 /// 갈래 · 양조장이 바뀌면 부르는 쪽이 [key] 를 바꿔 처음 개수부터 다시 보여 줍니다.
 class SoolGallery extends StatefulWidget {
-  const SoolGallery({super.key, required this.sools});
+  const SoolGallery({super.key, required this.sools, required this.all});
   final List<Sool> sools;
+
+  /// 지도 탭의 술 전부. 카드의 "이 양조장의 다른 술"을 찾는 데 씁니다.
+  final List<Sool> all;
 
   /// 이 너비 이상이면 큰 카드(웹의 sm = 640px)
   static const wideFrom = 640.0;
@@ -62,7 +65,11 @@ class _SoolGalleryState extends State<SoolGallery> {
         for (final s in visible)
           SizedBox(
             width: cardWidth,
-            child: SoolCard(sool: s),
+            child: SoolCard(
+              sool: s,
+              others: sameBreweryOthers(widget.all, s),
+              onOpenOther: (other) => showSoolSheet(context, other, all: widget.all),
+            ),
           ),
       ],
     );
@@ -79,7 +86,10 @@ class _SoolGalleryState extends State<SoolGallery> {
         for (final s in visible)
           SizedBox(
             width: cardWidth,
-            child: _MiniCard(sool: s, onOpen: () => showSoolSheet(context, s)),
+            child: _MiniCard(
+              sool: s,
+              onOpen: () => showSoolSheet(context, s, all: widget.all),
+            ),
           ),
       ],
     );
@@ -132,27 +142,32 @@ class _MiniCard extends StatelessWidget {
 }
 
 /// 아래에서 올라오는 창에 술 카드 한 장. 바깥을 누르거나 아래로 끌거나 "닫기"로 닫힙니다.
-Future<void> showSoolSheet(BuildContext context, Sool sool) {
+/// [all] 을 주면 카드에 "이 양조장의 다른 술"이 나오고, 누르면 이 창을 닫고 그 술의 창을 엽니다.
+Future<void> showSoolSheet(BuildContext context, Sool sool, {List<Sool> all = const []}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
-    builder: (context) => FractionallySizedBox(
+    builder: (sheet) => FractionallySizedBox(
       heightFactor: 0.88,
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Align(
             alignment: Alignment.centerRight,
-            child: NightChip(
-              label: context.strings.sheetClose,
-              selected: false,
-              onTap: () => Navigator.of(context).pop(),
-            ),
+            child: NightChip(label: sheet.strings.sheetClose, selected: false, onTap: () => Navigator.of(sheet).pop()),
           ),
           const SizedBox(height: 12),
-          SoolCard(sool: sool),
+          SoolCard(
+            sool: sool,
+            others: sameBreweryOthers(all, sool),
+            onOpenOther: (other) {
+              Navigator.of(sheet).pop();
+              // 창을 연 화면(context)으로 새 창을 엽니다. 닫힌 창의 context 는 더 쓸 수 없어서입니다.
+              showSoolSheet(context, other, all: all);
+            },
+          ),
         ],
       ),
     ),

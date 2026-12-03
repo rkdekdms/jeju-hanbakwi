@@ -36,6 +36,8 @@ class KoStrings extends Strings {
   @override
   String get mapOnlyThis => '이 양조장 술만 보기';
   @override
+  String get soolSameBrewery => '이 양조장의 다른 술';
+  @override
   String get searchClear => '검색어 지우기';
   @override
   String searchEmpty(String query) => '“$query”에 맞는 술이 없어요. 이름 일부만 넣어 보세요.';

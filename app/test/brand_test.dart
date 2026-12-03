@@ -22,6 +22,7 @@ Map<String, String> allTexts(Strings s) {
     'mapAll': s.mapAll,
     'mapSelected': s.mapSelected('A'),
     'mapOnlyThis': s.mapOnlyThis,
+    'soolSameBrewery': s.soolSameBrewery,
     'searchClear': s.searchClear,
     'searchEmpty': s.searchEmpty('A'),
     'searchFound': s.searchFound(2),

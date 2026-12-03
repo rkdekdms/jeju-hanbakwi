@@ -6,6 +6,7 @@ import '../sool_utils.dart';
 import '../theme.dart';
 import 'favorite_button.dart';
 import 'links.dart';
+import 'night_chip.dart';
 import 'web_photo.dart';
 
 /// 술 사진 칸. 상품 사진(누끼) → 없거나 못 불러오면 갈래 이름(글자 칸).
@@ -45,9 +46,13 @@ class SoolPhoto extends StatelessWidget {
 /// 공공데이터 술 카드 한 장: 사진 → (추천 이유) → 주종 · 도수 → 이름 → 양조장 → 소개(세 줄) → 자세히(펼치기).
 /// [note] 는 추천 화면에서 "왜 이 술인지"(서버가 준 이유)를 보여 줄 때 씁니다.
 class SoolCard extends StatefulWidget {
-  const SoolCard({super.key, required this.sool, this.note});
+  const SoolCard({super.key, required this.sool, this.note, this.others = const [], this.onOpenOther});
   final Sool sool;
   final String? note;
+
+  /// 같은 양조장의 다른 술(지도 탭). 이름을 누르면 [onOpenOther] 로 그 술 카드를 엽니다. 비어 있으면 그 칸을 그리지 않습니다.
+  final List<Sool> others;
+  final ValueChanged<Sool>? onOpenOther;
 
   @override
   State<SoolCard> createState() => _SoolCardState();
@@ -133,6 +138,19 @@ class _SoolCardState extends State<SoolCard> {
                 if (sool.awards.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Text(s.awardsCount(sool.awards.length), style: const TextStyle(fontSize: 13, color: AppColors.amber)),
+                ],
+                if (widget.others.isNotEmpty && widget.onOpenOther != null) ...[
+                  const SizedBox(height: 16),
+                  Text(s.soolSameBrewery, style: const TextStyle(fontSize: 12, color: AppColors.ash)),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final other in widget.others)
+                        NightChip(label: other.name, selected: false, onTap: () => widget.onOpenOther!(other)),
+                    ],
+                  ),
                 ],
                 const SizedBox(height: 12),
                 const Divider(height: 1),

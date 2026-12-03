@@ -156,4 +156,14 @@ void main() {
     expect(ids('  '), ['a', 'b', 'c']); // 검색어가 비면 전부
     expect(ids('없는술'), isEmpty);
   });
+
+  test('sameBreweryOthers: 같은 양조장의 다른 술만, 자기 자신은 빼고', () {
+    final list = [
+      sool('a', '탁주', brewery: '제주샘주'),
+      sool('b', '약주', brewery: '제주샘주'),
+      sool('c', '증류주', brewery: '다른곳'),
+    ];
+    expect(sameBreweryOthers(list, list[0]).map((s) => s.id), ['b']);
+    expect(sameBreweryOthers(list, list[2]), isEmpty);
+  });
 }

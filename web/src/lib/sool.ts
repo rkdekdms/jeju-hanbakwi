@@ -180,3 +180,8 @@ export function searchSools(sools: Sool[], query: string): Sool[] {
   if (!q) return sools;
   return sools.filter((s) => squash(s.name).includes(q) || squash(s.brewery).includes(q));
 }
+
+/** 같은 양조장에서 빚은 다른 술(자기 자신 빼고, 목록 순서 그대로). 술 카드의 "이 양조장의 다른 술"에 씁니다. */
+export function sameBreweryOthers(all: Sool[], sool: Sool): Sool[] {
+  return all.filter((s) => s.brewery === sool.brewery && s.id !== sool.id);
+}

@@ -41,6 +41,7 @@ abstract class Strings {
   String get mapAll;
   String mapSelected(String name);
   String get mapOnlyThis;
+  String get soolSameBrewery;
   String get searchClear;
   String searchEmpty(String query);
   String searchFound(int count); // 검색창 아래: 찾은 술 수(목록이 지도 아래라 바로 안 보여서)

@@ -236,7 +236,7 @@ class _Explorer extends StatelessWidget {
                 : (c.onlyFavorites ? s.favoriteEmpty : s.soolEmpty),
           )
         else
-          SoolGallery(key: ValueKey(viewKey), sools: shown),
+          SoolGallery(key: ValueKey(viewKey), sools: shown, all: c.all),
         const SizedBox(height: 32),
         const Divider(height: 1),
         const SizedBox(height: 20),

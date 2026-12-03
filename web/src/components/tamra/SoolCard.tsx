@@ -9,11 +9,15 @@ import { useLang } from "@/hooks/useLang";
 import { cityLabel, kindLabel, textFor } from "@/lib/lang";
 import { formatSpec, type Sool } from "@/lib/sool";
 import { FavoriteButton } from "./FavoriteButton";
+import { nightChip } from "./ui";
 
 const SIZES = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
 
 // note: 추천 화면에서 "왜 이 술인지"(서버가 준 이유)를 카드 위쪽에 보여 줄 때 씁니다.
-export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
+// others · onOpenOther: 같은 양조장의 다른 술(지도 탭). 이름을 누르면 그 술 카드를 엽니다. 없으면 그 칸을 그리지 않습니다.
+type Props = { sool: Sool; note?: string; others?: Sool[]; onOpenOther?: (sool: Sool) => void };
+
+export function SoolCard({ sool, note, others = [], onOpenOther }: Props) {
   const [productFailed, setProductFailed] = useState(false);
   const [open, setOpen] = useState(false); // 자세히 보기를 펼쳤는지
   const showProduct = sool.image_url !== null && !productFailed;
@@ -65,6 +69,19 @@ export function SoolCard({ sool, note }: { sool: Sool; note?: string }) {
           <p className="text-sm text-amber">
             {t.soolAwardCount(sool.awards.length)}
           </p>
+        )}
+
+        {others.length > 0 && onOpenOther && (
+          <div className="space-y-2">
+            <p className="text-xs text-ash">{t.soolSameBrewery}</p>
+            <div className="flex flex-wrap gap-2">
+              {others.map((other) => (
+                <button key={other.id} type="button" className={`${nightChip(false)} !min-h-9 !px-3 !text-xs`} onClick={() => onOpenOther(other)}>
+                  {other.name}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
 
         <details

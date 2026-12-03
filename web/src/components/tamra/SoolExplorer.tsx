@@ -228,11 +228,11 @@ function Explorer({ data }: { data: SoolList }) {
         <>
           {/* 휴대폰: 3열 작은 카드 진열장(9개씩). 갈래 · 양조장을 바꾸면 key 가 바뀌어 처음 9개부터 다시 보여 줍니다. */}
           <div className="sm:hidden">
-            <SoolShelf key={viewKey} sools={shown} />
+            <SoolShelf key={viewKey} sools={shown} all={sools} />
           </div>
           {/* 넓은 화면: 큰 카드 2~4열(12개씩) */}
           <div className="hidden sm:block">
-            <SoolGrid key={viewKey} sools={shown} />
+            <SoolGrid key={viewKey} sools={shown} all={sools} />
           </div>
         </>
       )}

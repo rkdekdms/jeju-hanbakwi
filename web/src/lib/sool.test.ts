@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   breweriesOf,
   numberParts,
+  sameBreweryOthers,
   searchSools,
   wrapAfterUnderscore,
   cityOf,
@@ -207,5 +208,17 @@ describe("searchSools", () => {
   it("검색어가 비면 전부, 맞는 것이 없으면 빈 목록", () => {
     expect(searchSools(list, "  ")).toHaveLength(3);
     expect(searchSools(list, "없는술")).toEqual([]);
+  });
+});
+
+describe("sameBreweryOthers", () => {
+  it("같은 양조장의 다른 술만, 자기 자신은 빼고", () => {
+    const list = [
+      sool("a", "탁주", undefined, { brewery: "제주샘주" }),
+      sool("b", "약주", undefined, { brewery: "제주샘주" }),
+      sool("c", "증류주", undefined, { brewery: "다른곳" }),
+    ];
+    expect(sameBreweryOthers(list, list[0]).map((s) => s.id)).toEqual(["b"]);
+    expect(sameBreweryOthers(list, list[2])).toEqual([]);
   });
 });
