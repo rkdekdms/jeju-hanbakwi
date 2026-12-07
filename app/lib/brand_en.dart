@@ -150,6 +150,16 @@ class EnStrings extends Strings {
   @override
   String get recommendByGift => 'Gift ideas';
   @override
+  String get recommendByCocktail => 'Home cocktails';
+  @override
+  String get recommendHintFood => 'Match a dish';
+  @override
+  String get recommendHintTaste => 'Match your taste';
+  @override
+  String get recommendHintGift => 'For someone special';
+  @override
+  String get recommendHintCocktail => 'Make at home';
+  @override
   String get giftTitle => 'Gift ideas';
   @override
   String get giftLead => "Tell us who it's for, your budget and their taste, and we'll pick 3 Jeju liquors that make a good gift.";
@@ -184,12 +194,12 @@ class EnStrings extends Strings {
   @override
   String giftPick(SoolPick pick) => pick.byAi ? 'AI pick' : 'Awards and strength';
   @override
-  String get recommendLead => 'Find Jeju liquors that go with a dish, or that fit your taste.';
+  String get recommendLead => 'Find a Jeju liquor that fits.';
   @override
   String get pairingTitle => 'Jeju liquor for your dish';
   @override
   String get pairingLead =>
-      'Enter a dish and we read the public-data descriptions to pick the 3 Jeju liquors that go best with it. '
+      'Enter a dish and we pick the 3 Jeju liquors that go best with it. '
       'The descriptions are in Korean, so the examples below or Korean food names work best.';
   @override
   String get pairingPlaceholder => 'e.g. 삼겹살, 치킨';
@@ -250,7 +260,7 @@ class EnStrings extends Strings {
   String get tasteTitle => 'Jeju liquor for your taste';
   @override
   String get tasteLead =>
-      'Answer three questions and we read the public-data descriptions to pick the 3 liquors that fit your taste best.';
+      'Answer three questions and we pick the 3 liquors that fit your taste best.';
   @override
   String get cocktailTitle => 'Home cocktails with Jeju liquor';
   @override

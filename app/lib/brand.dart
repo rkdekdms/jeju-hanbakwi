@@ -91,6 +91,11 @@ abstract class Strings {
   String get recommendByFood;
   String get recommendByTaste;
   String get recommendByGift;
+  String get recommendByCocktail;
+  String get recommendHintFood;
+  String get recommendHintTaste;
+  String get recommendHintGift;
+  String get recommendHintCocktail;
   String get giftTitle;
   String get giftLead;
   String get giftWho;

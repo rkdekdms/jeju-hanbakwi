@@ -55,9 +55,9 @@ class _CocktailNotesSectionState extends State<CocktailNotesSection> {
           children: [
             const Divider(color: AppColors.nightLine, height: 1),
             const SizedBox(height: 24),
-            Text(s.notesTitle, style: AppText.section),
+            Text(s.notesTitle, style: AppText.section.copyWith(fontSize: 24)),
             const SizedBox(height: 4),
-            Text(s.notesLead, style: AppText.small),
+            Text(s.notesLead, style: AppText.lead),
             if (form == null) ...[
               const SizedBox(height: 12),
               Align(
@@ -83,7 +83,7 @@ class _CocktailNotesSectionState extends State<CocktailNotesSection> {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Text(s.notesEmpty, style: AppText.small),
+                  child: Text(s.notesEmpty, style: AppText.lead),
                 ),
               )
             else

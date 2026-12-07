@@ -10,7 +10,7 @@ import { composeWish, normalizeWish, type GiftForm } from "@/lib/gift";
 import { textFor } from "@/lib/lang";
 import { AiQuotaNote } from "./AiQuotaNote";
 import { SoolCard } from "./SoolCard";
-import { nightChip, sectionHead } from "./ui";
+import { nightChip } from "./ui";
 
 const notice = "rounded-soft border border-night-line px-6 py-12 text-center text-ash";
 const field =
@@ -36,14 +36,11 @@ export function GiftPicker() {
 
   return (
     <section aria-labelledby="gift-title" className="space-y-8">
-      <div className={sectionHead}>
-        <div className="space-y-2">
-          <h2 id="gift-title" className="font-title text-3xl font-bold md:text-4xl">
-            {t.giftTitle}
-          </h2>
-          <p className="text-ash">{t.giftLead}</p>
-        </div>
-      </div>
+      {/* 방법 타일이 이미 이름을 보여 주므로 큰 제목은 화면에서 빼고(스크린리더용으로만 둠) 한 줄 설명만 보여 줍니다. */}
+      <h2 id="gift-title" className="sr-only">
+        {t.giftTitle}
+      </h2>
+      <p className="text-ash">{t.giftLead}</p>
 
       <form onSubmit={submit} className="space-y-4">
         {/* 버튼은 입력칸 바로 옆(넓은 화면)·아래 꽉 찬 줄(휴대폰)에 둡니다. 음식 찾기의 찾기 버튼과 같은 자리 */}

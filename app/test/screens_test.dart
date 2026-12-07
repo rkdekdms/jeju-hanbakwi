@@ -388,13 +388,15 @@ void main() {
     expect(find.text(ko.pairingEmpty('아이스크림')), findsOneWidget);
   });
 
-  testWidgets('추천: 맨 아래에 제주 술 홈 칵테일(처음 3장, 더 보기로 6장)과 학습용 배합 안내', (tester) async {
+  testWidgets('추천: 홈 칵테일 칩을 누르면 제주 술 홈 칵테일(처음 3장, 더 보기로 6장)과 학습용 배합 안내', (tester) async {
     await pumpApp(tester, FakeApi());
     await passAgeGate(tester);
     await tester.tap(find.text(ko.pairingNav));
     await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.recommendByCocktail)); // 방법 칩: 홈 칵테일
+    await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('고소리 토닉'), 300, scrollable: page);
-    expect(find.text(ko.cocktailTitle), findsOneWidget);
+    expect(find.text(ko.cocktailLead), findsOneWidget);
     expect(find.text('고소리술 1 · 토닉워터 3 · 얼음 · 레몬 슬라이스'), findsOneWidget);
     // 처음엔 3장만, "더 보기"를 누르면 6장 모두
     await tester.scrollUntilVisible(find.text(ko.cocktailNote), 300, scrollable: page);
@@ -419,6 +421,8 @@ void main() {
     await tester.pump();
     await passAgeGate(tester);
     await tester.tap(find.text(ko.pairingNav));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.recommendByCocktail)); // 방법 칩: 홈 칵테일
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('나의 토닉'), 300, scrollable: page);
     expect(find.text(ko.notesBadge), findsOneWidget);
@@ -465,6 +469,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.widget<FilledButton>(button).onPressed, isNotNull);
 
+    await tester.ensureVisible(find.text('부모님 환갑'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('부모님 환갑'));
     await tester.pumpAndSettle();
     expect(api.lastWish, '부모님 환갑, 예산 5만 원대, 순한 걸로');

@@ -24,7 +24,8 @@ class TasteSection extends StatelessWidget {
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionHead(title: s.tasteTitle, lead: s.tasteLead),
+          // 방법 타일이 이름을 보여 주므로 큰 제목 없이 한 줄 설명만 보여 줍니다.
+          Text(s.tasteLead, style: AppText.lead),
           const SizedBox(height: 24),
           for (final (i, q) in s.tasteQuestions.indexed) ...[
             Text.rich(
@@ -61,10 +62,13 @@ class TasteSection extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               FilledButton(
-                onPressed: c.ready && c.status != LoadStatus.loading ? c.submit : null,
+                onPressed: c.ready && c.status != LoadStatus.loading
+                    ? c.submit
+                    : null,
                 child: Text(s.tasteButton),
               ),
-              if (c.touched) NightChip(label: s.tasteReset, selected: false, onTap: c.reset),
+              if (c.touched)
+                NightChip(label: s.tasteReset, selected: false, onTap: c.reset),
               if (!c.ready) Text(s.tasteNeedAll, style: AppText.small),
             ],
           ),
@@ -83,21 +87,34 @@ class TasteSection extends StatelessWidget {
       case LoadStatus.loading:
         return LoadingBox(message: s.tasteLoading);
       case LoadStatus.error:
-        return ErrorBox(message: s.errorMessage(c.error ?? ''), onRetry: c.submit);
+        return ErrorBox(
+          message: s.errorMessage(c.error ?? ''),
+          onRetry: c.submit,
+        );
       case LoadStatus.ready:
         final data = c.data!;
-        if (data.total == 0 || data.items.isEmpty) return NoticeBox(message: s.tasteEmpty);
+        if (data.total == 0 || data.items.isEmpty)
+          return NoticeBox(message: s.tasteEmpty);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               s.tasteResult(data.total),
-              style: const TextStyle(fontSize: 18, color: AppColors.amber, fontWeight: FontWeight.w700),
+              style: const TextStyle(
+                fontSize: 18,
+                color: AppColors.amber,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: 6),
             Text(s.tasteNote, style: AppText.small),
             const SizedBox(height: 20),
-            PickCards(picks: [for (final p in data.items) (sool: p.sool, note: s.tastePick(p.reasons))]),
+            PickCards(
+              picks: [
+                for (final p in data.items)
+                  (sool: p.sool, note: s.tastePick(p.reasons)),
+              ],
+            ),
           ],
         );
     }

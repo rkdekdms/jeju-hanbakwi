@@ -50,10 +50,10 @@ export function CocktailNotes() {
     <section aria-labelledby="notes-title" className="space-y-5 border-t border-night-line pt-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h3 id="notes-title" className="font-title text-2xl font-bold">
+          <h3 id="notes-title" className="font-title text-3xl font-bold">
             {t.notesTitle}
           </h3>
-          <p className="text-sm text-ash">{t.notesLead}</p>
+          <p className="text-base text-ivory-muted">{t.notesLead}</p>
         </div>
         {!form && (
           <button type="button" onClick={() => open()} className="min-h-12 shrink-0 rounded-pill bg-amber px-6 font-semibold text-night">
@@ -73,7 +73,7 @@ export function CocktailNotes() {
       )}
 
       {notes.length === 0 ? (
-        !form && <p className="rounded-soft border border-dashed border-night-line p-5 text-sm text-ash">{t.notesEmpty}</p>
+        !form && <p className="rounded-soft border border-dashed border-night-line p-5 text-base text-ivory-muted">{t.notesEmpty}</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {notes.map((n) => (

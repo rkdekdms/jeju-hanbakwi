@@ -9,7 +9,7 @@ import { programCount, type ExperienceList, type ExperiencePlace } from "@/lib/e
 import { useExperiences } from "@/hooks/useExperiences";
 import Link from "next/link";
 import { ExperiencePhoto } from "./ExperiencePhoto";
-import { nightChip, notice, sectionHead, sectionTitle } from "./ui";
+import { nightChip, notice, sectionHead } from "./ui";
 
 export function VisitExperiences() {
   const lang = useLang();
@@ -19,7 +19,7 @@ export function VisitExperiences() {
     <section aria-labelledby="visit-title" className="space-y-8">
       <div className={sectionHead}>
         <div className="space-y-2">
-          <h1 id="visit-title" className={sectionTitle}>
+          <h1 id="visit-title" className="font-title text-[1.75rem] font-bold leading-tight md:text-5xl">
             {t.visitTitle}
           </h1>
           <p className="text-ash">{t.visitLead}</p>

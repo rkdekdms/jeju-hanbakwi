@@ -57,11 +57,20 @@ class _PairingSectionState extends State<PairingSection> {
     return ListenableBuilder(
       listenable: c,
       builder: (context, _) {
-        final canSearch = normalizeFood(_input.text).isNotEmpty && c.status != LoadStatus.loading;
+        final canSearch =
+            normalizeFood(_input.text).isNotEmpty &&
+            c.status != LoadStatus.loading;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SectionHead(title: s.pairingTitle, lead: s.pairingLead),
+            // 방법 타일이 이름을 보여 주므로 큰 제목 없이 한 줄 설명만 보여 줍니다.
+            Text(
+              s.pairingLead,
+              style: AppText.lead.copyWith(
+                fontSize: 16,
+                color: AppColors.ivory,
+              ),
+            ),
             const SizedBox(height: 20),
             Row(
               children: [
@@ -69,13 +78,18 @@ class _PairingSectionState extends State<PairingSection> {
                   child: TextField(
                     controller: _input,
                     textInputAction: TextInputAction.search,
-                    inputFormatters: [LengthLimitingTextInputFormatter(maxFoodLength)],
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(maxFoodLength),
+                    ],
                     onSubmitted: (_) => _search(),
                     decoration: InputDecoration(hintText: s.pairingPlaceholder),
                   ),
                 ),
                 const SizedBox(width: 8),
-                FilledButton(onPressed: canSearch ? _search : null, child: Text(s.pairingButton)),
+                FilledButton(
+                  onPressed: canSearch ? _search : null,
+                  child: Text(s.pairingButton),
+                ),
               ],
             ),
             const SizedBox(height: 12),
@@ -84,7 +98,11 @@ class _PairingSectionState extends State<PairingSection> {
               runSpacing: 8,
               children: [
                 for (final food in s.pairingExamples)
-                  NightChip(label: food.label, selected: false, onTap: () => _pick(food)),
+                  NightChip(
+                    label: food.label,
+                    selected: false,
+                    onTap: () => _pick(food),
+                  ),
               ],
             ),
             const SizedBox(height: 24),
@@ -102,7 +120,10 @@ class _PairingSectionState extends State<PairingSection> {
       case LoadStatus.loading:
         return LoadingBox(message: s.pairingLoading);
       case LoadStatus.error:
-        return ErrorBox(message: s.errorMessage(c.error ?? ''), onRetry: c.retry);
+        return ErrorBox(
+          message: s.errorMessage(c.error ?? ''),
+          onRetry: c.retry,
+        );
       case LoadStatus.ready:
         final data = c.data!;
         // AI 를 몇 번 더 쓸 수 있는지 · 내 키 칸. 결과가 없어도 보여 줍니다(키가 틀렸다는 안내 등).
@@ -127,12 +148,24 @@ class _PairingSectionState extends State<PairingSection> {
           children: [
             Text(
               s.pairingResult(data.food, data.total),
-              style: const TextStyle(fontSize: 18, color: AppColors.amber, fontWeight: FontWeight.w700),
+              style: const TextStyle(
+                fontSize: 18,
+                color: AppColors.amber,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: 6),
-            Text(data.mode == 'ai' ? s.pairingNoteAi : s.pairingNote, style: AppText.small),
+            Text(
+              data.mode == 'ai' ? s.pairingNoteAi : s.pairingNote,
+              style: AppText.small,
+            ),
             const SizedBox(height: 20),
-            PickCards(picks: [for (final p in data.items) (sool: p.sool, note: s.pairingPick(p))]),
+            PickCards(
+              picks: [
+                for (final p in data.items)
+                  (sool: p.sool, note: s.pairingPick(p)),
+              ],
+            ),
             note,
           ],
         );

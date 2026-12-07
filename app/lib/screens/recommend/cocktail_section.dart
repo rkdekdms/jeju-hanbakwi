@@ -4,7 +4,6 @@ import '../../app_scope.dart';
 import '../../cocktails.dart';
 import '../../theme.dart';
 import '../../widgets/night_chip.dart';
-import '../../widgets/state_views.dart';
 import '../../widgets/web_photo.dart';
 import 'cocktail_notes_section.dart';
 
@@ -27,21 +26,29 @@ class _CocktailSectionState extends State<CocktailSection> {
   Widget build(BuildContext context) {
     final s = context.strings;
     final all = cocktailsOf(s.lang);
-    final items = _showAll ? all : all.take(CocktailSection.firstCount).toList();
+    final items = _showAll
+        ? all
+        : all.take(CocktailSection.firstCount).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionHead(title: s.cocktailTitle, lead: s.cocktailLead),
+        // 방법 타일이 이름을 보여 주므로 큰 제목 없이 한 줄 설명만 보여 줍니다.
+        Text(s.cocktailLead, style: AppText.lead),
         const SizedBox(height: 24),
         LayoutBuilder(
           builder: (context, c) {
             const gap = 16.0;
-            final columns = c.maxWidth >= 1000 ? 3 : (c.maxWidth >= 640 ? 2 : 1);
+            final columns = c.maxWidth >= 1000
+                ? 3
+                : (c.maxWidth >= 640 ? 2 : 1);
             final width = (c.maxWidth - gap * (columns - 1)) / columns;
             return Wrap(
               spacing: gap,
               runSpacing: gap,
-              children: [for (final item in items) SizedBox(width: width, child: _CocktailCard(item))],
+              children: [
+                for (final item in items)
+                  SizedBox(width: width, child: _CocktailCard(item)),
+              ],
             );
           },
         ),
@@ -85,7 +92,10 @@ class _CocktailCard extends StatelessWidget {
             child: ColoredBox(
               color: AppColors.nightRaised,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 16,
+                ),
                 child: WebPhoto(
                   path: cocktailPhoto(c),
                   fit: BoxFit.contain,
@@ -106,18 +116,31 @@ class _CocktailCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(c.style, style: const TextStyle(fontSize: 12, color: AppColors.ash)),
+                  Text(
+                    c.style,
+                    style: const TextStyle(fontSize: 12, color: AppColors.ash),
+                  ),
                   const SizedBox(height: 2),
                   Text(c.name, style: AppText.section.copyWith(fontSize: 22)),
                   const SizedBox(height: 2),
-                  Text('${s.cocktailBase} · ${c.soolName}', style: const TextStyle(fontSize: 13, color: AppColors.ash)),
+                  Text(
+                    '${s.cocktailBase} · ${c.soolName}',
+                    style: const TextStyle(fontSize: 13, color: AppColors.ash),
+                  ),
                   const SizedBox(height: 10),
                   Text(
                     c.ingredients.join(' · '),
-                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.amber),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.amber,
+                    ),
                   ),
                   const SizedBox(height: 8),
-                  Text(c.method, style: const TextStyle(fontSize: 14, height: 1.5)),
+                  Text(
+                    c.method,
+                    style: const TextStyle(fontSize: 14, height: 1.5),
+                  ),
                   const SizedBox(height: 8),
                   Text.rich(
                     TextSpan(
@@ -129,7 +152,11 @@ class _CocktailCard extends StatelessWidget {
                         TextSpan(text: c.tip),
                       ],
                     ),
-                    style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.ivoryMuted),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      height: 1.5,
+                      color: AppColors.ivoryMuted,
+                    ),
                   ),
                 ],
               ),

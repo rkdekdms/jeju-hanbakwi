@@ -8,7 +8,7 @@ import { useLang } from "@/hooks/useLang";
 import { textFor } from "@/lib/lang";
 import { cocktailFallbackPhoto, cocktailPhoto, cocktailsFor, type Cocktail } from "@/lib/cocktails";
 import { CocktailNotes } from "./CocktailNotes";
-import { nightChip, sectionHead } from "./ui";
+import { nightChip } from "./ui";
 
 // 처음에는 이만큼만 보이고 "더 보기"로 나머지를 엽니다(앱 CocktailSection.firstCount 와 같음).
 const FIRST_COUNT = 3;
@@ -21,14 +21,11 @@ export function CocktailRecipes() {
   const cocktails = showAll ? all : all.slice(0, FIRST_COUNT);
   return (
     <section aria-labelledby="cocktail-title" className="space-y-8">
-      <div className={sectionHead}>
-        <div className="space-y-2">
-          <h2 id="cocktail-title" className="font-title text-3xl font-bold md:text-4xl">
-            {t.cocktailTitle}
-          </h2>
-          <p className="text-ash">{t.cocktailLead}</p>
-        </div>
-      </div>
+      {/* 방법 타일이 이미 이름을 보여 주므로 큰 제목은 화면에서 빼고(스크린리더용으로만 둠) 한 줄 설명만 보여 줍니다. */}
+      <h2 id="cocktail-title" className="sr-only">
+        {t.cocktailTitle}
+      </h2>
+      <p className="text-ash">{t.cocktailLead}</p>
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {cocktails.map((c) => (
           <li key={c.soolId}>

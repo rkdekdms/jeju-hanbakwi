@@ -134,7 +134,7 @@ class SectionHead extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (eyebrow != null) ...[Text(eyebrow!, style: AppText.eyebrow), const SizedBox(height: 8)],
-        Text(title, style: big ? AppText.title : AppText.section),
+        Text(title, style: big ? AppText.heroTitle : AppText.section),
         const SizedBox(height: 8),
         Text(lead, style: AppText.lead),
       ],

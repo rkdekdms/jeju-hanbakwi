@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import '../app_scope.dart';
 import '../controllers/pairing_controller.dart';
 import '../controllers/taste_controller.dart';
-import '../widgets/night_chip.dart';
+import '../widgets/method_tiles.dart';
 import '../widgets/state_views.dart';
 import 'recommend/cocktail_section.dart';
 import 'recommend/gift_section.dart';
 import 'recommend/pairing_section.dart';
 import 'recommend/taste_section.dart';
 
-/// 추천 탭(웹 /pairing): 위 칩으로 방법(음식으로 · 취향으로 · 선물 고르기)을 고르면 그 하나만 보입니다. 둘 다 3가지씩.
+/// 추천 탭(웹 /pairing): 위 칩으로 방법(음식으로 · 취향으로 · 선물 고르기 · 홈 칵테일)을 고르면 그 하나만 보입니다. 둘 다 3가지씩.
 /// 맨 아래는 제주 술로 만드는 홈 칵테일(앱 안 임시 데이터라 서버를 부르지 않음).
 /// 화면 조립만 하고, 상태와 서버 묻기는 각 컨트롤러가 맡습니다.
 class RecommendScreen extends StatefulWidget {
@@ -24,7 +24,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
   PairingController? _pairing;
   TasteController? _taste;
   PairingController? _gift; // 선물 고르기(같은 상태 흐름, 다른 주소)
-  String _method = 'food'; // food · taste · gift (고른 방법 하나만 보여 줍니다)
+  String _method = 'food'; // food · taste · gift · cocktail (고른 방법 하나만 보여 줍니다)
 
   @override
   void didChangeDependencies() {
@@ -58,35 +58,44 @@ class _RecommendScreenState extends State<RecommendScreen> {
                 lead: s.recommendLead,
                 big: true,
               ),
-              const SizedBox(height: 40),
-              Wrap(
-                spacing: 8,
-                children: [
-                  NightChip(
+              const SizedBox(height: 20),
+              MethodTiles(
+                selected: _method,
+                onSelect: (key) => setState(() => _method = key),
+                tiles: [
+                  MethodTile(
+                    key: 'food',
+                    icon: Icons.restaurant,
                     label: s.recommendByFood,
-                    selected: _method == 'food',
-                    onTap: () => setState(() => _method = 'food'),
+                    hint: s.recommendHintFood,
                   ),
-                  NightChip(
+                  MethodTile(
+                    key: 'taste',
+                    icon: Icons.favorite_border,
                     label: s.recommendByTaste,
-                    selected: _method == 'taste',
-                    onTap: () => setState(() => _method = 'taste'),
+                    hint: s.recommendHintTaste,
                   ),
-                  NightChip(
+                  MethodTile(
+                    key: 'gift',
+                    icon: Icons.card_giftcard,
                     label: s.recommendByGift,
-                    selected: _method == 'gift',
-                    onTap: () => setState(() => _method = 'gift'),
+                    hint: s.recommendHintGift,
+                  ),
+                  MethodTile(
+                    key: 'cocktail',
+                    icon: Icons.local_bar,
+                    label: s.recommendByCocktail,
+                    hint: s.recommendHintCocktail,
                   ),
                 ],
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: 40),
               switch (_method) {
                 'taste' => TasteSection(controller: _taste!),
                 'gift' => GiftSection(controller: _gift!),
+                'cocktail' => const CocktailSection(),
                 _ => PairingSection(controller: _pairing!),
               },
-              const SizedBox(height: 56),
-              const CocktailSection(),
             ],
           ),
         ),

@@ -119,6 +119,16 @@ class KoStrings extends Strings {
   @override
   String get recommendByGift => '선물 고르기';
   @override
+  String get recommendByCocktail => '홈 칵테일';
+  @override
+  String get recommendHintFood => '먹을 음식에 맞춰';
+  @override
+  String get recommendHintTaste => '내 입맛에 맞춰';
+  @override
+  String get recommendHintGift => '마음을 전할 때';
+  @override
+  String get recommendHintCocktail => '집에서 만들어요';
+  @override
   String get giftTitle => '선물 고르기';
   @override
   String get giftLead => '누구에게 줄지, 예산, 취향을 적으면 선물하기 좋은 제주 술 3가지를 골라 드립니다.';
@@ -152,11 +162,11 @@ class KoStrings extends Strings {
   @override
   String giftPick(SoolPick pick) => pick.reason;
   @override
-  String get recommendLead => '먹을 음식으로, 또는 내 취향으로 어울리는 제주 술을 골라 드립니다.';
+  String get recommendLead => '어울리는 제주 술을 골라 드려요.';
   @override
   String get pairingTitle => '음식에 맞는 제주 술';
   @override
-  String get pairingLead => '음식 이름을 넣으면 공공데이터 소개 글을 읽고 가장 잘 어울리는 제주 술 3가지를 골라 드립니다.';
+  String get pairingLead => '음식 이름을 넣으면 가장 잘 어울리는 제주 술 3가지를 골라 드립니다.';
   @override
   String get pairingPlaceholder => '예: 삼겹살, 광어회, 치킨';
   @override
@@ -219,7 +229,7 @@ class KoStrings extends Strings {
   @override
   String get tasteTitle => '나에게 맞는 제주 술';
   @override
-  String get tasteLead => '세 가지만 고르면, 공공데이터 소개 글을 읽고 내 취향에 가장 잘 맞는 술 3가지를 골라 드립니다.';
+  String get tasteLead => '세 가지만 고르면 내 취향에 가장 잘 맞는 술 3가지를 골라 드립니다.';
   @override
   String get cocktailTitle => '제주 술로 만드는 홈 칵테일';
   @override

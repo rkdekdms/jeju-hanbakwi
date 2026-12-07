@@ -9,7 +9,7 @@ import { pairingNoteFor, textFor } from "@/lib/lang";
 import { MAX_FOOD_LENGTH, normalizeFood } from "@/lib/sool";
 import { AiQuotaNote } from "./AiQuotaNote";
 import { SoolCard } from "./SoolCard";
-import { nightChip, sectionHead } from "./ui";
+import { nightChip } from "./ui";
 
 const notice = "rounded-soft border border-night-line px-6 py-12 text-center text-ash";
 
@@ -32,14 +32,11 @@ export function PairingSearch() {
 
   return (
     <section aria-labelledby="pairing-title" className="space-y-8">
-      <div className={sectionHead}>
-        <div className="space-y-2">
-          <h2 id="pairing-title" className="font-title text-3xl font-bold md:text-4xl">
-            {t.pairingTitle}
-          </h2>
-          <p className="text-ash">{t.pairingLead}</p>
-        </div>
-      </div>
+      {/* 방법 타일이 이미 이름을 보여 주므로 큰 제목은 화면에서 빼고(스크린리더용으로만 둠) 한 줄 설명만 보여 줍니다. */}
+      <h2 id="pairing-title" className="sr-only">
+        {t.pairingTitle}
+      </h2>
+      <p className="text-ash">{t.pairingLead}</p>
 
       <form onSubmit={submit} role="search" className="space-y-4">
         <label htmlFor="food" className="block text-sm text-ivory-muted">

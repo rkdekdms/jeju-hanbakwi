@@ -75,7 +75,14 @@ class _GiftSectionState extends State<GiftSection> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SectionHead(title: s.giftTitle, lead: s.giftLead),
+            // 방법 타일이 이름을 보여 주므로 큰 제목 없이 한 줄 설명만 보여 줍니다.
+            Text(
+              s.giftLead,
+              style: AppText.lead.copyWith(
+                fontSize: 16,
+                color: AppColors.ivory,
+              ),
+            ),
             const SizedBox(height: 20),
             _field(_who, s.giftWho, 30),
             _field(_budget, s.giftBudget, 20),
