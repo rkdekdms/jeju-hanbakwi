@@ -126,3 +126,21 @@ body {
 .tamra-bottle-stage img {
   filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.55));
 }
+
+/* 추천 "아무거나" 슬롯: 이름 세 줄이 한 칸씩 위로 밀려 올라오는 움직임(RoulettePicker). 움직임을 줄이는 설정이면 끕니다. */
+@keyframes reel-up {
+  from {
+    transform: translateY(4rem);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.reel-up {
+  animation: reel-up 0.12s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-up {
+    animation: none;
+  }
+}

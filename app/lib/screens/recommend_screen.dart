@@ -120,7 +120,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
   }
 }
 
-/// 타일 밑 "아무거나 골라줘" 배너. 고르면 감귤빛으로 채워집니다.
+/// 타일 밑 "아무거나 골라줘" 얇은 한 줄. 타일보다 튀지 않게 두고, 고르면 타일처럼 감귤빛 테두리가 생깁니다.
 class _RouletteBanner extends StatelessWidget {
   const _RouletteBanner({
     required this.title,
@@ -136,55 +136,48 @@ class _RouletteBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(AppRadius.soft);
-    final main = selected ? AppColors.night : AppColors.amber;
     return Semantics(
       button: true,
       selected: selected,
       child: Material(
         color: selected
-            ? AppColors.amber
-            : AppColors.amber.withValues(alpha: 0.1),
+            ? AppColors.amber.withValues(alpha: 0.14)
+            : AppColors.night,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
           side: BorderSide(
-            color: selected
-                ? AppColors.amber
-                : AppColors.amber.withValues(alpha: 0.6),
-            width: 2,
+            color: selected ? AppColors.amber : AppColors.nightLine,
+            width: selected ? 1.5 : 1,
           ),
         ),
         child: InkWell(
           borderRadius: radius,
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             child: Row(
               children: [
-                Icon(Icons.casino_outlined, size: 32, color: main),
-                const SizedBox(width: 14),
+                Icon(
+                  Icons.casino_outlined,
+                  size: 20,
+                  color: selected ? AppColors.amber : AppColors.ash,
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: selected ? AppColors.amber : AppColors.ivory,
+                  ),
+                ),
+                const SizedBox(width: 8),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                          color: main,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        hint,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: selected
-                              ? AppColors.night.withValues(alpha: 0.8)
-                              : AppColors.ivoryMuted,
-                        ),
-                      ),
-                    ],
+                  child: Text(
+                    hint,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 12, color: AppColors.ash),
                   ),
                 ),
               ],

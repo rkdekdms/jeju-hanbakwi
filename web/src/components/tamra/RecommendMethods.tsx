@@ -79,22 +79,18 @@ export function RecommendMethods() {
           );
         })}
       </div>
-      {/* 룰렛은 타일 밑에 한 줄 가득 큰 배너로 둡니다(타일 2×2 는 그대로, 눈에 잘 띄게). */}
+      {/* 룰렛은 타일 밑에 얇은 한 줄로 둡니다(타일보다 튀지 않게, 그래도 찾을 수 있게). */}
       <button
         type="button"
         aria-pressed={method === "roulette"}
         onClick={() => setMethod("roulette")}
-        className={`flex w-full items-center gap-4 rounded-soft border-2 px-5 py-4 text-left transition-colors ${
-          method === "roulette" ? "border-amber bg-amber text-night" : "border-amber/60 bg-amber/10 text-amber hover:border-amber hover:bg-amber/20"
+        className={`flex w-full items-center gap-3 rounded-soft border px-4 py-2.5 text-left text-sm transition-colors ${
+          method === "roulette" ? "border-amber bg-amber/15 text-amber" : "border-night-line text-ivory hover:border-amber"
         }`}
       >
-        <span className="text-3xl" aria-hidden="true">
-          🎲
-        </span>
-        <span className="min-w-0">
-          <span className="block text-lg font-bold">{t.recommendByRoulette}</span>
-          <span className={`block text-sm ${method === "roulette" ? "text-night/80" : "text-ivory-muted"}`}>{t.recommendHintRoulette}</span>
-        </span>
+        <span aria-hidden="true">🎲</span>
+        <span className="font-semibold">{t.recommendByRoulette}</span>
+        <span className="min-w-0 truncate text-ash">{t.recommendHintRoulette}</span>
       </button>
       <div className="pt-6">
         {method === "food" && <PairingSearch />}

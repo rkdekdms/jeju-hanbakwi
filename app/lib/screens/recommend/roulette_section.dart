@@ -55,88 +55,95 @@ class _RouletteSectionState extends State<RouletteSection> {
     );
   }
 
+  /// 슬롯 한 줄(높이 64). 가운데 줄은 크게, 위아래는 흐리게.
+  Widget _row(String text, {bool center = false, bool done = false}) =>
+      SizedBox(
+        height: 64,
+        child: Center(
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: center
+                ? AppText.heroTitle.copyWith(
+                    fontSize: 24,
+                    color: done ? AppColors.amber : AppColors.ivory,
+                  )
+                : TextStyle(
+                    fontSize: 17,
+                    color: AppColors.ash.withValues(alpha: 0.5),
+                  ),
+          ),
+        ),
+      );
+
   Widget _deck(RouletteController c, Strings s) {
     final done = c.result != null;
-    final shown = c.shown;
+    final n = c.items.length;
+    final cur = c.shown;
+    // 슬롯 창에 보이는 세 줄: 앞 · 지금 · 다음. 이웃은 목록에서 이웃한 술로 채웁니다.
+    final i = cur == null ? -1 : c.items.indexOf(cur);
+    final prev = i < 0 ? '' : c.items[(i + n - 1) % n].name;
+    final next = i < 0 ? '' : c.items[(i + 1) % n].name;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 카드 더미: 뒤에 비스듬한 카드 두 장을 깔아 "뽑는" 느낌을 냅니다. 멈추면 감귤빛 테두리와 빛이 생깁니다.
+        // 슬롯 창: 가운데 줄이 "뽑힌 줄". 이름이 한 칸씩 위로 밀려 올라옵니다.
         Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 384),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(0, 8, 0, 12),
+            child: Container(
+              height: 194, // 세 줄(64×3) + 위아래 테두리 2
+              clipBehavior: Clip.hardEdge,
+              decoration: BoxDecoration(
+                color: AppColors.nightCard,
+                border: Border.all(color: AppColors.nightLine),
+                borderRadius: BorderRadius.circular(AppRadius.soft),
+              ),
               child: Stack(
                 children: [
-                  Positioned.fill(
-                    left: 24,
-                    right: 24,
-                    top: 16,
-                    bottom: -4,
-                    child: Transform.rotate(
-                      angle: -0.05,
-                      child: _plate(AppColors.nightRaised),
-                    ),
-                  ),
-                  Positioned.fill(
-                    left: 12,
-                    right: 12,
-                    top: 12,
-                    bottom: 0,
-                    child: Transform.rotate(
-                      angle: 0.035,
-                      child: _plate(AppColors.nightCard),
-                    ),
-                  ),
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 300),
-                    constraints: const BoxConstraints(minHeight: 176),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 24,
-                      vertical: 28,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.nightCard,
-                      border: Border.all(
-                        color: done ? AppColors.amber : AppColors.nightLine,
-                        width: done ? 1.5 : 1,
-                      ),
-                      borderRadius: BorderRadius.circular(AppRadius.soft),
-                      boxShadow: done
-                          ? [
-                              BoxShadow(
-                                color: AppColors.amber.withValues(alpha: 0.35),
-                                blurRadius: 32,
-                              ),
-                            ]
-                          : null,
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 110),
+                    layoutBuilder: (current, previous) =>
+                        Stack(children: [...previous, ?current]),
+                    transitionBuilder: (child, anim) => SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0, 0.34),
+                        end: Offset.zero,
+                      ).animate(anim),
+                      child: child,
                     ),
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      key: ValueKey('${c.shown?.id}-${c.spinning}'),
                       children: [
-                        Icon(
-                          Icons.local_bar,
-                          size: 44,
-                          color: done || c.spinning
-                              ? AppColors.amber
-                              : AppColors.ash,
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          shown?.name ?? '?',
-                          textAlign: TextAlign.center,
-                          style: AppText.heroTitle.copyWith(
-                            fontSize: 24,
-                            color: done ? AppColors.amber : AppColors.ivory,
+                        _row(prev),
+                        _row(cur?.name ?? '?', center: true, done: done),
+                        _row(next),
+                      ],
+                    ),
+                  ),
+                  // 가운데 줄 표시
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 64,
+                    height: 64,
+                    child: IgnorePointer(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: done
+                              ? AppColors.amber.withValues(alpha: 0.1)
+                              : null,
+                          border: Border.symmetric(
+                            horizontal: BorderSide(
+                              color: done
+                                  ? AppColors.amber
+                                  : AppColors.amber.withValues(alpha: 0.4),
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          shown == null ? ' ' : s.kindName(shown.kind),
-                          style: AppText.small,
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ],
@@ -144,7 +151,7 @@ class _RouletteSectionState extends State<RouletteSection> {
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 20),
         Center(
           child: FilledButton(
             onPressed: c.spinning ? null : c.spin,
@@ -162,12 +169,4 @@ class _RouletteSectionState extends State<RouletteSection> {
       ],
     );
   }
-
-  Widget _plate(Color color) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: color,
-      border: Border.all(color: AppColors.nightLine),
-      borderRadius: BorderRadius.circular(AppRadius.soft),
-    ),
-  );
 }
