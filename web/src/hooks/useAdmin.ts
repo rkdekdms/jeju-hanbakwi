@@ -117,5 +117,6 @@ export function useAdmin() {
     [password, reload, handle],
   );
 
-  return { loggedIn: !!password, checking, loginError, login, logout, query, items, listError, search, reload, save, setHidden };
+  // password · handle 은 체험 관리(useAdminExperiences)도 같이 씁니다.
+  return { password, handle, loggedIn: !!password, checking, loginError, login, logout, query, items, listError, search, reload, save, setHidden };
 }

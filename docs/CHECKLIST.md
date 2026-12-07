@@ -498,6 +498,7 @@ AI 에는 DB 의 술 목록만 주고, 답에 붙이는 술은 목록에 있는 
 | 체험 서버: 표 `experience_places`(`007_experiences.sql`, 처음 4곳), 공개 `/experiences` · `/experiences/{slug}`, 관리자 `/admin/experiences…`(찾기 · 넣기 · 고치기 · 숨기기 · 되살리기). 007 전에는 `api/data/experiences.json` 으로 답함 | ✅ pytest 102(체험 15) | ✅ 로컬(배포 DB, 007 실행 전): 목록 4곳 · 확인한 날 2026-12-03, `gosori?lang=en` 영어, 틀린 비밀번호 401 / ⏳ 실제 저장: 007 SQL 을 아직 안 돌림 | — |
 | 웹 경험하기(`/visit`, `/visit/[slug]`)가 코드 안 자료 대신 서버 `/experiences` 에서 읽음(`useExperiences`). 불러오는 중 · 오류(다시 불러오기) · 없는 곳 안내. 자세히 보기는 빌드 때 정하지 않고 들어올 때 불러옴. 자료 검사는 서버 `test_experiences_data.py` 로 옮김 | ✅ lint · tsc · test 88 · build / pytest 110 | ✅ 로컬: 목록 "체험 8가지 · 4곳 · 확인 2026-12-03", `/visit/gottbatt` 내용, `/visit/nope` → "찾는 체험하는 곳이 없어요", 영어 `/visit/gosori`. 콘솔: 이 화면은 예상한 404(없는 곳)만 | — |
 | 앱 경험하기 탭이 앱 안 고정 자료(`experiences.dart` 데이터 · `experiences_en.dart`) 대신 서버 `/experiences` 에서 읽음(`ExperiencesController`). 불러오는 중 · 오류(다시 불러오기) · 없음, 사진 없는 곳은 이름만. 가짜 서버는 `api/data/experiences.json` 을 그대로 읽음 | ✅ analyze(정보 33, 기존 deprecated 만) · test 168 · `flutter build web` | — | ✅ 앱 웹 빌드(폭 375) + 로컬 서버: 경험하기 탭 "체험 8가지 · 4곳 · 공식 안내 확인 2026-12-03", 카드 사진 · 출처 |
+| 웹 `/admin` 에 [술 \| 경험하기 체험] 탭. 체험: 찾기(이름 · 지역 · 종류 · 프로그램) · 상태 거르기 · 넣기(주소 이름 slug 포함)/고치기(프로그램 더하기 · 빼기, 칸마다 검사) · 숨기기/되살리기. 사진 · 편의 정보는 고치지 않음 | ✅ `adminExperiences.test.ts` 5 · lint · tsc · test 93 · build | ✅ 로컬(사용자가 앞서 로그인한 탭): 체험 탭 4곳, "누룩" 찾기 2곳, 고치기 칸에 값과 프로그램이 채워짐, 저장 → "007 을 먼저 실행" 안내(DB 에 표가 없어 아무것도 바뀌지 않음) / ⏳ 실제 저장 · 숨기기: 007 SQL 실행 뒤 | — |
 
 ## 확인하다 찾아 고친 것
 

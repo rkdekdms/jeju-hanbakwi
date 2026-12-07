@@ -540,7 +540,9 @@ export const TAMRA_EN: typeof TAMRA = {
 // 관리자 모드(/admin) 문구. 관리자는 한국어를 쓰는 운영자 한 사람이라 한국어만 둡니다(언어 버튼을 따라가지 않음).
 export const ADMIN = {
   title: "관리자 모드",
-  lead: "제주 술 정보를 찾고, 고치고, 새로 넣고, 숨깁니다. 숨긴 술은 지도 · 추천 · 챗봇에 나오지 않고 언제든 되살릴 수 있어요.",
+  lead: "제주 술과 경험하기 체험 정보를 찾고, 고치고, 새로 넣고, 숨깁니다. 숨긴 것은 화면에 나오지 않고 언제든 되살릴 수 있어요.",
+  tabSools: "술",
+  tabExperiences: "경험하기 체험",
   footerLink: "관리자",
   passwordLabel: "관리자 비밀번호",
   enter: "들어가기",
@@ -575,3 +577,34 @@ export const ADMIN = {
     lat: "위도", lng: "경도", intro: "소개", feature: "특징 · 어울리는 음식", awards: "수상(한 줄에 하나)",
   },
 };
+
+/** 관리자 모드 > 경험하기 체험 문구. 관리자 화면은 한국어만 둡니다(ADMIN 과 같음). */
+export const ADMIN_EXPERIENCE = {
+  searchLabel: "곳 이름 · 지역 · 체험 종류 · 프로그램 이름으로 찾기",
+  searchPlaceholder: "예: 고소리, 애월, 누룩",
+  statusVisible: "보이는 곳",
+  statusHidden: "숨긴 곳",
+  add: "새 곳 넣기",
+  empty: "찾는 곳이 없어요.",
+  count: (n: number) => `${n}곳`,
+  programs: (n: number) => `프로그램 ${n}개`,
+  formNew: "새 체험하는 곳 넣기",
+  formEdit: (name: string) => `${name} 고치기`,
+  confirmHide: (name: string) => `'${name}'을(를) 숨길까요? 경험하기 화면에서 빠지고, 나중에 되살릴 수 있어요.`,
+  englishNote:
+    "영어 화면의 글(api/data/experiences_en.json)은 여기서 바뀌지 않아요. 사진 · 편의 정보는 출처가 있는 자료라 여기서 고치지 않고, 새 곳은 사진 없이 보여요.",
+  programsTitle: "체험 프로그램",
+  addProgram: "+ 프로그램 더하기",
+  removeProgram: "빼기",
+  programLabel: (n: number) => `프로그램 ${n}`,
+  fields: {
+    slug: "주소 이름 * (영문 소문자 · 숫자 · -, 넣은 뒤에는 못 바꿈)",
+    name: "곳 이름 *", area: "지역(예: 제주시 애월읍)", contact: "대표 문의 전화", booking: "예약 조건 · 휴무",
+    address: "주소", homepage: "홈페이지(https://…)", instagram: "인스타그램(https://…)", source: "원문 안내 주소(https://…)",
+    checked: "원문 확인한 날(예: 2026-12-07)", intro: "한 줄 소개", kinds: "체험 종류(한 줄에 하나, 카드 꼬리표)",
+  },
+  programFields: {
+    title: "프로그램 이름 *", what: "무엇을 하나", duration: "걸리는 시간", price: "요금", booking: "예약 조건", contact: "문의 전화",
+  },
+};
+

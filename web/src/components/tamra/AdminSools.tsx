@@ -1,5 +1,6 @@
 "use client";
-// 관리자 모드(/admin): 비밀번호 → 술 찾기(이름 · 양조장 · 주종 · 주소, 숨김 여부) → 넣기 · 고치기 · 숨기기 · 되살리기.
+// 관리자 모드(/admin): 비밀번호 → [술 | 경험하기 체험] 탭 → 찾기(숨김 여부) → 넣기 · 고치기 · 숨기기 · 되살리기.
+// 체험 쪽 화면은 AdminExperiences.tsx 에 있고, 비밀번호는 여기(useAdmin)서 함께 씁니다.
 // 고르고 저장하는 일은 서버(/admin/…)가 하고, 입력 검사는 lib/admin.ts 의 parseForm 이 먼저 합니다.
 // 불러오는 중 · 결과 없음 · 오류(서버 꺼짐 · 비밀번호 틀림 · DB 준비 안 됨)를 모두 따로 보여 줍니다.
 import { useState, type FormEvent } from "react";
@@ -7,6 +8,7 @@ import { useAdmin } from "@/hooks/useAdmin";
 import { EMPTY_FORM, formFromSool, parseForm, type AdminSool, type AdminStatus, type SoolForm, type SoolInput } from "@/lib/admin";
 import { ADMIN } from "@/lib/brand";
 import { formatSpec } from "@/lib/sool";
+import { AdminExperiences } from "./AdminExperiences";
 import { nightChip, sectionHead } from "./ui";
 
 const input =
@@ -20,6 +22,7 @@ const STATUSES: { value: AdminStatus; label: string }[] = [
 
 export function AdminSools() {
   const admin = useAdmin();
+  const [tab, setTab] = useState<"sools" | "experiences">("sools");
   return (
     <section aria-labelledby="admin-title" className="space-y-8">
       <div className={sectionHead}>
@@ -35,7 +38,20 @@ export function AdminSools() {
           </button>
         )}
       </div>
-      {admin.loggedIn ? <Manager admin={admin} /> : <Login admin={admin} />}
+      {admin.loggedIn ? (
+        <div className="space-y-6">
+          <div role="tablist" className="flex gap-2">
+            {(["sools", "experiences"] as const).map((key) => (
+              <button key={key} type="button" role="tab" aria-selected={tab === key} className={nightChip(tab === key)} onClick={() => setTab(key)}>
+                {key === "sools" ? ADMIN.tabSools : ADMIN.tabExperiences}
+              </button>
+            ))}
+          </div>
+          {tab === "sools" ? <Manager admin={admin} /> : <AdminExperiences password={admin.password} handle={admin.handle} />}
+        </div>
+      ) : (
+        <Login admin={admin} />
+      )}
     </section>
   );
 }

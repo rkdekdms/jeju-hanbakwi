@@ -3,6 +3,7 @@
 import { TAMRA } from "./brand";
 import { textFor, type Lang } from "./lang";
 import type { AdminSool, AdminSoolList, AdminStatus, SoolInput } from "./admin";
+import type { AdminExperience, AdminExperienceList, ExperienceInput } from "./adminExperiences";
 import type { ChatLine, SoolChatReply } from "./chat";
 import type { ExperienceList, ExperiencePlace } from "./experiences";
 import type { Sool, SoolList, SoolPairing, SoolTasteResult, TasteAnswers } from "./sool";
@@ -140,5 +141,25 @@ export function adminSaveSool(password: string, input: SoolInput, id: string | n
 /** 숨기기 (DELETE) · 되살리기 (POST …/restore) */
 export function adminSetHidden(password: string, id: string, hidden: boolean): Promise<AdminSool> {
   const path = `/admin/sools/${encodeURIComponent(id)}`;
+  return hidden ? request(path, admin(password), undefined, "DELETE") : request(`${path}/restore`, admin(password), {});
+}
+
+/** 체험하는 곳 찾기 — 숨긴 곳 포함 (GET /admin/experiences?q=&status=) */
+export function adminListExperiences(password: string, q: string, status: AdminStatus): Promise<AdminExperienceList> {
+  const query = new URLSearchParams({ status });
+  if (q.trim()) query.set("q", q.trim());
+  return request(`/admin/experiences?${query}`, admin(password));
+}
+
+/** 체험하는 곳 넣기 (POST, slug 포함) · 고치기 (PUT /admin/experiences/{slug}) */
+export function adminSaveExperience(password: string, input: ExperienceInput, slug: string | null): Promise<AdminExperience> {
+  return slug
+    ? request(`/admin/experiences/${encodeURIComponent(slug)}`, admin(password), input, "PUT")
+    : request("/admin/experiences", admin(password), input);
+}
+
+/** 체험하는 곳 숨기기 (DELETE) · 되살리기 (POST …/restore) */
+export function adminSetExperienceHidden(password: string, slug: string, hidden: boolean): Promise<AdminExperience> {
+  const path = `/admin/experiences/${encodeURIComponent(slug)}`;
   return hidden ? request(path, admin(password), undefined, "DELETE") : request(`${path}/restore`, admin(password), {});
 }
