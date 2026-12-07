@@ -41,8 +41,17 @@ Future<void> chooseLang(WidgetTester tester, AppLang lang) async {
 Finder inNavBar(String text) => find.descendant(of: find.byType(NavigationBar), matching: find.text(text));
 
 /// 로고 그림: 화면 읽기 프로그램에 [name] 으로 읽히는 것.
-Finder logoNamed(String name) =>
-    find.byWidgetPredicate((w) => w is Semantics && w.properties.label == name && w.child is Image);
+/// 오른쪽 아래 챗봇 단추(FloatingActionButton)에도 로고가 있어, 그 안의 것은 세지 않습니다.
+Finder logoNamed(String name) => find.byElementPredicate((element) {
+  final w = element.widget;
+  if (!(w is Semantics && w.properties.label == name && w.child is Image)) return false;
+  var inChatButton = false;
+  element.visitAncestorElements((a) {
+    inChatButton = a.widget is FloatingActionButton;
+    return !inChatButton;
+  });
+  return !inChatButton;
+});
 
 const ko = Strings.ko;
 const en = Strings.en;
@@ -244,7 +253,7 @@ void main() {
     await pumpApp(tester, api);
     await passAgeGate(tester);
 
-    await tester.tap(find.text(ko.chatOpen));
+    await tester.tap(find.byTooltip(ko.chatOpen));
     await tester.pumpAndSettle();
     expect(find.text(ko.chatTitle), findsOneWidget);
     expect(find.text(ko.chatGreeting), findsOneWidget);

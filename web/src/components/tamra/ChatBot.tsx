@@ -1,5 +1,5 @@
 "use client";
-// 술 안내 챗봇. 어느 화면에서나 오른쪽 아래 "술 상담" 단추로 열고 닫습니다(layout 에 한 번 둠).
+// 술 안내 챗봇. 어느 화면에서나 오른쪽 아래 로고 단추로 열고 닫습니다(layout 에 한 번 둠).
 // 답을 만드는 일은 서버(POST /sools/chat)가 하고, 화면은 대화 · 함께 온 술 · 기다리는 중 · 오류 · AI 남은 횟수만 그립니다.
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useChat } from "@/hooks/useChat";
@@ -8,6 +8,7 @@ import { MAX_CHAT_TEXT, normalizeChatText, type ChatMessage } from "@/lib/chat";
 import { kindLabel, textFor } from "@/lib/lang";
 import { formatSpec } from "@/lib/sool";
 import { AiQuotaNote } from "./AiQuotaNote";
+import { BrandLogo } from "./BrandLogo";
 import { nightChip } from "./ui";
 
 const bubble = "max-w-[85%] whitespace-pre-line rounded-soft px-4 py-3 text-sm leading-relaxed";
@@ -35,9 +36,12 @@ export function ChatBot() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-4 right-4 z-40 min-h-12 rounded-pill bg-amber px-6 font-semibold text-night shadow-lg md:bottom-8 md:right-8"
+        title={t.chatOpen}
+        className="fixed bottom-4 right-4 z-40 flex min-h-14 items-center rounded-pill border border-amber bg-night-card py-1.5 pl-4 pr-5 shadow-lg transition-colors hover:bg-night-raised md:bottom-8 md:right-8"
       >
-        {t.chatOpen}
+        {/* 글 대신 로고. 그림의 alt("술 상담")가 단추 이름으로 읽힙니다. 오른쪽 위 감귤빛 점은 "말을 걸 수 있다"는 표시 */}
+        <BrandLogo name={t.chatOpen} className="h-10 w-auto" />
+        <span aria-hidden className="absolute right-2 top-2 size-2.5 rounded-full bg-amber" />
       </button>
     );
   }
