@@ -96,9 +96,16 @@ export default function BreweryMap({ pins, selectedKey, onSelect }: Props) {
     >
       {/* Leaflet 버튼은 처음 만들 때만 안내 글을 읽어서, 언어가 바뀌면 key 로 새로 만듭니다. */}
       <ZoomControl key={t.mapZoomIn} position="topleft" zoomInTitle={t.mapZoomIn} zoomOutTitle={t.mapZoomOut} />
+      {/* 지도 바탕: 오름(산) 표시가 수백 개 깔리는 OSM 기본 지도 대신, 도로 · 해안선만 깔끔한 Esri 밝은 회색 지도(키 불필요).
+          그 위에 지명 글자 층을 한 장 더 올립니다. 되돌리려면 아래 두 층을 tile.openstreetmap.org 한 층으로. */}
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution='Tiles &copy; <a href="https://www.esri.com">Esri</a> &mdash; &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+        maxNativeZoom={16}
+      />
+      <TileLayer
+        url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
+        maxNativeZoom={16}
       />
       <FitBounds pins={pins} />
       {pins.map((pin) => (
