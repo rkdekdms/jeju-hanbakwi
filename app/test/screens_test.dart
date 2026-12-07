@@ -388,6 +388,23 @@ void main() {
     expect(find.text(ko.pairingEmpty('아이스크림')), findsOneWidget);
   });
 
+  testWidgets('추천: 아무거나 타일 → 룰렛 돌리기 → 멈춘 술 카드와 다시 돌리기', (tester) async {
+    await pumpApp(tester, FakeApi());
+    await passAgeGate(tester);
+    await tester.tap(find.text(ko.pairingNav));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.recommendByRoulette));
+    await tester.pumpAndSettle();
+    expect(find.text(ko.rouletteLead), findsOneWidget);
+    expect(find.text(ko.rouletteSpin), findsOneWidget);
+    await tester.tap(find.text(ko.rouletteSpin));
+    await tester.pump();
+    expect(find.text(ko.rouletteSpinning), findsOneWidget); // 도는 동안 버튼은 잠깁니다
+    await tester.pump(const Duration(seconds: 10)); // 타이머가 모두 끝나 멈춤
+    await tester.pumpAndSettle();
+    expect(find.text(ko.rouletteAgain), findsOneWidget);
+  });
+
   testWidgets('추천: 홈 칵테일 칩을 누르면 제주 술 홈 칵테일(처음 3장, 더 보기로 6장)과 학습용 배합 안내', (tester) async {
     await pumpApp(tester, FakeApi());
     await passAgeGate(tester);

@@ -44,16 +44,15 @@ class MethodTiles extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (var j = 0; j < 2; j++) ...[
+                // 타일이 홀수면 마지막 하나는 한 줄을 가득 채웁니다(빈 자리가 어색하지 않게).
+                for (var j = 0; j < pair.length; j++) ...[
                   if (j == 1) const SizedBox(width: _gap),
                   Expanded(
-                    child: j < pair.length
-                        ? _Tile(
-                            tile: pair[j],
-                            selected: selected == pair[j].key,
-                            onTap: () => onSelect(pair[j].key),
-                          )
-                        : const SizedBox.shrink(),
+                    child: _Tile(
+                      tile: pair[j],
+                      selected: selected == pair[j].key,
+                      onTap: () => onSelect(pair[j].key),
+                    ),
                   ),
                 ],
               ],

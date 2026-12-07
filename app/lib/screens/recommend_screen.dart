@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
 import '../controllers/pairing_controller.dart';
+import '../controllers/roulette_controller.dart';
 import '../controllers/taste_controller.dart';
 import '../widgets/method_tiles.dart';
 import '../widgets/state_views.dart';
 import 'recommend/cocktail_section.dart';
 import 'recommend/gift_section.dart';
 import 'recommend/pairing_section.dart';
+import 'recommend/roulette_section.dart';
 import 'recommend/taste_section.dart';
 
 /// 추천 탭(웹 /pairing): 위 칩으로 방법(음식으로 · 취향으로 · 선물 고르기 · 홈 칵테일)을 고르면 그 하나만 보입니다. 둘 다 3가지씩.
@@ -24,7 +26,9 @@ class _RecommendScreenState extends State<RecommendScreen> {
   PairingController? _pairing;
   TasteController? _taste;
   PairingController? _gift; // 선물 고르기(같은 상태 흐름, 다른 주소)
-  String _method = 'food'; // food · taste · gift · cocktail (고른 방법 하나만 보여 줍니다)
+  RouletteController? _roulette; // 아무거나(룰렛)
+  String _method =
+      'food'; // food · taste · gift · cocktail · roulette (고른 방법 하나만 보여 줍니다)
 
   @override
   void didChangeDependencies() {
@@ -33,6 +37,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
     _pairing ??= PairingController(scope.api, scope.language, scope.aiKey);
     _taste ??= TasteController(scope.api, scope.language);
     _gift ??= PairingController.gift(scope.api, scope.language, scope.aiKey);
+    _roulette ??= RouletteController(scope.api, scope.language);
   }
 
   @override
@@ -40,6 +45,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
     _pairing?.dispose();
     _taste?.dispose();
     _gift?.dispose();
+    _roulette?.dispose();
     super.dispose();
   }
 
@@ -87,6 +93,12 @@ class _RecommendScreenState extends State<RecommendScreen> {
                     label: s.recommendByCocktail,
                     hint: s.recommendHintCocktail,
                   ),
+                  MethodTile(
+                    key: 'roulette',
+                    icon: Icons.casino_outlined,
+                    label: s.recommendByRoulette,
+                    hint: s.recommendHintRoulette,
+                  ),
                 ],
               ),
               const SizedBox(height: 40),
@@ -94,6 +106,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
                 'taste' => TasteSection(controller: _taste!),
                 'gift' => GiftSection(controller: _gift!),
                 'cocktail' => const CocktailSection(),
+                'roulette' => RouletteSection(controller: _roulette!),
                 _ => PairingSection(controller: _pairing!),
               },
             ],

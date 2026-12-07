@@ -1,14 +1,15 @@
 "use client";
-// 추천 화면의 "찾는 방법" 타일: 음식으로 · 취향으로 · 선물 고르기 · 홈 칵테일 중 고른 하나만 아래에 보입니다(한꺼번에 쌓으면 길고 어수선해서).
-// 휴대폰에서는 2×2, 넓은 화면에서는 한 줄 네 개(앱 MethodTiles 와 같은 모양). 처음에는 음식으로.
+// 추천 화면의 "찾는 방법" 타일: 음식으로 · 취향으로 · 선물 고르기 · 홈 칵테일 · 아무거나(룰렛) 중 고른 하나만 아래에 보입니다(한꺼번에 쌓으면 길고 어수선해서).
+// 휴대폰에서는 2열(마지막 룰렛은 한 줄 가득), 넓은 화면에서는 한 줄 다섯 개(앱 MethodTiles 와 같은 모양). 처음에는 음식으로.
 import { useState, type ReactNode } from "react";
 import { useText } from "@/hooks/useLang";
 import { CocktailRecipes } from "./CocktailRecipes";
 import { GiftPicker } from "./GiftPicker";
 import { PairingSearch } from "./PairingSearch";
+import { RoulettePicker } from "./RoulettePicker";
 import { TasteQuiz } from "./TasteQuiz";
 
-type Method = "food" | "taste" | "gift" | "cocktail";
+type Method = "food" | "taste" | "gift" | "cocktail" | "roulette";
 
 // 아이콘은 글자 색(currentColor)을 따르는 선 그림입니다. 라이브러리 없이 필요한 네 개만 둡니다.
 function Icon({ children }: { children: ReactNode }) {
@@ -40,6 +41,11 @@ const ICONS: Record<Method, ReactNode> = {
       <path d="M4 4h16l-8 9zM12 13v7M8 20h8" />
     </Icon>
   ),
+  roulette: (
+    <Icon>
+      <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v9l6.4 6.4M12 12L5.6 18.4M12 12h9M12 12H3" />
+    </Icon>
+  ),
 };
 
 export function RecommendMethods() {
@@ -50,10 +56,11 @@ export function RecommendMethods() {
     { key: "taste", label: t.recommendByTaste, hint: t.recommendHintTaste },
     { key: "gift", label: t.recommendByGift, hint: t.recommendHintGift },
     { key: "cocktail", label: t.recommendByCocktail, hint: t.recommendHintCocktail },
+    { key: "roulette", label: t.recommendByRoulette, hint: t.recommendHintRoulette },
   ];
   return (
     <div className="space-y-12">
-      <div role="tablist" className="grid grid-cols-2 gap-2 md:grid-cols-4">
+      <div role="tablist" className="grid grid-cols-2 gap-2 md:grid-cols-5">
         {methods.map((m) => {
           const selected = method === m.key;
           return (
@@ -64,6 +71,8 @@ export function RecommendMethods() {
               aria-selected={selected}
               onClick={() => setMethod(m.key)}
               className={`flex items-center gap-3 rounded-soft border px-4 py-3 text-left transition-colors ${
+                m.key === "roulette" ? "col-span-2 md:col-span-1" : ""
+              } ${
                 selected ? "border-amber bg-amber/15 text-amber" : "border-night-line text-ivory hover:border-amber"
               }`}
             >
@@ -80,6 +89,7 @@ export function RecommendMethods() {
       {method === "taste" && <TasteQuiz />}
       {method === "gift" && <GiftPicker />}
       {method === "cocktail" && <CocktailRecipes />}
+      {method === "roulette" && <RoulettePicker />}
     </div>
   );
 }

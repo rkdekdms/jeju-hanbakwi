@@ -159,6 +159,15 @@ class EnStrings extends Strings {
   String get recommendHintGift => 'For someone special';
   @override
   String get recommendHintCocktail => 'Make at home';
+  String get recommendByRoulette => 'Surprise me';
+  String get recommendHintRoulette => 'Spin for one bottle';
+  String get rouletteLead =>
+      "Can't decide? Let the roulette pick one Jeju liquor for you.";
+  String get rouletteSpin => 'Spin the roulette';
+  String get rouletteAgain => 'Spin again';
+  String get rouletteSpinning => 'Spinning…';
+  String get rouletteLoading => 'Loading the liquor list.';
+  String get rouletteEmpty => 'No liquor to pick yet.';
   @override
   String get giftTitle => 'Gift ideas';
   @override

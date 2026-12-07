@@ -96,6 +96,14 @@ abstract class Strings {
   String get recommendHintTaste;
   String get recommendHintGift;
   String get recommendHintCocktail;
+  String get recommendByRoulette;
+  String get recommendHintRoulette;
+  String get rouletteLead;
+  String get rouletteSpin;
+  String get rouletteAgain;
+  String get rouletteSpinning;
+  String get rouletteLoading;
+  String get rouletteEmpty;
   String get giftTitle;
   String get giftLead;
   String get giftWho;
