@@ -2,6 +2,7 @@
 // 화면은 fetch 를 직접 부르지 않고 여기 함수만 씁니다. 주소·응답 모양은 docs/api.md 를 따릅니다.
 import { TAMRA } from "./brand";
 import { textFor, type Lang } from "./lang";
+import type { AdminSool, AdminSoolList, AdminStatus, SoolInput } from "./admin";
 import type { ChatLine, SoolChatReply } from "./chat";
 import type { Sool, SoolList, SoolPairing, SoolTasteResult, TasteAnswers } from "./sool";
 
@@ -40,15 +41,15 @@ export function soolsPath(path: string, params: Record<string, string>, lang: La
   return text ? `${path}?${text}` : path;
 }
 
-// body 를 주면 POST(JSON)로, 없으면 GET 으로 보냅니다.
-async function request<T>(path: string, headers: Record<string, string> = {}, body?: unknown): Promise<T> {
+// body 를 주면 JSON 으로 보냅니다. method 를 안 주면 body 가 있을 때 POST, 없을 때 GET.
+async function request<T>(path: string, headers: Record<string, string> = {}, body?: unknown, method?: string): Promise<T> {
   let res: Response;
   try {
     res = await fetch(
       `${API_URL}${path}`,
       body === undefined
-        ? { headers }
-        : { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(body) },
+        ? { method: method ?? "GET", headers }
+        : { method: method ?? "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(body) },
     );
   } catch {
     // 서버가 꺼져 있으면 fetch 자체가 실패합니다. 화면이 죽지 않도록 알아볼 수 있는 오류(status 0)로 바꿉니다.
@@ -95,4 +96,33 @@ export function getSool(id: string, lang: Lang): Promise<Sool> {
 /** 술 안내 챗봇 (POST /sools/chat). messages 는 historyForServer 로 다듬어서 넘깁니다. */
 export function postChat(messages: ChatLine[], lang: Lang, auth: AiAuth = { deviceId: null, apiKey: null }): Promise<SoolChatReply> {
   return request<SoolChatReply>(soolsPath("/sools/chat", {}, lang), aiHeaders(auth), { messages });
+}
+
+// ---- 관리자 (docs/api.md "관리자"). 비밀번호는 X-Admin-Password 헤더로만 보냅니다(주소에 남지 않게). ----
+
+const admin = (password: string) => ({ "X-Admin-Password": password });
+
+/** 비밀번호 확인 (GET /admin/check). 틀리면 ApiError(401). */
+export function adminCheck(password: string): Promise<{ ok: boolean }> {
+  return request("/admin/check", admin(password));
+}
+
+/** 술 찾기 — 숨긴 술 포함 (GET /admin/sools?q=&status=) */
+export function adminListSools(password: string, q: string, status: AdminStatus): Promise<AdminSoolList> {
+  const query = new URLSearchParams({ status });
+  if (q.trim()) query.set("q", q.trim());
+  return request(`/admin/sools?${query}`, admin(password));
+}
+
+/** 술 넣기 (POST) · 고치기 (PUT) */
+export function adminSaveSool(password: string, input: SoolInput, id: string | null): Promise<AdminSool> {
+  return id
+    ? request(`/admin/sools/${encodeURIComponent(id)}`, admin(password), input, "PUT")
+    : request("/admin/sools", admin(password), input);
+}
+
+/** 숨기기 (DELETE) · 되살리기 (POST …/restore) */
+export function adminSetHidden(password: string, id: string, hidden: boolean): Promise<AdminSool> {
+  const path = `/admin/sools/${encodeURIComponent(id)}`;
+  return hidden ? request(path, admin(password), undefined, "DELETE") : request(`${path}/restore`, admin(password), {});
 }
