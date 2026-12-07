@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../app_lang.dart';
+import '../admin_experience_form.dart';
 import '../admin_form.dart';
 import '../config.dart';
 import '../experiences.dart';
@@ -118,6 +119,39 @@ class ApiClient {
         ? await _send(path, headers: _admin(password), method: 'DELETE')
         : await _send('$path/restore', headers: _admin(password), body: const <String, Object>{});
     return AdminSool.fromJson(json as Map<String, dynamic>);
+  }
+
+  /// 체험하는 곳 찾기 — 숨긴 곳 포함 (GET /admin/experiences?q=&status=)
+  Future<List<AdminExperience>> adminListExperiences(String password, {String q = '', String status = 'all'}) async {
+    final json =
+        await _send(
+              '/admin/experiences',
+              query: {'status': status, if (q.trim().isNotEmpty) 'q': q.trim()},
+              headers: _admin(password),
+            )
+            as Map<String, dynamic>;
+    return [for (final e in json['items'] as List) AdminExperience.fromJson(e as Map<String, dynamic>)];
+  }
+
+  /// 체험하는 곳 넣기(slug 없음, POST — slug 는 input 안에) · 고치기(PUT)
+  Future<AdminExperience> adminSaveExperience(String password, Map<String, dynamic> input, {String? slug}) async =>
+      AdminExperience.fromJson(
+        await _send(
+              slug == null ? '/admin/experiences' : '/admin/experiences/${Uri.encodeComponent(slug)}',
+              headers: _admin(password),
+              body: input,
+              method: slug == null ? 'POST' : 'PUT',
+            )
+            as Map<String, dynamic>,
+      );
+
+  /// 체험하는 곳 숨기기(DELETE) · 되살리기(POST …/restore)
+  Future<AdminExperience> adminSetExperienceHidden(String password, String slug, {required bool hidden}) async {
+    final path = '/admin/experiences/${Uri.encodeComponent(slug)}';
+    final json = hidden
+        ? await _send(path, headers: _admin(password), method: 'DELETE')
+        : await _send('$path/restore', headers: _admin(password), body: const <String, Object>{});
+    return AdminExperience.fromJson(json as Map<String, dynamic>);
   }
 
   // ---- 공통 처리 ----

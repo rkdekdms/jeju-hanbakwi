@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/controllers/admin_controller.dart';
+import 'package:jeju_hanbakwi/controllers/admin_experiences_controller.dart';
 import 'package:jeju_hanbakwi/controllers/age_gate_controller.dart';
 import 'package:jeju_hanbakwi/controllers/chat_controller.dart';
 import 'package:jeju_hanbakwi/controllers/experiences_controller.dart';
@@ -197,6 +198,34 @@ void main() {
       expect(api.adminSaves.single.id, isNull);
       api.fail = true;
       expect(await c.save({'name': '또'}, id: 'jeju-001'), contains('서버'));
+    });
+  });
+
+  group('AdminExperiencesController', () {
+    test('관리자 비밀번호를 빌려 찾고, 숨긴 뒤 숨긴 곳만 거른다', () async {
+      final api = FakeApi();
+      final admin = AdminController(api);
+      final c = AdminExperiencesController(api, admin);
+      await c.search('', 'all');
+      expect(c.listStatus, LoadStatus.idle); // 들어가기 전에는 부르지 않음
+      await admin.login(FakeApi.adminPassword);
+      await c.search('고소리', 'all');
+      expect(c.items.map((i) => i.place.slug), ['gosori']);
+      expect(await c.setHidden('gosori', hidden: true), isNull);
+      await c.search('', 'hidden');
+      expect(c.items.map((i) => i.place.slug), ['gosori']);
+    });
+
+    test('저장: 새 곳은 slug 없이 보내고, 서버 오류는 글로 돌려준다', () async {
+      final api = FakeApi();
+      final admin = AdminController(api);
+      final c = AdminExperiencesController(api, admin);
+      await admin.login(FakeApi.adminPassword);
+      expect(await c.save({'slug': 'new-place', 'name': '새 곳', 'programs': <Object>[]}), isNull);
+      expect(api.experienceSaves.single.slug, isNull);
+      expect(c.items.map((i) => i.place.slug), contains('new-place'));
+      api.fail = true;
+      expect(await c.save({'name': '또'}, slug: 'gosori'), contains('서버'));
     });
   });
 

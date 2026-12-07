@@ -1,6 +1,8 @@
 // web/src/lib/sool.test.ts 와 같은 경우를 앱의 sool_utils.dart 로 시험합니다(웹과 앱이 같은 답을 내는지).
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jeju_hanbakwi/admin_experience_form.dart';
 import 'package:jeju_hanbakwi/admin_form.dart';
+import 'package:jeju_hanbakwi/experiences.dart';
 import 'package:jeju_hanbakwi/models/sool.dart';
 import 'package:jeju_hanbakwi/sool_utils.dart';
 
@@ -128,6 +130,68 @@ void main() {
       expect(r.input, containsPair('kind', '약주'));
       expect(r.input!['abv'], 25);
       expect(r.input!['lat'], 33.4);
+    });
+  });
+
+  group('관리자 체험 입력 검사(parseExperienceForm)', () {
+    test('새 곳: 빈 줄 · 빈 프로그램을 버리고 slug 를 함께 보낸다', () {
+      final form = emptyExperienceForm();
+      final r = parseExperienceForm(
+        {...form.fields, 'slug': 'hallim-brewery', 'name': ' 한림 양조 ', 'kinds': '막걸리 빚기\n\n '},
+        [
+          {...emptyProgramForm(), 'title': ' 막걸리 빚기 ', 'price': '30,000원'},
+          emptyProgramForm(),
+        ],
+        isNew: true,
+      );
+      expect(r.errors, isEmpty);
+      expect(r.input, containsPair('slug', 'hallim-brewery'));
+      expect(r.input!['name'], '한림 양조');
+      expect(r.input!['kinds'], ['막걸리 빚기']);
+      expect((r.input!['programs'] as List).single, containsPair('title', '막걸리 빚기'));
+    });
+
+    test('칸마다 까닭, 프로그램 오류 번호는 화면 차례(앞의 빈 묶음을 셈)', () {
+      final r = parseExperienceForm(
+        {
+          ...emptyExperienceForm().fields,
+          'slug': 'Bad Slug',
+          'homepage': 'www.x',
+          'contact': '전화',
+          'checked': '2026/12/07',
+        },
+        [
+          emptyProgramForm(),
+          {...emptyProgramForm(), 'price': '1원', 'contact': 'x'},
+        ],
+        isNew: true,
+      );
+      expect(r.input, isNull);
+      expect(r.errors.keys.toSet(), {
+        'slug',
+        'name',
+        'homepage',
+        'contact',
+        'checked',
+        'programs.1.title',
+        'programs.1.contact',
+      });
+    });
+
+    test('고치기: 입력칸으로 바꿨다가 다시 읽으면 같은 값, slug 는 보내지 않는다', () {
+      const place = ExperiencePlace(
+        slug: 'gosori',
+        name: '고소리',
+        kinds: ['누룩 만들기'],
+        checked: '2026-12-03',
+        programs: [ExperienceProgram(title: '누룩', duration: '1시간', price: '40,000원')],
+      );
+      final form = experienceFormFrom(place);
+      final r = parseExperienceForm(form.fields, form.programs, isNew: false);
+      expect(r.errors, isEmpty);
+      expect(r.input!.containsKey('slug'), isFalse);
+      expect(r.input!['kinds'], ['누룩 만들기']);
+      expect((r.input!['programs'] as List).single, containsPair('price', '40,000원'));
     });
   });
 

@@ -14,6 +14,9 @@ class AdminController extends ChangeNotifier with SafeNotifier {
   String? _password;
   bool get loggedIn => _password != null;
 
+  /// 체험 관리(AdminExperiencesController)도 같은 비밀번호를 씁니다.
+  String? get password => _password;
+
   bool checking = false;
   String? loginError;
 
@@ -101,6 +104,8 @@ class AdminController extends ChangeNotifier with SafeNotifier {
   }
 
   /// 비밀번호가 틀렸다는 답(401)이 오면 나가게 합니다(서버에서 비밀번호를 바꾼 경우 등).
+  void handleError(ApiException e) => _handle(e);
+
   void _handle(ApiException e) {
     if (e.statusCode == 401) {
       _password = null;

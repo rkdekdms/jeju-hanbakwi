@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:jeju_hanbakwi/admin_experience_form.dart';
 import 'package:jeju_hanbakwi/admin_form.dart';
 import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
@@ -182,6 +183,46 @@ class FakeApi extends ApiClient {
     _checkAdmin(password);
     hidden ? hiddenIds.add(id) : hiddenIds.remove(id);
     return _adminSool(sools.firstWhere((s) => s['id'] == id));
+  }
+
+  // 관리자 > 체험: 숨긴 slug 와 저장한 값을 기록합니다.
+  final Set<String> hiddenSlugs = {};
+  final List<({String? slug, Map<String, dynamic> input})> experienceSaves = [];
+
+  AdminExperience _adminExperience(Map<String, dynamic> json) =>
+      AdminExperience.fromJson({...json, 'hidden': hiddenSlugs.contains(json['slug'])});
+
+  @override
+  Future<List<AdminExperience>> adminListExperiences(String password, {String q = '', String status = 'all'}) async {
+    _checkAdmin(password);
+    return [
+      for (final json in experiences)
+        if ((json['name'] as String).contains(q) &&
+            (status == 'all' || (status == 'hidden') == hiddenSlugs.contains(json['slug'])))
+          _adminExperience(json),
+    ];
+  }
+
+  @override
+  Future<AdminExperience> adminSaveExperience(String password, Map<String, dynamic> input, {String? slug}) async {
+    _checkAdmin(password);
+    experienceSaves.add((slug: slug, input: input));
+    if (slug == null) {
+      final json = {...input, 'photo': null, 'amenities': null};
+      experiences = [...experiences, json];
+      return _adminExperience(json);
+    }
+    final i = experiences.indexWhere((p) => p['slug'] == slug);
+    final json = {...experiences[i], ...input};
+    experiences = [...experiences]..[i] = json;
+    return _adminExperience(json);
+  }
+
+  @override
+  Future<AdminExperience> adminSetExperienceHidden(String password, String slug, {required bool hidden}) async {
+    _checkAdmin(password);
+    hidden ? hiddenSlugs.add(slug) : hiddenSlugs.remove(slug);
+    return _adminExperience(experiences.firstWhere((p) => p['slug'] == slug));
   }
 
   /// 챗봇에 보낸 대화(서버로 갈 모양)

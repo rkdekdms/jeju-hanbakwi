@@ -1,6 +1,7 @@
 // 화면 흐름을 서버 없이(FakeApi) 시험합니다: 나이 확인 → 지도 · 추천 · 경험하기, 그리고 서버가 꺼졌을 때.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jeju_hanbakwi/screens/admin_experiences_view.dart';
 import 'package:jeju_hanbakwi/screens/visit_place_screen.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
@@ -274,6 +275,46 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, AdminText.hide));
     await tester.pumpAndSettle();
+    expect(find.text(AdminText.restore), findsOneWidget);
+  });
+
+  testWidgets('관리자: 경험하기 체험 탭 → 4곳 → 고치기 저장 → 숨기기', (tester) async {
+    final api = FakeApi();
+    await pumpApp(tester, api);
+    await passAgeGate(tester);
+    await tester.tap(find.byTooltip(ko.aboutOpen));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(AdminText.open));
+    await tester.tap(find.text(AdminText.open));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), FakeApi.adminPassword);
+    await tester.tap(find.text(AdminText.enter));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(AdminText.tabs['experiences']!));
+    await tester.pumpAndSettle();
+    expect(find.text(AdminExperienceText.count(4)), findsOneWidget);
+
+    await tester.tap(find.text(AdminText.edit).at(1)); // 제주고소리술익는집
+    await tester.pumpAndSettle();
+    expect(find.text('gosori'), findsOneWidget); // 주소 이름은 보이되 고칠 수 없음
+    await tester.enterText(find.byKey(const ValueKey('exp-name')), '고소리 체험관');
+    // 편집 화면의 목록(입력칸 안의 가로 스크롤이 아니라)을 내려 저장 단추를 만들게 합니다.
+    final editList = find
+        .descendant(of: find.byType(AdminExperienceEditScreen), matching: find.byType(Scrollable))
+        .first;
+    await tester.scrollUntilVisible(find.text(AdminText.save), 300, scrollable: editList);
+    await tester.tap(find.text(AdminText.save));
+    await tester.pumpAndSettle();
+    expect(api.experienceSaves.single.slug, 'gosori');
+    expect(api.experienceSaves.single.input['name'], '고소리 체험관');
+    expect(find.text('고소리 체험관'), findsOneWidget);
+
+    await tester.tap(find.text(AdminText.hide).at(1));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, AdminText.hide));
+    await tester.pumpAndSettle();
+    expect(api.hiddenSlugs, {'gosori'});
     expect(find.text(AdminText.restore), findsOneWidget);
   });
 

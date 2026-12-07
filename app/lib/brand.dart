@@ -280,7 +280,8 @@ class FoodExample {
 /// 관리자 모드 문구(웹 brand.ts 의 ADMIN 과 같음). 관리자는 한국어를 쓰는 운영자 한 사람이라 한국어만 둡니다.
 class AdminText {
   static const title = '관리자 모드';
-  static const lead = '제주 술 정보를 찾고, 고치고, 새로 넣고, 숨깁니다. 숨긴 술은 지도 · 추천 · 챗봇에 나오지 않고 언제든 되살릴 수 있어요.';
+  static const lead = '제주 술과 경험하기 체험 정보를 찾고, 고치고, 새로 넣고, 숨깁니다. 숨긴 것은 화면에 나오지 않고 언제든 되살릴 수 있어요.';
+  static const tabs = {'sools': '술', 'experiences': '경험하기 체험'};
   static const open = '관리자';
   static const passwordLabel = '관리자 비밀번호';
   static const enter = '들어가기';
@@ -316,5 +317,45 @@ class AdminText {
     'intro': '소개',
     'feature': '특징 · 어울리는 음식',
     'awards': '수상(한 줄에 하나)',
+  };
+}
+
+/// 관리자 모드 > 경험하기 체험 문구. 관리자 화면은 한국어만 둡니다(웹 brand.ts 의 ADMIN_EXPERIENCE 와 같음).
+class AdminExperienceText {
+  static const searchPlaceholder = '곳 이름 · 지역 · 체험 종류 · 프로그램으로 찾기';
+  static const statuses = {'all': '전체', 'visible': '보이는 곳', 'hidden': '숨긴 곳'};
+  static const add = '새 곳 넣기';
+  static const empty = '찾는 곳이 없어요.';
+  static String count(int n) => '$n곳';
+  static String programs(int n) => '프로그램 $n개';
+  static String formEdit(String name) => '$name 고치기';
+  static String confirmHide(String name) => "'$name'을(를) 숨길까요? 경험하기 화면에서 빠지고, 나중에 되살릴 수 있어요.";
+  static const englishNote =
+      '영어 화면의 글(api/data/experiences_en.json)은 여기서 바뀌지 않아요. 사진 · 편의 정보는 출처가 있는 자료라 여기서 고치지 않고, 새 곳은 사진 없이 보여요.';
+  static const programsTitle = '체험 프로그램';
+  static const addProgram = '프로그램 더하기';
+  static const removeProgram = '빼기';
+  static String programLabel(int n) => '프로그램 $n';
+  static const fields = {
+    'slug': '주소 이름 * (영문 소문자 · 숫자 · -, 넣은 뒤에는 못 바꿈)',
+    'name': '곳 이름 *',
+    'area': '지역(예: 제주시 애월읍)',
+    'contact': '대표 문의 전화',
+    'booking': '예약 조건 · 휴무',
+    'address': '주소',
+    'homepage': '홈페이지(https://…)',
+    'instagram': '인스타그램(https://…)',
+    'source': '원문 안내 주소(https://…)',
+    'checked': '원문 확인한 날(예: 2026-12-07)',
+    'intro': '한 줄 소개',
+    'kinds': '체험 종류(한 줄에 하나, 카드 꼬리표)',
+  };
+  static const programFields = {
+    'title': '프로그램 이름 *',
+    'what': '무엇을 하나',
+    'duration': '걸리는 시간',
+    'price': '요금',
+    'booking': '예약 조건',
+    'contact': '문의 전화',
   };
 }
