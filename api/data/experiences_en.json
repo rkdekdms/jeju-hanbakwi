@@ -1,0 +1,160 @@
+{
+  "seongeup": {
+    "name": "Seongeup Folk Village workshop",
+    "area": "Pyoseon-myeon, Seogwipo",
+    "kinds": [
+      "Brewing Omegi-sul",
+      "Brewing Gosori-sul",
+      "Making nuruk"
+    ],
+    "intro": "Brew Jeju's traditional liquors at a workshop inside the folk village.",
+    "address": "",
+    "booking": "Reservation required",
+    "photo": {
+      "alt": "Thatched roofs of Seongeup Folk Village seen from the south gate",
+      "credit": "Trainholic",
+      "license": "CC BY-SA 4.0"
+    },
+    "programs": [
+      {
+        "title": "Brewing Omegi-sul",
+        "what": "Brew and taste Omegi-sul, Jeju's millet liquor, and make traditional nuruk (fermentation starter).",
+        "duration": "1–2 hours",
+        "price": "KRW 30,000–50,000",
+        "booking": "Open all year · reservation required"
+      },
+      {
+        "title": "Brewing Gosori-sul",
+        "what": "Brew and taste Gosori-sul, Jeju's distilled liquor, and make traditional nuruk and hand-made makgeolli.",
+        "duration": "4 hours",
+        "price": "Up to KRW 25,000",
+        "booking": "Reservation only"
+      }
+    ],
+    "amenities": null
+  },
+  "gosori": {
+    "name": "Jeju Gosorisul Ikneunjip",
+    "area": "Pyoseon-myeon, Seogwipo",
+    "kinds": [
+      "Making nuruk",
+      "Brewing swindari"
+    ],
+    "intro": "Master Kim Hee-suk (Korea Food Master No. 84, Jeju Intangible Cultural Heritage No. 11) and her apprentices brew Jeju liquor the old way.",
+    "address": "4726 Jungsangandong-ro, Pyoseon-myeon, Seogwipo",
+    "booking": "2–50 people · closing days vary, ask ahead",
+    "photo": {
+      "alt": "The gosori (still) shaped sign in the yard of Jeju Gosorisul Ikneunjip, with its buildings behind a stone wall",
+      "credit": "The Sool Tourism",
+      "license": "Official photo (for learning)"
+    },
+    "programs": [
+      {
+        "title": "Making nuruk & brewing swindari",
+        "what": "Learn how to make nuruk the traditional way from a Korea Food Master.",
+        "duration": "1 hour 20 minutes",
+        "price": "KRW 40,000",
+        "booking": ""
+      }
+    ],
+    "amenities": {
+      "facilities": [
+        "Restroom",
+        "Wi-Fi",
+        "Café",
+        "Air conditioning",
+        "No smoking"
+      ],
+      "kids": "Welcome",
+      "sameDay": "Not available",
+      "accessible": "No special facilities",
+      "language": "Not available"
+    }
+  },
+  "gottbatt": {
+    "name": "Jeju Gottbatt",
+    "area": "Jungmun (Sangye-dong), Seogwipo",
+    "kinds": [
+      "Distilling gin",
+      "Brewing tangerine makgeolli"
+    ],
+    "intro": "A brewery next to a tangerine orchard that distills and brews with Jeju ingredients.",
+    "address": "1262 Iljuseo-ro, Seogwipo",
+    "booking": "Book on the website (same day by phone) · closed Tue · Wed",
+    "photo": {
+      "alt": "The two-story red-brick building with rows of arched windows that houses Jeju Gottbatt",
+      "credit": "Jeju Gottbatt official website",
+      "license": "Official photo (for learning)"
+    },
+    "programs": [
+      {
+        "title": "Gin distilling class",
+        "what": "Distill your own gin from Jeju ingredients and take home two 375 ml bottles of it.",
+        "duration": "About 2 hours",
+        "price": "KRW 99,000",
+        "booking": "Year-round"
+      },
+      {
+        "title": "Brewing tangerine makgeolli",
+        "what": "Brew tangerine makgeolli. A cheonhyehyang (citrus) version is also offered.",
+        "duration": "About 1 hour",
+        "price": "Tangerine KRW 50,000 · Cheonhyehyang KRW 60,000",
+        "booking": "Tangerine season only (winter–spring)"
+      }
+    ],
+    "amenities": null
+  },
+  "saemju": {
+    "name": "Jeju Saemju",
+    "area": "Aewol-eup, Jeju City",
+    "kinds": [
+      "Making swindari",
+      "Making omegi rice cakes",
+      "Gosori-sul cocktail"
+    ],
+    "intro": "A brewery that makes Gosori-sul and Omegi-sul with volcanic bedrock water and Jeju produce.",
+    "address": "283 Aewon-ro, Aewol-eup, Jeju City",
+    "booking": "10–50 people · classes on weekdays 10–16 · closing days vary, ask ahead",
+    "photo": {
+      "alt": "The wooden \"Jeju Saemju\" brewery sign and a small building beside a stone wall",
+      "credit": "The Sool Tourism",
+      "license": "Official photo (for learning)"
+    },
+    "programs": [
+      {
+        "title": "Making swindari",
+        "what": "Make swindari, Jeju's summer drink once made by rinsing leftover rice and fermenting it with nuruk.",
+        "duration": "40 minutes",
+        "price": "KRW 20,000",
+        "booking": ""
+      },
+      {
+        "title": "Making omegi rice cakes",
+        "what": "Shape omegi rice cakes, the base of Omegi-sul, by hand.",
+        "duration": "40 minutes",
+        "price": "KRW 20,000",
+        "booking": ""
+      },
+      {
+        "title": "Cocktail making",
+        "what": "Make and taste a cocktail with Jeju Saemju's Gosori-sul following the brewery's recipe. (Adults only)",
+        "duration": "1 hour",
+        "price": "KRW 30,000",
+        "booking": ""
+      }
+    ],
+    "amenities": {
+      "facilities": [
+        "Parking",
+        "Restroom",
+        "Smoking area",
+        "Wi-Fi",
+        "Air conditioning"
+      ],
+      "kids": "Welcome",
+      "sameDay": "Not available",
+      "accessible": "Wheelchair entrance",
+      "language": "Not available (possible with your own interpreter)"
+    }
+  }
+}

@@ -101,12 +101,19 @@
 | GET | `/sools/taste?strength=&taste=&scent=` | - | 취향(도수 · 맛 · 재료)으로 술 추천 |
 | POST | `/sools/chat` | - | 술 안내 챗봇 |
 | GET | `/sools/{id}` | - | 술 하나 (없으면 404) |
+| GET | `/experiences` | - | 경험하기: 술 빚기 · 증류 체험을 하는 곳 목록 |
+| GET | `/experiences/{slug}` | - | 체험하는 곳 하나 (없거나 숨겼으면 404) |
 | GET | `/admin/check` | 관리자 | 관리자 비밀번호 확인 |
 | GET | `/admin/sools?q=&group=&status=` | 관리자 | 술 찾기(숨긴 술 포함) |
 | POST | `/admin/sools` | 관리자 | 술 넣기 |
 | PUT | `/admin/sools/{id}` | 관리자 | 술 고치기 |
 | DELETE | `/admin/sools/{id}` | 관리자 | 술 숨기기(지우지 않음) |
 | POST | `/admin/sools/{id}/restore` | 관리자 | 숨긴 술 되살리기 |
+| GET | `/admin/experiences?q=&status=` | 관리자 | 체험하는 곳 찾기(숨긴 곳 포함) |
+| POST | `/admin/experiences` | 관리자 | 체험하는 곳 넣기 |
+| PUT | `/admin/experiences/{slug}` | 관리자 | 체험하는 곳 고치기 |
+| DELETE | `/admin/experiences/{slug}` | 관리자 | 체험하는 곳 숨기기(지우지 않음) |
+| POST | `/admin/experiences/{slug}/restore` | 관리자 | 숨긴 곳 되살리기 |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
 | GET | `/me` | 필요 | 로그인한 사용자 |
@@ -315,6 +322,29 @@
 
 술 하나(`Sool`). 없으면 `404`. `?lang=en` 이면 영어(위 "술 주소의 언어").
 
+### GET /experiences · GET /experiences/{slug}
+
+경험하기 화면의 자료: 제주에서 술 빚기 · 증류 체험을 하는 곳(`ExperiencePlace`)과 그 곳의 프로그램. 숨긴 곳은 나오지 않습니다. `?lang=en` 이면 영어.
+
+```json
+{
+  "items": [{
+    "slug": "gottbatt", "name": "제주곶밭", "area": "서귀포시 중문(상예동)", "kinds": ["진 증류", "감귤 막걸리 빚기"],
+    "intro": "…", "address": "…", "contact": "064-739-1254", "booking": "…",
+    "homepage": "https://…", "instagram": "", "source": "https://…", "checked": "2026-12-03",
+    "photo": { "kind": "official", "src": "/images/official/….jpg", "alt": "…", "credit": "…", "license": "…", "page": "https://…" },
+    "programs": [{ "title": "진(GIN) 증류 클래스", "what": "…", "duration": "2시간 내외", "price": "99,000원", "booking": "상시", "contact": "" }],
+    "amenities": null
+  }],
+  "total": 4,
+  "checked": "2026-12-03"
+}
+```
+
+- `photo` · `amenities` 는 없으면 `null`(화면은 그 부분을 그리지 않음). 맨 위 `checked` 는 곳들 가운데 가장 최근에 원문을 확인한 날.
+- 자료는 DB 표 `experience_places`(`supabase/migrations/007_experiences.sql`). 007 을 아직 실행하지 않은 DB 면 `api/data/experiences.json`(처음 4곳)으로 답합니다.
+- 영어는 `api/data/experiences_en.json` 의 글(이름 · 지역 · 꼬리표 · 소개 · 주소 · 예약 · 사진 설명 · 편의 정보 · 프로그램 글)만 바꿉니다. 전화 · 링크 · 사진 파일은 언제나 DB 값. 프로그램 수가 한국어와 다르면 프로그램은 한국어 그대로.
+
 ### 관리자 (`/admin/…`)
 
 관리자 한 사람이 술 정보를 찾고 · 넣고 · 고치고 · 숨기는 주소입니다. 모든 주소가 머리글 **`X-Admin-Password`** 를 확인합니다(값은 `api/.env` 의 `ADMIN_PASSWORD`).
@@ -348,6 +378,28 @@
 - `DELETE` 는 **지우지 않고 숨깁니다**(`hidden: true`). 숨긴 술은 `/sools` · 추천 · 챗봇 · `/sools/{id}`(404)에 나오지 않고, `restore` 로 되살립니다.
 - `phone` 이 비어 있으면 공개 주소는 `api/data/sool_phones.json` 의 번호를 씁니다.
 - 영어 글(`api/data/sools_en.json`)은 바뀌지 않습니다. 고친 한국어는 `?lang=en` 화면에 바로 나오지 않고, 새 술은 영어 화면에서도 한국어로 나옵니다.
+
+#### 관리자: 경험하기 체험 (`/admin/experiences…`)
+
+비밀번호 · `401` · `429` · `503`(꺼짐) 규칙은 위와 같습니다. DB 에 `007_experiences.sql` 이 없으면 찾기는 기본 4곳을 보여 주고, 쓰기 주소는 `503` 과 할 일을 돌려줍니다.
+
+- `GET /admin/experiences?q=&status=`: `q` 는 곳 이름 · 지역 · 꼬리표 · 프로그램 이름에서 찾기(띄어쓰기 · 대소문자 무시), `status` 는 `all` · `visible` · `hidden`. 응답 `{ "items": [AdminExperience], "total": 4 }`, `AdminExperience` = `ExperiencePlace` + `"hidden": false`.
+- `POST /admin/experiences`(→ `201`, 본문 `ExperienceCreate` = `ExperienceInput` + `slug`) · `PUT /admin/experiences/{slug}`(본문 `ExperienceInput`):
+
+```json
+{
+  "slug": "hallim-brewery",
+  "name": "한림 양조 체험장", "area": "제주시 한림읍", "kinds": ["막걸리 빚기"],
+  "intro": "", "address": "", "contact": "064-000-0000", "booking": "사전 예약",
+  "homepage": "https://…", "instagram": "", "source": "https://…", "checked": "2026-12-07",
+  "programs": [{ "title": "막걸리 빚기", "what": "", "duration": "1시간", "price": "30,000원", "booking": "", "contact": "" }]
+}
+```
+
+- 반드시: `name`(60자), 프로그램 1~20개(각 `title` 60자). `slug` 는 영문 소문자 · 숫자 · `-` 2~40자이고 **넣을 때만** 정합니다(주소가 되므로 고치지 않음). 같은 `slug` 가 있으면 `409`. `homepage` · `instagram` · `source` 는 `http(s)://` 또는 빈 글, `contact` 는 숫자 · `+-()` · 빈칸만, `checked` 는 `YYYY-MM-DD` 또는 빈 글, 꼬리표 10개 · 하나 30자. 어기면 `422`.
+- `photo` · `amenities` 는 출처가 있는 자료라 이 주소로 고치지 않습니다(고치기는 그대로 두고, 새 곳은 `null`).
+- `DELETE` 는 숨기기, `POST …/restore` 는 되살리기. 없는 곳은 `404`.
+- 영어 글(`experiences_en.json`)은 바뀌지 않습니다(술과 같음).
 
 ### GET /weather
 

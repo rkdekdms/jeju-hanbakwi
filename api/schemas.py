@@ -193,3 +193,116 @@ class AdminSool(Sool):
 class AdminSoolList(BaseModel):
     items: list[AdminSool]
     total: int
+
+
+# ---------- 경험하기 체험 (/experiences, /admin/experiences) ----------
+class ExperiencePhoto(BaseModel):
+    kind: str                      # official(공식 사진) · place(무료 사진) · product(상품 사진)
+    src: str                       # 웹 public 안의 경로
+    alt: str
+    credit: str
+    license: str
+    page: str                      # 원본 쪽 주소
+
+
+class ExperienceProgram(BaseModel):
+    title: str
+    what: str = ""
+    duration: str = ""
+    price: str = ""                # 요금(원문 그대로)
+    booking: str = ""              # 이 프로그램만의 예약 조건
+    contact: str = ""              # 이 프로그램만의 문의 전화
+
+
+class ExperienceAmenities(BaseModel):
+    facilities: list[str] = []
+    kids: str = ""
+    sameDay: str = ""
+    accessible: str = ""
+    language: str = ""
+
+
+class ExperiencePlace(BaseModel):
+    slug: str
+    name: str
+    area: str = ""
+    kinds: list[str] = []
+    intro: str = ""
+    address: str = ""
+    contact: str = ""
+    booking: str = ""
+    homepage: str = ""
+    instagram: str = ""
+    source: str = ""
+    checked: str = ""              # 원문을 확인한 날(YYYY-MM-DD)
+    photo: ExperiencePhoto | None = None
+    programs: list[ExperienceProgram] = []
+    amenities: ExperienceAmenities | None = None
+
+
+class ExperienceList(BaseModel):
+    items: list[ExperiencePlace]
+    total: int
+    checked: str                   # 가장 최근에 확인한 날(화면 위 "확인한 날")
+
+
+_URL = r"^$|^https?://\S+$"
+_PHONE = r"^[0-9+\-() ]*$"
+
+
+class ExperienceProgramInput(BaseModel):
+    title: str = Field(min_length=1, max_length=60, pattern=r"\S")
+    what: str = Field(default="", max_length=500)
+    duration: str = Field(default="", max_length=60)
+    price: str = Field(default="", max_length=100)
+    booking: str = Field(default="", max_length=200)
+    contact: str = Field(default="", max_length=30, pattern=_PHONE)
+
+    @field_validator("title", "what", "duration", "price", "booking", "contact")
+    @classmethod
+    def strip(cls, value: str) -> str:
+        return value.strip()
+
+
+class ExperienceInput(BaseModel):
+    """관리자가 고치는 체험하는 곳. 사진 · 편의 정보는 출처가 있는 자료라 화면에서 고치지 않고 그대로 둡니다."""
+
+    name: str = Field(min_length=1, max_length=60, pattern=r"\S")
+    area: str = Field(default="", max_length=60)
+    kinds: list[str] = Field(default=[], max_length=10)
+    intro: str = Field(default="", max_length=500)
+    address: str = Field(default="", max_length=200)
+    contact: str = Field(default="", max_length=30, pattern=_PHONE)
+    booking: str = Field(default="", max_length=300)
+    homepage: str = Field(default="", max_length=300, pattern=_URL)
+    instagram: str = Field(default="", max_length=300, pattern=_URL)
+    source: str = Field(default="", max_length=300, pattern=_URL)
+    checked: str = Field(default="", pattern=r"^$|^\d{4}-\d{2}-\d{2}$")
+    programs: list[ExperienceProgramInput] = Field(min_length=1, max_length=20)
+
+    @field_validator("name", "area", "intro", "address", "contact", "booking", "homepage", "instagram", "source", "checked")
+    @classmethod
+    def strip(cls, value: str) -> str:
+        return value.strip()
+
+    @field_validator("kinds")
+    @classmethod
+    def clean_kinds(cls, kinds: list[str]) -> list[str]:
+        cleaned = [k.strip() for k in kinds if k.strip()]
+        if any(len(k) > 30 for k in cleaned):
+            raise ValueError("꼬리표 하나는 30자까지입니다.")
+        return cleaned
+
+
+class ExperienceCreate(ExperienceInput):
+    # 주소(/visit/slug)가 되므로 넣을 때만 정하고, 고칠 때는 바꾸지 않습니다(이미 퍼진 링크가 깨지지 않게).
+    slug: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{1,39}$")
+
+
+class AdminExperience(ExperiencePlace):
+    hidden: bool = False
+
+
+class AdminExperienceList(BaseModel):
+    items: list[AdminExperience]
+    total: int

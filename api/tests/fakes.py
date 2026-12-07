@@ -111,6 +111,35 @@ class FakeRepo:
         sool.update(fields)
         return sool
 
+    # 경험하기 체험. experiences_ready = False 면 007 을 안 돌린 DB 처럼 "표가 없다"는 오류를 냅니다.
+    experiences_ready = True
+
+    def _experience_rows(self):
+        if not self.experiences_ready:
+            raise RuntimeError("Could not find the table 'public.experience_places' in the schema cache")
+        if not hasattr(self, "experiences"):
+            from services.experiences import seed_places
+
+            self.experiences = [{**p, "hidden": False} for p in seed_places()]
+        return self.experiences
+
+    def list_experiences(self):
+        return self._experience_rows()
+
+    def get_experience(self, slug):
+        return next((p for p in self._experience_rows() if p["slug"] == slug), None)
+
+    def create_experience(self, place):
+        self._experience_rows().append(place)
+        return place
+
+    def update_experience(self, slug, fields):
+        place = self.get_experience(slug)
+        if place is None:
+            return None
+        place.update(fields)
+        return place
+
     def get_ai_usage(self, subject):
         return self.ai_usage.get(subject, 0)
 

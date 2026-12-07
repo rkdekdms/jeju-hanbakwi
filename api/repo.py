@@ -10,6 +10,8 @@
   get_sool(sool_id) → 보이는 술 하나 또는 None
   list_all_sools(group) · get_sool_any(sool_id) → 숨긴 술까지 (관리자)
   create_sool(sool) → 넣은 술 / update_sool(sool_id, fields) → 바뀐 술 또는 None (관리자)
+  list_experiences() → 체험하는 곳 전부(숨긴 곳 포함, 순서대로) / get_experience(slug) → 한 곳 또는 None
+  create_experience(place) → 넣은 곳 / update_experience(slug, fields) → 바뀐 곳 또는 None (관리자)
   get_ai_usage(subject) → 그 대상이 AI 추천을 받은 횟수(없으면 0)
   add_ai_usage(subject) → 횟수 1 늘리기
 """
@@ -76,6 +78,25 @@ class SupabaseRepo:
     def update_sool(self, sool_id: str, fields: dict):
         """바꿀 칸만 덮어씁니다(숨기기도 {"hidden": True}). 없는 id 면 None."""
         result = self.db.table("sools").update({**fields, "updated_at": "now()"}).eq("id", sool_id).execute()
+        return result.data[0] if result.data else None
+
+    # ---------- 경험하기 체험 (supabase/migrations/007_experiences.sql) ----------
+    # 숨긴 곳도 함께 돌려주고, 거르기는 services/experiences.py 가 합니다(곳이 몇 개뿐이라).
+    def list_experiences(self):
+        return self.db.table("experience_places").select("*").order("sort_order").execute().data
+
+    def get_experience(self, slug: str):
+        result = self.db.table("experience_places").select("*").eq("slug", slug).limit(1).execute()
+        return result.data[0] if result.data else None
+
+    def create_experience(self, place: dict) -> dict:
+        """새 곳을 맨 뒤 순서로 넣습니다. slug 가 겹치면 DB 가 막습니다(부르는 쪽이 먼저 확인)."""
+        last = self.db.table("experience_places").select("sort_order").order("sort_order", desc=True).limit(1).execute().data
+        row = {**place, "sort_order": (last[0]["sort_order"] + 1) if last else 1}
+        return self.db.table("experience_places").insert(row).execute().data[0]
+
+    def update_experience(self, slug: str, fields: dict):
+        result = self.db.table("experience_places").update({**fields, "updated_at": "now()"}).eq("slug", slug).execute()
         return result.data[0] if result.data else None
 
     # ---------- AI 사용 횟수 (supabase/migrations/005_ai_usage.sql) ----------
