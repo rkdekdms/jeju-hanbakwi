@@ -36,7 +36,7 @@ export function PairingSearch() {
       <h2 id="pairing-title" className="sr-only">
         {t.pairingTitle}
       </h2>
-      <p className="text-balance break-keep text-ash">{t.pairingLead}</p>
+      <p className="break-keep text-xs tracking-tighter text-ash sm:text-base sm:tracking-normal">{t.pairingLead}</p>
 
       <form onSubmit={submit} role="search" className="space-y-4">
         <label htmlFor="food" className="block text-sm text-ivory-muted">

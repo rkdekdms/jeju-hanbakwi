@@ -40,7 +40,7 @@ export function GiftPicker() {
       <h2 id="gift-title" className="sr-only">
         {t.giftTitle}
       </h2>
-      <p className="text-balance break-keep text-ash">{t.giftLead}</p>
+      <p className="break-keep text-xs tracking-tighter text-ash sm:text-base sm:tracking-normal">{t.giftLead}</p>
 
       <form onSubmit={submit} className="space-y-4">
         {/* 버튼은 입력칸 바로 옆(넓은 화면)·아래 꽉 찬 줄(휴대폰)에 둡니다. 음식 찾기의 찾기 버튼과 같은 자리 */}
