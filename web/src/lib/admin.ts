@@ -1,12 +1,13 @@
 // 관리자 모드(술 고치기 · 숨기기)의 자료 모양과 순수 함수. 상태는 hooks/useAdmin.ts, 화면은 AdminSools.tsx 가 맡습니다.
 // 서버 규칙(docs/api.md "관리자")과 같은 검사를 화면에서도 먼저 해서, 보내기 전에 무엇이 틀렸는지 알려 줍니다.
+import type { CursorPage } from "./paging";
 import type { Sool } from "./sool";
 
 /** 관리자 비밀번호를 이 탭(sessionStorage)에만 두는 이름. 탭을 닫으면 사라져 남의 PC 에 남지 않습니다. */
 export const ADMIN_PASSWORD_KEY = "tamra-admin-password";
 
 export type AdminSool = Sool & { hidden: boolean };
-export type AdminSoolList = { items: AdminSool[]; total: number };
+export type AdminSoolList = CursorPage<AdminSool>;
 export type AdminStatus = "all" | "visible" | "hidden";
 
 /** 서버에 보내는 술(SoolInput) */

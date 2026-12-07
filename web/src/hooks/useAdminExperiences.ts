@@ -1,36 +1,17 @@
 "use client";
 // 관리자 모드 > 경험하기 체험: 찾기 결과 · 저장 · 숨기기를 들고 서버(/admin/experiences…)에 묻습니다.
 // 비밀번호와 "비밀번호가 틀리면 나가기"는 useAdmin 이 맡고, 여기에는 넘겨받습니다. 화면(AdminExperiences)은 fetch 를 모릅니다.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 import type { AdminExperience, ExperienceInput } from "@/lib/adminExperiences";
-import type { AdminStatus } from "@/lib/admin";
 import { adminListExperiences, adminSaveExperience, adminSetExperienceHidden } from "@/lib/api";
+import { useCursorList } from "./useCursorList";
+
+const placeKey = (place: AdminExperience) => place.slug;
 
 export function useAdminExperiences(password: string | null, handle: (error: unknown) => string) {
-  const [query, setQuery] = useState<{ q: string; status: AdminStatus; attempt: number }>({ q: "", status: "all", attempt: 0 });
-  const [items, setItems] = useState<AdminExperience[] | null>(null);
-  const [listError, setListError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!password) return;
-    let alive = true;
-    adminListExperiences(password, query.q, query.status)
-      .then((data) => {
-        if (!alive) return;
-        setItems(data.items);
-        setListError(null);
-      })
-      .catch((error) => alive && setListError(handle(error)));
-    return () => {
-      alive = false;
-    };
-  }, [password, query, handle]);
-
-  const search = useCallback((q: string, status: AdminStatus) => {
-    setItems(null);
-    setQuery((prev) => ({ q, status, attempt: prev.attempt + 1 }));
-  }, []);
-  const reload = useCallback(() => setQuery((prev) => ({ ...prev, attempt: prev.attempt + 1 })), []);
+  // 찾기 결과와 "더 보기"(커서)는 useCursorList 가 들고 있습니다.
+  const list = useCursorList(password, adminListExperiences, placeKey, handle);
+  const { reload } = list;
 
   /** 성공하면 목록을 다시 불러오고 null, 실패하면 오류 글. */
   const run = useCallback(
@@ -51,5 +32,5 @@ export function useAdminExperiences(password: string | null, handle: (error: unk
   const save = useCallback((input: ExperienceInput, slug: string | null) => run((pw) => adminSaveExperience(pw, input, slug)), [run]);
   const setHidden = useCallback((slug: string, hidden: boolean) => run((pw) => adminSetExperienceHidden(pw, slug, hidden)), [run]);
 
-  return { query, items, listError, search, reload, save, setHidden };
+  return { ...list, save, setHidden };
 }

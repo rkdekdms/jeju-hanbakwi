@@ -117,7 +117,7 @@ export function AdminExperiences({ password, handle }: { password: string | null
         {!admin.listError && admin.items?.length === 0 && <p className={notice}>{T.empty}</p>}
         {!admin.listError && admin.items && admin.items.length > 0 && (
           <div className="space-y-3">
-            <p className="text-sm text-ash">{T.count(admin.items.length)}</p>
+            <p className="text-sm text-ash">{T.count(admin.items.length, admin.total)}</p>
             <ul className="divide-y divide-night-line rounded-soft border border-night-line">
               {admin.items.map((place) => (
                 <li key={place.slug} className={`flex flex-wrap items-center gap-3 px-5 py-4 ${place.hidden ? "opacity-60" : ""}`}>
@@ -145,6 +145,16 @@ export function AdminExperiences({ password, handle }: { password: string | null
                 </li>
               ))}
             </ul>
+            {admin.moreError && (
+              <p className="text-sm text-amber" role="alert">
+                {admin.moreError}
+              </p>
+            )}
+            {admin.hasMore && (
+              <button type="button" className={nightChip(false)} onClick={admin.loadMore} disabled={admin.moreLoading}>
+                {admin.moreLoading ? ADMIN.moreLoading : ADMIN.more}
+              </button>
+            )}
           </div>
         )}
       </div>

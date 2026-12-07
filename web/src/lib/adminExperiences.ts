@@ -2,9 +2,10 @@
 // 상태는 hooks/useAdminExperiences.ts, 화면은 AdminExperiences.tsx 가 맡습니다.
 // 서버 규칙(docs/api.md "관리자: 경험하기 체험")과 같은 검사를 화면에서도 먼저 해서, 보내기 전에 무엇이 틀렸는지 알려 줍니다.
 import type { ExperiencePlace, ExperienceProgram } from "./experiences";
+import type { CursorPage } from "./paging";
 
 export type AdminExperience = ExperiencePlace & { hidden: boolean };
-export type AdminExperienceList = { items: AdminExperience[]; total: number };
+export type AdminExperienceList = CursorPage<AdminExperience>;
 
 /** 서버에 보내는 곳(ExperienceInput). 넣을 때만 slug 를 함께 보냅니다. 사진 · 편의 정보는 여기서 고치지 않습니다. */
 export type ExperienceInput = {

@@ -4,6 +4,7 @@ import { TAMRA } from "./brand";
 import { textFor, type Lang } from "./lang";
 import type { AdminSool, AdminSoolList, AdminStatus, SoolInput } from "./admin";
 import type { AdminExperience, AdminExperienceList, ExperienceInput } from "./adminExperiences";
+import { PAGE_SIZE } from "./paging";
 import type { ChatLine, SoolChatReply } from "./chat";
 import type { ExperienceList, ExperiencePlace } from "./experiences";
 import type { Sool, SoolList, SoolPairing, SoolTasteResult, TasteAnswers } from "./sool";
@@ -124,11 +125,17 @@ export function adminCheck(password: string): Promise<{ ok: boolean }> {
   return request("/admin/check", admin(password));
 }
 
-/** 술 찾기 — 숨긴 술 포함 (GET /admin/sools?q=&status=) */
-export function adminListSools(password: string, q: string, status: AdminStatus): Promise<AdminSoolList> {
-  const query = new URLSearchParams({ status });
+/** 찾기 주소의 쿼리. cursor 는 앞 응답의 next_cursor(처음 쪽은 null) */
+function listQuery(q: string, status: AdminStatus, cursor: string | null, limit: number): URLSearchParams {
+  const query = new URLSearchParams({ status, limit: String(limit) });
   if (q.trim()) query.set("q", q.trim());
-  return request(`/admin/sools?${query}`, admin(password));
+  if (cursor) query.set("cursor", cursor);
+  return query;
+}
+
+/** 술 찾기 — 숨긴 술 포함, limit 개씩 (GET /admin/sools?q=&status=&cursor=&limit=) */
+export function adminListSools(password: string, q: string, status: AdminStatus, cursor: string | null = null, limit = PAGE_SIZE): Promise<AdminSoolList> {
+  return request(`/admin/sools?${listQuery(q, status, cursor, limit)}`, admin(password));
 }
 
 /** 술 넣기 (POST) · 고치기 (PUT) */
@@ -144,11 +151,15 @@ export function adminSetHidden(password: string, id: string, hidden: boolean): P
   return hidden ? request(path, admin(password), undefined, "DELETE") : request(`${path}/restore`, admin(password), {});
 }
 
-/** 체험하는 곳 찾기 — 숨긴 곳 포함 (GET /admin/experiences?q=&status=) */
-export function adminListExperiences(password: string, q: string, status: AdminStatus): Promise<AdminExperienceList> {
-  const query = new URLSearchParams({ status });
-  if (q.trim()) query.set("q", q.trim());
-  return request(`/admin/experiences?${query}`, admin(password));
+/** 체험하는 곳 찾기 — 숨긴 곳 포함, limit 개씩 (GET /admin/experiences?q=&status=&cursor=&limit=) */
+export function adminListExperiences(
+  password: string,
+  q: string,
+  status: AdminStatus,
+  cursor: string | null = null,
+  limit = PAGE_SIZE,
+): Promise<AdminExperienceList> {
+  return request(`/admin/experiences?${listQuery(q, status, cursor, limit)}`, admin(password));
 }
 
 /** 체험하는 곳 넣기 (POST, slug 포함) · 고치기 (PUT /admin/experiences/{slug}) */

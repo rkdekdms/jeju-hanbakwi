@@ -1,9 +1,12 @@
 "use client";
 // 관리자 모드: 비밀번호(이 탭에만 저장) · 술 찾기 결과 · 저장 · 숨기기를 들고 서버(/admin/…)에 묻습니다.
 // 화면(AdminSools)은 이 훅만 쓰고 fetch 는 모릅니다.
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { ADMIN_PASSWORD_KEY, type AdminSool, type AdminStatus, type SoolInput } from "@/lib/admin";
+import { useCallback, useState, useSyncExternalStore } from "react";
+import { ADMIN_PASSWORD_KEY, type AdminSool, type SoolInput } from "@/lib/admin";
 import { adminCheck, adminListSools, adminSaveSool, adminSetHidden, ApiError, errorMessage } from "@/lib/api";
+import { useCursorList } from "./useCursorList";
+
+const soolKey = (sool: AdminSool) => sool.id;
 
 function readPassword(): string | null {
   try {
@@ -34,9 +37,6 @@ export function useAdmin() {
   const password = useSyncExternalStore(subscribe, readPassword, () => null);
   const [checking, setChecking] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
-  const [query, setQuery] = useState<{ q: string; status: AdminStatus; attempt: number }>({ q: "", status: "all", attempt: 0 });
-  const [items, setItems] = useState<AdminSool[] | null>(null);
-  const [listError, setListError] = useState<string | null>(null);
 
   /** 비밀번호가 틀렸다는 답(401)이 오면 나가게 합니다(다른 곳에서 비밀번호가 바뀐 경우 등). */
   const handle = useCallback((error: unknown) => {
@@ -62,31 +62,11 @@ export function useAdmin() {
     }
   }, []);
 
-  const logout = useCallback(() => {
-    writePassword(null);
-    setItems(null);
-  }, []);
+  const logout = useCallback(() => writePassword(null), []);
 
-  useEffect(() => {
-    if (!password) return;
-    let alive = true;
-    adminListSools(password, query.q, query.status)
-      .then((data) => {
-        if (!alive) return;
-        setItems(data.items);
-        setListError(null);
-      })
-      .catch((error) => alive && setListError(handle(error)));
-    return () => {
-      alive = false;
-    };
-  }, [password, query, handle]);
-
-  const search = useCallback((q: string, status: AdminStatus) => {
-    setItems(null);
-    setQuery((prev) => ({ q, status, attempt: prev.attempt + 1 }));
-  }, []);
-  const reload = useCallback(() => setQuery((prev) => ({ ...prev, attempt: prev.attempt + 1 })), []);
+  // 찾기 결과와 "더 보기"(커서)는 useCursorList 가 들고 있습니다.
+  const list = useCursorList(password, adminListSools, soolKey, handle);
+  const { reload } = list;
 
   /** 넣기(id 없음) · 고치기. 성공하면 목록을 다시 불러오고 null, 실패하면 오류 글. */
   const save = useCallback(
@@ -118,5 +98,5 @@ export function useAdmin() {
   );
 
   // password · handle 은 체험 관리(useAdminExperiences)도 같이 씁니다.
-  return { password, handle, loggedIn: !!password, checking, loginError, login, logout, query, items, listError, search, reload, save, setHidden };
+  return { password, handle, loggedIn: !!password, checking, loginError, login, logout, ...list, save, setHidden };
 }
