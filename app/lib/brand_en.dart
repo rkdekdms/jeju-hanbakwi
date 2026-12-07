@@ -376,6 +376,27 @@ class EnStrings extends Strings {
   @override
   String get soolLoading => 'Loading Jeju liquors…';
   @override
+  String get chatOpen => 'Ask about sool';
+  @override
+  String get chatTitle => 'Jeju Sool Guide';
+  @override
+  String get chatReset => 'New chat';
+  @override
+  String get chatGreeting =>
+      "Hi! Ask me anything about Jeju sool — a drink's name, the food you're having, or the flavors you like.";
+  @override
+  List<String> get chatExamples => const ['What is Gosorisul?', 'What goes with grilled black pork?', 'Recommend a sweet, light drink'];
+  @override
+  String get chatPlaceholder => 'Ask about Jeju sool';
+  @override
+  String get chatSend => 'Send';
+  @override
+  String get chatLoading => 'Writing an answer…';
+  @override
+  String chatFreeLeft(int left, int total) => '$left free AI ${left == 1 ? 'answer' : 'answers'} left today ($total a day)';
+  @override
+  String get chatNotice => 'For ages 19 and over. Never drink before driving.';
+  @override
   String get soolRetry => 'Try again';
 
   // 서버 오류 문구는 한국어로만 오므로, 영어에서는 같은 뜻의 일반 안내로 바꿉니다.

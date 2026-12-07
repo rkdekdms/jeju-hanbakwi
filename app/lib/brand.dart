@@ -197,6 +197,17 @@ abstract class Strings {
   String get sheetClose;
   String get soolEmpty;
   String get soolLoading;
+  // 술 안내 챗봇(ChatScreen). 어느 탭에서나 오른쪽 아래 단추로 엽니다.
+  String get chatOpen;
+  String get chatTitle;
+  String get chatReset;
+  String get chatGreeting;
+  List<String> get chatExamples;
+  String get chatPlaceholder;
+  String get chatSend;
+  String get chatLoading;
+  String chatFreeLeft(int left, int total);
+  String get chatNotice;
   String get soolRetry;
 
   /// 불러오기 오류 문구. [serverMessage] 는 api_client 가 만든 한국어 문구입니다.

@@ -56,6 +56,35 @@ void main() {
     expect(r.items.single.byAi, isTrue);
   });
 
+  test('postChat: 대화를 JSON 본문으로 POST 하고 답 · 술 · quota 를 읽는다', () async {
+    late http.Request sent;
+    final api = clientWith((req) {
+      sent = req;
+      return jsonResponse({
+        'reply': '고소리술은 증류주예요.',
+        'mode': 'ai',
+        'sools': [soolJson()],
+        'quota': {'free_total': 10, 'free_left': 9, 'own_key': false},
+      });
+    });
+    final r = await api.postChat(
+      const [ChatMessage(role: 'user', text: '고소리술?')],
+      lang: AppLang.en,
+      deviceId: 'device-1234',
+    );
+    expect(sent.method, 'POST');
+    expect(calls.single.toString(), 'http://api.test/sools/chat?lang=en');
+    expect(sent.headers['X-Device-Id'], 'device-1234');
+    expect(jsonDecode(utf8.decode(sent.bodyBytes)), {
+      'messages': [
+        {'role': 'user', 'text': '고소리술?'},
+      ],
+    });
+    expect(r.reply, '고소리술은 증류주예요.');
+    expect(r.sools.single.name, '귀감');
+    expect(r.quota!.freeLeft, 9);
+  });
+
   test('getTaste: 세 답을 쿼리로 보낸다', () async {
     final api = clientWith((_) => jsonResponse({'items': <Object>[], 'total': 0}));
     final r = await api.getTaste(const TasteAnswers(strength: 'strong', taste: 'clean', scent: 'grain'));

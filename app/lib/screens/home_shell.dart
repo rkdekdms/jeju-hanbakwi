@@ -5,6 +5,7 @@ import '../theme.dart';
 import '../widgets/about_sheet.dart';
 import '../widgets/brand_logo.dart';
 import '../widgets/language_switch.dart';
+import 'chat_screen.dart';
 import 'map_screen.dart';
 import 'recommend_screen.dart';
 import 'visit_screen.dart';
@@ -37,6 +38,14 @@ class _HomeShellState extends State<HomeShell> {
     // 이름 줄(이름 + 언어 버튼)은 좁은 화면 · 넓은 화면 모두 웹의 머리글처럼 맨 위에 둡니다.
     // (왼쪽 메뉴는 폭이 좁아 언어 버튼이 들어가지 않아서, 메뉴 위에 이름을 따로 두지 않습니다)
     final wide = MediaQuery.sizeOf(context).width >= 768;
+    // 술 안내 챗봇: 어느 탭에서나 오른쪽 아래 단추로 엽니다(웹의 "술 상담" 단추와 같음).
+    final chatButton = FloatingActionButton.extended(
+      onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ChatScreen())),
+      backgroundColor: AppColors.amber,
+      foregroundColor: AppColors.night,
+      icon: const Icon(Icons.chat_bubble_outline),
+      label: Text(s.chatOpen),
+    );
     final body = SafeArea(
       bottom: false,
       child: Column(
@@ -59,6 +68,7 @@ class _HomeShellState extends State<HomeShell> {
 
     if (wide) {
       return Scaffold(
+        floatingActionButton: chatButton,
         body: Row(
           children: [
             NavigationRail(
@@ -77,6 +87,7 @@ class _HomeShellState extends State<HomeShell> {
       );
     }
     return Scaffold(
+      floatingActionButton: chatButton,
       body: body,
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,

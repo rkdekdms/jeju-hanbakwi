@@ -7,11 +7,14 @@ import '../theme.dart';
 import 'links.dart';
 import 'night_chip.dart';
 
-/// 음식 추천 결과 아래: AI 추천을 몇 번 더 쓸 수 있는지, 무료를 다 썼으면 내 Gemini API 키를 넣는 칸.
+/// 음식 추천 결과 아래 · 챗봇 안: AI 추천을 몇 번 더 쓸 수 있는지, 무료를 다 썼으면 내 Gemini API 키를 넣는 칸.
 /// 웹 AiQuotaNote.tsx 와 같은 차례입니다. 규칙은 서버가 정하고, 키는 이 기기에만 저장합니다(AiKeyController).
 class AiQuotaNote extends StatefulWidget {
-  const AiQuotaNote({super.key, required this.quota, required this.onRetry});
+  const AiQuotaNote({super.key, required this.quota, required this.onRetry, this.freeText});
   final AiQuota quota;
+
+  /// 남은 무료 횟수 글을 바꿀 때(챗봇은 "하루 N번"이라 음식 추천과 글이 다름)
+  final String Function(int left, int total)? freeText;
 
   /// 키를 저장한 뒤 같은 음식을 그 키로 다시 찾습니다.
   final VoidCallback onRetry;
@@ -47,7 +50,7 @@ class _AiQuotaNoteState extends State<AiQuotaNote> {
     final aiKey = AppScope.of(context).aiKey;
     final state = quotaState(widget.quota);
     final message = switch (state) {
-      QuotaState.free => s.aiFreeLeft(widget.quota.freeLeft, widget.quota.freeTotal),
+      QuotaState.free => (widget.freeText ?? s.aiFreeLeft)(widget.quota.freeLeft, widget.quota.freeTotal),
       QuotaState.ownKey => s.aiOwnKey,
       QuotaState.used => s.aiUsed,
       QuotaState.limited => s.aiLimited,

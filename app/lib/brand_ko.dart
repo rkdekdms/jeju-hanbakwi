@@ -343,6 +343,26 @@ class KoStrings extends Strings {
   @override
   String get soolLoading => '제주의 술을 불러오는 중이에요…';
   @override
+  String get chatOpen => '술 상담';
+  @override
+  String get chatTitle => '제주 술 상담';
+  @override
+  String get chatReset => '새 대화';
+  @override
+  String get chatGreeting => '안녕하세요! 제주 술이 궁금하면 물어보세요. 술 이름, 함께 먹을 음식, 좋아하는 맛 무엇이든 좋아요.';
+  @override
+  List<String> get chatExamples => const ['고소리술은 어떤 술이야?', '갈치조림에 어울리는 술', '달콤하고 순한 술 추천해 줘'];
+  @override
+  String get chatPlaceholder => '제주 술에 대해 물어보세요';
+  @override
+  String get chatSend => '보내기';
+  @override
+  String get chatLoading => '답을 쓰고 있어요…';
+  @override
+  String chatFreeLeft(int left, int total) => '오늘 AI 상담 무료 $left번 남았어요 (하루 $total번)';
+  @override
+  String get chatNotice => '만 19세 이상만 이용해 주세요. 운전 전에는 마시지 마세요.';
+  @override
   String get soolRetry => '다시 불러오기';
   @override
   String errorMessage(String serverMessage) => serverMessage;

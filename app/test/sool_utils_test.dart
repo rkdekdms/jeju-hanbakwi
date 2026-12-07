@@ -89,6 +89,22 @@ void main() {
     });
   });
 
+  group('챗봇 글 · 대화', () {
+    test('질문을 다듬고 200자까지', () {
+      expect(normalizeChatText('  고소리술   알려줘 '), '고소리술 알려줘');
+      expect(normalizeChatText('가' * 300), hasLength(maxChatText));
+    });
+
+    test('서버에 보낼 대화: 최근 10개, 맨 앞은 사용자 질문', () {
+      final many = [for (var i = 0; i < 15; i++) ChatMessage(role: i.isEven ? 'user' : 'bot', text: '$i')];
+      final sent = historyForServer(many);
+      expect(sent.length, lessThanOrEqualTo(maxChatHistory));
+      expect(sent.first.isUser, isTrue);
+      expect(sent.last.text, '14');
+      expect(historyForServer(const [ChatMessage(role: 'bot', text: '안녕')]), isEmpty);
+    });
+  });
+
   group('normalizeFood', () {
     test('앞뒤 빈칸을 지우고 가운데 빈칸은 하나로 줄인다', () => expect(normalizeFood('  광어   회 '), '광어 회'));
     test('빈칸만 있으면 빈 값', () => expect(normalizeFood('   '), ''));

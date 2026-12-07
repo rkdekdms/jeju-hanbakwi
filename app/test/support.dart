@@ -115,6 +115,27 @@ class FakeApi extends ApiClient {
     });
   }
 
+  /// 챗봇에 보낸 대화(서버로 갈 모양)
+  final List<List<ChatMessage>> chatCalls = [];
+
+  @override
+  Future<SoolChatReply> postChat(
+    List<ChatMessage> messages, {
+    AppLang lang = AppLang.ko,
+    String? deviceId,
+    String? apiKey,
+  }) async {
+    langCalls.add(lang);
+    chatCalls.add(messages);
+    _maybeFail();
+    return SoolChatReply.fromJson({
+      'reply': '${messages.last.text}에 대한 답이에요.',
+      'mode': 'rule',
+      'sools': [sools[1]],
+      'quota': ?quota,
+    });
+  }
+
   @override
   Future<SoolTasteResult> getTaste(TasteAnswers answers, {AppLang lang = AppLang.ko}) async {
     langCalls.add(lang);

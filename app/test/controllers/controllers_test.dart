@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/controllers/age_gate_controller.dart';
+import 'package:jeju_hanbakwi/controllers/chat_controller.dart';
 import 'package:jeju_hanbakwi/controllers/favorites_controller.dart';
 import 'package:jeju_hanbakwi/controllers/language_controller.dart';
 import 'package:jeju_hanbakwi/controllers/load_status.dart';
@@ -160,6 +161,48 @@ void main() {
       api.pending['삼겹살']!.complete(pairingOf('삼겹살'));
       await first;
       expect(c.data!.food, '치즈');
+    });
+  });
+
+  group('ChatController', () {
+    test('빈 글은 보내지 않고, 질문을 다듬어 묻고 답과 술을 더한다', () async {
+      final api = FakeApi();
+      final c = ChatController(api, korean());
+      expect(c.send('   '), isFalse);
+      expect(c.send('  고소리술   알려줘 '), isTrue);
+      expect(c.loading, isTrue);
+      await pumpEventQueue();
+      expect(api.chatCalls.single.map((m) => m.text), ['고소리술 알려줘']);
+      expect(c.loading, isFalse);
+      expect(c.messages.map((m) => m.role), ['user', 'bot']);
+      expect(c.messages.last.sools.single.name, '귀감');
+    });
+
+    test('두 번째 질문은 앞 대화와 함께 보낸다', () async {
+      final api = FakeApi();
+      final c = ChatController(api, korean());
+      c.send('첫 질문');
+      await pumpEventQueue();
+      c.send('둘째 질문');
+      await pumpEventQueue();
+      expect(api.chatCalls.last.map((m) => m.role), ['user', 'bot', 'user']);
+      expect(c.messages, hasLength(4));
+    });
+
+    test('오류 뒤 다시 묻기는 같은 질문으로, 새 대화는 비운다', () async {
+      final api = FakeApi(fail: true);
+      final c = ChatController(api, korean());
+      c.send('치킨');
+      await pumpEventQueue();
+      expect(c.error, isNotNull);
+      expect(c.messages.single.isUser, isTrue);
+      api.fail = false;
+      c.retry();
+      await pumpEventQueue();
+      expect(api.chatCalls.map((m) => m.single.text), ['치킨', '치킨']);
+      expect(c.error, isNull);
+      c.reset();
+      expect(c.messages, isEmpty);
     });
   });
 

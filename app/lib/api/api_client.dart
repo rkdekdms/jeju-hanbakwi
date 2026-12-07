@@ -58,19 +58,50 @@ class ApiClient {
     await _get('/sools/taste', query: {...answers.toQuery(), ..._langQuery(lang)}) as Map<String, dynamic>,
   );
 
+  /// 술 안내 챗봇 (POST /sools/chat). [messages] 는 historyForServer 로 다듬어서 넘깁니다.
+  Future<SoolChatReply> postChat(
+    List<ChatMessage> messages, {
+    AppLang lang = AppLang.ko,
+    String? deviceId,
+    String? apiKey,
+  }) async => SoolChatReply.fromJson(
+    await _send(
+          '/sools/chat',
+          query: _langQuery(lang),
+          headers: {'X-Device-Id': ?deviceId, 'X-Gemini-Key': ?apiKey},
+          body: {'messages': [for (final m in messages) m.toJson()]},
+        )
+        as Map<String, dynamic>,
+  );
+
   // ---- 공통 처리 ----
 
   /// 한국어는 서버의 기본값이라 붙이지 않습니다(주소가 예전과 같아 캐시 · 로그를 그대로 씀). 영어만 `lang=en`.
   Map<String, String> _langQuery(AppLang lang) => lang == AppLang.ko ? const {} : {'lang': lang.name};
 
-  Future<dynamic> _get(String path, {Map<String, String>? query, Map<String, String> headers = const {}}) async {
+  Future<dynamic> _get(String path, {Map<String, String>? query, Map<String, String> headers = const {}}) =>
+      _send(path, query: query, headers: headers);
+
+  /// [body] 가 있으면 POST(JSON), 없으면 GET.
+  Future<dynamic> _send(
+    String path, {
+    Map<String, String>? query,
+    Map<String, String> headers = const {},
+    Object? body,
+  }) async {
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: (query == null || query.isEmpty) ? null : query);
+    final allHeaders = {'Accept': 'application/json', ...headers};
 
     final http.Response response;
     try {
       // AI 추천은 서버에서 12초까지 걸릴 수 있어 넉넉히 기다립니다.
-      response = await _client
-          .get(uri, headers: {'Accept': 'application/json', ...headers})
+      response = await (body == null
+              ? _client.get(uri, headers: allHeaders)
+              : _client.post(
+                  uri,
+                  headers: {...allHeaders, 'Content-Type': 'application/json; charset=utf-8'},
+                  body: utf8.encode(jsonEncode(body)),
+                ))
           .timeout(const Duration(seconds: 30));
     } catch (_) {
       // 서버가 꺼져 있거나 주소가 틀린 경우. 앱이 죽지 않고 안내 문구를 보여 주게 합니다.

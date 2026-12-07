@@ -239,6 +239,29 @@ void main() {
     expect(find.text(ko.heroSools(3)), findsOneWidget);
   });
 
+  testWidgets('술 상담: 단추 → 챗봇 화면, 예시 질문 → 답과 술, 서버가 꺼져도 안내', (tester) async {
+    final api = FakeApi();
+    await pumpApp(tester, api);
+    await passAgeGate(tester);
+
+    await tester.tap(find.text(ko.chatOpen));
+    await tester.pumpAndSettle();
+    expect(find.text(ko.chatTitle), findsOneWidget);
+    expect(find.text(ko.chatGreeting), findsOneWidget);
+
+    await tester.tap(find.text(ko.chatExamples.first));
+    await tester.pumpAndSettle();
+    expect(find.text('${ko.chatExamples.first}에 대한 답이에요.'), findsOneWidget);
+    expect(find.text('귀감'), findsOneWidget);
+
+    api.fail = true;
+    await tester.enterText(find.byType(TextField), '두 번째');
+    await tester.pump(); // 글을 넣은 다음 그림에서 보내기 단추가 켜집니다
+    await tester.tap(find.text(ko.chatSend));
+    await tester.pumpAndSettle();
+    expect(find.text(ko.soolRetry), findsOneWidget);
+  });
+
   testWidgets('추천: 예시 칩으로 음식 추천 → AI 추천 이유가 붙은 카드', (tester) async {
     final api = FakeApi();
     await pumpApp(tester, api);

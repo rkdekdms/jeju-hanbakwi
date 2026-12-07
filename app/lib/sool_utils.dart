@@ -118,6 +118,23 @@ String normalizeFood(String input) {
   return (one.length > maxFoodLength ? one.substring(0, maxFoodLength) : one).trim();
 }
 
+/// 챗봇이 받는 글 길이 · 대화 개수(docs/api.md POST /sools/chat). 넘기면 서버가 422 라 미리 자릅니다.
+const maxChatText = 200;
+const maxChatHistory = 10;
+
+/// 챗봇 질문 다듬기: 앞뒤 빈칸 · 겹친 빈칸을 줄이고 200자까지. 웹 lib/chat.ts normalizeChatText 와 같음.
+String normalizeChatText(String input) {
+  final one = input.trim().replaceAll(RegExp(r'\s+'), ' ');
+  return (one.length > maxChatText ? one.substring(0, maxChatText) : one).trim();
+}
+
+/// 서버에 보낼 대화: 최근 10개까지, 맨 앞은 사용자 질문부터(앞의 챗봇 말은 뺌). 웹 historyForServer 와 같음.
+List<ChatMessage> historyForServer(List<ChatMessage> messages) {
+  final recent = messages.length > maxChatHistory ? messages.sublist(messages.length - maxChatHistory) : messages;
+  final firstUser = recent.indexWhere((m) => m.isUser);
+  return firstUser < 0 ? const [] : recent.sublist(firstUser);
+}
+
 /// 카드에 붙일 이유 글. AI 가 고른 술은 앞에 "AI 추천"을 붙여 사람이 쓴 글과 구별합니다.
 String pickNote(SoolPick pick) => pick.byAi ? 'AI 추천 · ${pick.reason}' : pick.reason;
 

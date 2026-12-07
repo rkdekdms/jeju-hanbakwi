@@ -204,3 +204,33 @@ class TasteAnswers {
 
   Map<String, String> toQuery() => {'strength': strength, 'taste': taste, 'scent': scent};
 }
+
+// ---------- 술 안내 챗봇 (POST /sools/chat) ----------
+
+/// 대화 한 줄. role 은 'user'(사용자) 또는 'bot'(챗봇). 챗봇 답에는 함께 보여 줄 술이 붙을 수 있습니다.
+class ChatMessage {
+  const ChatMessage({required this.role, required this.text, this.sools = const []});
+  final String role;
+  final String text;
+  final List<Sool> sools;
+
+  bool get isUser => role == 'user';
+
+  /// 서버에 보내는 모양(술 카드는 빼고 글만)
+  Map<String, String> toJson() => {'role': role, 'text': text};
+}
+
+class SoolChatReply {
+  const SoolChatReply({required this.reply, required this.mode, required this.sools, this.quota});
+  final String reply;
+  final String mode; // "ai" 또는 "rule"
+  final List<Sool> sools; // 답에서 이야기한 술(DB 에 있는 것만, 3가지까지)
+  final AiQuota? quota;
+
+  factory SoolChatReply.fromJson(Map<String, dynamic> json) => SoolChatReply(
+    reply: json['reply'] as String? ?? '',
+    mode: json['mode'] as String? ?? 'rule',
+    sools: [for (final e in json['sools'] as List? ?? const []) Sool.fromJson(e as Map<String, dynamic>)],
+    quota: json['quota'] is Map<String, dynamic> ? AiQuota.fromJson(json['quota'] as Map<String, dynamic>) : null,
+  );
+}

@@ -34,13 +34,14 @@ RULE_TEXT = {
     "ko": {
         # 술 이름마다 받침이 달라 '은/는'을 붙이지 않는 모양으로 씁니다.
         "sool": "{name}({kind}, {abv}): {brewery}에서 빚는 술이에요. {intro}",
-        "food": "'{food}'에는 이 술들이 어울려요: {names}.",
+        # 질문 문장 전체를 되풀이하면 어색해서, 음식 이름 없이 고른 술만 말합니다.
+        "food": "술 소개 글에 그 음식(또는 같은 갈래 음식)이 나온 술이에요: {names}.",
         "help": "술 이름(예: 고소리술)이나 음식 이름(예: 갈치조림)을 넣어 보세요. 그 술 소개나 어울리는 술을 알려 드릴게요.",
         "abv_unknown": "도수 모름",
     },
     "en": {
         "sool": "{name} ({kind}, {abv}) is made by {brewery}. {intro}",
-        "food": "These go well with '{food}': {names}.",
+        "food": "These drinks mention that food (or a similar one) in their notes: {names}.",
         "help": "Try a drink name (e.g. Gosorisul) or a Korean food name (e.g. 갈치조림) and I'll tell you about it.",
         "abv_unknown": "ABV unknown",
     },
@@ -101,7 +102,7 @@ def rule_reply(question: str, sools: list[dict], lang: str) -> dict:
     picks = [item["sool"] for item in recommend(question, sools)["items"]][:MAX_SOOLS]
     if picks:
         names = ", ".join(s["name"] for s in picks)
-        return {"reply": text["food"].format(food=question.strip(), names=names), "sools": picks}
+        return {"reply": text["food"].format(names=names), "sools": picks}
     return {"reply": text["help"], "sools": []}
 
 
