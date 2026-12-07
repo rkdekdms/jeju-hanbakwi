@@ -97,8 +97,10 @@ export default function BreweryMap({ pins, selectedKey, onSelect }: Props) {
       {/* Leaflet 버튼은 처음 만들 때만 안내 글을 읽어서, 언어가 바뀌면 key 로 새로 만듭니다. */}
       <ZoomControl key={t.mapZoomIn} position="topleft" zoomInTitle={t.mapZoomIn} zoomOutTitle={t.mapZoomOut} />
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        // 어두운 바탕(CARTO Dark Matter, OSM 자료): 사이트의 밤 색과 맞추려고 바꿈. 되돌리려면 tile.openstreetmap.org 주소로.
+        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+        subdomains="abcd"
       />
       <FitBounds pins={pins} />
       {pins.map((pin) => (

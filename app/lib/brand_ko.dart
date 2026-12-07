@@ -93,7 +93,7 @@ class KoStrings extends Strings {
   @override
   String get sourceMapLabel => '지도';
   @override
-  String get sourceMap => '© OpenStreetMap 기여자';
+  String get sourceMap => '© OpenStreetMap 기여자 © CARTO';
   @override
   String get sourcePhotoLabel => '상품 사진';
   @override

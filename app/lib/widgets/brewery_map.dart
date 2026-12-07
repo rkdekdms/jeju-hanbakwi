@@ -14,7 +14,12 @@ import 'links.dart';
 /// 갈래를 바꾸면 부르는 쪽이 [key] 를 바꿔, 보이는 핀이 모두 들어오도록 지도 범위를 다시 맞춥니다.
 /// 지도는 제주도 둘레에 묶어 두고, 왼쪽 위 +/− 버튼으로 확대 · 축소합니다.
 class BreweryMap extends StatefulWidget {
-  const BreweryMap({super.key, required this.pins, required this.selectedKey, required this.onSelect});
+  const BreweryMap({
+    super.key,
+    required this.pins,
+    required this.selectedKey,
+    required this.onSelect,
+  });
   final List<BreweryPin> pins;
   final String? selectedKey;
   final ValueChanged<BreweryPin> onSelect;
@@ -29,7 +34,10 @@ class _BreweryMapState extends State<BreweryMap> {
   // 다른 지역까지 끌려가면 정신없어서, 지도 가운데가 제주도 둘레를 벗어나지 못하게 합니다.
   // 서버 테스트가 양조장 좌표를 위도 33.0~33.7, 경도 126.0~127.0 으로 보장하므로 그보다 조금 넓게 잡았습니다.
   // 웹 BreweryMap.tsx 의 JEJU_BOUNDS 와 같은 값입니다.
-  static final _jejuBounds = LatLngBounds(const LatLng(32.95, 125.95), const LatLng(33.75, 127.05));
+  static final _jejuBounds = LatLngBounds(
+    const LatLng(32.95, 125.95),
+    const LatLng(33.75, 127.05),
+  );
   static const _minZoom = 9.0; // 이보다 더 줄이면 제주도 밖이 너무 많이 보입니다
   static const _maxZoom = 18.0;
 
@@ -61,17 +69,27 @@ class _BreweryMapState extends State<BreweryMap> {
         cameraConstraint: CameraConstraint.containCenter(bounds: _jejuBounds),
         // 핀이 둘 이상이면 모두 보이게 맞춥니다(너무 가까이 들어가지 않게 12까지).
         initialCameraFit: points.length > 1
-            ? CameraFit.coordinates(coordinates: points, padding: const EdgeInsets.all(40), maxZoom: 12)
+            ? CameraFit.coordinates(
+                coordinates: points,
+                padding: const EdgeInsets.all(40),
+                maxZoom: 12,
+              )
             : null,
         // 돌리기는 끕니다. 마우스 휠 확대도 끕니다: 화면을 굴리다 지도 위를 지나면 지도가 세계지도까지 줄어들어서(웹도 같음).
         // 휴대폰의 두 손가락 확대 · 끌기는 그대로 됩니다.
         interactionOptions: const InteractionOptions(
-          flags: InteractiveFlag.all & ~InteractiveFlag.rotate & ~InteractiveFlag.scrollWheelZoom,
+          flags:
+              InteractiveFlag.all &
+              ~InteractiveFlag.rotate &
+              ~InteractiveFlag.scrollWheelZoom,
         ),
       ),
       children: [
         TileLayer(
-          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          // 어두운 바탕(CARTO Dark Matter, OSM 자료): 앱의 밤 색과 맞추려고 바꿈. 되돌리려면 tile.openstreetmap.org 주소로.
+          urlTemplate:
+              'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+          subdomains: const ['a', 'b', 'c', 'd'],
           userAgentPackageName: 'com.goldmagnet.jejuhanbakwi',
         ),
         MarkerLayer(
@@ -99,9 +117,17 @@ class _BreweryMapState extends State<BreweryMap> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _ZoomButton(icon: Icons.add, label: context.strings.mapZoomIn, onTap: () => _zoomBy(1)),
+                _ZoomButton(
+                  icon: Icons.add,
+                  label: context.strings.mapZoomIn,
+                  onTap: () => _zoomBy(1),
+                ),
                 const SizedBox(height: 4),
-                _ZoomButton(icon: Icons.remove, label: context.strings.mapZoomOut, onTap: () => _zoomBy(-1)),
+                _ZoomButton(
+                  icon: Icons.remove,
+                  label: context.strings.mapZoomOut,
+                  onTap: () => _zoomBy(-1),
+                ),
               ],
             ),
           ),
@@ -110,13 +136,14 @@ class _BreweryMapState extends State<BreweryMap> {
         Align(
           alignment: Alignment.bottomRight,
           child: GestureDetector(
-            onTap: () => openLink(context, 'https://www.openstreetmap.org/copyright'),
+            onTap: () =>
+                openLink(context, 'https://www.openstreetmap.org/copyright'),
             child: Container(
               color: AppColors.night.withValues(alpha: 0.75),
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
               child: const FittedBox(
                 child: Text(
-                  '© OpenStreetMap contributors',
+                  '© OpenStreetMap contributors © CARTO',
                   style: TextStyle(fontSize: 11, color: AppColors.ivoryMuted),
                 ),
               ),
@@ -141,14 +168,20 @@ class _BreweryMapState extends State<BreweryMap> {
             children: [
               Text(pin.name, style: AppText.section),
               const SizedBox(height: 6),
-              Text(s.pinSummary(pin.sools.length, pin.precision == '건물'), style: AppText.small),
+              Text(
+                s.pinSummary(pin.sools.length, pin.precision == '건물'),
+                style: AppText.small,
+              ),
               const SizedBox(height: 4),
               Text(pin.address, style: AppText.small),
               // 버튼 글 앞의 여백만큼 왼쪽으로 당겨, 아이콘이 주소 글과 같은 줄에 맞춰 보이게 합니다.
               Transform.translate(
                 offset: const Offset(-8, 0),
                 child: Wrap(
-                  children: [CopyAddressButton(pin.address), if (pin.phone.isNotEmpty) CallButton(pin.phone)],
+                  children: [
+                    CopyAddressButton(pin.address),
+                    if (pin.phone.isNotEmpty) CallButton(pin.phone),
+                  ],
                 ),
               ),
               const SizedBox(height: 12),
@@ -169,7 +202,11 @@ class _BreweryMapState extends State<BreweryMap> {
               // 창은 닫지 않습니다: 지도 앱에서 돌아왔을 때 다른 쪽 버튼도 바로 누를 수 있게.
               _DirectionsButtons(
                 naver: _DirectionsButton(
-                  badge: const _MapBadge(letter: 'N', color: AppColors.naver, ink: Colors.white),
+                  badge: const _MapBadge(
+                    letter: 'N',
+                    color: AppColors.naver,
+                    ink: Colors.white,
+                  ),
                   label: s.directionsNaver,
                   fullLabel: s.directionsNaverA11y,
                   onPressed: () => openAppOrWeb(
@@ -179,11 +216,18 @@ class _BreweryMapState extends State<BreweryMap> {
                   ),
                 ),
                 kakao: _DirectionsButton(
-                  badge: const _MapBadge(letter: 'K', color: AppColors.kakao, ink: AppColors.kakaoInk),
+                  badge: const _MapBadge(
+                    letter: 'K',
+                    color: AppColors.kakao,
+                    ink: AppColors.kakaoInk,
+                  ),
                   label: s.directionsKakao,
                   fullLabel: s.directionsKakaoA11y,
-                  onPressed: () =>
-                      openAppOrWeb(context, kakaoAppUri(pin.lat, pin.lng), kakaoWebUri(pin.name, pin.lat, pin.lng)),
+                  onPressed: () => openAppOrWeb(
+                    context,
+                    kakaoAppUri(pin.lat, pin.lng),
+                    kakaoWebUri(pin.name, pin.lat, pin.lng),
+                  ),
                 ),
               ),
             ],
@@ -233,7 +277,12 @@ class _DirectionsButtons extends StatelessWidget {
 /// 길찾기 버튼 하나: 알약 테두리(테마) + 앞의 작은 지도 앱 표시 + 짧은 이름.
 /// 버튼 글은 짧게 두되, 화면 읽기 프로그램과 툴팁에는 "…로 길찾기" 처럼 뜻을 다 알려 줍니다.
 class _DirectionsButton extends StatelessWidget {
-  const _DirectionsButton({required this.badge, required this.label, required this.fullLabel, required this.onPressed});
+  const _DirectionsButton({
+    required this.badge,
+    required this.label,
+    required this.fullLabel,
+    required this.onPressed,
+  });
   final Widget badge;
   final String label;
   final String fullLabel;
@@ -248,7 +297,9 @@ class _DirectionsButton extends StatelessWidget {
       // 그래서 좌우 여백을 같게 두고, 표시 + 이름 묶음을 알약 한가운데에 놓습니다.
       child: OutlinedButton(
         onPressed: onPressed,
-        style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 16)),
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+        ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -259,7 +310,11 @@ class _DirectionsButton extends StatelessWidget {
               child: Semantics(
                 label: fullLabel,
                 excludeSemantics: true,
-                child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ),
           ],
@@ -271,7 +326,11 @@ class _DirectionsButton extends StatelessWidget {
 
 /// 지도 앱 표시: 20×20 둥근 네모에 굵은 첫 글자(네이버 N · 카카오 K). 색은 각 서비스의 브랜드 색입니다.
 class _MapBadge extends StatelessWidget {
-  const _MapBadge({required this.letter, required this.color, required this.ink});
+  const _MapBadge({
+    required this.letter,
+    required this.color,
+    required this.ink,
+  });
   final String letter;
   final Color color;
   final Color ink;
@@ -283,10 +342,18 @@ class _MapBadge extends StatelessWidget {
         width: 20,
         height: 20,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(5)),
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(5),
+        ),
         child: Text(
           letter,
-          style: TextStyle(fontSize: 12, height: 1, fontWeight: FontWeight.w800, color: ink),
+          style: TextStyle(
+            fontSize: 12,
+            height: 1,
+            fontWeight: FontWeight.w800,
+            color: ink,
+          ),
         ),
       ),
     );
@@ -295,7 +362,11 @@ class _MapBadge extends StatelessWidget {
 
 /// 지도 위 +/− 버튼 하나. 지도를 덜 가리게 40 크기로 두되, 손가락으로 누를 수 있는 정도는 남깁니다.
 class _ZoomButton extends StatelessWidget {
-  const _ZoomButton({required this.icon, required this.label, required this.onTap});
+  const _ZoomButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
   final IconData icon;
   final String label;
   final VoidCallback onTap;
@@ -355,7 +426,11 @@ class _Pin extends StatelessWidget {
               child: Center(
                 child: Text(
                   '${pin.sools.length}',
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.night),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.night,
+                  ),
                 ),
               ),
             ),

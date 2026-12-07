@@ -124,7 +124,7 @@ class EnStrings extends Strings {
   @override
   String get sourceMapLabel => 'Map';
   @override
-  String get sourceMap => '© OpenStreetMap contributors';
+  String get sourceMap => '© OpenStreetMap contributors © CARTO';
   @override
   String get sourcePhotoLabel => 'Photos';
   @override
