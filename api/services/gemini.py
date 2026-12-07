@@ -26,10 +26,11 @@ def ai_enabled() -> bool:
     return bool(settings.gemini_api_key)
 
 
-def ask_json(prompt: str, schema: dict, timeout: float = TIMEOUT_SECONDS, api_key: str | None = None) -> dict:
+def ask_json(prompt: str, schema: dict, timeout: float = TIMEOUT_SECONDS, api_key: str | None = None, model: str | None = None) -> dict:
     """prompt 를 보내고, schema 모양의 JSON 답을 dict 로 돌려줍니다. 실패하면 AiError.
 
     timeout: 화면이 기다리는 추천은 기본 12초. 사람이 돌리는 번역 도구처럼 오래 걸려도 되는 곳은 늘려 씁니다.
+    model: 쓸 모델 이름. 없으면 GEMINI_MODEL.
     api_key: 사용자가 화면에 넣은 자기 키(무료 3번을 다 쓴 뒤). 없으면 서버 키. 받은 키는 이번 한 번만 쓰고 어디에도 남기지 않습니다.
     """
     key = api_key or settings.gemini_api_key
@@ -45,7 +46,7 @@ def ask_json(prompt: str, schema: dict, timeout: float = TIMEOUT_SECONDS, api_ke
     }
     try:
         res = httpx.post(
-            API_URL.format(model=settings.gemini_model),
+            API_URL.format(model=model or settings.gemini_model),
             headers={"x-goog-api-key": key},
             json=body,
             timeout=timeout,

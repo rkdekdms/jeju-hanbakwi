@@ -114,6 +114,8 @@
 | PUT | `/admin/experiences/{slug}` | 관리자 | 체험하는 곳 고치기 |
 | DELETE | `/admin/experiences/{slug}` | 관리자 | 체험하는 곳 숨기기(지우지 않음) |
 | POST | `/admin/experiences/{slug}/restore` | 관리자 | 숨긴 곳 되살리기 |
+| POST | `/admin/ai/plan` | 관리자 | 말로 시킨 일을 AI(Gemini)가 일 목록으로 짜 보여 주기(DB 안 바뀜) |
+| POST | `/admin/ai/apply` | 관리자 | 확인한 일 반영(서버가 다시 검사) |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
 | GET | `/me` | 필요 | 로그인한 사용자 |
@@ -382,6 +384,20 @@
 - `DELETE` 는 **지우지 않고 숨깁니다**(`hidden: true`). 숨긴 술은 `/sools` · 추천 · 챗봇 · `/sools/{id}`(404)에 나오지 않고, `restore` 로 되살립니다.
 - `phone` 이 비어 있으면 공개 주소는 `api/data/sool_phones.json` 의 번호를 씁니다.
 - 영어 글(`api/data/sools_en.json`)은 바뀌지 않습니다. 고친 한국어는 `?lang=en` 화면에 바로 나오지 않고, 새 술은 영어 화면에서도 한국어로 나옵니다.
+
+#### 관리자: AI 명령 (`/admin/ai/…`)
+
+관리자가 입력창에 "한라 생막걸리(탁주 저도, 6%, 750ml, 한라양조) 넣어 줘", "jeju-011 소개 정리해 줘" 처럼 적으면 AI 가 술 · 체험 일을 짭니다. 비밀번호 · `401` · `429` · `503` 규칙은 위와 같습니다. 두 단계라서 AI 가 잘못 알아들어도 DB 는 안전합니다.
+
+1. `POST /admin/ai/plan` 본문 `{ "message": "…" }`(1~2000자) → `{ "reply": "한 줄 안내", "actions": [AiAction] }`. **DB 를 바꾸지 않습니다.** AI(`ADMIN_AI_MODEL`, 기본 `gemini-3.5-flash`, 약 10초)가 없거나 실패하면 `503`.
+2. `POST /admin/ai/apply` 본문 `{ "actions": [AiAction] }`(최대 20) → `{ "results": [{ "label": "…", "ok": true, "detail": "" }] }`. plan 에서 `error` 가 없던 일만 화면이 보내고, 서버가 **같은 검사를 다시 합니다**(화면이 보낸 값을 믿지 않음). 하나가 실패해도 나머지는 계속합니다.
+
+`AiAction` = `{ "op", "target", "label", "fields", "error" }`
+
+- `op`: `sool_create` · `sool_update` · `sool_hide` · `sool_restore` · `place_create` · `place_update` · `place_hide` · `place_restore`. 지우기는 없고 숨기기만 있습니다.
+- `target`: 술 id · 체험 slug(체험 넣기는 새 slug). AI 가 고르는 target 은 실제 있는 id · slug 중에서만 고를 수 있습니다.
+- `fields`: 넣을 칸(넣기) 또는 **바뀌는 칸만**(고치기). 고칠 때 나머지는 지금 값을 지킵니다. 합친 결과가 `SoolInput` · `ExperienceInput` 규칙(길이 · 범위)을 어기면 `error` 에 까닭이 적히고 반영하지 않습니다.
+- `error`: 비어 있으면 반영해도 되는 일. 예: "없는 술입니다.", "바꿀 내용이 없어요.", "abv: Input should be less than or equal to 100".
 
 #### 관리자: 경험하기 체험 (`/admin/experiences…`)
 

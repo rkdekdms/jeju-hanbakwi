@@ -610,3 +610,18 @@ export const ADMIN_EXPERIENCE = {
   },
 };
 
+
+/** 관리자 모드 > AI 비서 문구(한국어만). */
+export const ADMIN_AI = {
+  tab: "AI 비서",
+  lead: "하고 싶은 일을 말로 적으면 AI(Gemini)가 할 일을 짜 줘요. 확인을 눌러야 반영되고, 지우기는 없이 숨기기만 해요.",
+  label: "AI에게 시킬 일",
+  placeholder: "예: 한라 생막걸리(탁주 저도, 6%, 750ml, 한라양조) 새로 넣어 줘 / 증류주 소개 문장 맞춤법 정리해 줘",
+  send: "AI에게 시키기",
+  thinking: "AI가 생각하는 중…",
+  nothing: "할 일을 찾지 못했어요. 더 자세히 적어 주세요.",
+  apply: (n: number) => `${n}개 반영하기`,
+  applying: "반영하는 중…",
+  discard: "버리기",
+  doneNote: "반영했어요. 술 · 경험하기 탭에서 확인해 보세요.",
+};

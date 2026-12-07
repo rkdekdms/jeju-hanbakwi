@@ -3,6 +3,7 @@
 import { TAMRA } from "./brand";
 import { textFor, type Lang } from "./lang";
 import type { AdminSool, AdminSoolList, AdminStatus, SoolInput } from "./admin";
+import type { AiAction, AiPlan, AiResult } from "./adminAi";
 import type { AdminExperience, AdminExperienceList, ExperienceInput } from "./adminExperiences";
 import { PAGE_SIZE } from "./paging";
 import type { ChatLine, SoolChatReply } from "./chat";
@@ -173,4 +174,14 @@ export function adminSaveExperience(password: string, input: ExperienceInput, sl
 export function adminSetExperienceHidden(password: string, slug: string, hidden: boolean): Promise<AdminExperience> {
   const path = `/admin/experiences/${encodeURIComponent(slug)}`;
   return hidden ? request(path, admin(password), undefined, "DELETE") : request(`${path}/restore`, admin(password), {});
+}
+
+/** 관리자 AI: 말을 일 목록으로 (POST /admin/ai/plan). DB 는 바뀌지 않습니다. */
+export function adminAiPlan(password: string, message: string): Promise<AiPlan> {
+  return request("/admin/ai/plan", admin(password), { message });
+}
+
+/** 관리자 AI: 확인한 일 반영 (POST /admin/ai/apply) */
+export function adminAiApply(password: string, actions: AiAction[]): Promise<{ results: AiResult[] }> {
+  return request("/admin/ai/apply", admin(password), { actions });
 }

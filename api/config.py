@@ -26,6 +26,8 @@ class Settings:
     gemini_api_key = _env("GEMINI_API_KEY")
     # 빠른 모델이 기본입니다. 12초 안에 답해야 해서 느린 모델(flash · latest)은 시간 초과가 잦았습니다(2026-12-01 확인).
     gemini_model = _env("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+    # 관리자 AI 명령은 DB 를 바꾸는 일이라 정확해야 합니다. 가벼운 모델은 칸을 빼먹거나 엉뚱한 글을 써서, 느려도 나은 모델을 씁니다(약 10초).
+    admin_ai_model = _env("ADMIN_AI_MODEL") or "gemini-3.5-flash"
 
     # 관리자 모드(/admin/…) 비밀번호. 비어 있으면 관리자 주소는 모두 503(아무도 못 씀).
     admin_password = _env("ADMIN_PASSWORD")

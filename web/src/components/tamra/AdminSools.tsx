@@ -6,8 +6,9 @@
 import { useState, type FormEvent } from "react";
 import { useAdmin } from "@/hooks/useAdmin";
 import { EMPTY_FORM, formFromSool, parseForm, type AdminSool, type AdminStatus, type SoolForm, type SoolInput } from "@/lib/admin";
-import { ADMIN } from "@/lib/brand";
+import { ADMIN, ADMIN_AI } from "@/lib/brand";
 import { formatSpec } from "@/lib/sool";
+import { AdminAi } from "./AdminAi";
 import { AdminExperiences } from "./AdminExperiences";
 import { nightChip, sectionHead } from "./ui";
 
@@ -22,7 +23,7 @@ const STATUSES: { value: AdminStatus; label: string }[] = [
 
 export function AdminSools() {
   const admin = useAdmin();
-  const [tab, setTab] = useState<"sools" | "experiences">("sools");
+  const [tab, setTab] = useState<"ai" | "sools" | "experiences">("ai");
   return (
     <section aria-labelledby="admin-title" className="space-y-8">
       <div className={sectionHead}>
@@ -41,13 +42,19 @@ export function AdminSools() {
       {admin.loggedIn ? (
         <div className="space-y-6">
           <div role="tablist" className="flex gap-2">
-            {(["sools", "experiences"] as const).map((key) => (
+            {(["ai", "sools", "experiences"] as const).map((key) => (
               <button key={key} type="button" role="tab" aria-selected={tab === key} className={nightChip(tab === key)} onClick={() => setTab(key)}>
-                {key === "sools" ? ADMIN.tabSools : ADMIN.tabExperiences}
+                {key === "ai" ? ADMIN_AI.tab : key === "sools" ? ADMIN.tabSools : ADMIN.tabExperiences}
               </button>
             ))}
           </div>
-          {tab === "sools" ? <Manager admin={admin} /> : <AdminExperiences password={admin.password} handle={admin.handle} />}
+          {tab === "ai" ? (
+            <AdminAi password={admin.password} handle={admin.handle} />
+          ) : tab === "sools" ? (
+            <Manager admin={admin} />
+          ) : (
+            <AdminExperiences password={admin.password} handle={admin.handle} />
+          )}
         </div>
       ) : (
         <Login admin={admin} />

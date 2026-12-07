@@ -1,6 +1,7 @@
 """주고받는 자료의 모양. docs/api.md 와 같아야 합니다."""
 
 from enum import Enum
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -308,3 +309,40 @@ class AdminExperienceList(BaseModel):
     items: list[AdminExperience]
     total: int
     next_cursor: str | None = None
+
+
+# ---------- 관리자 AI 명령 (POST /admin/ai/plan · /admin/ai/apply) ----------
+AdminAiOp = Literal["sool_create", "sool_update", "sool_hide", "sool_restore", "place_create", "place_update", "place_hide", "place_restore"]
+
+
+class AdminAiAction(BaseModel):
+    """AI 가 짠 한 가지 일. fields 는 바꿀(넣을) 칸만 — 고칠 때는 나머지를 지금 값에서 가져옵니다."""
+
+    op: AdminAiOp
+    target: str = Field(default="", max_length=60)   # 술 id · 체험 slug(체험 넣기도 새 slug)
+    label: str = Field(default="", max_length=200)   # 화면에 보일 한 줄 설명
+    fields: dict = {}
+    error: str = ""                                  # 지금 할 수 없는 까닭(있으면 반영하지 않음)
+
+
+class AdminAiRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=2000, pattern=r"\S")
+
+
+class AdminAiPlan(BaseModel):
+    reply: str
+    actions: list[AdminAiAction]
+
+
+class AdminAiApplyRequest(BaseModel):
+    actions: list[AdminAiAction] = Field(max_length=20)
+
+
+class AdminAiResult(BaseModel):
+    label: str
+    ok: bool
+    detail: str = ""
+
+
+class AdminAiApplied(BaseModel):
+    results: list[AdminAiResult]

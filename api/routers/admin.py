@@ -11,6 +11,10 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from deps import require_admin
 from repo import get_repo
 from schemas import (
+    AdminAiApplied,
+    AdminAiApplyRequest,
+    AdminAiPlan,
+    AdminAiRequest,
     AdminExperience,
     AdminExperienceList,
     AdminSool,
@@ -20,7 +24,7 @@ from schemas import (
     SoolGroup,
     SoolInput,
 )
-from services import experiences, sool_admin
+from services import admin_ai, experiences, gemini, sool_admin
 from services.paging import BadCursor
 
 router = APIRouter(prefix="/admin", tags=["관리자"], dependencies=[Depends(require_admin)])
@@ -138,3 +142,24 @@ def hide_experience(slug: str, repo=Depends(get_repo)):
 @router.post("/experiences/{slug}/restore", response_model=AdminExperience)
 def restore_experience(slug: str, repo=Depends(get_repo)):
     return _run_place(lambda: experiences.set_hidden(repo, slug, False))
+
+
+# ---------- AI 명령 ----------
+AI_OFF = "AI 를 쓸 수 없습니다. 서버의 GEMINI_API_KEY 를 확인해 주세요."
+
+
+@router.post("/ai/plan", response_model=AdminAiPlan)
+def ai_plan(body: AdminAiRequest, repo=Depends(get_repo)):
+    """말을 일 목록으로 바꿔 보여 줍니다. DB 는 바꾸지 않습니다."""
+    if not gemini.ai_enabled():
+        raise HTTPException(status_code=503, detail=AI_OFF)
+    try:
+        return admin_ai.plan(repo, body.message)
+    except gemini.AiError:
+        raise HTTPException(status_code=503, detail=AI_OFF)
+
+
+@router.post("/ai/apply", response_model=AdminAiApplied)
+def ai_apply(body: AdminAiApplyRequest, repo=Depends(get_repo)):
+    """관리자가 확인한 일만 반영합니다(서버에서 다시 검사)."""
+    return {"results": admin_ai.apply(repo, [a.model_dump() for a in body.actions])}
