@@ -1,4 +1,4 @@
-"""제주의 술 주소(내 과제 탐라아라길): 목록 · 음식 궁합 추천 · 취향 추천 · 하나. 누구나 볼 수 있습니다.
+"""제주의 술 주소(내 과제 탐라아라길): 목록 · 음식 궁합 추천 · 취향 추천 · 챗봇 · 하나. 누구나 볼 수 있습니다.
 
 모든 주소가 lang(ko · en)을 받습니다. 고르기는 한국어 원본으로 하고, 돌려주기 직전에만 영어로 바꿉니다.
 """
@@ -7,10 +7,10 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 
 from constants import SOOL_SOURCE
 from repo import get_repo
-from schemas import Lang, Sool, SoolGroup, SoolList, SoolPairing, SoolTasteResult
+from schemas import Lang, Sool, SoolChatReply, SoolChatRequest, SoolGroup, SoolList, SoolPairing, SoolTasteResult
 from services.sool_i18n import localize, localize_list, localize_picks
 from services.sool_pairing import MAX_FOOD_LENGTH
-from services.ai_quota import TooManyRequests, client_ip, pair_with_quota
+from services.ai_quota import TooManyRequests, chat_with_quota, client_ip, pair_with_quota
 from services.sool_phone import with_phone, with_phones
 from services.sool_taste import Scent, Strength, Taste, recommend_by_taste
 
@@ -50,6 +50,28 @@ def taste_sools(strength: Strength, taste: Taste, scent: Scent, lang: Lang = Lan
     return localize_picks(
         recommend_by_taste(with_phones(repo.list_sools(group=None)), strength, taste, scent), lang.value
     )
+
+
+@router.post("/sools/chat", response_model=SoolChatReply)
+def chat_sools(
+    body: SoolChatRequest,
+    request: Request,
+    lang: Lang = Lang.ko,
+    repo=Depends(get_repo),
+    x_device_id: str | None = Header(default=None),
+    x_gemini_key: str | None = Header(default=None),
+):
+    # 술 안내 챗봇. 횟수 세기 · 자기 키는 services/ai_quota.py, 답 만들기는 services/sool_chat.py 가 맡습니다.
+    ip = client_ip(request.headers, request.client.host if request.client else "")
+    messages = [{"role": m.role.value, "text": m.text} for m in body.messages]
+    try:
+        result = chat_with_quota(
+            messages, with_phones(repo.list_sools(group=None)), repo,
+            lang=lang.value, device_id=x_device_id, ip=ip, own_key=x_gemini_key,
+        )
+    except TooManyRequests:
+        raise HTTPException(status_code=429, detail="너무 자주 물었어요. 1분 뒤에 다시 해 주세요.")
+    return {**result, "sools": localize_list(result["sools"], lang.value)}
 
 
 @router.get("/sools/{sool_id}", response_model=Sool)

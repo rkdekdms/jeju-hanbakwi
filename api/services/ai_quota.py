@@ -21,6 +21,7 @@ from datetime import date
 from functools import partial
 
 from services import gemini
+from services.sool_chat import chat
 from services.sool_pairing_ai import recommend_with_ai
 
 FREE_USES = 3
@@ -123,3 +124,53 @@ def pair_with_quota(
 
 def _quota(free_left: int, *, own_key: bool, key_error: bool = False, limited: bool = False) -> dict:
     return {"free_total": FREE_USES, "free_left": free_left, "own_key": own_key, "key_error": key_error, "limited": limited}
+
+
+# ---------- 술 안내 챗봇(POST /sools/chat) ----------
+# 한 번 묻고 끝나는 음식 추천과 달리 대화는 여러 번 오가므로, 따로 · 하루 단위로 셉니다.
+CHAT_FREE_PER_DAY = 10
+CHAT_IP_DAILY_LIMIT = 50
+
+
+def chat_with_quota(
+    messages: list[dict],
+    sools: list[dict],
+    repo,
+    *,
+    lang: str,
+    device_id: str | None,
+    ip: str,
+    own_key: str | None,
+    today: date | None = None,
+    ask=None,
+) -> dict:
+    """pair_with_quota 와 같은 규칙으로 챗봇 답을 만들고 quota 를 붙입니다."""
+    check_burst(ip)
+    ask = ask or gemini.ask_json
+    day = (today or date.today()).isoformat()
+    ip_tag = _ip_tag(ip)
+    who = device_id if device_id and DEVICE_ID.fullmatch(device_id) else f"ip-{ip_tag}"
+    device_day = f"chat:{who}:{day}"
+    ip_day = f"chat-ip:{ip_tag}:{day}"
+    free_left = max(0, CHAT_FREE_PER_DAY - _used(repo, device_day))
+
+    key = own_key.strip() if own_key else ""
+    if key:
+        good = bool(API_KEY.fullmatch(key))
+        result = chat(messages, sools, lang, ask=partial(ask, api_key=key), enabled=lambda: good)
+        key_error = result.pop("key_error", False) or not good
+        return {**result, "quota": _chat_quota(free_left, own_key=True, key_error=key_error)}
+
+    limited = _used(repo, ip_day) >= CHAT_IP_DAILY_LIMIT
+    use_ai = free_left > 0 and not limited and gemini.ai_enabled()
+    result = chat(messages, sools, lang, ask=ask, enabled=lambda: use_ai)
+    result.pop("key_error", False)
+    if result["mode"] == "ai":
+        _add(repo, device_day)
+        _add(repo, ip_day)
+        free_left -= 1
+    return {**result, "quota": _chat_quota(free_left, own_key=False, limited=limited and free_left > 0)}
+
+
+def _chat_quota(free_left: int, **flags) -> dict:
+    return {**_quota(free_left, **flags), "free_total": CHAT_FREE_PER_DAY}

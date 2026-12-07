@@ -99,6 +99,7 @@
 | GET | `/sools` | - | 제주의 술 목록 (내 과제) |
 | GET | `/sools/pairing?food=` | - | 음식에 어울리는 술 추천 |
 | GET | `/sools/taste?strength=&taste=&scent=` | - | 취향(도수 · 맛 · 재료)으로 술 추천 |
+| POST | `/sools/chat` | - | 술 안내 챗봇 |
 | GET | `/sools/{id}` | - | 술 하나 (없으면 404) |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
@@ -272,6 +273,37 @@
   "total": 1
 }
 ```
+
+### POST /sools/chat
+
+**술 안내 챗봇**. 제주 술 · 어울리는 음식 · 양조장 방문을 묻고 답합니다. `?lang=en` 이면 영어로 답하고 술도 영어로 돌려줍니다.
+머리글 `X-Device-Id` · `X-Gemini-Key` 는 `/sools/pairing` 과 같습니다.
+
+본문(대화의 최근 10개까지, 마지막은 반드시 `user`. 글은 200자까지. 어기면 `422`):
+
+```json
+{ "messages": [
+  { "role": "user", "text": "고소리술은 어떤 술이야?" },
+  { "role": "bot", "text": "고소리술은 …" },
+  { "role": "user", "text": "회랑 어울려?" }
+] }
+```
+
+응답:
+
+```json
+{
+  "reply": "네, 고소리술은 깔끔한 끝맛이라 기름진 방어회와 잘 맞아요.",
+  "mode": "ai",
+  "sools": [Sool],
+  "quota": { "free_total": 10, "free_left": 9, "own_key": false, "key_error": false, "limited": false }
+}
+```
+
+- `mode: "ai"`: AI 에게 우리 DB 의 술 목록과 대화를 주고 답하게 합니다. **답에 함께 보여 줄 술(`sools`, 3가지까지)은 목록에 있는 id 만 받고, 지어낸 술은 버립니다.** 답은 400자까지.
+- `mode: "rule"`: AI 를 못 쓸 때(키 없음 · 실패 · 무료 다 씀). 마지막 질문에 술 이름이 있으면 그 술 소개, 음식 이름이 있으면 `/sools/pairing` 규칙으로 고른 술, 둘 다 없으면 쓰는 방법 안내를 돌려줍니다.
+- 횟수: 위 "AI 사용 횟수"와 같은 방식이지만 따로 셉니다. **기기마다 하루 10번** 무료, 같은 IP 는 하루 50번, 1분에 10번 넘으면 `429`(음식 추천과 함께 셈).
+- 술을 마시라고 부추기지 않고, 운전 · 미성년 · 건강을 물으면 마시지 말라고 답하게 합니다.
 
 ### GET /sools/{id}
 

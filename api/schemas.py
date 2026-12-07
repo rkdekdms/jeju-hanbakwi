@@ -2,7 +2,7 @@
 
 from enum import Enum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from constants import SOOL_GROUPS
 
@@ -119,3 +119,33 @@ class SoolTastePick(BaseModel):
 class SoolTasteResult(BaseModel):
     items: list[SoolTastePick]     # 점수가 높은 술부터 5가지까지
     total: int
+
+
+class ChatRole(str, Enum):
+    user = "user"
+    bot = "bot"
+
+
+class ChatMessage(BaseModel):
+    role: ChatRole
+    text: str = Field(min_length=1, max_length=200, pattern=r"\S")
+
+
+class SoolChatRequest(BaseModel):
+    """대화의 최근 10개까지. 길이를 막아 AI 에 보내는 글이 끝없이 길어지지 않게 합니다."""
+
+    messages: list[ChatMessage] = Field(min_length=1, max_length=10)
+
+    @field_validator("messages")
+    @classmethod
+    def last_is_user(cls, messages: list[ChatMessage]) -> list[ChatMessage]:
+        if messages[-1].role != ChatRole.user:
+            raise ValueError("마지막 메시지는 사용자 질문이어야 합니다.")
+        return messages
+
+
+class SoolChatReply(BaseModel):
+    reply: str                     # 챗봇의 답(화면에 그대로)
+    mode: str                      # "ai" 또는 "rule"
+    sools: list[Sool]              # 답에서 이야기한 술(3가지까지, DB 에 있는 것만)
+    quota: AiQuota | None = None
