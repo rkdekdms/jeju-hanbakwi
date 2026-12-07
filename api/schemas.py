@@ -149,3 +149,47 @@ class SoolChatReply(BaseModel):
     mode: str                      # "ai" 또는 "rule"
     sools: list[Sool]              # 답에서 이야기한 술(3가지까지, DB 에 있는 것만)
     quota: AiQuota | None = None
+
+
+# ---------- 관리자 모드: 술 고치기 (docs/api.md "관리자") ----------
+
+
+class SoolInput(BaseModel):
+    """관리자가 넣거나 고치는 술. 길이 · 범위를 막아 이상한 값이 DB 에 들어가지 않게 합니다."""
+
+    name: str = Field(min_length=1, max_length=60, pattern=r"\S")
+    kind: str = Field(min_length=1, max_length=30, pattern=r"\S")   # 예: "탁주(고도)". 앞글자로 갈래를 나눕니다
+    abv: float | None = Field(default=None, ge=0, le=100)
+    volume_ml: int | None = Field(default=None, ge=1, le=20000)
+    intro: str = Field(default="", max_length=3000)
+    feature: str = Field(default="", max_length=3000)
+    brewery: str = Field(min_length=1, max_length=60, pattern=r"\S")
+    address: str = Field(default="", max_length=200)
+    homepage: str = Field(default="", max_length=300, pattern=r"^$|^https?://\S+$")
+    phone: str = Field(default="", max_length=30, pattern=r"^[0-9+\-() ]*$")
+    awards: list[str] = Field(default=[], max_length=30)
+    lat: float | None = Field(default=None, ge=-90, le=90)
+    lng: float | None = Field(default=None, ge=-180, le=180)
+
+    @field_validator("name", "kind", "brewery", "address", "homepage", "phone")
+    @classmethod
+    def strip(cls, value: str) -> str:
+        return value.strip()
+
+    @field_validator("awards")
+    @classmethod
+    def clean_awards(cls, awards: list[str]) -> list[str]:
+        # 빈 줄은 버리고, 한 줄은 100자까지만 받습니다.
+        cleaned = [a.strip() for a in awards if a.strip()]
+        if any(len(a) > 100 for a in cleaned):
+            raise ValueError("수상 한 줄은 100자까지입니다.")
+        return cleaned
+
+
+class AdminSool(Sool):
+    hidden: bool = False           # 숨긴 술(지도 · 추천에 안 나옴)
+
+
+class AdminSoolList(BaseModel):
+    items: list[AdminSool]
+    total: int

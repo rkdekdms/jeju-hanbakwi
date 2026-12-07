@@ -6,8 +6,10 @@
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
   list_spots(page, size) → (목록, 전체 개수)
   get_spot(spot_id) → 한 곳 또는 None
-  list_sools(group) → 술 목록 (group 이 None 이면 전부)
-  get_sool(sool_id) → 술 하나 또는 None
+  list_sools(group) → 보이는 술 목록 (group 이 None 이면 전부)
+  get_sool(sool_id) → 보이는 술 하나 또는 None
+  list_all_sools(group) · get_sool_any(sool_id) → 숨긴 술까지 (관리자)
+  create_sool(sool) → 넣은 술 / update_sool(sool_id, fields) → 바뀐 술 또는 None (관리자)
   get_ai_usage(subject) → 그 대상이 AI 추천을 받은 횟수(없으면 0)
   add_ai_usage(subject) → 횟수 1 늘리기
 """
@@ -44,22 +46,37 @@ class SupabaseRepo:
         return result.data[0] if result.data else None
 
     # ---------- 제주의 술 (내 과제) ----------
-    SOOL_COLUMNS = (
-        "id,name,kind,abv,volume_ml,intro,feature,brewery,address,homepage,awards,"
-        "lat,lng,location_precision,image_url,image_source_url"
-    )
-
+    # "*" 로 읽습니다: 006 의 hidden · phone 칸이 아직 없는 DB 에서도 그대로 돌게 하려고(없으면 그 칸만 빠짐).
     def list_sools(self, group: str | None = None):
-        """술을 화면 순서(sort_order)대로 돌려줍니다. group 은 주종의 앞글자로 찾습니다("탁주" → 탁주(고도)·탁주(저도))."""
-        query = self.db.table("sools").select(self.SOOL_COLUMNS)
+        """보이는 술을 화면 순서(sort_order)대로 돌려줍니다. group 은 주종의 앞글자로 찾습니다("탁주" → 탁주(고도)·탁주(저도))."""
+        return [s for s in self.list_all_sools(group) if not s.get("hidden")]
+
+    def get_sool(self, sool_id: str):
+        """보이는 술 하나. 숨긴 술은 없는 것처럼 None."""
+        sool = self.get_sool_any(sool_id)
+        return None if sool is None or sool.get("hidden") else sool
+
+    # ---------- 관리자: 숨긴 술까지 (supabase/migrations/006_sool_admin.sql) ----------
+    def list_all_sools(self, group: str | None = None):
+        query = self.db.table("sools").select("*")
         if group:
             query = query.like("kind", f"{group}%")
         return query.order("sort_order").execute().data
 
-    def get_sool(self, sool_id: str):
-        result = self.db.table("sools").select(self.SOOL_COLUMNS).eq("id", sool_id).limit(1).execute()
+    def get_sool_any(self, sool_id: str):
+        result = self.db.table("sools").select("*").eq("id", sool_id).limit(1).execute()
         return result.data[0] if result.data else None
 
+    def create_sool(self, sool: dict) -> dict:
+        """새 술을 맨 뒤 순서로 넣고, 넣은 줄을 돌려줍니다. id 는 부르는 쪽(services/sool_admin.py)이 정합니다."""
+        last = self.db.table("sools").select("sort_order").order("sort_order", desc=True).limit(1).execute().data
+        row = {**sool, "sort_order": (last[0]["sort_order"] + 1) if last else 1}
+        return self.db.table("sools").insert(row).execute().data[0]
+
+    def update_sool(self, sool_id: str, fields: dict):
+        """바꿀 칸만 덮어씁니다(숨기기도 {"hidden": True}). 없는 id 면 None."""
+        result = self.db.table("sools").update({**fields, "updated_at": "now()"}).eq("id", sool_id).execute()
+        return result.data[0] if result.data else None
 
     # ---------- AI 사용 횟수 (supabase/migrations/005_ai_usage.sql) ----------
     def get_ai_usage(self, subject: str) -> int:

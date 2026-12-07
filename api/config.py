@@ -27,6 +27,9 @@ class Settings:
     # 빠른 모델이 기본입니다. 12초 안에 답해야 해서 느린 모델(flash · latest)은 시간 초과가 잦았습니다(2026-12-01 확인).
     gemini_model = _env("GEMINI_MODEL") or "gemini-3.5-flash-lite"
 
+    # 관리자 모드(/admin/…) 비밀번호. 비어 있으면 관리자 주소는 모두 503(아무도 못 씀).
+    admin_password = _env("ADMIN_PASSWORD")
+
     # 이 서버를 불러도 되는 화면 주소들(쉼표로 구분). 배포한 웹·앱 주소를 여기에 추가합니다.
     allowed_origins = [o.strip() for o in _env("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
 

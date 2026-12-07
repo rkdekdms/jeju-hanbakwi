@@ -101,6 +101,12 @@
 | GET | `/sools/taste?strength=&taste=&scent=` | - | 취향(도수 · 맛 · 재료)으로 술 추천 |
 | POST | `/sools/chat` | - | 술 안내 챗봇 |
 | GET | `/sools/{id}` | - | 술 하나 (없으면 404) |
+| GET | `/admin/check` | 관리자 | 관리자 비밀번호 확인 |
+| GET | `/admin/sools?q=&group=&status=` | 관리자 | 술 찾기(숨긴 술 포함) |
+| POST | `/admin/sools` | 관리자 | 술 넣기 |
+| PUT | `/admin/sools/{id}` | 관리자 | 술 고치기 |
+| DELETE | `/admin/sools/{id}` | 관리자 | 술 숨기기(지우지 않음) |
+| POST | `/admin/sools/{id}/restore` | 관리자 | 숨긴 술 되살리기 |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
 | GET | `/me` | 필요 | 로그인한 사용자 |
@@ -308,6 +314,40 @@
 ### GET /sools/{id}
 
 술 하나(`Sool`). 없으면 `404`. `?lang=en` 이면 영어(위 "술 주소의 언어").
+
+### 관리자 (`/admin/…`)
+
+관리자 한 사람이 술 정보를 찾고 · 넣고 · 고치고 · 숨기는 주소입니다. 모든 주소가 머리글 **`X-Admin-Password`** 를 확인합니다(값은 `api/.env` 의 `ADMIN_PASSWORD`).
+
+- 비밀번호가 없거나 틀림 → `401`. 같은 IP 가 1분에 5번 틀리면 그 1분 동안 `429`(맞는 비밀번호여도).
+- 서버에 `ADMIN_PASSWORD` 가 비어 있으면 → `503`(관리자 모드 꺼짐).
+- DB 에 `supabase/migrations/006_sool_admin.sql`(`hidden` · `phone` 칸)이 없으면 쓰기 주소가 `503` 과 할 일을 돌려줍니다. 읽기 · 공개 주소는 그대로 돕니다.
+
+`GET /admin/sools` 쿼리(모두 선택):
+
+| 이름 | 뜻 |
+|---|---|
+| `q` | 이름 · 양조장 · 주종 · 주소에 들어간 글(60자까지). 띄어쓰기 · 대소문자 무시 |
+| `group` | `/sools` 의 갈래와 같음 |
+| `status` | `all`(기본) · `visible` · `hidden` |
+
+응답: `{ "items": [AdminSool], "total": 3 }`. `AdminSool` = `Sool` + `"hidden": false`.
+
+`POST /admin/sools`(→ `201`) · `PUT /admin/sools/{id}` 본문(`SoolInput`, 어기면 `422`):
+
+```json
+{
+  "name": "한라 생막걸리", "kind": "탁주(저도)", "abv": 6, "volume_ml": 750,
+  "intro": "", "feature": "", "brewery": "○○양조장", "address": "", "homepage": "https://…",
+  "phone": "064-000-0000", "awards": ["2026 ○○ 은상"], "lat": 33.4, "lng": 126.5
+}
+```
+
+- 반드시: `name`(60자) · `kind`(30자) · `brewery`(60자). `abv` 0~100, `volume_ml` 1~20000, `homepage` 는 `http(s)://` 또는 빈 글, `phone` 은 숫자 · `+-()` · 빈칸만, `awards` 30줄 · 한 줄 100자.
+- 새 술의 id 는 서버가 정합니다(`jeju-` + 가장 큰 번호 + 1). 순서는 맨 뒤.
+- `DELETE` 는 **지우지 않고 숨깁니다**(`hidden: true`). 숨긴 술은 `/sools` · 추천 · 챗봇 · `/sools/{id}`(404)에 나오지 않고, `restore` 로 되살립니다.
+- `phone` 이 비어 있으면 공개 주소는 `api/data/sool_phones.json` 의 번호를 씁니다.
+- 영어 글(`api/data/sools_en.json`)은 바뀌지 않습니다. 고친 한국어는 `?lang=en` 화면에 바로 나오지 않고, 새 술은 영어 화면에서도 한국어로 나옵니다.
 
 ### GET /weather
 

@@ -84,12 +84,32 @@ class FakeRepo:
         return next((s for s in self.spots if s["id"] == spot_id), None)
 
     def list_sools(self, group=None):
+        return [s for s in self.list_all_sools(group) if not s.get("hidden")]
+
+    def get_sool(self, sool_id):
+        sool = self.get_sool_any(sool_id)
+        return None if sool is None or sool.get("hidden") else sool
+
+    # 관리자 (repo.SupabaseRepo 와 같은 이름 · 모양)
+    def list_all_sools(self, group=None):
         if group is None:
             return self.sools
         return [s for s in self.sools if s["kind"].startswith(group)]
 
-    def get_sool(self, sool_id):
+    def get_sool_any(self, sool_id):
         return next((s for s in self.sools if s["id"] == sool_id), None)
+
+    def create_sool(self, sool):
+        row = {"hidden": False, "image_url": None, "image_source_url": None, "location_precision": "", **sool}
+        self.sools.append(row)
+        return row
+
+    def update_sool(self, sool_id, fields):
+        sool = self.get_sool_any(sool_id)
+        if sool is None:
+            return None
+        sool.update(fields)
+        return sool
 
     def get_ai_usage(self, subject):
         return self.ai_usage.get(subject, 0)

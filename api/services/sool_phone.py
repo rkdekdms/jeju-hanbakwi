@@ -21,7 +21,10 @@ def phone_table() -> dict[str, str]:
 
 
 def with_phone(sool: dict, table: dict[str, str] | None = None) -> dict:
-    """phone 을 붙인 새 dict 를 돌려줍니다. 원본 dict 는 건드리지 않습니다."""
+    """phone 을 붙인 새 dict 를 돌려줍니다. 원본 dict 는 건드리지 않습니다.
+    관리자가 DB 에 적은 번호(006 의 phone 칸)가 있으면 그것을 먼저 씁니다."""
+    if sool.get("phone"):
+        return {**sool}
     phones = table if table is not None else phone_table()
     return {**sool, "phone": phones.get(sool.get("id"), "")}
 

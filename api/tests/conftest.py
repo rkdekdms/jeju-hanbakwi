@@ -26,8 +26,11 @@ def fresh_ai_quota():
     """AI 사용 횟수 · 1분 호출 수는 서버 메모리에도 남으므로, 테스트마다 비웁니다."""
     from services import ai_quota
 
+    from services import admin_auth
+
     ai_quota._memory_usage.clear()
     ai_quota._recent_calls.clear()
+    admin_auth._failures.clear()  # 관리자 비밀번호 틀린 횟수도
 
 
 @pytest.fixture
