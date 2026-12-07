@@ -39,17 +39,14 @@ class _HomeShellState extends State<HomeShell> {
     // (왼쪽 메뉴는 폭이 좁아 언어 버튼이 들어가지 않아서, 메뉴 위에 이름을 따로 두지 않습니다)
     final wide = MediaQuery.sizeOf(context).width >= 768;
     // 술 안내 챗봇: 어느 탭에서나 오른쪽 아래 로고 단추로 엽니다(웹과 같음).
-    final chatButton = FloatingActionButton.extended(
+    // 글 대신 누구나 "채팅"으로 알아보는 말풍선 그림. 화면 읽기 프로그램에는 tooltip("술 상담")이 읽힙니다.
+    final chatButton = FloatingActionButton(
       onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ChatScreen())),
       tooltip: s.chatOpen,
-      backgroundColor: AppColors.nightCard,
-      shape: const StadiumBorder(side: BorderSide(color: AppColors.amber)),
-      // 글 대신 로고. 화면 읽기 프로그램에는 "술 상담"으로 읽힙니다(로고 자체의 이름은 감춤).
-      label: Semantics(
-        label: s.chatOpen,
-        button: true,
-        child: const ExcludeSemantics(child: BrandLogo(height: 36)),
-      ),
+      backgroundColor: AppColors.amber,
+      foregroundColor: AppColors.night,
+      shape: const CircleBorder(),
+      child: const Icon(Icons.sms_rounded, size: 28),
     );
     final body = SafeArea(
       bottom: false,

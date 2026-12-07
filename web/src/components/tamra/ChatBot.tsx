@@ -8,7 +8,6 @@ import { MAX_CHAT_TEXT, normalizeChatText, type ChatMessage } from "@/lib/chat";
 import { kindLabel, textFor } from "@/lib/lang";
 import { formatSpec } from "@/lib/sool";
 import { AiQuotaNote } from "./AiQuotaNote";
-import { BrandLogo } from "./BrandLogo";
 import { nightChip } from "./ui";
 
 const bubble = "max-w-[85%] whitespace-pre-line rounded-soft px-4 py-3 text-sm leading-relaxed";
@@ -37,11 +36,16 @@ export function ChatBot() {
         type="button"
         onClick={() => setOpen(true)}
         title={t.chatOpen}
-        className="fixed bottom-4 right-4 z-40 flex min-h-14 items-center rounded-pill border border-amber bg-night-card py-1.5 pl-4 pr-5 shadow-lg transition-colors hover:bg-night-raised md:bottom-8 md:right-8"
+        aria-label={t.chatOpen}
+        className="fixed bottom-4 right-4 z-40 flex size-14 items-center justify-center rounded-full bg-amber text-night shadow-lg transition-transform hover:scale-105 md:bottom-8 md:right-8"
       >
-        {/* 글 대신 로고. 그림의 alt("술 상담")가 단추 이름으로 읽힙니다. 오른쪽 위 감귤빛 점은 "말을 걸 수 있다"는 표시 */}
-        <BrandLogo name={t.chatOpen} className="h-10 w-auto" />
-        <span aria-hidden className="absolute right-2 top-2 size-2.5 rounded-full bg-amber" />
+        {/* 글 대신 누구나 "채팅"으로 알아보는 말풍선 그림. 단추 이름("술 상담")은 aria-label 로 읽힙니다. */}
+        <svg aria-hidden viewBox="0 0 24 24" className="size-7" fill="currentColor">
+          <path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.47 1.18 4.7 3.08 6.29L4.3 21.2a.6.6 0 0 0 .86.68l3.73-1.87c.98.27 2.02.42 3.11.42 5.52 0 10-3.92 10-8.75S17.52 3 12 3Z" />
+          <circle cx="8" cy="11.75" r="1.25" className="fill-amber" />
+          <circle cx="12" cy="11.75" r="1.25" className="fill-amber" />
+          <circle cx="16" cy="11.75" r="1.25" className="fill-amber" />
+        </svg>
       </button>
     );
   }

@@ -42,16 +42,9 @@ Future<void> chooseLang(WidgetTester tester, AppLang lang) async {
 Finder inNavBar(String text) => find.descendant(of: find.byType(NavigationBar), matching: find.text(text));
 
 /// 로고 그림: 화면 읽기 프로그램에 [name] 으로 읽히는 것.
-/// 오른쪽 아래 챗봇 단추(FloatingActionButton)에도 로고가 있어, 그 안의 것은 세지 않습니다.
 Finder logoNamed(String name) => find.byElementPredicate((element) {
   final w = element.widget;
-  if (!(w is Semantics && w.properties.label == name && w.child is Image)) return false;
-  var inChatButton = false;
-  element.visitAncestorElements((a) {
-    inChatButton = a.widget is FloatingActionButton;
-    return !inChatButton;
-  });
-  return !inChatButton;
+  return w is Semantics && w.properties.label == name && w.child is Image;
 });
 
 const ko = Strings.ko;

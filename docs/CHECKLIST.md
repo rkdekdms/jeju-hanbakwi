@@ -500,6 +500,7 @@ AI 에는 DB 의 술 목록만 주고, 답에 붙이는 술은 목록에 있는 
 | 앱 경험하기 탭이 앱 안 고정 자료(`experiences.dart` 데이터 · `experiences_en.dart`) 대신 서버 `/experiences` 에서 읽음(`ExperiencesController`). 불러오는 중 · 오류(다시 불러오기) · 없음, 사진 없는 곳은 이름만. 가짜 서버는 `api/data/experiences.json` 을 그대로 읽음 | ✅ analyze(정보 33, 기존 deprecated 만) · test 168 · `flutter build web` | — | ✅ 앱 웹 빌드(폭 375) + 로컬 서버: 경험하기 탭 "체험 8가지 · 4곳 · 공식 안내 확인 2026-12-03", 카드 사진 · 출처 |
 | 웹 `/admin` 에 [술 \| 경험하기 체험] 탭. 체험: 찾기(이름 · 지역 · 종류 · 프로그램) · 상태 거르기 · 넣기(주소 이름 slug 포함)/고치기(프로그램 더하기 · 빼기, 칸마다 검사) · 숨기기/되살리기. 사진 · 편의 정보는 고치지 않음 | ✅ `adminExperiences.test.ts` 5 · lint · tsc · test 93 · build | ✅ 로컬(사용자가 앞서 로그인한 탭): 체험 탭 4곳, "누룩" 찾기 2곳, 고치기 칸에 값과 프로그램이 채워짐, 저장 → "007 을 먼저 실행" 안내(DB 에 표가 없어 아무것도 바뀌지 않음) / ⏳ 실제 저장 · 숨기기: 007 SQL 실행 뒤 | — |
 | 앱 관리자 화면에 [술 \| 경험하기 체험] 탭(`admin_experiences_view.dart`, `AdminExperiencesController`, `admin_experience_form.dart`): 찾기 · 상태 거르기 · 넣기/고치기(프로그램 더하기 · 빼기, 칸마다 검사) · 숨기기(확인 창)/되살리기. 비밀번호는 `AdminController` 것을 함께 씀 | ✅ analyze(정보 34, 모두 기존과 같은 deprecated) · test 174(체험 관리: 컨트롤러 2 · 입력 검사 3 · 화면 1) · `flutter build web` | — | ⏳ 로그인 뒤 체험 탭: 앱은 비밀번호를 메모리에만 두고 Claude 는 비밀번호를 읽지 않아 위젯 테스트(탭 → 4곳 → 고치기 저장 → 숨기기)로만 확인 |
+| 챗봇 단추를 로고 대신 말풍선 그림(채팅 픽토그램)으로: 감귤빛 동그라미 + 말풍선. 이름("술 상담")은 화면 읽기용으로만 | ✅ 웹 lint · tsc · test 93 / 앱 analyze · test 174 | ✅ 로컬 | ✅ 앱 웹 빌드 |
 
 ## 확인하다 찾아 고친 것
 
