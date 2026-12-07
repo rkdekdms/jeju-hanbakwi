@@ -3,7 +3,7 @@
 // - 공식 사진(official): 칸을 꽉 채우고, 사진 위에 "사진 · ○○ 공식 홈페이지"와 원문 링크를 적습니다.
 // - 장소 사진(place): 칸을 꽉 채우고, 사진 위에 저작자 · 라이선스와 원본 링크를 적습니다(CC 라이선스 조건).
 // - 상품 사진(product): 누끼 사진을 은은한 빛 위에 놓습니다(SoolCard 와 같은 모양).
-// 상품 사진은 git 에 없어서 사진이 없는 PC 에서는 못 불러올 수 있습니다. 그때는 사진 자리에 양조장 이름만 보여 줍니다.
+// 상품 사진은 git 에 없어서 사진이 없는 PC 에서는 못 불러올 수 있습니다. 그때와 사진이 없는 곳(null, 관리자가 새로 넣은 곳)은 사진 자리에 이름만 보여 줍니다.
 import Image from "next/image";
 import { useState } from "react";
 import { useText } from "@/hooks/useLang";
@@ -16,7 +16,7 @@ export function ExperiencePhoto({
   tall = false,
   creditLink = true,
 }: {
-  photo: Photo;
+  photo: Photo | null;
   place: string;
   tall?: boolean;
   creditLink?: boolean;
@@ -25,7 +25,7 @@ export function ExperiencePhoto({
   const t = useText();
   const height = tall ? "h-64 md:h-96" : "h-56";
 
-  if (failed) {
+  if (failed || !photo) {
     return (
       <div className={`flex ${height} items-center justify-center bg-night-raised font-title text-2xl text-ash`}>{place}</div>
     );

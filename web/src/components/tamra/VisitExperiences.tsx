@@ -2,18 +2,19 @@
 // 경험하기 화면의 본문. 체험을 운영하는 "곳"마다 카드 하나(같은 곳의 체험은 한데 모음).
 // 목록 카드는 간단히: 사진 · 지역 · 이름 · 한 줄 소개 · 무슨 체험을 하는지(꼬리표).
 // 카드를 누르면 자세히 보기(/visit/slug, VisitPlaceDetail)에서 프로그램 · 편의 정보 · 홈페이지/인스타그램을 봅니다.
-// 고른 언어를 따라야 해서 page(서버, 탭 제목 담당)에서 떼어 냈습니다. 데이터는 lib/experiences.ts.
+// 고른 언어를 따라야 해서 page(서버, 탭 제목 담당)에서 떼어 냈습니다. 자료는 서버(GET /experiences)에서 useExperiences 로 받습니다.
 import { useLang } from "@/hooks/useLang";
 import { textFor } from "@/lib/lang";
-import { EXPERIENCES_CHECKED, experiencesFor, programCount, type ExperiencePlace } from "@/lib/experiences";
+import { programCount, type ExperienceList, type ExperiencePlace } from "@/lib/experiences";
+import { useExperiences } from "@/hooks/useExperiences";
 import Link from "next/link";
 import { ExperiencePhoto } from "./ExperiencePhoto";
-import { sectionHead, sectionTitle } from "./ui";
+import { nightChip, notice, sectionHead, sectionTitle } from "./ui";
 
 export function VisitExperiences() {
   const lang = useLang();
   const t = textFor(lang);
-  const places = experiencesFor(lang);
+  const { state, reload } = useExperiences();
   return (
     <section aria-labelledby="visit-title" className="space-y-8">
       <div className={sectionHead}>
@@ -23,21 +24,45 @@ export function VisitExperiences() {
           </h1>
           <p className="text-ash">{t.visitLead}</p>
         </div>
-        <p className="text-sm text-ash">
-          {t.visitCount(programCount(places), places.length)} · {t.visitChecked(EXPERIENCES_CHECKED)}
-        </p>
+        {state.status === "ready" && <Summary data={state.data} />}
       </div>
 
-      <ul className="grid gap-6 md:grid-cols-2">
-        {places.map((place) => (
-          <li key={place.slug}>
-            <PlaceCard place={place} />
-          </li>
-        ))}
-      </ul>
+      {state.status === "loading" && (
+        <p className={notice} role="status">
+          {t.visitLoading}
+        </p>
+      )}
+      {(state.status === "error" || state.status === "missing") && (
+        <div className={`${notice} space-y-4`} role="alert">
+          <p>{state.status === "error" ? state.message : t.visitEmpty}</p>
+          <button type="button" className={nightChip(false)} onClick={reload}>
+            {t.soolRetry}
+          </button>
+        </div>
+      )}
+      {state.status === "ready" && state.data.items.length === 0 && <p className={notice}>{t.visitEmpty}</p>}
+      {state.status === "ready" && (
+        <ul className="grid gap-6 md:grid-cols-2">
+          {state.data.items.map((place) => (
+            <li key={place.slug}>
+              <PlaceCard place={place} />
+            </li>
+          ))}
+        </ul>
+      )}
 
       <p className="text-sm text-ash">{t.visitNotice}</p>
     </section>
+  );
+}
+
+function Summary({ data }: { data: ExperienceList }) {
+  const t = textFor(useLang());
+  return (
+    <p className="text-sm text-ash">
+      {t.visitCount(programCount(data.items), data.items.length)}
+      {data.checked && <> · {t.visitChecked(data.checked)}</>}
+    </p>
   );
 }
 

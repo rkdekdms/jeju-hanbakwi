@@ -28,15 +28,13 @@ import { CopyAddressButton } from "./CopyAddressButton";
 import { DirectionsButtons } from "./DirectionsButtons";
 import { SoolGrid } from "./SoolGrid";
 import { SoolShelf } from "./SoolShelf";
-import { nightChip } from "./ui";
+import { nightChip, notice } from "./ui";
 
 // Leaflet 은 window 가 있어야 동작해서, 브라우저에서만 불러옵니다.
 const BreweryMap = dynamic(() => import("./BreweryMap"), {
   ssr: false,
   loading: () => <div className="h-full w-full bg-night-raised" />,
 });
-
-const notice = "rounded-soft border border-night-line px-6 py-12 text-center text-ash";
 
 export function SoolExplorer() {
   const { state, reload } = useSools();

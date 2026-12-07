@@ -12,6 +12,9 @@ export function nightChip(selected: boolean) {
   }`;
 }
 
+/** 불러오는 중 · 오류 · 결과 없음 안내 상자 */
+export const notice = "rounded-soft border border-night-line px-6 py-12 text-center text-ash";
+
 /** 칸 머리(제목 + 한 줄 설명 + 아래 선) */
 export const sectionHead = "flex flex-wrap items-end justify-between gap-4 border-b border-night-line pb-6";
 

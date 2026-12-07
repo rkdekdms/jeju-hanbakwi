@@ -4,6 +4,7 @@ import { TAMRA } from "./brand";
 import { textFor, type Lang } from "./lang";
 import type { AdminSool, AdminSoolList, AdminStatus, SoolInput } from "./admin";
 import type { ChatLine, SoolChatReply } from "./chat";
+import type { ExperienceList, ExperiencePlace } from "./experiences";
 import type { Sool, SoolList, SoolPairing, SoolTasteResult, TasteAnswers } from "./sool";
 
 // 서버 주소. web/.env.local 의 NEXT_PUBLIC_API_URL 로 바꿀 수 있고, 비어 있으면 로컬 서버를 씁니다.
@@ -61,6 +62,21 @@ async function request<T>(path: string, headers: Record<string, string> = {}, bo
     throw new ApiError(res.status, detail);
   }
   return (await res.json()) as T;
+}
+
+/** 경험하기 주소. slug 가 없으면 목록, 있으면 곳 하나. 영어일 때만 lang=en. */
+export function experiencesPath(slug: string | null, lang: Lang): string {
+  return soolsPath(slug === null ? "/experiences" : `/experiences/${encodeURIComponent(slug)}`, {}, lang);
+}
+
+/** 체험하는 곳 전부 (GET /experiences) */
+export function getExperiences(lang: Lang): Promise<ExperienceList> {
+  return request<ExperienceList>(experiencesPath(null, lang));
+}
+
+/** 체험하는 곳 하나 (GET /experiences/{slug}). 없거나 숨긴 곳은 ApiError(404) */
+export function getExperience(slug: string, lang: Lang): Promise<ExperiencePlace> {
+  return request<ExperiencePlace>(experiencesPath(slug, lang));
 }
 
 /** 제주의 술 전부 (GET /sools) */

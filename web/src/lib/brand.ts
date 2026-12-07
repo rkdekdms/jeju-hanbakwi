@@ -220,6 +220,9 @@ export const TAMRA = {
   visitLanguage: "외국어 안내",
   visitProgramsTitle: "체험 프로그램",
   visitBack: "← 경험하기 목록",
+  visitLoading: "체험 정보를 불러오는 중이에요…",
+  visitMissing: "찾는 체험하는 곳이 없어요. 문을 닫았거나 주소가 바뀌었을 수 있어요.",
+  visitEmpty: "지금 소개할 체험이 없어요.",
   visitNotice:
     "요금 · 시간 · 운영 여부는 바뀔 수 있습니다. 가기 전에 각 곳의 공식 안내나 전화로 꼭 확인하고 예약하세요. 양조장 견학은 첫 화면의 지도에서 찾을 수 있습니다.",
   // 즐겨찾기(이 브라우저에만 저장)
@@ -477,6 +480,9 @@ export const TAMRA_EN: typeof TAMRA = {
   visitLanguage: "Languages",
   visitProgramsTitle: "Programs",
   visitBack: "← All experiences",
+  visitLoading: "Loading experiences…",
+  visitMissing: "We couldn't find this place. It may have closed or moved.",
+  visitEmpty: "No experiences to show right now.",
   visitNotice:
     "Prices, hours and availability may change. Before you go, confirm and book through each place's official info or by phone. Brewery tours can be found on the map on the first page.",
   favoriteChip: (count: number) => `♥ Saved ${count}`,
