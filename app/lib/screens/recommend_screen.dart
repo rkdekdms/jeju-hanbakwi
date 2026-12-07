@@ -65,14 +65,6 @@ class _RecommendScreenState extends State<RecommendScreen> {
                 lead: s.recommendLead,
                 big: true,
               ),
-              const SizedBox(height: 8),
-              // 룰렛은 타일이 아니라 설명 아래 문장 끝의 글자 링크로 둡니다("고르기 어려울 땐 🎲 아무거나 골라줘").
-              _RouletteLink(
-                hint: s.recommendHintRoulette,
-                label: s.recommendByRoulette,
-                selected: _method == 'roulette',
-                onTap: () => setState(() => _method = 'roulette'),
-              ),
               const SizedBox(height: 20),
               MethodTiles(
                 selected: _method,
@@ -104,6 +96,14 @@ class _RecommendScreenState extends State<RecommendScreen> {
                   ),
                 ],
               ),
+              const SizedBox(height: 8),
+              // 룰렛은 타일 바로 밑(선물 고르기 아래) 오른쪽에 문장 끝 글자 링크로 둡니다("고르기 어려울 땐 🎲 아무거나 골라줘").
+              _RouletteLink(
+                hint: s.recommendHintRoulette,
+                label: s.recommendByRoulette,
+                selected: _method == 'roulette',
+                onTap: () => setState(() => _method = 'roulette'),
+              ),
               const SizedBox(height: 40),
               switch (_method) {
                 'taste' => TasteSection(controller: _taste!),
@@ -120,7 +120,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
   }
 }
 
-/// 설명 아래 "고르기 어려울 땐 🎲 아무거나 골라줘" 글자 링크. 고르면 밑줄이 생깁니다.
+/// 타일 밑 "고르기 어려울 땐 🎲 아무거나 골라줘" 글자 링크. 고르면 밑줄이 생깁니다.
 class _RouletteLink extends StatelessWidget {
   const _RouletteLink({
     required this.hint,

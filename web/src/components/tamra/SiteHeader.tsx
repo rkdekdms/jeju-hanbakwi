@@ -14,18 +14,21 @@ export function SiteHeader() {
     <>
       <p className="bg-night-raised px-4 py-2 text-center text-sm text-ivory-muted">{t.learningNotice}</p>
 
-      {/* 휴대폰에서도 로고 · 메뉴 · 언어가 한 줄에 나란히 오도록 줄바꿈하지 않고, 좁은 화면에서는 로고와 메뉴를 작게 합니다.
-          (줄바꿈되면 메뉴가 로고 아래로 떨어져 어색해 보였음) 폭 360 휴대폰 + 영어 메뉴까지 한 줄에 들어가는 크기입니다. */}
+      {/* 넓은 화면: 로고 · 알약 메뉴 · 언어가 한 줄. 휴대폰: 윗줄은 로고 · 언어, 메뉴는 아래 가로 꽉 찬 탭(SiteNav tabs)으로
+          나눠서 작은 글씨 메뉴를 오른쪽 위에 욱여넣지 않습니다. */}
       <header className={`${pageWidth} flex items-center justify-between gap-2 py-4 sm:gap-4 sm:py-6`}>
         {/* 로고를 누르면 지도(첫 화면)로 갑니다. */}
         <Link href="/" className="shrink-0">
-          <BrandLogo name={t.name} className="h-7 w-auto sm:h-12 md:h-14" />
+          <BrandLogo name={t.name} className="h-9 w-auto sm:h-12 md:h-14" />
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
           <SiteNav />
           <LanguageSwitch />
         </div>
       </header>
+      <div className={`${pageWidth} sm:hidden`}>
+        <SiteNav variant="tabs" />
+      </div>
     </>
   );
 }
