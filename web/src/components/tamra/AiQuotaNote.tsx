@@ -1,5 +1,5 @@
 "use client";
-// 음식 추천 결과 아래: AI 추천을 몇 번 더 쓸 수 있는지, 무료를 다 썼으면 내 Gemini API 키를 넣는 칸.
+// 음식 추천 결과 아래 · 챗봇 안: AI 추천을 몇 번 더 쓸 수 있는지, 무료를 다 썼으면 내 Gemini API 키를 넣는 칸.
 // 규칙은 서버가 정하고(docs/api.md "AI 사용 횟수"), 키는 이 브라우저에만 저장합니다(hooks/useAiKey.ts).
 import { useState, type FormEvent } from "react";
 import { useAiKey } from "@/hooks/useAiKey";
@@ -8,16 +8,17 @@ import { AI_KEY_HELP_URL, isApiKeyShape, maskKey, quotaState } from "@/lib/aiKey
 import type { AiQuota } from "@/lib/sool";
 import { nightChip } from "./ui";
 
-type Props = { quota: AiQuota; onRetry: () => void };
+// freeText: 남은 무료 횟수 글을 바꿀 때(챗봇은 "하루 N번"이라 음식 추천과 글이 다름)
+type Props = { quota: AiQuota; onRetry: () => void; freeText?: (left: number, total: number) => string };
 
-export function AiQuotaNote({ quota, onRetry }: Props) {
+export function AiQuotaNote({ quota, onRetry, freeText }: Props) {
   const t = useText();
   const { key, save, clear } = useAiKey();
   const [input, setInput] = useState("");
   const [badShape, setBadShape] = useState(false);
   const state = quotaState(quota);
   const message = {
-    free: t.aiFreeLeft(quota.free_left, quota.free_total),
+    free: (freeText ?? t.aiFreeLeft)(quota.free_left, quota.free_total),
     ownKey: t.aiOwnKey,
     used: t.aiUsed,
     limited: t.aiLimited,

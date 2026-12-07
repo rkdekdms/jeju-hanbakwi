@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AgeGate } from "@/components/tamra/AgeGate";
+import { ChatBot } from "@/components/tamra/ChatBot";
 import { HtmlLang } from "@/components/tamra/HtmlLang";
 import { SiteFooter } from "@/components/tamra/SiteFooter";
 import { SiteHeader } from "@/components/tamra/SiteHeader";
@@ -36,6 +37,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           <main className={`${pageWidth} pb-28`}>{children}</main>
           <SiteFooter />
+          {/* 술 안내 챗봇: 어느 화면에서나 오른쪽 아래 단추로 엽니다 */}
+          <ChatBot />
         </AgeGate>
       </body>
     </html>

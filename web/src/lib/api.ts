@@ -2,6 +2,7 @@
 // 화면은 fetch 를 직접 부르지 않고 여기 함수만 씁니다. 주소·응답 모양은 docs/api.md 를 따릅니다.
 import { TAMRA } from "./brand";
 import { textFor, type Lang } from "./lang";
+import type { ChatLine, SoolChatReply } from "./chat";
 import type { Sool, SoolList, SoolPairing, SoolTasteResult, TasteAnswers } from "./sool";
 
 // 서버 주소. web/.env.local 의 NEXT_PUBLIC_API_URL 로 바꿀 수 있고, 비어 있으면 로컬 서버를 씁니다.
@@ -39,17 +40,23 @@ export function soolsPath(path: string, params: Record<string, string>, lang: La
   return text ? `${path}?${text}` : path;
 }
 
-async function request<T>(path: string, headers: Record<string, string> = {}): Promise<T> {
+// body 를 주면 POST(JSON)로, 없으면 GET 으로 보냅니다.
+async function request<T>(path: string, headers: Record<string, string> = {}, body?: unknown): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`${API_URL}${path}`, { headers });
+    res = await fetch(
+      `${API_URL}${path}`,
+      body === undefined
+        ? { headers }
+        : { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(body) },
+    );
   } catch {
     // 서버가 꺼져 있으면 fetch 자체가 실패합니다. 화면이 죽지 않도록 알아볼 수 있는 오류(status 0)로 바꿉니다.
     throw new ApiError(0, TAMRA.errorOffline);
   }
   if (!res.ok) {
-    const body = await res.json().catch(() => null);
-    const detail = typeof body?.detail === "string" ? body.detail : TAMRA.errorServer(res.status);
+    const error = await res.json().catch(() => null);
+    const detail = typeof error?.detail === "string" ? error.detail : TAMRA.errorServer(res.status);
     throw new ApiError(res.status, detail);
   }
   return (await res.json()) as T;
@@ -83,4 +90,9 @@ export function getTaste(answers: TasteAnswers, lang: Lang): Promise<SoolTasteRe
 /** 술 하나 (GET /sools/{id}). 없으면 ApiError(404). */
 export function getSool(id: string, lang: Lang): Promise<Sool> {
   return request<Sool>(soolsPath(`/sools/${encodeURIComponent(id)}`, {}, lang));
+}
+
+/** 술 안내 챗봇 (POST /sools/chat). messages 는 historyForServer 로 다듬어서 넘깁니다. */
+export function postChat(messages: ChatLine[], lang: Lang, auth: AiAuth = { deviceId: null, apiKey: null }): Promise<SoolChatReply> {
+  return request<SoolChatReply>(soolsPath("/sools/chat", {}, lang), aiHeaders(auth), { messages });
 }
