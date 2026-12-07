@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
       </head>
-      <body className="min-h-screen bg-night text-ivory antialiased">
+      <body className="min-h-screen bg-night pb-16 text-ivory antialiased sm:pb-0">
         <HtmlLang />
         <AgeGate>
           <SiteHeader />

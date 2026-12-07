@@ -37,7 +37,7 @@ export function ChatBot() {
         onClick={() => setOpen(true)}
         title={t.chatOpen}
         aria-label={t.chatOpen}
-        className="fixed bottom-4 right-4 z-40 flex size-14 items-center justify-center rounded-full bg-amber text-night shadow-lg transition-transform hover:scale-105 md:bottom-8 md:right-8"
+        className="fixed bottom-20 right-4 z-40 sm:bottom-4 flex size-14 items-center justify-center rounded-full bg-amber text-night shadow-lg transition-transform hover:scale-105 md:bottom-8 md:right-8"
       >
         {/* 글 대신 누구나 "채팅"으로 알아보는 말풍선 그림. 단추 이름("술 상담")은 aria-label 로 읽힙니다. */}
         <svg aria-hidden viewBox="0 0 24 24" className="size-7" fill="currentColor">

@@ -14,8 +14,8 @@ export function SiteHeader() {
     <>
       <p className="bg-night-raised px-4 py-2 text-center text-sm text-ivory-muted">{t.learningNotice}</p>
 
-      {/* 넓은 화면: 로고 · 알약 메뉴 · 언어가 한 줄. 휴대폰: 윗줄은 로고 · 언어, 메뉴는 아래 가로 꽉 찬 탭(SiteNav tabs)으로
-          나눠서 작은 글씨 메뉴를 오른쪽 위에 욱여넣지 않습니다. */}
+      {/* 넓은 화면: 로고 · 알약 메뉴 · 언어가 한 줄. 휴대폰: 위에는 로고 · 언어만 두고, 메뉴는 화면 맨 아래 아이콘 탭 바(SiteNav bottom)로
+          옮겨 작은 글씨 메뉴를 오른쪽 위에 욱여넣지 않습니다. */}
       <header className={`${pageWidth} flex items-center justify-between gap-2 py-4 sm:gap-4 sm:py-6`}>
         {/* 로고를 누르면 지도(첫 화면)로 갑니다. */}
         <Link href="/" className="shrink-0">
@@ -26,9 +26,8 @@ export function SiteHeader() {
           <LanguageSwitch />
         </div>
       </header>
-      <div className={`${pageWidth} sm:hidden`}>
-        <SiteNav variant="tabs" />
-      </div>
+      {/* 휴대폰 메뉴: 화면 맨 아래에 붙는 아이콘 탭 바 */}
+      <SiteNav variant="bottom" />
     </>
   );
 }
