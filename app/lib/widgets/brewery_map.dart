@@ -85,9 +85,13 @@ class _BreweryMapState extends State<BreweryMap> {
         ),
       ),
       children: [
+        // 지도 바탕: OSM 기본 지도의 주황 산(오름) 세모 · 나무 그림이 너무 많아서, 같은 느낌에 그것만 없는 Esri 거리 지도(키 불필요).
+        // 되돌리려면 이 층을 tile.openstreetmap.org/{z}/{x}/{y}.png 로.
         TileLayer(
-          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          urlTemplate:
+              'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
           userAgentPackageName: 'com.goldmagnet.jejuhanbakwi',
+          maxNativeZoom: 18,
         ),
         MarkerLayer(
           markers: [
@@ -140,7 +144,7 @@ class _BreweryMapState extends State<BreweryMap> {
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
               child: const FittedBox(
                 child: Text(
-                  '© OpenStreetMap contributors',
+                  '© Esri · OpenStreetMap contributors',
                   style: TextStyle(fontSize: 11, color: AppColors.ivoryMuted),
                 ),
               ),
