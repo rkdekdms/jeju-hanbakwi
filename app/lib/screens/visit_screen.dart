@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
+import '../controllers/experiences_controller.dart';
+import '../controllers/load_status.dart';
 import '../experiences.dart';
 import '../theme.dart';
 import '../widgets/state_views.dart';
@@ -8,15 +10,38 @@ import 'visit_place_screen.dart';
 
 /// 경험하기 탭(웹 /visit): 제주에서 실제로 운영 중인 술 빚기 · 증류 체험을 "곳"마다 카드 하나로 보여 줍니다.
 /// 목록 카드는 간단히(사진 · 지역 · 이름 · 한 줄 소개 · 꼬리표), 누르면 자세히 보기(VisitPlaceScreen)에서 프로그램 · 편의 정보.
-/// 데이터는 앱 안의 임시 데이터(experiences.dart · experiences_en.dart)라 서버를 부르지 않습니다.
-class VisitScreen extends StatelessWidget {
+/// 자료는 ExperiencesController(→ api_client 의 GET /experiences)가 받습니다. 관리자가 고치면 다음에 불러올 때 바뀝니다.
+class VisitScreen extends StatefulWidget {
   const VisitScreen({super.key});
 
   @override
+  State<VisitScreen> createState() => _VisitScreenState();
+}
+
+class _VisitScreenState extends State<VisitScreen> {
+  ExperiencesController? _controller;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // AppScope 는 initState 에서 꺼낼 수 없어 여기서 한 번만 만듭니다.
+    final scope = AppScope.of(context);
+    _controller ??= ExperiencesController(scope.api, scope.language)..load();
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final c = _controller!;
     final s = context.strings;
-    final places = experiencesOf(s.lang);
-    return ListView(
+    return ListenableBuilder(
+      listenable: c,
+      builder: (context, _) => ListView(
       padding: const EdgeInsets.fromLTRB(16, 24, 16, 48),
       children: [
         CenteredBody(
@@ -25,27 +50,54 @@ class VisitScreen extends StatelessWidget {
             children: [
               SectionHead(title: s.visitTitle, lead: s.visitLead, big: true),
               const SizedBox(height: 8),
-              Text(
-                '${s.visitCount(programCount(places), places.length)} · ${s.visitChecked(experiencesChecked)}',
-                style: AppText.small,
-              ),
-              const SizedBox(height: 24),
-              LayoutBuilder(
-                builder: (context, c) {
-                  const gap = 24.0;
-                  final columns = c.maxWidth >= 700 ? 2 : 1;
-                  final width = (c.maxWidth - gap * (columns - 1)) / columns;
-                  return Wrap(
-                    spacing: gap,
-                    runSpacing: gap,
-                    children: [for (final p in places) SizedBox(width: width, child: _PlaceCard(p))],
-                  );
-                },
-              ),
+              switch ((c.status, c.data)) {
+                (LoadStatus.ready, final data?) => _Places(data),
+                (LoadStatus.error, _) => ErrorBox(message: s.errorMessage(c.error ?? ''), onRetry: c.load),
+                _ => LoadingBox(message: s.visitLoading),
+              },
               const SizedBox(height: 24),
               Text(s.visitNotice, style: AppText.small),
             ],
           ),
+        ),
+      ],
+      ),
+    );
+  }
+}
+
+/// 요약 한 줄 + 카드 목록(넓으면 두 줄)
+class _Places extends StatelessWidget {
+  const _Places(this.data);
+  final ExperienceList data;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.strings;
+    final places = data.items;
+    if (places.isEmpty) return NoticeBox(message: s.visitEmpty);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          [
+            s.visitCount(programCount(places), places.length),
+            if (data.checked.isNotEmpty) s.visitChecked(data.checked),
+          ].join(' · '),
+          style: AppText.small,
+        ),
+        const SizedBox(height: 24),
+        LayoutBuilder(
+          builder: (context, c) {
+            const gap = 24.0;
+            final columns = c.maxWidth >= 700 ? 2 : 1;
+            final width = (c.maxWidth - gap * (columns - 1)) / columns;
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [for (final p in places) SizedBox(width: width, child: _PlaceCard(p))],
+            );
+          },
         ),
       ],
     );

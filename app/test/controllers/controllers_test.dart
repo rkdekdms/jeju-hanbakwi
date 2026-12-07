@@ -6,6 +6,7 @@ import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/controllers/admin_controller.dart';
 import 'package:jeju_hanbakwi/controllers/age_gate_controller.dart';
 import 'package:jeju_hanbakwi/controllers/chat_controller.dart';
+import 'package:jeju_hanbakwi/controllers/experiences_controller.dart';
 import 'package:jeju_hanbakwi/controllers/favorites_controller.dart';
 import 'package:jeju_hanbakwi/controllers/language_controller.dart';
 import 'package:jeju_hanbakwi/controllers/load_status.dart';
@@ -196,6 +197,31 @@ void main() {
       expect(api.adminSaves.single.id, isNull);
       api.fail = true;
       expect(await c.save({'name': '또'}, id: 'jeju-001'), contains('서버'));
+    });
+  });
+
+  group('ExperiencesController', () {
+    test('불러오면 준비, 서버가 꺼지면 오류 글, 다시 부르면 준비', () async {
+      final api = FakeApi(fail: true);
+      final c = ExperiencesController(api, korean());
+      await c.load();
+      expect(c.status, LoadStatus.error);
+      expect(c.error, contains('서버'));
+      api.fail = false;
+      await c.load();
+      expect(c.status, LoadStatus.ready);
+      expect(c.data!.items, hasLength(4));
+    });
+
+    test('언어를 바꾸면 그 언어로 다시 불러온다', () async {
+      final api = FakeApi();
+      final language = korean();
+      final c = ExperiencesController(api, language);
+      await c.load();
+      await language.choose(AppLang.en);
+      await pumpEventQueue();
+      expect(api.experienceLangs, [AppLang.ko, AppLang.en]);
+      c.dispose();
     });
   });
 

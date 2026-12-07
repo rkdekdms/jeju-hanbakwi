@@ -165,6 +165,8 @@ abstract class Strings {
   String get visitLead;
   String visitCount(int items, int places);
   String visitChecked(String date);
+  String get visitLoading;
+  String get visitEmpty;
   String get visitSource;
   String get visitNotice;
   String get visitDuration;

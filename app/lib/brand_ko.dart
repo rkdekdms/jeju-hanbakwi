@@ -282,6 +282,10 @@ class KoStrings extends Strings {
   @override
   String visitChecked(String date) => '공식 안내 확인 $date';
   @override
+  String get visitLoading => '체험 정보를 불러오는 중이에요…';
+  @override
+  String get visitEmpty => '지금 소개할 체험이 없어요.';
+  @override
   String get visitSource => '공식 안내 보기 →';
   @override
   String get visitNotice =>

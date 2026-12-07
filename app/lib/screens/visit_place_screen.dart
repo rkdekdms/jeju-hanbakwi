@@ -42,7 +42,7 @@ class VisitPlaceScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 if (place.contact.isNotEmpty)
                   _Info(s.visitContact, LinkText(place.contact, url: telUri(place.contact))),
-                _Info(s.visitBooking, Text(place.booking)),
+                if (place.booking.isNotEmpty) _Info(s.visitBooking, Text(place.booking)),
                 if (place.address.isNotEmpty) _Info(s.visitAddress, Text(place.address)),
                 // 홈페이지 · 인스타그램은 글자 대신 로고 버튼(웹 PlaceLinks 와 같은 모양)
                 if (place.homepage.isNotEmpty || place.instagram.isNotEmpty) ...[
@@ -69,9 +69,9 @@ class VisitPlaceScreen extends StatelessWidget {
                 if (place.amenities != null) ...[const SizedBox(height: 12), _AmenitiesBox(place.amenities!)],
                 const Divider(height: 1),
                 const SizedBox(height: 12),
-                LinkText(s.visitSource, url: place.source),
+                if (place.source.isNotEmpty) LinkText(s.visitSource, url: place.source),
                 const SizedBox(height: 4),
-                Text(s.visitChecked(experiencesChecked), style: AppText.small),
+                if (place.checked.isNotEmpty) Text(s.visitChecked(place.checked), style: AppText.small),
               ],
             ),
           ),
@@ -91,6 +91,8 @@ class PlacePhoto extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.strings;
     final photo = place.photo;
+    // 사진이 없는 곳(관리자가 새로 넣은 곳)은 사진을 못 불러온 때와 같이 이름만
+    if (photo == null) return SizedBox(height: height, child: PhotoPlaceholder(place.name));
     final credit = switch (photo.kind) {
       'official' => s.officialPhotoCredit(photo.credit),
       'product' => s.productPhotoCredit,

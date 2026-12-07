@@ -314,6 +314,10 @@ class EnStrings extends Strings {
   @override
   String visitChecked(String date) => 'official info checked $date';
   @override
+  String get visitLoading => 'Loading experiences…';
+  @override
+  String get visitEmpty => 'No experiences to show right now.';
+  @override
   String get visitSource => 'See official info →';
   @override
   String get visitNotice =>

@@ -1,6 +1,10 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:jeju_hanbakwi/admin_form.dart';
 import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
+import 'package:jeju_hanbakwi/experiences.dart';
 import 'package:jeju_hanbakwi/models/sool.dart';
 
 /// 테스트에서 쓰는 술 JSON (docs/api.md 의 Sool 모양). 진짜 40건은 서버(DB)에 있습니다.
@@ -92,6 +96,23 @@ class FakeApi extends ApiClient {
     langCalls.add(lang);
     _maybeFail();
     return SoolList.fromJson(soolListJson(sools));
+  }
+
+  /// 경험하기를 부를 때마다 받은 언어
+  final List<AppLang> experienceLangs = [];
+
+  /// 경험하기 응답. 기본은 서버의 처음 자료(api/data/experiences.json, 4곳 · 체험 8가지)를 그대로 읽어 씁니다.
+  List<Map<String, dynamic>> experiences = [
+    for (final p in jsonDecode(File('../api/data/experiences.json').readAsStringSync()) as List)
+      p as Map<String, dynamic>,
+  ];
+
+  @override
+  Future<ExperienceList> getExperiences({AppLang lang = AppLang.ko}) async {
+    experienceLangs.add(lang);
+    _maybeFail();
+    final checked = [for (final p in experiences) p['checked'] as String? ?? '']..sort();
+    return ExperienceList.fromJson({'items': experiences, 'checked': checked.isEmpty ? '' : checked.last});
   }
 
   @override

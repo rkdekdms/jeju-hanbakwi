@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import '../app_lang.dart';
 import '../admin_form.dart';
 import '../config.dart';
+import '../experiences.dart';
 import '../models/sool.dart';
 
 /// 서버가 돌려준 오류(또는 서버에 닿지 못한 상황)를 한국어 메시지로 담습니다.
@@ -37,6 +38,10 @@ class ApiClient {
   /// 제주의 술 전부 (GET /sools)
   Future<SoolList> getSools({AppLang lang = AppLang.ko}) async =>
       SoolList.fromJson(await _get('/sools', query: _langQuery(lang)) as Map<String, dynamic>);
+
+  /// 경험하기: 체험하는 곳 전부 (GET /experiences). 숨긴 곳은 서버가 빼고 줍니다.
+  Future<ExperienceList> getExperiences({AppLang lang = AppLang.ko}) async =>
+      ExperienceList.fromJson(await _get('/experiences', query: _langQuery(lang)) as Map<String, dynamic>);
 
   /// 술 하나 (GET /sools/{id}). 없으면 ApiException(404).
   Future<Sool> getSool(String id, {AppLang lang = AppLang.ko}) async =>
