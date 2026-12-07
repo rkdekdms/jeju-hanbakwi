@@ -274,3 +274,45 @@ class FoodExample {
   final String value;
   final String label;
 }
+
+/// 관리자 모드 문구(웹 brand.ts 의 ADMIN 과 같음). 관리자는 한국어를 쓰는 운영자 한 사람이라 한국어만 둡니다.
+class AdminText {
+  static const title = '관리자 모드';
+  static const lead = '제주 술 정보를 찾고, 고치고, 새로 넣고, 숨깁니다. 숨긴 술은 지도 · 추천 · 챗봇에 나오지 않고 언제든 되살릴 수 있어요.';
+  static const open = '관리자';
+  static const passwordLabel = '관리자 비밀번호';
+  static const enter = '들어가기';
+  static const logout = '나가기';
+  static const searchPlaceholder = '이름 · 양조장 · 주종 · 주소로 찾기';
+  static const statuses = {'all': '전체', 'visible': '보이는 술', 'hidden': '숨긴 술'};
+  static const add = '새 술 넣기';
+  static const edit = '고치기';
+  static const hide = '숨기기';
+  static const restore = '되살리기';
+  static const hiddenBadge = '숨김';
+  static const loading = '불러오는 중이에요…';
+  static const empty = '찾는 술이 없어요.';
+  static const retry = '다시 불러오기';
+  static String count(int n) => '$n가지';
+  static String formEdit(String name) => '$name 고치기';
+  static const save = '저장';
+  static const cancel = '취소';
+  static const saved = '저장했어요.';
+  static String confirmHide(String name) => "'$name'을(를) 숨길까요? 지도 · 추천 · 챗봇에서 빠지고, 나중에 되살릴 수 있어요.";
+  static const englishNote = '영어 화면의 글(api/data/sools_en.json)은 여기서 바뀌지 않아요. 새 술은 영어 화면에서도 한국어로 보여요.';
+  static const fields = {
+    'name': '이름 *',
+    'kind': '주종 * (예: 탁주(저도), 증류주)',
+    'abv': '도수(%)',
+    'volume_ml': '용량(ml)',
+    'brewery': '양조장 *',
+    'address': '주소',
+    'phone': '문의 전화',
+    'homepage': '홈페이지(https://…)',
+    'lat': '위도',
+    'lng': '경도',
+    'intro': '소개',
+    'feature': '특징 · 어울리는 음식',
+    'awards': '수상(한 줄에 하나)',
+  };
+}

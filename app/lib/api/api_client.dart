@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../app_lang.dart';
+import '../admin_form.dart';
 import '../config.dart';
 import '../models/sool.dart';
 
@@ -74,6 +75,46 @@ class ApiClient {
         as Map<String, dynamic>,
   );
 
+  // ---- 관리자 (docs/api.md "관리자"). 비밀번호는 X-Admin-Password 헤더로만 보냅니다. ----
+
+  Map<String, String> _admin(String password) => {'X-Admin-Password': password};
+
+  /// 비밀번호 확인 (GET /admin/check). 틀리면 ApiException(401).
+  Future<void> adminCheck(String password) => _send('/admin/check', headers: _admin(password));
+
+  /// 술 찾기 — 숨긴 술 포함 (GET /admin/sools?q=&status=)
+  Future<List<AdminSool>> adminListSools(String password, {String q = '', String status = 'all'}) async {
+    final json =
+        await _send(
+              '/admin/sools',
+              query: {'status': status, if (q.trim().isNotEmpty) 'q': q.trim()},
+              headers: _admin(password),
+            )
+            as Map<String, dynamic>;
+    return [for (final e in json['items'] as List) AdminSool.fromJson(e as Map<String, dynamic>)];
+  }
+
+  /// 술 넣기(id 없음, POST) · 고치기(PUT)
+  Future<AdminSool> adminSaveSool(String password, Map<String, dynamic> input, {String? id}) async =>
+      AdminSool.fromJson(
+        await _send(
+              id == null ? '/admin/sools' : '/admin/sools/${Uri.encodeComponent(id)}',
+              headers: _admin(password),
+              body: input,
+              method: id == null ? 'POST' : 'PUT',
+            )
+            as Map<String, dynamic>,
+      );
+
+  /// 숨기기(DELETE) · 되살리기(POST …/restore)
+  Future<AdminSool> adminSetHidden(String password, String id, {required bool hidden}) async {
+    final path = '/admin/sools/${Uri.encodeComponent(id)}';
+    final json = hidden
+        ? await _send(path, headers: _admin(password), method: 'DELETE')
+        : await _send('$path/restore', headers: _admin(password), body: const <String, Object>{});
+    return AdminSool.fromJson(json as Map<String, dynamic>);
+  }
+
   // ---- 공통 처리 ----
 
   /// 한국어는 서버의 기본값이라 붙이지 않습니다(주소가 예전과 같아 캐시 · 로그를 그대로 씀). 영어만 `lang=en`.
@@ -82,12 +123,13 @@ class ApiClient {
   Future<dynamic> _get(String path, {Map<String, String>? query, Map<String, String> headers = const {}}) =>
       _send(path, query: query, headers: headers);
 
-  /// [body] 가 있으면 POST(JSON), 없으면 GET.
+  /// [method] 를 안 주면 [body] 가 있을 때 POST(JSON), 없을 때 GET. 관리자 주소는 PUT · DELETE 도 씁니다.
   Future<dynamic> _send(
     String path, {
     Map<String, String>? query,
     Map<String, String> headers = const {},
     Object? body,
+    String? method,
   }) async {
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: (query == null || query.isEmpty) ? null : query);
     final allHeaders = {'Accept': 'application/json', ...headers};
@@ -95,14 +137,14 @@ class ApiClient {
     final http.Response response;
     try {
       // AI 추천은 서버에서 12초까지 걸릴 수 있어 넉넉히 기다립니다.
-      response = await (body == null
-              ? _client.get(uri, headers: allHeaders)
-              : _client.post(
-                  uri,
-                  headers: {...allHeaders, 'Content-Type': 'application/json; charset=utf-8'},
-                  body: utf8.encode(jsonEncode(body)),
-                ))
-          .timeout(const Duration(seconds: 30));
+      final jsonHeaders = {...allHeaders, 'Content-Type': 'application/json; charset=utf-8'};
+      final bytes = body == null ? null : utf8.encode(jsonEncode(body));
+      response = await switch (method ?? (body == null ? 'GET' : 'POST')) {
+        'PUT' => _client.put(uri, headers: jsonHeaders, body: bytes),
+        'DELETE' => _client.delete(uri, headers: allHeaders),
+        'POST' => _client.post(uri, headers: jsonHeaders, body: bytes),
+        _ => _client.get(uri, headers: allHeaders),
+      }.timeout(const Duration(seconds: 30));
     } catch (_) {
       // 서버가 꺼져 있거나 주소가 틀린 경우. 앱이 죽지 않고 안내 문구를 보여 주게 합니다.
       throw const ApiException('서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요.');

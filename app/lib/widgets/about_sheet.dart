@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
+import '../brand.dart';
+import '../screens/admin_screen.dart';
 import '../theme.dart';
 import 'brand_logo.dart';
 
@@ -65,6 +67,18 @@ class _AboutBody extends StatelessWidget {
             Text(s.drinkWarning, style: _fine),
             const SizedBox(height: 8),
             Text(s.footerCopyright, style: _fine),
+            // 관리자 화면 들어가는 곳(웹 바닥글의 작은 "관리자"와 같음). 비밀번호가 있어야 쓸 수 있습니다.
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () {
+                  // 창을 닫으면 이 context 는 못 쓰게 되므로 길잡이(Navigator)를 먼저 잡아 둡니다.
+                  final navigator = Navigator.of(context)..pop();
+                  navigator.push(MaterialPageRoute<void>(builder: (_) => const AdminScreen()));
+                },
+                child: const Text(AdminText.open, style: TextStyle(fontSize: 12)),
+              ),
+            ),
           ],
         ),
       ),

@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
+import 'package:jeju_hanbakwi/controllers/admin_controller.dart';
 import 'package:jeju_hanbakwi/controllers/age_gate_controller.dart';
 import 'package:jeju_hanbakwi/controllers/chat_controller.dart';
 import 'package:jeju_hanbakwi/controllers/favorites_controller.dart';
@@ -161,6 +162,40 @@ void main() {
       api.pending['삼겹살']!.complete(pairingOf('삼겹살'));
       await first;
       expect(c.data!.food, '치즈');
+    });
+  });
+
+  group('AdminController', () {
+    test('틀린 비밀번호는 안내, 맞으면 들어가서 목록을 불러온다', () async {
+      final c = AdminController(FakeApi());
+      await c.login('wrong');
+      expect(c.loggedIn, isFalse);
+      expect(c.loginError, isNotNull);
+      await c.login(FakeApi.adminPassword);
+      expect(c.loggedIn, isTrue);
+      expect(c.listStatus, LoadStatus.ready);
+      expect(c.items, hasLength(3));
+    });
+
+    test('찾기 · 숨김 거르기 · 숨기기 뒤 목록을 다시 불러온다', () async {
+      final api = FakeApi();
+      final c = AdminController(api);
+      await c.login(FakeApi.adminPassword);
+      await c.search('오메기', 'all');
+      expect(c.items.map((i) => i.sool.name), ['오메기술']);
+      expect(await c.setHidden('jeju-001', hidden: true), isNull);
+      await c.search('', 'hidden');
+      expect(c.items.map((i) => i.sool.id), ['jeju-001']);
+    });
+
+    test('저장: 새 술은 id 없이, 서버 오류는 글로 돌려준다', () async {
+      final api = FakeApi();
+      final c = AdminController(api);
+      await c.login(FakeApi.adminPassword);
+      expect(await c.save({'name': '새 술'}), isNull);
+      expect(api.adminSaves.single.id, isNull);
+      api.fail = true;
+      expect(await c.save({'name': '또'}, id: 'jeju-001'), contains('서버'));
     });
   });
 

@@ -248,6 +248,35 @@ void main() {
     expect(find.text(ko.heroSools(3)), findsOneWidget);
   });
 
+  testWidgets('관리자: ⓘ → 관리자 → 틀린 비밀번호 안내 → 맞으면 목록, 숨기기 → 숨김 표시', (tester) async {
+    await pumpApp(tester, FakeApi());
+    await passAgeGate(tester);
+
+    await tester.tap(find.byTooltip(ko.aboutOpen));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(AdminText.open));
+    await tester.tap(find.text(AdminText.open));
+    await tester.pumpAndSettle();
+    expect(find.text(AdminText.title), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'wrong');
+    await tester.tap(find.text(AdminText.enter));
+    await tester.pumpAndSettle();
+    expect(find.text('관리자 비밀번호가 맞지 않아요.'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), FakeApi.adminPassword);
+    await tester.tap(find.text(AdminText.enter));
+    await tester.pumpAndSettle();
+    expect(find.text('오메기술'), findsOneWidget);
+    expect(find.text(AdminText.count(3)), findsOneWidget);
+
+    await tester.tap(find.text(AdminText.hide).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, AdminText.hide));
+    await tester.pumpAndSettle();
+    expect(find.text(AdminText.restore), findsOneWidget);
+  });
+
   testWidgets('술 상담: 단추 → 챗봇 화면, 예시 질문 → 답과 술, 서버가 꺼져도 안내', (tester) async {
     final api = FakeApi();
     await pumpApp(tester, api);

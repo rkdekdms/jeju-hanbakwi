@@ -1,5 +1,6 @@
 // web/src/lib/sool.test.ts 와 같은 경우를 앱의 sool_utils.dart 로 시험합니다(웹과 앱이 같은 답을 내는지).
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jeju_hanbakwi/admin_form.dart';
 import 'package:jeju_hanbakwi/models/sool.dart';
 import 'package:jeju_hanbakwi/sool_utils.dart';
 
@@ -86,6 +87,47 @@ void main() {
       final citrus = breweriesOf([a, b, c]).first;
       expect(filterByBrewery([a, b, c], citrus).map((s) => s.id), ['a', 'b']);
       expect(filterByBrewery([a, b, c], null), hasLength(3));
+    });
+  });
+
+  group('관리자 입력 검사(parseSoolForm)', () {
+    test('빈 숫자칸은 null, 수상은 빈 줄을 빼고 한 줄에 하나', () {
+      final form = {
+        ...emptySoolForm(),
+        'name': ' 한라 ',
+        'kind': '탁주',
+        'brewery': '양조장',
+        'volume_ml': '750',
+        'abv': '6.5',
+        'awards': '금상\n\n 은상 ',
+      };
+      final r = parseSoolForm(form);
+      expect(r.errors, isEmpty);
+      expect(r.input, containsPair('name', '한라'));
+      expect(r.input!['abv'], 6.5);
+      expect(r.input!['volume_ml'], 750);
+      expect(r.input!['lat'], isNull);
+      expect(r.input!['awards'], ['금상', '은상']);
+    });
+
+    test('꼭 적을 칸 · 범위 · 모양이 틀리면 칸마다 까닭', () {
+      final r = parseSoolForm({
+        ...emptySoolForm(),
+        'abv': '120',
+        'volume_ml': '1.5',
+        'homepage': 'www.x',
+        'phone': '전화',
+      });
+      expect(r.input, isNull);
+      expect(r.errors.keys.toSet(), {'name', 'kind', 'brewery', 'abv', 'volume_ml', 'homepage', 'phone'});
+    });
+
+    test('고칠 술을 입력칸으로 바꿨다가 다시 읽으면 같은 값', () {
+      final r = parseSoolForm(soolFormFrom(sool('jeju-001', '약주', lat: 33.4, lng: 126.5)));
+      expect(r.errors, isEmpty);
+      expect(r.input, containsPair('kind', '약주'));
+      expect(r.input!['abv'], 25);
+      expect(r.input!['lat'], 33.4);
     });
   });
 
@@ -178,11 +220,7 @@ void main() {
   });
 
   test('sameBreweryOthers: 같은 양조장의 다른 술만, 자기 자신은 빼고', () {
-    final list = [
-      sool('a', '탁주', brewery: '제주샘주'),
-      sool('b', '약주', brewery: '제주샘주'),
-      sool('c', '증류주', brewery: '다른곳'),
-    ];
+    final list = [sool('a', '탁주', brewery: '제주샘주'), sool('b', '약주', brewery: '제주샘주'), sool('c', '증류주', brewery: '다른곳')];
     expect(sameBreweryOthers(list, list[0]).map((s) => s.id), ['b']);
     expect(sameBreweryOthers(list, list[2]), isEmpty);
   });

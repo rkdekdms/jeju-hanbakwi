@@ -85,6 +85,42 @@ void main() {
     expect(r.quota!.freeLeft, 9);
   });
 
+  test('관리자: 비밀번호를 헤더로, 찾기는 GET · 고치기 PUT · 숨기기 DELETE · 되살리기 POST', () async {
+    final sent = <http.Request>[];
+    final api = clientWith((req) {
+      sent.add(req);
+      if (req.url.path == '/admin/sools' && req.method == 'GET') {
+        return jsonResponse({
+          'items': [
+            {...soolJson(), 'hidden': true},
+          ],
+          'total': 1,
+        });
+      }
+      return jsonResponse({...soolJson(), 'hidden': req.method == 'DELETE'});
+    });
+    final list = await api.adminListSools('pw', q: ' 귀감 ', status: 'hidden');
+    expect(list.single.hidden, isTrue);
+    expect(calls.last.queryParameters, {'status': 'hidden', 'q': '귀감'});
+    await api.adminSaveSool('pw', {'name': '귀감'}, id: 'jeju-002');
+    await api.adminSaveSool('pw', {'name': '새 술'});
+    final hidden = await api.adminSetHidden('pw', 'jeju-002', hidden: true);
+    await api.adminSetHidden('pw', 'jeju-002', hidden: false);
+    expect(
+      [for (final r in sent) '${r.method} ${r.url.path}'],
+      [
+        'GET /admin/sools',
+        'PUT /admin/sools/jeju-002',
+        'POST /admin/sools',
+        'DELETE /admin/sools/jeju-002',
+        'POST /admin/sools/jeju-002/restore',
+      ],
+    );
+    expect(sent.every((r) => r.headers['X-Admin-Password'] == 'pw'), isTrue);
+    expect(jsonDecode(utf8.decode(sent[1].bodyBytes)), {'name': '귀감'});
+    expect(hidden.hidden, isTrue);
+  });
+
   test('getTaste: 세 답을 쿼리로 보낸다', () async {
     final api = clientWith((_) => jsonResponse({'items': <Object>[], 'total': 0}));
     final r = await api.getTaste(const TasteAnswers(strength: 'strong', taste: 'clean', scent: 'grain'));

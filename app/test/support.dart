@@ -1,3 +1,4 @@
+import 'package:jeju_hanbakwi/admin_form.dart';
 import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/models/sool.dart';
@@ -113,6 +114,53 @@ class FakeApi extends ApiClient {
       'total': items.length,
       'quota': ?quota,
     });
+  }
+
+  /// 관리자 비밀번호(이 값이면 통과). 숨긴 술 id 와 저장한 값을 기록합니다.
+  static const adminPassword = 'test-admin';
+  final Set<String> hiddenIds = {};
+  final List<({String? id, Map<String, dynamic> input})> adminSaves = [];
+
+  void _checkAdmin(String password) {
+    _maybeFail();
+    if (password != adminPassword) throw const ApiException('관리자 비밀번호가 맞지 않아요.', statusCode: 401);
+  }
+
+  AdminSool _adminSool(Map<String, dynamic> json) =>
+      AdminSool.fromJson({...json, 'hidden': hiddenIds.contains(json['id'])});
+
+  @override
+  Future<void> adminCheck(String password) async => _checkAdmin(password);
+
+  @override
+  Future<List<AdminSool>> adminListSools(String password, {String q = '', String status = 'all'}) async {
+    _checkAdmin(password);
+    return [
+      for (final json in sools)
+        if ((json['name'] as String).contains(q) &&
+            (status == 'all' || (status == 'hidden') == hiddenIds.contains(json['id'])))
+          _adminSool(json),
+    ];
+  }
+
+  @override
+  Future<AdminSool> adminSaveSool(String password, Map<String, dynamic> input, {String? id}) async {
+    _checkAdmin(password);
+    adminSaves.add((id: id, input: input));
+    final json = {...soolJson(id: id ?? 'jeju-099'), ...input};
+    if (id == null) {
+      sools.add(json);
+    } else {
+      sools[sools.indexWhere((s) => s['id'] == id)] = json;
+    }
+    return _adminSool(json);
+  }
+
+  @override
+  Future<AdminSool> adminSetHidden(String password, String id, {required bool hidden}) async {
+    _checkAdmin(password);
+    hidden ? hiddenIds.add(id) : hiddenIds.remove(id);
+    return _adminSool(sools.firstWhere((s) => s['id'] == id));
   }
 
   /// 챗봇에 보낸 대화(서버로 갈 모양)
