@@ -25,7 +25,7 @@ export function CocktailRecipes() {
       <h2 id="cocktail-title" className="sr-only">
         {t.cocktailTitle}
       </h2>
-      <p className="text-ash">{t.cocktailLead}</p>
+      <p className="text-balance break-keep text-ash">{t.cocktailLead}</p>
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {cocktails.map((c) => (
           <li key={c.soolId}>

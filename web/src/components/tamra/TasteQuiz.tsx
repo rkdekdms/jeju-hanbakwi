@@ -22,7 +22,7 @@ export function TasteQuiz() {
       <h2 id="taste-title" className="sr-only">
         {t.tasteTitle}
       </h2>
-      <p className="text-ash">{t.tasteLead}</p>
+      <p className="text-balance break-keep text-ash">{t.tasteLead}</p>
 
       <div className="space-y-8">
         {t.tasteQuestions.map((q, i) => (

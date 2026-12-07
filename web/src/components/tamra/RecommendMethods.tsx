@@ -54,7 +54,7 @@ export function RecommendMethods() {
     { key: "cocktail", label: t.recommendByCocktail, hint: t.recommendHintCocktail },
   ];
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 md:min-h-[70vh]">
       <RecommendIntro />
       <div role="tablist" className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {methods.map((m) => {

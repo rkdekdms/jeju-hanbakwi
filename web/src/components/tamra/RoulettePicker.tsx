@@ -58,7 +58,7 @@ export function RoulettePicker() {
       <h2 id="roulette-title" className="sr-only">
         {t.recommendByRoulette}
       </h2>
-      <p className="text-ash">{t.rouletteLead}</p>
+      <p className="text-balance break-keep text-ash">{t.rouletteLead}</p>
 
       {state.status === "loading" && (
         <p className={notice} role="status">
