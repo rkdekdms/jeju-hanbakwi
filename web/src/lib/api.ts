@@ -102,6 +102,11 @@ export function getPairing(food: string, lang: Lang, auth: AiAuth = { deviceId: 
   return request<SoolPairing>(soolsPath("/sools/pairing", { food }, lang), aiHeaders(auth));
 }
 
+/** 선물로 어울리는 술 (GET /sools/gift?wish=). 음식 추천과 같은 무료 횟수 · 자기 키 규칙을 씁니다. */
+export function getGift(wish: string, lang: Lang, auth: AiAuth = { deviceId: null, apiKey: null }): Promise<SoolPairing> {
+  return request<SoolPairing>(soolsPath("/sools/gift", { wish }, lang), aiHeaders(auth));
+}
+
 /** 취향으로 고른 술 (GET /sools/taste?strength=&taste=&scent=) */
 export function getTaste(answers: TasteAnswers, lang: Lang): Promise<SoolTasteResult> {
   return request<SoolTasteResult>(soolsPath("/sools/taste", answers, lang));

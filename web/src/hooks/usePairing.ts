@@ -4,6 +4,8 @@
 // "무엇을 어떤 언어로 찾나"를 상태로 두고 불러오기는 effect 가 맡아서, 언어를 바꾸면 같은 음식을 그 언어로 다시 찾습니다.
 import { useCallback, useEffect, useState } from "react";
 import { errorMessage, getPairing } from "@/lib/api";
+import type { AiAuth } from "@/lib/api";
+import type { Lang } from "@/lib/lang";
 import { normalizeFood, type SoolPairing } from "@/lib/sool";
 import { readAiKey, readDeviceId } from "./useAiKey";
 import { useLang } from "./useLang";
@@ -16,7 +18,10 @@ type State =
 
 type Result = { key: string; data: SoolPairing } | { key: string; error: unknown };
 
-export function usePairing() {
+type Fetcher = (text: string, lang: Lang, auth: AiAuth) => Promise<SoolPairing>;
+
+/** fetcher: 서버에 묻는 함수. 음식(getPairing)이 기본이고, 선물 고르기는 getGift 를 넣어 같은 상태 흐름을 씁니다. */
+export function usePairing(fetcher: Fetcher = getPairing, normalize: (input: string) => string = normalizeFood) {
   const lang = useLang();
   const [query, setQuery] = useState<{ food: string; attempt: number } | null>(null);
   const [result, setResult] = useState<Result | null>(null);
@@ -28,20 +33,20 @@ export function usePairing() {
     let alive = true;
     const k = `${lang}-${query.attempt}`;
     // 기기 번호 · 내 키는 찾을 때마다 저장소에서 읽습니다(키를 넣으면 다음 찾기부터 그 키로).
-    getPairing(query.food, lang, { deviceId: readDeviceId(), apiKey: readAiKey() })
+    fetcher(query.food, lang, { deviceId: readDeviceId(), apiKey: readAiKey() })
       .then((data) => alive && setResult({ key: k, data }))
       .catch((error) => alive && setResult({ key: k, error }));
     return () => {
       alive = false;
     };
-  }, [query, lang]);
+  }, [query, lang, fetcher]);
 
   const search = useCallback((input: string) => {
-    const food = normalizeFood(input);
+    const food = normalize(input);
     if (!food) return;
     // 같은 음식을 다시 찾아도(다시 시도) 새로 묻도록 번호를 올립니다.
     setQuery((prev) => ({ food, attempt: (prev?.attempt ?? 0) + 1 }));
-  }, []);
+  }, [normalize]);
 
   let state: State;
   if (!query) state = { status: "idle" };

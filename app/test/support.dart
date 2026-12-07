@@ -211,6 +211,17 @@ class FakeApi extends ApiClient {
     return _adminSool(sools.firstWhere((s) => s['id'] == id));
   }
 
+  // 선물 고르기: 마지막으로 받은 글과 가짜 답(첫 술 하나)
+  String? lastWish;
+
+  @override
+  Future<SoolPairing> getGift(String wish, {AppLang lang = AppLang.ko, String? deviceId, String? apiKey}) async {
+    _maybeFail();
+    lastWish = wish;
+    final pick = SoolPick(sool: Sool.fromJson(sools.first), score: 3, by: 'ai', reason: '순해서 선물로 좋아요');
+    return SoolPairing(food: wish, mode: 'ai', families: const [], items: [pick], total: 1, quota: null);
+  }
+
   // 관리자 > AI 비서: 가짜 계획 한 건을 주고, 반영한 일을 기록합니다.
   final List<AiAction> aiApplied = [];
 

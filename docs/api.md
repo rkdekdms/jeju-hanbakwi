@@ -98,6 +98,7 @@
 | GET | `/spots/{id}` | - | 관광지 한 곳 (없으면 404) |
 | GET | `/sools` | - | 제주의 술 목록 (내 과제) |
 | GET | `/sools/pairing?food=` | - | 음식에 어울리는 술 추천 |
+| GET | `/sools/gift?wish=` | 없음 | 선물 고르기(받는 사람 · 예산 · 취향 글 → 선물하기 좋은 술 3가지, 음식 추천과 같은 응답 · 무료 횟수) |
 | GET | `/sools/taste?strength=&taste=&scent=` | - | 취향(도수 · 맛 · 재료)으로 술 추천 |
 | POST | `/sools/chat` | - | 술 안내 챗봇 |
 | GET | `/sools/{id}` | - | 술 하나 (없으면 404) |
@@ -346,6 +347,14 @@
 - `photo` · `amenities` 는 없으면 `null`(화면은 그 부분을 그리지 않음). 맨 위 `checked` 는 곳들 가운데 가장 최근에 원문을 확인한 날.
 - 자료는 DB 표 `experience_places`(`supabase/migrations/007_experiences.sql`). 007 을 아직 실행하지 않은 DB 면 `api/data/experiences.json`(처음 4곳)으로 답합니다.
 - 영어는 `api/data/experiences_en.json` 의 글(이름 · 지역 · 꼬리표 · 소개 · 주소 · 예약 · 사진 설명 · 편의 정보 · 프로그램 글)만 바꿉니다. 전화 · 링크 · 사진 파일은 언제나 DB 값. 프로그램 수가 한국어와 다르면 프로그램은 한국어 그대로.
+
+### 선물 고르기 (`GET /sools/gift`)
+
+`wish` 에 "부모님 환갑, 예산 5만 원대, 순한 걸로" 같은 글(1~80자, 빈칸만이면 `422`)을 넣으면 선물하기 좋은 술을 최대 3가지 돌려줍니다. 응답 모양은 `GET /sools/pairing` 과 같습니다(`food` 칸에 받은 글이 들어가고 `families` 는 빈 목록).
+
+- 순서: AI 가 고른 술(`by: "ai"`) → 규칙이 고른 나머지(`by: "rule"`: 수상 이력 · 도수 · 갈래, 늘 같은 답). AI 를 못 쓰면 규칙만, `mode` 는 `"rule"`.
+- 무료 횟수 · `X-Device-Id` · `X-Gemini-Key` · `429` 규칙이 **음식 추천과 같고 횟수도 함께 셉니다**(`quota`).
+- AI 는 우리 DB 의 술 목록에서만 고르고, 목록에 없는 id 는 버립니다. 가격은 자료에 없어서 예산은 금액이 아니라 분위기로만 읽게 합니다.
 
 ### 관리자 (`/admin/…`)
 

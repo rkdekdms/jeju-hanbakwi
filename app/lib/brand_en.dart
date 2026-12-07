@@ -144,6 +144,46 @@ class EnStrings extends Strings {
   @override
   String get recommendTitle => 'Jeju Liquor Finder';
   @override
+  String get recommendByFood => 'By dish';
+  @override
+  String get recommendByTaste => 'By taste';
+  @override
+  String get recommendByGift => 'Gift ideas';
+  @override
+  String get giftTitle => 'Gift ideas';
+  @override
+  String get giftLead => "Tell us who it's for, your budget and their taste, and we'll pick 3 Jeju liquors that make a good gift.";
+  @override
+  String get giftWho => "Who is it for? * (e.g. my parents, my boss)";
+  @override
+  String get giftBudget => 'Budget (e.g. about 50,000 won)';
+  @override
+  String get giftTaste => 'Taste or wishes (e.g. mild, sweet)';
+  @override
+  String get giftButton => 'Get gift ideas';
+  @override
+  List<GiftExample> get giftExamples => const [
+    GiftExample('부모님 환갑', '5만 원대', '순한 걸로', "Parents' 60th birthday"),
+    GiftExample('직장 상사', '3만 원대', '깔끔한 걸로', 'My boss'),
+    GiftExample('친구 집들이', '', '달콤한 걸로', 'Housewarming'),
+    GiftExample('아버지', '', '독한 걸로', 'Dad, something strong'),
+  ];
+  @override
+  String get giftIdle => "Enter who it's for, or tap an example below.";
+  @override
+  String get giftLoading => 'Looking for a gift… AI picks take a few seconds.';
+  @override
+  String get giftEmpty => "We couldn't find a good gift match. Try changing your wishes.";
+  @override
+  String giftResult(int total) => '$total liquors that make a good gift';
+  @override
+  String get giftNote => 'A simple pick based on awards and strength. AI picks appear while you have free uses left.';
+  @override
+  String get giftNoteAi => 'AI pick = chosen by AI from the descriptions of 40 liquors (the explanation is AI-written and may be wrong). Prices are not in our data, so budget only sets the mood.';
+  // 서버가 준 이유 글은 한국어뿐이라 영어 화면에서는 누가 골랐는지만 보여 줍니다.
+  @override
+  String giftPick(SoolPick pick) => pick.byAi ? 'AI pick' : 'Awards and strength';
+  @override
   String get recommendLead => 'Find Jeju liquors that go with a dish, or that fit your taste.';
   @override
   String get pairingTitle => 'Jeju liquor for your dish';

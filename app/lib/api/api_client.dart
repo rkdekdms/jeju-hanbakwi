@@ -62,6 +62,17 @@ class ApiClient {
             as Map<String, dynamic>,
       );
 
+  /// 선물로 어울리는 술 (GET /sools/gift?wish=). 음식 추천과 같은 무료 횟수 · 자기 키 규칙을 씁니다.
+  Future<SoolPairing> getGift(String wish, {AppLang lang = AppLang.ko, String? deviceId, String? apiKey}) async =>
+      SoolPairing.fromJson(
+        await _get(
+              '/sools/gift',
+              query: {'wish': wish, ..._langQuery(lang)},
+              headers: {'X-Device-Id': ?deviceId, 'X-Gemini-Key': ?apiKey},
+            )
+            as Map<String, dynamic>,
+      );
+
   /// 취향으로 고른 술 (GET /sools/taste?strength=&taste=&scent=)
   Future<SoolTasteResult> getTaste(TasteAnswers answers, {AppLang lang = AppLang.ko}) async => SoolTasteResult.fromJson(
     await _get('/sools/taste', query: {...answers.toQuery(), ..._langQuery(lang)}) as Map<String, dynamic>,

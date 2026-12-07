@@ -88,6 +88,23 @@ abstract class Strings {
   String get pairingNav;
   String get recommendTitle;
   String get recommendLead;
+  String get recommendByFood;
+  String get recommendByTaste;
+  String get recommendByGift;
+  String get giftTitle;
+  String get giftLead;
+  String get giftWho;
+  String get giftBudget;
+  String get giftTaste;
+  String get giftButton;
+  List<GiftExample> get giftExamples;
+  String get giftIdle;
+  String get giftLoading;
+  String get giftEmpty;
+  String giftResult(int total);
+  String get giftNote;
+  String get giftNoteAi;
+  String giftPick(SoolPick pick);
   String get pairingTitle;
   String get pairingLead;
   String get pairingPlaceholder;
@@ -267,6 +284,15 @@ class TasteOption {
   final String value;
   final String label;
   final String hint;
+}
+
+/// 선물 예시 칩 하나. 서버가 한국어 글로 읽으므로 [who] · [budget] · [taste] 는 한국어, [label] 만 지금 언어입니다.
+class GiftExample {
+  const GiftExample(this.who, this.budget, this.taste, this.label);
+  final String who;
+  final String budget;
+  final String taste;
+  final String label;
 }
 
 /// 음식 예시 칩 하나. 서버는 한국어 소개 글에서 음식을 찾으므로 [value](한국어)를 보내고,

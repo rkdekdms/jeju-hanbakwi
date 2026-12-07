@@ -91,8 +91,12 @@ def pair_with_quota(
     own_key: str | None,
     today: date | None = None,
     ask=None,
+    recommend=recommend_with_ai,
 ) -> dict:
-    """횟수를 따져 AI 추천(서버 키 · 자기 키) 또는 간단 추천을 하고, 결과에 quota 를 붙여 돌려줍니다."""
+    """횟수를 따져 AI 추천(서버 키 · 자기 키) 또는 간단 추천을 하고, 결과에 quota 를 붙여 돌려줍니다.
+
+    recommend: 추천하는 함수. 음식 추천이 기본이고, 선물 고르기(sool_gift)는 같은 모양의 다른 함수를 넣어 무료 횟수를 함께 씁니다.
+    """
     check_burst(ip)
     ask = ask or gemini.ask_json  # 테스트가 바꿔 끼울 수 있게 부를 때 찾습니다
     today = today or date.today()
@@ -104,16 +108,16 @@ def pair_with_quota(
 
     key = own_key.strip() if own_key else ""
     if key and API_KEY.fullmatch(key):
-        result = recommend_with_ai(food, sools, ask=partial(ask, api_key=key), enabled=lambda: True)
+        result = recommend(food, sools, ask=partial(ask, api_key=key), enabled=lambda: True)
         key_error = result.pop("key_error", False)
         return {**result, "quota": _quota(free_left, own_key=True, key_error=key_error)}
     if key:  # 모양부터 틀린 키는 구글에 보내지도 않습니다
-        result = recommend_with_ai(food, sools, ask=ask, enabled=lambda: False)
+        result = recommend(food, sools, ask=ask, enabled=lambda: False)
         return {**result, "quota": _quota(free_left, own_key=True, key_error=True)}
 
     limited = _used(repo, ip_day) >= IP_DAILY_LIMIT
     use_ai = free_left > 0 and not limited and gemini.ai_enabled()
-    result = recommend_with_ai(food, sools, ask=ask, enabled=lambda: use_ai)
+    result = recommend(food, sools, ask=ask, enabled=lambda: use_ai)
     result.pop("key_error", False)  # 서버 키 문제는 사용자 탓이 아니라 알리지 않습니다(로그에만 남음)
     if result["mode"] == "ai":  # AI 가 실제로 답했을 때만 셉니다
         _add(repo, device)

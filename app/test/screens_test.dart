@@ -448,11 +448,37 @@ void main() {
     expect(await storage.read(), '[]');
   });
 
+  testWidgets('추천: 선물 고르기 칩 → 받는 사람이 있어야 켜지고, 예시를 누르면 칸이 채워지고 결과가 보인다', (tester) async {
+    final api = FakeApi();
+    await pumpApp(tester, api);
+    await passAgeGate(tester);
+    await tester.tap(find.text(ko.pairingNav));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.recommendByGift));
+    await tester.pumpAndSettle();
+
+    expect(find.text(ko.giftIdle), findsOneWidget);
+    final button = find.widgetWithText(FilledButton, ko.giftButton);
+    expect(tester.widget<FilledButton>(button).onPressed, isNull); // 받는 사람이 비어 있음
+
+    await tester.enterText(find.widgetWithText(TextField, ko.giftWho), '직장 상사');
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilledButton>(button).onPressed, isNotNull);
+
+    await tester.tap(find.text('부모님 환갑'));
+    await tester.pumpAndSettle();
+    expect(api.lastWish, '부모님 환갑, 예산 5만 원대, 순한 걸로');
+    expect(find.text(ko.giftResult(1)), findsOneWidget);
+    expect(find.text('순해서 선물로 좋아요'), findsOneWidget);
+  });
+
   testWidgets('추천: 취향 세 개를 다 골라야 추천 받기가 켜지고, 결과에 이유가 보인다', (tester) async {
     final api = FakeApi();
     await pumpApp(tester, api);
     await passAgeGate(tester);
     await tester.tap(find.text(ko.pairingNav));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.recommendByTaste)); // 방법 칩: 취향으로
     await tester.pumpAndSettle();
 
     final button = find.widgetWithText(FilledButton, ko.tasteButton);

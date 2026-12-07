@@ -9,6 +9,7 @@ from constants import SOOL_SOURCE
 from repo import get_repo
 from schemas import Lang, Sool, SoolChatReply, SoolChatRequest, SoolGroup, SoolList, SoolPairing, SoolTasteResult
 from services.sool_i18n import localize, localize_list, localize_picks
+from services.sool_gift import MAX_WISH_LENGTH, recommend_gift_with_ai
 from services.sool_pairing import MAX_FOOD_LENGTH
 from services.ai_quota import TooManyRequests, chat_with_quota, client_ip, pair_with_quota
 from services.sool_phone import with_phone, with_phones
@@ -38,6 +39,32 @@ def pair_sools(
     try:
         result = pair_with_quota(
             food, with_phones(repo.list_sools(group=None)), repo, device_id=x_device_id, ip=ip, own_key=x_gemini_key
+        )
+    except TooManyRequests:
+        raise HTTPException(status_code=429, detail="너무 자주 찾았어요. 1분 뒤에 다시 해 주세요.")
+    return localize_picks(result, lang.value)
+
+
+# 선물 고르기. 음식 추천과 같은 무료 횟수 · 자기 키 규칙(ai_quota.pair_with_quota)을 씁니다.
+@router.get("/sools/gift", response_model=SoolPairing)
+def gift_sools(
+    request: Request,
+    wish: str = Query(max_length=MAX_WISH_LENGTH, pattern=r"\S"),
+    lang: Lang = Lang.ko,
+    repo=Depends(get_repo),
+    x_device_id: str | None = Header(default=None),
+    x_gemini_key: str | None = Header(default=None),
+):
+    ip = client_ip(request.headers, request.client.host if request.client else "")
+    try:
+        result = pair_with_quota(
+            wish,
+            with_phones(repo.list_sools(group=None)),
+            repo,
+            device_id=x_device_id,
+            ip=ip,
+            own_key=x_gemini_key,
+            recommend=recommend_gift_with_ai,
         )
     except TooManyRequests:
         raise HTTPException(status_code=429, detail="너무 자주 찾았어요. 1분 뒤에 다시 해 주세요.")

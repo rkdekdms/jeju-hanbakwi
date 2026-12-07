@@ -113,6 +113,45 @@ class KoStrings extends Strings {
   @override
   String get recommendTitle => '제주 술 추천';
   @override
+  String get recommendByFood => '음식으로';
+  @override
+  String get recommendByTaste => '취향으로';
+  @override
+  String get recommendByGift => '선물 고르기';
+  @override
+  String get giftTitle => '선물 고르기';
+  @override
+  String get giftLead => '누구에게 줄지, 예산, 취향을 적으면 선물하기 좋은 제주 술 3가지를 골라 드립니다.';
+  @override
+  String get giftWho => '누구에게 * (예: 부모님 환갑, 직장 상사)';
+  @override
+  String get giftBudget => '예산 (예: 5만 원대)';
+  @override
+  String get giftTaste => '취향 · 바라는 점 (예: 순한 걸로, 달콤한 걸로)';
+  @override
+  String get giftButton => '선물 추천받기';
+  @override
+  List<GiftExample> get giftExamples => const [
+    GiftExample('부모님 환갑', '5만 원대', '순한 걸로', '부모님 환갑'),
+    GiftExample('직장 상사', '3만 원대', '깔끔한 걸로', '직장 상사'),
+    GiftExample('친구 집들이', '', '달콤한 걸로', '친구 집들이'),
+    GiftExample('아버지', '', '독한 걸로', '아버지'),
+  ];
+  @override
+  String get giftIdle => '받는 사람을 적거나 아래 예시를 눌러 보세요.';
+  @override
+  String get giftLoading => '선물할 술을 찾는 중이에요… AI 가 고를 때는 몇 초 걸려요.';
+  @override
+  String get giftEmpty => '선물로 어울리는 술을 찾지 못했어요. 바라는 점을 바꿔 보세요.';
+  @override
+  String giftResult(int total) => '선물하기 좋은 술 $total가지';
+  @override
+  String get giftNote => '수상 이력과 도수로 고른 간단 추천이에요. AI 추천은 무료 횟수가 남아 있을 때 나와요.';
+  @override
+  String get giftNoteAi => 'AI 추천 = AI 가 술 40가지의 소개 글을 읽고 고른 술(설명은 AI 가 쓴 글이라 틀릴 수 있어요). 가격은 자료에 없어서 예산은 분위기로만 반영해요.';
+  @override
+  String giftPick(SoolPick pick) => pick.reason;
+  @override
   String get recommendLead => '먹을 음식으로, 또는 내 취향으로 어울리는 제주 술을 골라 드립니다.';
   @override
   String get pairingTitle => '음식에 맞는 제주 술';

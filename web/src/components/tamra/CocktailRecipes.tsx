@@ -8,12 +8,17 @@ import { useLang } from "@/hooks/useLang";
 import { textFor } from "@/lib/lang";
 import { cocktailFallbackPhoto, cocktailPhoto, cocktailsFor, type Cocktail } from "@/lib/cocktails";
 import { CocktailNotes } from "./CocktailNotes";
-import { sectionHead } from "./ui";
+import { nightChip, sectionHead } from "./ui";
+
+// 처음에는 이만큼만 보이고 "더 보기"로 나머지를 엽니다(앱 CocktailSection.firstCount 와 같음).
+const FIRST_COUNT = 3;
 
 export function CocktailRecipes() {
   const lang = useLang();
   const t = textFor(lang);
-  const cocktails = cocktailsFor(lang);
+  const all = cocktailsFor(lang);
+  const [showAll, setShowAll] = useState(false);
+  const cocktails = showAll ? all : all.slice(0, FIRST_COUNT);
   return (
     <section aria-labelledby="cocktail-title" className="space-y-8">
       <div className={sectionHead}>
@@ -31,6 +36,13 @@ export function CocktailRecipes() {
           </li>
         ))}
       </ul>
+      {cocktails.length < all.length && (
+        <div className="flex justify-center">
+          <button type="button" className={nightChip(false)} onClick={() => setShowAll(true)}>
+            {t.shelfMore(cocktails.length, all.length)}
+          </button>
+        </div>
+      )}
       <p className="text-sm text-ash">{t.cocktailNote}</p>
       <CocktailNotes />
     </section>
