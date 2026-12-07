@@ -60,24 +60,10 @@ class _RecommendScreenState extends State<RecommendScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 룰렛은 타일이 아니라 제목 줄 오른쪽 알약 버튼입니다(타일이 5개가 되면 하나가 밑으로 떨어져 보기 싫어서).
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: SectionHead(
-                      title: s.recommendTitle,
-                      lead: s.recommendLead,
-                      big: true,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  _RoulettePill(
-                    label: s.recommendByRoulette,
-                    selected: _method == 'roulette',
-                    onTap: () => setState(() => _method = 'roulette'),
-                  ),
-                ],
+              SectionHead(
+                title: s.recommendTitle,
+                lead: s.recommendLead,
+                big: true,
               ),
               const SizedBox(height: 20),
               MethodTiles(
@@ -110,6 +96,14 @@ class _RecommendScreenState extends State<RecommendScreen> {
                   ),
                 ],
               ),
+              const SizedBox(height: 8),
+              // 룰렛은 타일 밑에 한 줄 가득 큰 배너로 둡니다(타일 2×2 는 그대로, 눈에 잘 띄게).
+              _RouletteBanner(
+                title: s.recommendByRoulette,
+                hint: s.recommendHintRoulette,
+                selected: _method == 'roulette',
+                onTap: () => setState(() => _method = 'roulette'),
+              ),
               const SizedBox(height: 40),
               switch (_method) {
                 'taste' => TasteSection(controller: _taste!),
@@ -126,45 +120,71 @@ class _RecommendScreenState extends State<RecommendScreen> {
   }
 }
 
-/// 제목 줄 오른쪽의 "아무거나" 알약 버튼. 고르면 감귤빛으로 채워집니다.
-class _RoulettePill extends StatelessWidget {
-  const _RoulettePill({
-    required this.label,
+/// 타일 밑 "아무거나 골라줘" 배너. 고르면 감귤빛으로 채워집니다.
+class _RouletteBanner extends StatelessWidget {
+  const _RouletteBanner({
+    required this.title,
+    required this.hint,
     required this.selected,
     required this.onTap,
   });
-  final String label;
+  final String title;
+  final String hint;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(AppRadius.soft);
+    final main = selected ? AppColors.night : AppColors.amber;
     return Semantics(
       button: true,
       selected: selected,
       child: Material(
-        color: selected ? AppColors.amber : Colors.transparent,
-        shape: StadiumBorder(side: BorderSide(color: AppColors.amber)),
+        color: selected
+            ? AppColors.amber
+            : AppColors.amber.withValues(alpha: 0.1),
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(
+            color: selected
+                ? AppColors.amber
+                : AppColors.amber.withValues(alpha: 0.6),
+            width: 2,
+          ),
+        ),
         child: InkWell(
-          customBorder: const StadiumBorder(),
+          borderRadius: radius,
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
             child: Row(
-              mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.casino_outlined,
-                  size: 20,
-                  color: selected ? AppColors.night : AppColors.amber,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: selected ? AppColors.night : AppColors.amber,
+                Icon(Icons.casino_outlined, size: 32, color: main),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          color: main,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        hint,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: selected
+                              ? AppColors.night.withValues(alpha: 0.8)
+                              : AppColors.ivoryMuted,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

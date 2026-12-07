@@ -11,11 +11,25 @@ void main() {
     }
   });
 
-  test('nextTurns: 늘 앞으로, 최소 다섯 바퀴 이상 돈다', () {
-    for (var seed = 0; seed < 50; seed++) {
-      final t = nextTurns(2, Random(seed));
-      expect(t, greaterThanOrEqualTo(7));
-      expect(t, lessThan(8));
+  test('spinFrames: 모두 범위 안이고 같은 술이 연달아 나오지 않는다', () {
+    for (var n = 2; n <= 6; n++) {
+      for (var seed = 0; seed < 50; seed++) {
+        final f = spinFrames(n, Random(seed));
+        expect(f.length, spinSteps);
+        for (var i = 0; i < f.length; i++) {
+          expect(f[i], inInclusiveRange(0, n - 1));
+          if (i > 0) expect(f[i], isNot(f[i - 1]));
+        }
+      }
     }
+  });
+
+  test('술이 하나면 그 술만, 없으면 빈 목록', () {
+    expect(spinFrames(1, Random(1)), [0]);
+    expect(spinFrames(0, Random(1)), isEmpty);
+  });
+
+  test('spinDelay: 점점 길어진다', () {
+    expect(spinDelay(15), greaterThan(spinDelay(0)));
   });
 }

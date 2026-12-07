@@ -1,17 +1,14 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
 import '../../brand.dart';
 import '../../controllers/load_status.dart';
 import '../../controllers/roulette_controller.dart';
-import '../../roulette.dart';
 import '../../theme.dart';
 import '../../widgets/sool_card.dart';
 import '../../widgets/state_views.dart';
 
-/// 아무거나(룰렛): 바퀴를 돌리면 천천히 멈추고, 뽑힌 술을 이름과 카드로 보여 줍니다.
+/// 아무거나(술병 뽑기): 카드 속 술 이름이 빠르게 넘어가다 천천히 멈추고, 뽑힌 술을 카드로 보여 줍니다.
 /// 술 목록은 처음 이 방법을 고를 때 한 번만 받습니다(다른 방법을 쓰는 사람은 서버를 부르지 않음).
 class RouletteSection extends StatefulWidget {
   const RouletteSection({super.key, required this.controller});
@@ -50,7 +47,7 @@ class _RouletteSectionState extends State<RouletteSection> {
               LoadStatus.ready =>
                 c.items.isEmpty
                     ? NoticeBox(message: s.rouletteEmpty)
-                    : _wheel(c, s),
+                    : _deck(c, s),
             },
           ],
         );
@@ -58,43 +55,96 @@ class _RouletteSectionState extends State<RouletteSection> {
     );
   }
 
-  Widget _wheel(RouletteController c, Strings s) {
+  Widget _deck(RouletteController c, Strings s) {
     final done = c.result != null;
+    final shown = c.shown;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // 카드 더미: 뒤에 비스듬한 카드 두 장을 깔아 "뽑는" 느낌을 냅니다. 멈추면 감귤빛 테두리와 빛이 생깁니다.
         Center(
-          child: SizedBox(
-            width: 260,
-            height: 268,
-            child: Stack(
-              alignment: Alignment.bottomCenter,
-              children: [
-                SizedBox(
-                  width: 260,
-                  height: 260,
-                  // 바퀴는 도는 동안만 천천히 멈추는 곡선으로 돌고, 멈춘 뒤에는 가만히 있습니다.
-                  child: AnimatedRotation(
-                    turns: c.turns,
-                    duration: spinDuration,
-                    curve: const Cubic(0.12, 0.6, 0.1, 1),
-                    child: const CustomPaint(painter: _WheelPainter()),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 384),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(0, 8, 0, 12),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    left: 24,
+                    right: 24,
+                    top: 16,
+                    bottom: -4,
+                    child: Transform.rotate(
+                      angle: -0.05,
+                      child: _plate(AppColors.nightRaised),
+                    ),
                   ),
-                ),
-                // 위쪽 화살표: 바퀴는 돌아도 이것은 가만히 있습니다.
-                const Positioned(
-                  top: 0,
-                  child: Icon(
-                    Icons.arrow_drop_down,
-                    size: 52,
-                    color: AppColors.amber,
+                  Positioned.fill(
+                    left: 12,
+                    right: 12,
+                    top: 12,
+                    bottom: 0,
+                    child: Transform.rotate(
+                      angle: 0.035,
+                      child: _plate(AppColors.nightCard),
+                    ),
                   ),
-                ),
-              ],
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 300),
+                    constraints: const BoxConstraints(minHeight: 176),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 28,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.nightCard,
+                      border: Border.all(
+                        color: done ? AppColors.amber : AppColors.nightLine,
+                        width: done ? 1.5 : 1,
+                      ),
+                      borderRadius: BorderRadius.circular(AppRadius.soft),
+                      boxShadow: done
+                          ? [
+                              BoxShadow(
+                                color: AppColors.amber.withValues(alpha: 0.35),
+                                blurRadius: 32,
+                              ),
+                            ]
+                          : null,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.local_bar,
+                          size: 44,
+                          color: done || c.spinning
+                              ? AppColors.amber
+                              : AppColors.ash,
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          shown?.name ?? '?',
+                          textAlign: TextAlign.center,
+                          style: AppText.heroTitle.copyWith(
+                            fontSize: 24,
+                            color: done ? AppColors.amber : AppColors.ivory,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          shown == null ? ' ' : s.kindName(shown.kind),
+                          style: AppText.small,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
         Center(
           child: FilledButton(
             onPressed: c.spinning ? null : c.spin,
@@ -107,88 +157,17 @@ class _RouletteSectionState extends State<RouletteSection> {
         ),
         if (done) ...[
           const SizedBox(height: 28),
-          Text(
-            c.result!.name,
-            textAlign: TextAlign.center,
-            style: AppText.heroTitle.copyWith(
-              fontSize: 24,
-              color: AppColors.amber,
-            ),
-          ),
-          const SizedBox(height: 16),
           SoolCard(sool: c.result!, all: c.items),
         ],
       ],
     );
   }
-}
 
-/// 룰렛 바퀴 그림: 감귤빛과 어두운 조각이 번갈아 놓이고, 가장자리에 전구, 가운데에 손잡이.
-class _WheelPainter extends CustomPainter {
-  const _WheelPainter();
-  static const _slices = 10;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    final r = size.width / 2 - 4;
-    final rect = Rect.fromCircle(center: center, radius: r);
-    final sweep = 2 * pi / _slices;
-
-    // 바깥 테두리
-    canvas.drawCircle(center, r + 2, Paint()..color = AppColors.nightRaised);
-    for (var i = 0; i < _slices; i++) {
-      canvas.drawArc(
-        rect,
-        -pi / 2 + i * sweep,
-        sweep,
-        true,
-        Paint()
-          ..color = i.isEven
-              ? AppColors.amber.withValues(alpha: 0.8)
-              : AppColors.nightCard,
-      );
-      canvas.drawArc(
-        rect,
-        -pi / 2 + i * sweep,
-        sweep,
-        true,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5
-          ..color = AppColors.night,
-      );
-    }
-    canvas.drawCircle(
-      center,
-      r + 1,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..color = AppColors.amber,
-    );
-    // 가장자리 전구
-    for (var i = 0; i < _slices * 2; i++) {
-      final a = -pi / 2 + i * sweep / 2;
-      canvas.drawCircle(
-        center + Offset(cos(a), sin(a)) * (r - 8),
-        3,
-        Paint()..color = AppColors.ivory,
-      );
-    }
-    // 가운데 손잡이
-    canvas.drawCircle(center, 20, Paint()..color = AppColors.night);
-    canvas.drawCircle(
-      center,
-      20,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..color = AppColors.amber,
-    );
-    canvas.drawCircle(center, 6, Paint()..color = AppColors.amber);
-  }
-
-  @override
-  bool shouldRepaint(covariant _WheelPainter oldDelegate) => false;
+  Widget _plate(Color color) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: color,
+      border: Border.all(color: AppColors.nightLine),
+      borderRadius: BorderRadius.circular(AppRadius.soft),
+    ),
+  );
 }

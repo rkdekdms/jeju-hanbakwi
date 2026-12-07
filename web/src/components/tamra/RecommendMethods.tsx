@@ -21,7 +21,7 @@ function Icon({ children }: { children: ReactNode }) {
   );
 }
 
-const ICONS: Record<Method, ReactNode> = {
+const ICONS: Record<Exclude<Method, "roulette">, ReactNode> = {
   food: (
     <Icon>
       <path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 8h3.5" />
@@ -42,40 +42,20 @@ const ICONS: Record<Method, ReactNode> = {
       <path d="M4 4h16l-8 9zM12 13v7M8 20h8" />
     </Icon>
   ),
-  roulette: (
-    <Icon>
-      <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v9l6.4 6.4M12 12L5.6 18.4M12 12h9M12 12H3" />
-    </Icon>
-  ),
 };
 
 export function RecommendMethods() {
   const t = useText();
   const [method, setMethod] = useState<Method>("food");
-  const methods: { key: Method; label: string; hint: string }[] = [
+  const methods: { key: Exclude<Method, "roulette">; label: string; hint: string }[] = [
     { key: "food", label: t.recommendByFood, hint: t.recommendHintFood },
     { key: "taste", label: t.recommendByTaste, hint: t.recommendHintTaste },
     { key: "gift", label: t.recommendByGift, hint: t.recommendHintGift },
     { key: "cocktail", label: t.recommendByCocktail, hint: t.recommendHintCocktail },
   ];
-  // 룰렛은 타일이 아니라 제목 줄 오른쪽 알약 버튼입니다(타일이 5개가 되면 하나가 밑으로 떨어져 보기 싫어서).
-  const rouletteOn = method === "roulette";
-  const roulette = (
-    <button
-      type="button"
-      aria-pressed={rouletteOn}
-      onClick={() => setMethod("roulette")}
-      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-pill border px-4 text-sm font-semibold transition-colors ${
-        rouletteOn ? "border-amber bg-amber text-night" : "border-amber text-amber hover:bg-amber/15"
-      }`}
-    >
-      {ICONS.roulette}
-      {t.recommendByRoulette}
-    </button>
-  );
   return (
     <div className="space-y-6">
-      <RecommendIntro action={roulette} />
+      <RecommendIntro />
       <div role="tablist" className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {methods.map((m) => {
           const selected = method === m.key;
@@ -99,6 +79,23 @@ export function RecommendMethods() {
           );
         })}
       </div>
+      {/* 룰렛은 타일 밑에 한 줄 가득 큰 배너로 둡니다(타일 2×2 는 그대로, 눈에 잘 띄게). */}
+      <button
+        type="button"
+        aria-pressed={method === "roulette"}
+        onClick={() => setMethod("roulette")}
+        className={`flex w-full items-center gap-4 rounded-soft border-2 px-5 py-4 text-left transition-colors ${
+          method === "roulette" ? "border-amber bg-amber text-night" : "border-amber/60 bg-amber/10 text-amber hover:border-amber hover:bg-amber/20"
+        }`}
+      >
+        <span className="text-3xl" aria-hidden="true">
+          🎲
+        </span>
+        <span className="min-w-0">
+          <span className="block text-lg font-bold">{t.recommendByRoulette}</span>
+          <span className={`block text-sm ${method === "roulette" ? "text-night/80" : "text-ivory-muted"}`}>{t.recommendHintRoulette}</span>
+        </span>
+      </button>
       <div className="pt-6">
         {method === "food" && <PairingSearch />}
         {method === "taste" && <TasteQuiz />}
