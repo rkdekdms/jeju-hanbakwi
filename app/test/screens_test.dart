@@ -397,6 +397,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(ko.rouletteLead), findsOneWidget);
     expect(find.text(ko.rouletteSpin), findsOneWidget);
+    await tester.ensureVisible(find.text(ko.rouletteSpin));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(ko.rouletteSpin));
     await tester.pump();
     expect(find.text(ko.rouletteSpinning), findsOneWidget); // 도는 동안 버튼은 잠깁니다

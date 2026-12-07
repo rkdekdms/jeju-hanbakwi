@@ -160,7 +160,6 @@ class EnStrings extends Strings {
   @override
   String get recommendHintCocktail => 'Make at home';
   String get recommendByRoulette => 'Surprise me';
-  String get recommendHintRoulette => 'Spin for one bottle';
   String get rouletteLead =>
       "Can't decide? Let the roulette pick one Jeju liquor for you.";
   String get rouletteSpin => 'Spin the roulette';

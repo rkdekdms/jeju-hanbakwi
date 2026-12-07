@@ -1,19 +1,12 @@
 // 추천 화면(/pairing). 위 메뉴의 "추천"으로 들어옵니다.
-// 위: 찾는 방법 칩(RecommendMethods) — 음식으로(PairingSearch) · 취향으로(TasteQuiz) 중 고른 하나만 보입니다. 둘 다 3가지씩.
-// 맨 아래: 제주 술로 만드는 홈 칵테일(CocktailRecipes, 앱 안 임시 데이터라 서버를 부르지 않음).
+// 제목 · 방법 타일(음식으로 · 취향으로 · 선물 고르기 · 홈 칵테일) · 제목 줄의 룰렛 버튼은 모두 RecommendMethods 가 조립합니다.
 // 화면 조립만 하고, 불러오기 · 결과는 각 컴포넌트(→ hooks → lib/api.ts)가 맡습니다. 탭 제목은 한국어로 둡니다.
 import type { Metadata } from "next";
-import { RecommendIntro } from "@/components/tamra/RecommendIntro";
 import { RecommendMethods } from "@/components/tamra/RecommendMethods";
 import { TAMRA } from "@/lib/brand";
 
 export const metadata: Metadata = { title: TAMRA.recommendTitle };
 
 export default function RecommendPage() {
-  return (
-    <div className="space-y-6">
-      <RecommendIntro />
-      <RecommendMethods />
-    </div>
-  );
+  return <RecommendMethods />;
 }

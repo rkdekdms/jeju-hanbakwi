@@ -6,6 +6,7 @@ import { useText } from "@/hooks/useLang";
 import { CocktailRecipes } from "./CocktailRecipes";
 import { GiftPicker } from "./GiftPicker";
 import { PairingSearch } from "./PairingSearch";
+import { RecommendIntro } from "./RecommendIntro";
 import { RoulettePicker } from "./RoulettePicker";
 import { TasteQuiz } from "./TasteQuiz";
 
@@ -56,11 +57,26 @@ export function RecommendMethods() {
     { key: "taste", label: t.recommendByTaste, hint: t.recommendHintTaste },
     { key: "gift", label: t.recommendByGift, hint: t.recommendHintGift },
     { key: "cocktail", label: t.recommendByCocktail, hint: t.recommendHintCocktail },
-    { key: "roulette", label: t.recommendByRoulette, hint: t.recommendHintRoulette },
   ];
+  // 룰렛은 타일이 아니라 제목 줄 오른쪽 알약 버튼입니다(타일이 5개가 되면 하나가 밑으로 떨어져 보기 싫어서).
+  const rouletteOn = method === "roulette";
+  const roulette = (
+    <button
+      type="button"
+      aria-pressed={rouletteOn}
+      onClick={() => setMethod("roulette")}
+      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-pill border px-4 text-sm font-semibold transition-colors ${
+        rouletteOn ? "border-amber bg-amber text-night" : "border-amber text-amber hover:bg-amber/15"
+      }`}
+    >
+      {ICONS.roulette}
+      {t.recommendByRoulette}
+    </button>
+  );
   return (
-    <div className="space-y-12">
-      <div role="tablist" className="grid grid-cols-2 gap-2 md:grid-cols-5">
+    <div className="space-y-6">
+      <RecommendIntro action={roulette} />
+      <div role="tablist" className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {methods.map((m) => {
           const selected = method === m.key;
           return (
@@ -71,8 +87,6 @@ export function RecommendMethods() {
               aria-selected={selected}
               onClick={() => setMethod(m.key)}
               className={`flex items-center gap-3 rounded-soft border px-4 py-3 text-left transition-colors ${
-                m.key === "roulette" ? "col-span-2 md:col-span-1" : ""
-              } ${
                 selected ? "border-amber bg-amber/15 text-amber" : "border-night-line text-ivory hover:border-amber"
               }`}
             >
@@ -85,11 +99,13 @@ export function RecommendMethods() {
           );
         })}
       </div>
-      {method === "food" && <PairingSearch />}
-      {method === "taste" && <TasteQuiz />}
-      {method === "gift" && <GiftPicker />}
-      {method === "cocktail" && <CocktailRecipes />}
-      {method === "roulette" && <RoulettePicker />}
+      <div className="pt-6">
+        {method === "food" && <PairingSearch />}
+        {method === "taste" && <TasteQuiz />}
+        {method === "gift" && <GiftPicker />}
+        {method === "cocktail" && <CocktailRecipes />}
+        {method === "roulette" && <RoulettePicker />}
+      </div>
     </div>
   );
 }

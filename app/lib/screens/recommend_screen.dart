@@ -4,6 +4,7 @@ import '../app_scope.dart';
 import '../controllers/pairing_controller.dart';
 import '../controllers/roulette_controller.dart';
 import '../controllers/taste_controller.dart';
+import '../theme.dart';
 import '../widgets/method_tiles.dart';
 import '../widgets/state_views.dart';
 import 'recommend/cocktail_section.dart';
@@ -59,10 +60,24 @@ class _RecommendScreenState extends State<RecommendScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SectionHead(
-                title: s.recommendTitle,
-                lead: s.recommendLead,
-                big: true,
+              // 룰렛은 타일이 아니라 제목 줄 오른쪽 알약 버튼입니다(타일이 5개가 되면 하나가 밑으로 떨어져 보기 싫어서).
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: SectionHead(
+                      title: s.recommendTitle,
+                      lead: s.recommendLead,
+                      big: true,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  _RoulettePill(
+                    label: s.recommendByRoulette,
+                    selected: _method == 'roulette',
+                    onTap: () => setState(() => _method = 'roulette'),
+                  ),
+                ],
               ),
               const SizedBox(height: 20),
               MethodTiles(
@@ -93,12 +108,6 @@ class _RecommendScreenState extends State<RecommendScreen> {
                     label: s.recommendByCocktail,
                     hint: s.recommendHintCocktail,
                   ),
-                  MethodTile(
-                    key: 'roulette',
-                    icon: Icons.casino_outlined,
-                    label: s.recommendByRoulette,
-                    hint: s.recommendHintRoulette,
-                  ),
                 ],
               ),
               const SizedBox(height: 40),
@@ -113,6 +122,56 @@ class _RecommendScreenState extends State<RecommendScreen> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// 제목 줄 오른쪽의 "아무거나" 알약 버튼. 고르면 감귤빛으로 채워집니다.
+class _RoulettePill extends StatelessWidget {
+  const _RoulettePill({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? AppColors.amber : Colors.transparent,
+        shape: StadiumBorder(side: BorderSide(color: AppColors.amber)),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.casino_outlined,
+                  size: 20,
+                  color: selected ? AppColors.night : AppColors.amber,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: selected ? AppColors.night : AppColors.amber,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
