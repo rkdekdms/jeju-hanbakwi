@@ -135,43 +135,48 @@ class _RouletteLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 6,
-      children: [
-        Text(hint, style: AppText.small),
-        Semantics(
-          button: true,
-          selected: selected,
-          child: InkWell(
-            onTap: onTap,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 44), // 누르는 높이 44
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.casino_outlined,
-                    size: 18,
-                    color: AppColors.amber,
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
+    // 가로를 꽉 채워야 Wrap 의 end 정렬이 오른쪽 끝으로 갑니다.
+    return SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.end, // 오른쪽 끝에 붙입니다
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 6,
+        children: [
+          Text(hint, style: AppText.small),
+          Semantics(
+            button: true,
+            selected: selected,
+            child: InkWell(
+              onTap: onTap,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44), // 누르는 높이 44
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.casino_outlined,
+                      size: 18,
                       color: AppColors.amber,
-                      decoration: selected ? TextDecoration.underline : null,
-                      decorationColor: AppColors.amber,
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 4),
+                    Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.amber,
+                        decoration: selected ? TextDecoration.underline : null,
+                        decorationColor: AppColors.amber,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

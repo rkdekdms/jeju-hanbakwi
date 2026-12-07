@@ -58,7 +58,7 @@ export function RecommendMethods() {
       <div className="space-y-3">
         <RecommendIntro />
         {/* 룰렛은 타일이 아니라 설명 아래 문장 끝의 글자 링크로 둡니다("고르기 어려울 땐 🎲 아무거나 골라줘"). */}
-        <p className="text-sm text-ash">
+        <p className="text-right text-sm text-ash">
           {t.recommendHintRoulette}{" "}
           <button
             type="button"
