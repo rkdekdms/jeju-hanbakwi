@@ -88,9 +88,6 @@ class _BreweryMapState extends State<BreweryMap> {
         TileLayer(
           urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
           userAgentPackageName: 'com.goldmagnet.jejuhanbakwi',
-          // 어두운 지도: 키가 필요 없는 OSM 타일의 색을 뒤집어 밤 색에 맞춥니다(CARTO 어두운 타일은 API 키가 필요해 못 씀).
-          // 되돌리려면 이 tileBuilder 줄을 지우면 됩니다.
-          tileBuilder: darkModeTileBuilder,
         ),
         MarkerLayer(
           markers: [

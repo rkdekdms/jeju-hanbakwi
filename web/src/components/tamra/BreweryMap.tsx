@@ -92,7 +92,7 @@ export default function BreweryMap({ pins, selectedKey, onSelect }: Props) {
       maxBoundsViscosity={1} // 범위 밖으로 끌면 고무줄처럼 늘어나지 않고 바로 멈춥니다
       scrollWheelZoom={false}
       zoomControl={false} // 기본 +/− 버튼은 영어 안내라, 아래에서 고른 언어의 안내로 다시 답니다
-      className="tamra-dark-map z-0 h-full w-full"
+      className="z-0 h-full w-full"
     >
       {/* Leaflet 버튼은 처음 만들 때만 안내 글을 읽어서, 언어가 바뀌면 key 로 새로 만듭니다. */}
       <ZoomControl key={t.mapZoomIn} position="topleft" zoomInTitle={t.mapZoomIn} zoomOutTitle={t.mapZoomOut} />

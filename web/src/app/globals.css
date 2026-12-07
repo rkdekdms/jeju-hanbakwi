@@ -123,12 +123,6 @@ body {
 .tamra-bottle-stage {
   background: radial-gradient(ellipse 55% 60% at 50% 55%, color-mix(in srgb, var(--color-ivory) 14%, transparent), transparent 72%);
 }
-/* 어두운 지도: 키가 필요 없는 OSM 타일의 색을 뒤집어 밤 색에 맞춥니다(CARTO 어두운 타일은 API 키가 필요해 못 씀).
-   핀·팝업은 건드리지 않고 타일 층에만 겁니다. 되돌리려면 이 규칙을 지우면 됩니다. */
-.tamra-dark-map .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.7);
-}
-
 /* 휴대폰 진열장 작은 카드: 칸이 작아 기본 빛이 거의 안 보여서, 더 넓고 진하게 깔고 카드 바탕을 함께 둡니다. */
 .tamra-bottle-stage-mini {
   background:
