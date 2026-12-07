@@ -271,6 +271,34 @@ void main() {
     expect(find.text(AdminText.restore), findsOneWidget);
   });
 
+  testWidgets('관리자: AI 비서 탭 → 시키기 → 계획 확인 → 오류 없는 일만 반영', (tester) async {
+    final api = FakeApi();
+    await pumpApp(tester, api);
+    await passAgeGate(tester);
+    await tester.tap(find.byTooltip(ko.aboutOpen));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(AdminText.open));
+    await tester.tap(find.text(AdminText.open));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), FakeApi.adminPassword);
+    await tester.tap(find.text(AdminText.enter));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(AdminText.tabs['ai']!));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('ai-text')), '오메기술 소개 다듬어 줘');
+    await tester.tap(find.text(AdminAiText.send));
+    await tester.pumpAndSettle();
+    expect(find.text('오메기술 소개 다듬기'), findsOneWidget);
+    expect(find.textContaining('없는 술입니다.'), findsOneWidget); // 오류 있는 일은 반영하지 않음 표시
+    expect(find.text(AdminAiText.apply(1)), findsOneWidget);
+
+    await tester.tap(find.text(AdminAiText.apply(1)));
+    await tester.pumpAndSettle();
+    expect(api.aiApplied.map((a) => a.target), ['jeju-001']);
+    expect(find.text(AdminAiText.doneNote), findsOneWidget);
+  });
+
   testWidgets('관리자: 경험하기 체험 탭 → 4곳 → 고치기 저장 → 숨기기', (tester) async {
     final api = FakeApi();
     await pumpApp(tester, api);

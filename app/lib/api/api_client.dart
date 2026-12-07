@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../app_lang.dart';
+import '../admin_ai.dart';
 import '../admin_experience_form.dart';
 import '../admin_form.dart';
 import '../config.dart';
@@ -90,6 +91,19 @@ class ApiClient {
 
   /// 비밀번호 확인 (GET /admin/check). 틀리면 ApiException(401).
   Future<void> adminCheck(String password) => _send('/admin/check', headers: _admin(password));
+
+  /// 관리자 AI: 말을 일 목록으로 (POST /admin/ai/plan). DB 는 바뀌지 않습니다.
+  Future<AiPlan> adminAiPlan(String password, String message) async => AiPlan.fromJson(
+    await _send('/admin/ai/plan', headers: _admin(password), body: {'message': message}) as Map<String, dynamic>,
+  );
+
+  /// 관리자 AI: 확인한 일 반영 (POST /admin/ai/apply)
+  Future<List<AiResult>> adminAiApply(String password, List<AiAction> actions) async {
+    final json =
+        await _send('/admin/ai/apply', headers: _admin(password), body: {'actions': [for (final a in actions) a.toJson()]})
+            as Map<String, dynamic>;
+    return [for (final r in json['results'] as List) AiResult.fromJson(r as Map<String, dynamic>)];
+  }
 
   /// 찾기 주소의 쿼리. cursor 는 앞 응답의 nextCursor(처음 쪽은 null)
   Map<String, String> _listQuery(String q, String status, String? cursor, int limit) => {

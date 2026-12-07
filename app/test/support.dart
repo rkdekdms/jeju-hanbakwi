@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:jeju_hanbakwi/admin_experience_form.dart';
+import 'package:jeju_hanbakwi/admin_ai.dart';
 import 'package:jeju_hanbakwi/admin_form.dart';
 import 'package:jeju_hanbakwi/paging.dart';
 import 'package:jeju_hanbakwi/api/api_client.dart';
@@ -208,6 +209,28 @@ class FakeApi extends ApiClient {
     _checkAdmin(password);
     hidden ? hiddenIds.add(id) : hiddenIds.remove(id);
     return _adminSool(sools.firstWhere((s) => s['id'] == id));
+  }
+
+  // 관리자 > AI 비서: 가짜 계획 한 건을 주고, 반영한 일을 기록합니다.
+  final List<AiAction> aiApplied = [];
+
+  @override
+  Future<AiPlan> adminAiPlan(String password, String message) async {
+    _checkAdmin(password);
+    return const AiPlan(
+      reply: '소개를 다듬을게요.',
+      actions: [
+        AiAction(op: 'sool_update', target: 'jeju-001', label: '오메기술 소개 다듬기', fields: {'intro': '새 소개'}, error: ''),
+        AiAction(op: 'sool_update', target: 'nope', label: '없는 술', fields: {'intro': 'x'}, error: '없는 술입니다.'),
+      ],
+    );
+  }
+
+  @override
+  Future<List<AiResult>> adminAiApply(String password, List<AiAction> actions) async {
+    _checkAdmin(password);
+    aiApplied.addAll(actions);
+    return [for (final a in actions) AiResult(label: a.label, ok: true, detail: '')];
   }
 
   // 관리자 > 체험: 숨긴 slug 와 저장한 값을 기록합니다.

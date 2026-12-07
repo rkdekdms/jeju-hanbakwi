@@ -4,6 +4,7 @@ import '../admin_experience_form.dart';
 import '../admin_form.dart';
 import '../app_scope.dart';
 import '../brand.dart';
+import '../controllers/admin_ai_controller.dart';
 import '../controllers/admin_controller.dart';
 import '../controllers/admin_experiences_controller.dart';
 import '../controllers/load_status.dart';
@@ -11,6 +12,7 @@ import '../sool_utils.dart';
 import '../theme.dart';
 import '../widgets/night_chip.dart';
 import '../widgets/state_views.dart';
+import 'admin_ai_view.dart';
 import 'admin_experiences_view.dart';
 
 /// 관리자 모드: 비밀번호 → [술 | 경험하기 체험] 탭 → 찾기 · 숨김 거르기 → 넣기 · 고치기 · 숨기기 · 되살리기. 정보(ⓘ) 창의 "관리자"로 엽니다.
@@ -25,10 +27,12 @@ class AdminScreen extends StatefulWidget {
 class _AdminScreenState extends State<AdminScreen> {
   AdminController? _admin;
   AdminExperiencesController? _experiences;
+  AdminAiController? _ai;
   final _password = TextEditingController();
   final _q = TextEditingController();
   final _expQ = TextEditingController();
-  String _tab = 'sools'; // sools · experiences
+  final _aiText = TextEditingController();
+  String _tab = 'sools'; // sools · experiences · ai
 
   @override
   void didChangeDependencies() {
@@ -36,10 +40,13 @@ class _AdminScreenState extends State<AdminScreen> {
     final api = AppScope.of(context).api;
     _admin ??= AdminController(api);
     _experiences ??= AdminExperiencesController(api, _admin!);
+    _ai ??= AdminAiController(api, _admin!);
   }
 
   @override
   void dispose() {
+    _ai?.dispose();
+    _aiText.dispose();
     _experiences?.dispose();
     _expQ.dispose();
     _admin?.dispose();
@@ -128,13 +135,13 @@ class _AdminScreenState extends State<AdminScreen> {
   Widget build(BuildContext context) {
     final admin = _admin!;
     return ListenableBuilder(
-      listenable: Listenable.merge([admin, _experiences]),
+      listenable: Listenable.merge([admin, _experiences, _ai]),
       builder: (context, _) => Scaffold(
         appBar: AppBar(
           title: const Text(AdminText.title),
           actions: [if (admin.loggedIn) TextButton(onPressed: admin.logout, child: const Text(AdminText.logout))],
         ),
-        floatingActionButton: admin.loggedIn
+        floatingActionButton: admin.loggedIn && _tab != 'ai'
             ? FloatingActionButton.extended(
                 onPressed: () => _tab == 'sools' ? _openEditor(null) : _openExperienceEditor(null),
                 icon: const Icon(Icons.add),
@@ -185,7 +192,9 @@ class _AdminScreenState extends State<AdminScreen> {
           ],
         ),
         const SizedBox(height: 16),
-        if (_tab == 'experiences')
+        if (_tab == 'ai')
+          ...adminAiChildren(c: _ai!, text: _aiText)
+        else if (_tab == 'experiences')
           ...adminExperienceChildren(
             c: _experiences!,
             q: _expQ,

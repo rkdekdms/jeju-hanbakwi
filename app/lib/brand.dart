@@ -281,7 +281,7 @@ class FoodExample {
 class AdminText {
   static const title = '관리자 모드';
   static const lead = '제주 술과 경험하기 체험 정보를 찾고, 고치고, 새로 넣고, 숨깁니다. 숨긴 것은 화면에 나오지 않고 언제든 되살릴 수 있어요.';
-  static const tabs = {'sools': '술', 'experiences': '경험하기 체험'};
+  static const tabs = {'sools': '술', 'experiences': '경험하기 체험', 'ai': 'AI 비서'};
   static const open = '관리자';
   static const passwordLabel = '관리자 비밀번호';
   static const enter = '들어가기';
@@ -320,6 +320,20 @@ class AdminText {
     'feature': '특징 · 어울리는 음식',
     'awards': '수상(한 줄에 하나)',
   };
+}
+
+/// 관리자 모드 > AI 비서 문구(웹 brand.ts 의 ADMIN_AI 와 같음).
+class AdminAiText {
+  static const lead = '하고 싶은 일을 말로 적으면 AI(Gemini)가 할 일을 짜 줘요. 확인을 눌러야 반영되고, 지우기는 없이 숨기기만 해요.';
+  static const label = 'AI에게 시킬 일';
+  static const placeholder = '예: 한라 생막걸리(탁주 저도, 6%, 750ml, 한라양조) 새로 넣어 줘';
+  static const send = 'AI에게 시키기';
+  static const thinking = 'AI가 생각하는 중…';
+  static const nothing = '할 일을 찾지 못했어요. 더 자세히 적어 주세요.';
+  static String apply(int n) => '$n개 반영하기';
+  static const applying = '반영하는 중…';
+  static const discard = '버리기';
+  static const doneNote = '반영했어요. 술 · 경험하기 탭에서 확인해 보세요.';
 }
 
 /// 관리자 모드 > 경험하기 체험 문구. 관리자 화면은 한국어만 둡니다(웹 brand.ts 의 ADMIN_EXPERIENCE 와 같음).

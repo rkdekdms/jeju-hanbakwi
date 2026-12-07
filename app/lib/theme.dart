@@ -100,6 +100,11 @@ ThemeData buildTheme() {
         minimumSize: const WidgetStatePropertyAll(Size(64, 52)),
       ),
     ),
+    // 기본값은 Material 의 보라색이라 앱 색(감귤빛)과 따로 놀았습니다.
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: AppColors.amber,
+      foregroundColor: AppColors.night,
+    ),
     textButtonTheme: const TextButtonThemeData(
       style: ButtonStyle(foregroundColor: WidgetStatePropertyAll(AppColors.amber)),
     ),

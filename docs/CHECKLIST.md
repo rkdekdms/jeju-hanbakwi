@@ -546,3 +546,10 @@ AI 에는 DB 의 술 목록만 주고, 답에 붙이는 술은 목록에 있는 
 | 관리자 > "AI 비서" 탭: 말로 시키면 Gemini 가 할 일(술 넣기 · 고치기 · 숨기기 · 되살리기, 체험도 같게)을 짜고, 확인을 눌러야 반영 (`POST /admin/ai/plan` · `/apply`, `services/admin_ai.py`) | ✅ pytest 127건(plan 은 DB 불변 · 지어낸 id 막음 · 범위 밖 값 막음 · apply 가 다시 검사 · AI 꺼짐 503) · 진짜 Gemini: 술 넣기(종류 · 도수 · 용량 · 양조장 전부 채움) · 소개 줄이기 · 숨기기 plan 확인(약 11초) | ✅ tsc · lint · vitest 99건 · build |
 | ⏳ 화면에서 직접 눌러 본 것: 관리자 비밀번호를 내가 대신 넣지 않아 로그인 뒤 AI 비서 탭은 눈으로 확인하지 못함 | | |
 | ⚠️ 가벼운 모델(`gemini-3.5-flash-lite`)은 칸을 빼먹거나 target 에 엉뚱한 글을 써서 관리자 AI 는 `ADMIN_AI_MODEL`(기본 `gemini-3.5-flash`)을 따로 씀. `gemini-3.8-flash` 는 100초에도 시간 초과 | | |
+
+### 앱: 관리자 AI 비서 · 버튼 색 (2026-12-07)
+
+| 기능 | 테스트 | 화면 |
+|---|---|---|
+| 앱 관리자 > "AI 비서" 탭(입력 → 계획 확인 → 오류 없는 일만 반영), `AdminAiController` · `admin_ai_view.dart` · `api_client` 두 주소 | ✅ flutter test 181건(AI 비서 화면 테스트 추가) · analyze 오류 0 | ⏳ 에뮬레이터에서 직접 눌러 보지 못함(관리자 비밀번호를 대신 넣지 않음) |
+| "새 술 넣기" 둥근 버튼이 기본 보라색이던 것 → 앱 색(감귤빛 + 밤색 글자)으로 `theme.dart` 의 `floatingActionButtonTheme` | ✅ 테스트 통과 | ⏳ 에뮬레이터 확인 전 |
