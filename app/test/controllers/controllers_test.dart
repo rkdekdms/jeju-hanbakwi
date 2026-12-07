@@ -167,6 +167,50 @@ void main() {
     });
   });
 
+  group('관리자 목록 더 보기(커서)', () {
+    List<Map<String, dynamic>> many(int n) => [
+      for (var i = 1; i <= n; i++) soolJson(id: 'jeju-${i.toString().padLeft(3, '0')}', name: '술$i', kind: '약주'),
+    ];
+
+    test('20개씩 받고, 더 보기로 이어 붙이다가 마지막 쪽에서 멈춘다', () async {
+      final api = FakeApi(sools: many(45));
+      final c = AdminController(api);
+      await c.login(FakeApi.adminPassword);
+      expect(c.items.length, 20);
+      expect((c.total, c.hasMore), (45, true));
+      await c.loadMore();
+      await c.loadMore();
+      expect(c.items.length, 45);
+      expect(c.items.map((i) => i.sool.id).toSet().length, 45); // 겹침 없음
+      expect(c.hasMore, isFalse);
+      expect(api.listCalls.map((call) => call.cursor), [null, 'jeju-020', 'jeju-040']);
+    });
+
+    test('숨긴 뒤에는 보던 만큼(40) 다시 불러오고, 찾기를 바꾸면 처음 20개부터', () async {
+      final api = FakeApi(sools: many(45));
+      final c = AdminController(api);
+      await c.login(FakeApi.adminPassword);
+      await c.loadMore();
+      expect(await c.setHidden('jeju-030', hidden: true), isNull);
+      expect(api.listCalls.last, (cursor: null, limit: 40));
+      expect(c.items.length, 40);
+      await c.search('', 'hidden');
+      expect(api.listCalls.last, (cursor: null, limit: 20));
+      expect(c.items.map((i) => i.sool.id), ['jeju-030']);
+    });
+
+    test('커서가 틀리면(400) 처음부터 다시 찾는다', () async {
+      final api = FakeApi(sools: many(25));
+      final c = AdminController(api);
+      await c.login(FakeApi.adminPassword);
+      c.nextCursor = 'bad';
+      await c.loadMore();
+      expect(c.moreError, isNull);
+      expect(c.items.length, 20);
+      expect(c.nextCursor, 'jeju-020');
+    });
+  });
+
   group('AdminController', () {
     test('틀린 비밀번호는 안내, 맞으면 들어가서 목록을 불러온다', () async {
       final c = AdminController(FakeApi());

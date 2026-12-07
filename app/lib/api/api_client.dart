@@ -11,6 +11,7 @@ import '../admin_form.dart';
 import '../config.dart';
 import '../experiences.dart';
 import '../models/sool.dart';
+import '../paging.dart';
 
 /// 서버가 돌려준 오류(또는 서버에 닿지 못한 상황)를 한국어 메시지로 담습니다.
 class ApiException implements Exception {
@@ -76,7 +77,9 @@ class ApiClient {
           '/sools/chat',
           query: _langQuery(lang),
           headers: {'X-Device-Id': ?deviceId, 'X-Gemini-Key': ?apiKey},
-          body: {'messages': [for (final m in messages) m.toJson()]},
+          body: {
+            'messages': [for (final m in messages) m.toJson()],
+          },
         )
         as Map<String, dynamic>,
   );
@@ -88,17 +91,26 @@ class ApiClient {
   /// 비밀번호 확인 (GET /admin/check). 틀리면 ApiException(401).
   Future<void> adminCheck(String password) => _send('/admin/check', headers: _admin(password));
 
-  /// 술 찾기 — 숨긴 술 포함 (GET /admin/sools?q=&status=)
-  Future<List<AdminSool>> adminListSools(String password, {String q = '', String status = 'all'}) async {
-    final json =
-        await _send(
-              '/admin/sools',
-              query: {'status': status, if (q.trim().isNotEmpty) 'q': q.trim()},
-              headers: _admin(password),
-            )
-            as Map<String, dynamic>;
-    return [for (final e in json['items'] as List) AdminSool.fromJson(e as Map<String, dynamic>)];
-  }
+  /// 찾기 주소의 쿼리. cursor 는 앞 응답의 nextCursor(처음 쪽은 null)
+  Map<String, String> _listQuery(String q, String status, String? cursor, int limit) => {
+    'status': status,
+    'limit': '$limit',
+    if (q.trim().isNotEmpty) 'q': q.trim(),
+    if (cursor != null) 'cursor': cursor,
+  };
+
+  /// 술 찾기 — 숨긴 술 포함, limit 개씩 (GET /admin/sools?q=&status=&cursor=&limit=)
+  Future<CursorPage<AdminSool>> adminListSools(
+    String password, {
+    String q = '',
+    String status = 'all',
+    String? cursor,
+    int limit = pageSize,
+  }) async => CursorPage.fromJson(
+    await _send('/admin/sools', query: _listQuery(q, status, cursor, limit), headers: _admin(password))
+        as Map<String, dynamic>,
+    AdminSool.fromJson,
+  );
 
   /// 술 넣기(id 없음, POST) · 고치기(PUT)
   Future<AdminSool> adminSaveSool(String password, Map<String, dynamic> input, {String? id}) async =>
@@ -121,17 +133,18 @@ class ApiClient {
     return AdminSool.fromJson(json as Map<String, dynamic>);
   }
 
-  /// 체험하는 곳 찾기 — 숨긴 곳 포함 (GET /admin/experiences?q=&status=)
-  Future<List<AdminExperience>> adminListExperiences(String password, {String q = '', String status = 'all'}) async {
-    final json =
-        await _send(
-              '/admin/experiences',
-              query: {'status': status, if (q.trim().isNotEmpty) 'q': q.trim()},
-              headers: _admin(password),
-            )
-            as Map<String, dynamic>;
-    return [for (final e in json['items'] as List) AdminExperience.fromJson(e as Map<String, dynamic>)];
-  }
+  /// 체험하는 곳 찾기 — 숨긴 곳 포함, limit 개씩 (GET /admin/experiences?q=&status=&cursor=&limit=)
+  Future<CursorPage<AdminExperience>> adminListExperiences(
+    String password, {
+    String q = '',
+    String status = 'all',
+    String? cursor,
+    int limit = pageSize,
+  }) async => CursorPage.fromJson(
+    await _send('/admin/experiences', query: _listQuery(q, status, cursor, limit), headers: _admin(password))
+        as Map<String, dynamic>,
+    AdminExperience.fromJson,
+  );
 
   /// 체험하는 곳 넣기(slug 없음, POST — slug 는 input 안에) · 고치기(PUT)
   Future<AdminExperience> adminSaveExperience(String password, Map<String, dynamic> input, {String? slug}) async =>

@@ -4,6 +4,7 @@ import 'package:jeju_hanbakwi/admin_experience_form.dart';
 import 'package:jeju_hanbakwi/admin_form.dart';
 import 'package:jeju_hanbakwi/experiences.dart';
 import 'package:jeju_hanbakwi/models/sool.dart';
+import 'package:jeju_hanbakwi/paging.dart';
 import 'package:jeju_hanbakwi/sool_utils.dart';
 
 import 'support.dart';
@@ -130,6 +131,28 @@ void main() {
       expect(r.input, containsPair('kind', '약주'));
       expect(r.input!['abv'], 25);
       expect(r.input!['lat'], 33.4);
+    });
+  });
+
+  group('쪽 나누기(paging.dart)', () {
+    test('appendPage: 뒤에 붙이고 이미 있는 줄은 버린다', () {
+      expect(appendPage(['a', 'b'], ['b', 'c'], (s) => s), ['a', 'b', 'c']);
+    });
+
+    test('reloadLimit: 보고 있던 만큼, 20~100 사이', () {
+      expect([reloadLimit(0), reloadLimit(45), reloadLimit(300)], [pageSize, 45, pageMax]);
+    });
+
+    test('CursorPage.fromJson: 마지막 쪽이면 nextCursor 는 null', () {
+      final page = CursorPage.fromJson({
+        'items': [
+          {'id': 'a'},
+        ],
+        'total': 1,
+        'next_cursor': null,
+      }, (e) => e['id'] as String);
+      expect(page.items, ['a']);
+      expect((page.total, page.nextCursor), (1, null));
     });
   });
 

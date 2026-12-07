@@ -231,9 +231,17 @@ class _AdminScreenState extends State<AdminScreen> {
       LoadStatus.error => [ErrorBox(message: admin.listError ?? '', onRetry: admin.reload)],
       LoadStatus.ready when admin.items.isEmpty => [const NoticeBox(message: AdminText.empty)],
       LoadStatus.ready => [
-        Text(AdminText.count(admin.items.length), style: AppText.small),
+        Text(AdminText.count(admin.items.length, admin.total), style: AppText.small),
         const SizedBox(height: 8),
         for (final item in admin.items) _row(item),
+        MoreButton(
+          hasMore: admin.hasMore,
+          loading: admin.moreLoading,
+          error: admin.moreError,
+          onMore: admin.loadMore,
+          label: AdminText.more,
+          loadingLabel: AdminText.moreLoading,
+        ),
       ],
     },
   ];

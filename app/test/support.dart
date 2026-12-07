@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:jeju_hanbakwi/admin_experience_form.dart';
 import 'package:jeju_hanbakwi/admin_form.dart';
+import 'package:jeju_hanbakwi/paging.dart';
 import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/app_lang.dart';
 import 'package:jeju_hanbakwi/experiences.dart';
@@ -155,14 +156,38 @@ class FakeApi extends ApiClient {
   Future<void> adminCheck(String password) async => _checkAdmin(password);
 
   @override
-  Future<List<AdminSool>> adminListSools(String password, {String q = '', String status = 'all'}) async {
+  Future<CursorPage<AdminSool>> adminListSools(
+    String password, {
+    String q = '',
+    String status = 'all',
+    String? cursor,
+    int limit = pageSize,
+  }) async {
     _checkAdmin(password);
-    return [
-      for (final json in sools)
-        if ((json['name'] as String).contains(q) &&
-            (status == 'all' || (status == 'hidden') == hiddenIds.contains(json['id'])))
-          _adminSool(json),
-    ];
+    listCalls.add((cursor: cursor, limit: limit));
+    return _page(
+      [
+        for (final json in sools)
+          if ((json['name'] as String).contains(q) &&
+              (status == 'all' || (status == 'hidden') == hiddenIds.contains(json['id'])))
+            _adminSool(json),
+      ],
+      (s) => s.sool.id,
+      cursor,
+      limit,
+    );
+  }
+
+  /// 관리자 찾기 호출 기록(커서 · limit)
+  final List<({String? cursor, int limit})> listCalls = [];
+
+  /// 진짜 서버처럼 limit 개씩. 가짜의 커서는 마지막 줄 열쇠 그대로, 'bad' 면 400.
+  CursorPage<T> _page<T>(List<T> all, String Function(T) keyOf, String? cursor, int limit) {
+    if (cursor == 'bad') throw ApiException('cursor 가 맞지 않습니다.', statusCode: 400);
+    final start = cursor == null ? 0 : all.indexWhere((e) => keyOf(e) == cursor) + 1;
+    final items = all.skip(start).take(limit).toList();
+    final more = start + items.length < all.length;
+    return CursorPage(items, total: all.length, nextCursor: more ? keyOf(items.last) : null);
   }
 
   @override
@@ -193,14 +218,25 @@ class FakeApi extends ApiClient {
       AdminExperience.fromJson({...json, 'hidden': hiddenSlugs.contains(json['slug'])});
 
   @override
-  Future<List<AdminExperience>> adminListExperiences(String password, {String q = '', String status = 'all'}) async {
+  Future<CursorPage<AdminExperience>> adminListExperiences(
+    String password, {
+    String q = '',
+    String status = 'all',
+    String? cursor,
+    int limit = pageSize,
+  }) async {
     _checkAdmin(password);
-    return [
-      for (final json in experiences)
-        if ((json['name'] as String).contains(q) &&
-            (status == 'all' || (status == 'hidden') == hiddenSlugs.contains(json['slug'])))
-          _adminExperience(json),
-    ];
+    return _page(
+      [
+        for (final json in experiences)
+          if ((json['name'] as String).contains(q) &&
+              (status == 'all' || (status == 'hidden') == hiddenSlugs.contains(json['slug'])))
+            _adminExperience(json),
+      ],
+      (p) => p.place.slug,
+      cursor,
+      limit,
+    );
   }
 
   @override

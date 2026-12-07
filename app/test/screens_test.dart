@@ -262,7 +262,7 @@ void main() {
     await tester.tap(find.text(AdminText.enter));
     await tester.pumpAndSettle();
     expect(find.text('오메기술'), findsOneWidget);
-    expect(find.text(AdminText.count(3)), findsOneWidget);
+    expect(find.text(AdminText.count(3, 3)), findsOneWidget);
 
     await tester.tap(find.text(AdminText.hide).first);
     await tester.pumpAndSettle();
@@ -286,7 +286,7 @@ void main() {
 
     await tester.tap(find.text(AdminText.tabs['experiences']!));
     await tester.pumpAndSettle();
-    expect(find.text(AdminExperienceText.count(4)), findsOneWidget);
+    expect(find.text(AdminExperienceText.count(4, 4)), findsOneWidget);
 
     await tester.tap(find.text(AdminText.edit).at(1)); // 제주고소리술익는집
     await tester.pumpAndSettle();

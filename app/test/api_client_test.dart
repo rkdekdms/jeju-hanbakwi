@@ -94,14 +94,19 @@ void main() {
           'items': [
             {...soolJson(), 'hidden': true},
           ],
-          'total': 1,
+          'total': 21,
+          'next_cursor': 'WzEsImplanUtMDAyIl0',
         });
       }
       return jsonResponse({...soolJson(), 'hidden': req.method == 'DELETE'});
     });
     final list = await api.adminListSools('pw', q: ' 귀감 ', status: 'hidden');
-    expect(list.single.hidden, isTrue);
-    expect(calls.last.queryParameters, {'status': 'hidden', 'q': '귀감'});
+    expect(list.items.single.hidden, isTrue);
+    expect(list.total, 21);
+    expect(list.nextCursor, 'WzEsImplanUtMDAyIl0');
+    expect(calls.last.queryParameters, {'status': 'hidden', 'limit': '20', 'q': '귀감'});
+    await api.adminListSools('pw', cursor: 'WzEsImplanUtMDAyIl0', limit: 5);
+    expect(calls.last.queryParameters, {'status': 'all', 'limit': '5', 'cursor': 'WzEsImplanUtMDAyIl0'});
     await api.adminSaveSool('pw', {'name': '귀감'}, id: 'jeju-002');
     await api.adminSaveSool('pw', {'name': '새 술'});
     final hidden = await api.adminSetHidden('pw', 'jeju-002', hidden: true);
@@ -110,6 +115,7 @@ void main() {
       [for (final r in sent) '${r.method} ${r.url.path}'],
       [
         'GET /admin/sools',
+        'GET /admin/sools',
         'PUT /admin/sools/jeju-002',
         'POST /admin/sools',
         'DELETE /admin/sools/jeju-002',
@@ -117,7 +123,7 @@ void main() {
       ],
     );
     expect(sent.every((r) => r.headers['X-Admin-Password'] == 'pw'), isTrue);
-    expect(jsonDecode(utf8.decode(sent[1].bodyBytes)), {'name': '귀감'});
+    expect(jsonDecode(utf8.decode(sent[2].bodyBytes)), {'name': '귀감'});
     expect(hidden.hidden, isTrue);
   });
 

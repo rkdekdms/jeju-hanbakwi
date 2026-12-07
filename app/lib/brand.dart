@@ -296,7 +296,9 @@ class AdminText {
   static const loading = '불러오는 중이에요…';
   static const empty = '찾는 술이 없어요.';
   static const retry = '다시 불러오기';
-  static String count(int n) => '$n가지';
+  static String count(int shown, int total) => shown < total ? '$total가지 중 $shown가지' : '$total가지';
+  static const more = '더 보기';
+  static const moreLoading = '더 불러오는 중…';
   static String formEdit(String name) => '$name 고치기';
   static const save = '저장';
   static const cancel = '취소';
@@ -326,7 +328,7 @@ class AdminExperienceText {
   static const statuses = {'all': '전체', 'visible': '보이는 곳', 'hidden': '숨긴 곳'};
   static const add = '새 곳 넣기';
   static const empty = '찾는 곳이 없어요.';
-  static String count(int n) => '$n곳';
+  static String count(int shown, int total) => shown < total ? '$total곳 중 $shown곳' : '$total곳';
   static String programs(int n) => '프로그램 $n개';
   static String formEdit(String name) => '$name 고치기';
   static String confirmHide(String name) => "'$name'을(를) 숨길까요? 경험하기 화면에서 빠지고, 나중에 되살릴 수 있어요.";

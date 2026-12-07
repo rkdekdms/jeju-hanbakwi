@@ -65,6 +65,43 @@ class ErrorBox extends StatelessWidget {
   }
 }
 
+/// 목록 끝의 "더 보기"(관리자 찾기 목록, 커서 기반). 다음 쪽이 없으면 아무것도 그리지 않고, 실패하면 까닭을 위에 보여 줍니다.
+class MoreButton extends StatelessWidget {
+  const MoreButton({
+    super.key,
+    required this.hasMore,
+    required this.loading,
+    required this.error,
+    required this.onMore,
+    required this.label,
+    required this.loadingLabel,
+  });
+  final bool hasMore;
+  final bool loading;
+  final String? error;
+  final VoidCallback onMore;
+  final String label;
+  final String loadingLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!hasMore && error == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (error != null) ...[
+            Text(error!, style: const TextStyle(color: AppColors.amber)),
+            const SizedBox(height: 8),
+          ],
+          if (hasMore) OutlinedButton(onPressed: loading ? null : onMore, child: Text(loading ? loadingLabel : label)),
+        ],
+      ),
+    );
+  }
+}
+
 /// 넓은 화면(태블릿 · 크롬)에서 내용이 너무 퍼지지 않게 가운데로 모아 줍니다.
 class CenteredBody extends StatelessWidget {
   const CenteredBody({super.key, required this.child, this.maxWidth = 1100});

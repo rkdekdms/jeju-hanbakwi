@@ -44,9 +44,17 @@ List<Widget> adminExperienceChildren({
     LoadStatus.error => [ErrorBox(message: c.listError ?? '', onRetry: c.reload)],
     LoadStatus.ready when c.items.isEmpty => [const NoticeBox(message: AdminExperienceText.empty)],
     LoadStatus.ready => [
-      Text(AdminExperienceText.count(c.items.length), style: AppText.small),
+      Text(AdminExperienceText.count(c.items.length, c.total), style: AppText.small),
       const SizedBox(height: 8),
       for (final item in c.items) _Row(item, onEdit: onEdit, onToggleHidden: onToggleHidden),
+      MoreButton(
+        hasMore: c.hasMore,
+        loading: c.moreLoading,
+        error: c.moreError,
+        onMore: c.loadMore,
+        label: AdminText.more,
+        loadingLabel: AdminText.moreLoading,
+      ),
     ],
   },
 ];
