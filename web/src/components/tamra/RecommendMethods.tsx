@@ -55,7 +55,21 @@ export function RecommendMethods() {
   ];
   return (
     <div className="space-y-6">
-      <RecommendIntro />
+      <div className="space-y-3">
+        <RecommendIntro />
+        {/* 룰렛은 타일이 아니라 설명 아래 문장 끝의 글자 링크로 둡니다("고르기 어려울 땐 🎲 아무거나 골라줘"). */}
+        <p className="text-sm text-ash">
+          {t.recommendHintRoulette}{" "}
+          <button
+            type="button"
+            aria-pressed={method === "roulette"}
+            onClick={() => setMethod("roulette")}
+            className={`font-semibold text-amber underline-offset-4 hover:underline ${method === "roulette" ? "underline" : ""}`}
+          >
+            🎲 {t.recommendByRoulette}
+          </button>
+        </p>
+      </div>
       <div role="tablist" className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {methods.map((m) => {
           const selected = method === m.key;
@@ -79,19 +93,6 @@ export function RecommendMethods() {
           );
         })}
       </div>
-      {/* 룰렛은 타일 밑에 얇은 한 줄로 둡니다(타일보다 튀지 않게, 그래도 찾을 수 있게). */}
-      <button
-        type="button"
-        aria-pressed={method === "roulette"}
-        onClick={() => setMethod("roulette")}
-        className={`flex w-full items-center gap-3 rounded-soft border px-4 py-2.5 text-left text-sm transition-colors ${
-          method === "roulette" ? "border-amber bg-amber/15 text-amber" : "border-night-line text-ivory hover:border-amber"
-        }`}
-      >
-        <span aria-hidden="true">🎲</span>
-        <span className="font-semibold">{t.recommendByRoulette}</span>
-        <span className="min-w-0 truncate text-ash">{t.recommendHintRoulette}</span>
-      </button>
       <div className="pt-6">
         {method === "food" && <PairingSearch />}
         {method === "taste" && <TasteQuiz />}

@@ -5,8 +5,8 @@ import '../../brand.dart';
 import '../../controllers/load_status.dart';
 import '../../controllers/roulette_controller.dart';
 import '../../theme.dart';
-import '../../widgets/sool_card.dart';
 import '../../widgets/state_views.dart';
+import 'roulette_result.dart';
 
 /// 아무거나(술병 뽑기): 카드 속 술 이름이 빠르게 넘어가다 천천히 멈추고, 뽑힌 술을 카드로 보여 줍니다.
 /// 술 목록은 처음 이 방법을 고를 때 한 번만 받습니다(다른 방법을 쓰는 사람은 서버를 부르지 않음).
@@ -164,7 +164,7 @@ class _RouletteSectionState extends State<RouletteSection> {
         ),
         if (done) ...[
           const SizedBox(height: 28),
-          SoolCard(sool: c.result!, all: c.items),
+          RouletteResult(sool: c.result!, all: c.items),
         ],
       ],
     );

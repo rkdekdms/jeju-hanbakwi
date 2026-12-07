@@ -129,7 +129,8 @@ class KoStrings extends Strings {
   @override
   String get recommendHintCocktail => '집에서 만들어요';
   String get recommendByRoulette => '아무거나 골라줘';
-  String get recommendHintRoulette => '고르기 어려울 땐 한 병 뽑아 드려요';
+  String get recommendHintRoulette => '고르기 어려울 땐';
+  String get rouletteBadge => '오늘의 한 병';
   String get rouletteLead => '고르기 어려울 땐 맡겨 보세요. 제주 술 한 가지를 뽑아 드려요.';
   String get rouletteSpin => '한 병 뽑기';
   String get rouletteAgain => '다시 뽑기';

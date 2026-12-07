@@ -6,7 +6,7 @@ import { useSools } from "@/hooks/useSools";
 import { useText } from "@/hooks/useLang";
 import { spinDelay, spinFrames } from "@/lib/roulette";
 import type { Sool } from "@/lib/sool";
-import { SoolCard } from "./SoolCard";
+import { RouletteResult } from "./RouletteResult";
 import { nightChip, notice } from "./ui";
 
 export function RoulettePicker() {
@@ -107,8 +107,8 @@ export function RoulettePicker() {
       )}
 
       {result && (
-        <div className="mx-auto max-w-xl">
-          <SoolCard sool={result} all={items} />
+        <div className="mx-auto max-w-3xl">
+          <RouletteResult sool={result} all={items} />
         </div>
       )}
     </section>

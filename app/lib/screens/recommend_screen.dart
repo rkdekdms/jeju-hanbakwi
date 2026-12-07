@@ -65,6 +65,14 @@ class _RecommendScreenState extends State<RecommendScreen> {
                 lead: s.recommendLead,
                 big: true,
               ),
+              const SizedBox(height: 8),
+              // 룰렛은 타일이 아니라 설명 아래 문장 끝의 글자 링크로 둡니다("고르기 어려울 땐 🎲 아무거나 골라줘").
+              _RouletteLink(
+                hint: s.recommendHintRoulette,
+                label: s.recommendByRoulette,
+                selected: _method == 'roulette',
+                onTap: () => setState(() => _method = 'roulette'),
+              ),
               const SizedBox(height: 20),
               MethodTiles(
                 selected: _method,
@@ -96,14 +104,6 @@ class _RecommendScreenState extends State<RecommendScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
-              // 룰렛은 타일 밑에 한 줄 가득 큰 배너로 둡니다(타일 2×2 는 그대로, 눈에 잘 띄게).
-              _RouletteBanner(
-                title: s.recommendByRoulette,
-                hint: s.recommendHintRoulette,
-                selected: _method == 'roulette',
-                onTap: () => setState(() => _method = 'roulette'),
-              ),
               const SizedBox(height: 40),
               switch (_method) {
                 'taste' => TasteSection(controller: _taste!),
@@ -120,71 +120,58 @@ class _RecommendScreenState extends State<RecommendScreen> {
   }
 }
 
-/// 타일 밑 "아무거나 골라줘" 얇은 한 줄. 타일보다 튀지 않게 두고, 고르면 타일처럼 감귤빛 테두리가 생깁니다.
-class _RouletteBanner extends StatelessWidget {
-  const _RouletteBanner({
-    required this.title,
+/// 설명 아래 "고르기 어려울 땐 🎲 아무거나 골라줘" 글자 링크. 고르면 밑줄이 생깁니다.
+class _RouletteLink extends StatelessWidget {
+  const _RouletteLink({
     required this.hint,
+    required this.label,
     required this.selected,
     required this.onTap,
   });
-  final String title;
   final String hint;
+  final String label;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(AppRadius.soft);
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: Material(
-        color: selected
-            ? AppColors.amber.withValues(alpha: 0.14)
-            : AppColors.night,
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
-          side: BorderSide(
-            color: selected ? AppColors.amber : AppColors.nightLine,
-            width: selected ? 1.5 : 1,
-          ),
-        ),
-        child: InkWell(
-          borderRadius: radius,
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.casino_outlined,
-                  size: 20,
-                  color: selected ? AppColors.amber : AppColors.ash,
-                ),
-                const SizedBox(width: 10),
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: selected ? AppColors.amber : AppColors.ivory,
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 6,
+      children: [
+        Text(hint, style: AppText.small),
+        Semantics(
+          button: true,
+          selected: selected,
+          child: InkWell(
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44), // 누르는 높이 44
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.casino_outlined,
+                    size: 18,
+                    color: AppColors.amber,
                   ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    hint,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 12, color: AppColors.ash),
+                  const SizedBox(width: 4),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.amber,
+                      decoration: selected ? TextDecoration.underline : null,
+                      decorationColor: AppColors.amber,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
-      ),
+      ],
     );
   }
 }
