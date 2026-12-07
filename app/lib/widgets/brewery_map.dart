@@ -86,11 +86,11 @@ class _BreweryMapState extends State<BreweryMap> {
       ),
       children: [
         TileLayer(
-          // 어두운 바탕(CARTO Dark Matter, OSM 자료): 앱의 밤 색과 맞추려고 바꿈. 되돌리려면 tile.openstreetmap.org 주소로.
-          urlTemplate:
-              'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
-          subdomains: const ['a', 'b', 'c', 'd'],
+          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
           userAgentPackageName: 'com.goldmagnet.jejuhanbakwi',
+          // 어두운 지도: 키가 필요 없는 OSM 타일의 색을 뒤집어 밤 색에 맞춥니다(CARTO 어두운 타일은 API 키가 필요해 못 씀).
+          // 되돌리려면 이 tileBuilder 줄을 지우면 됩니다.
+          tileBuilder: darkModeTileBuilder,
         ),
         MarkerLayer(
           markers: [
@@ -143,7 +143,7 @@ class _BreweryMapState extends State<BreweryMap> {
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
               child: const FittedBox(
                 child: Text(
-                  '© OpenStreetMap contributors © CARTO',
+                  '© OpenStreetMap contributors',
                   style: TextStyle(fontSize: 11, color: AppColors.ivoryMuted),
                 ),
               ),
