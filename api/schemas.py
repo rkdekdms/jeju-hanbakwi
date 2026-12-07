@@ -192,7 +192,8 @@ class AdminSool(Sool):
 
 class AdminSoolList(BaseModel):
     items: list[AdminSool]
-    total: int
+    total: int                     # 찾은 전체 수(이번 쪽만이 아니라)
+    next_cursor: str | None = None # 다음 쪽을 부를 커서. 마지막 쪽이면 null
 
 
 # ---------- 경험하기 체험 (/experiences, /admin/experiences) ----------
@@ -306,3 +307,4 @@ class AdminExperience(ExperiencePlace):
 class AdminExperienceList(BaseModel):
     items: list[AdminExperience]
     total: int
+    next_cursor: str | None = None

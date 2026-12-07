@@ -21,11 +21,24 @@ from schemas import (
     SoolInput,
 )
 from services import experiences, sool_admin
+from services.paging import BadCursor
 
 router = APIRouter(prefix="/admin", tags=["관리자"], dependencies=[Depends(require_admin)])
 
 NOT_FOUND = "술을 찾을 수 없습니다."
 DB_NOT_READY = "DB 에 supabase/migrations/006_sool_admin.sql 을 먼저 실행해 주세요."
+BAD_CURSOR = "cursor 가 맞지 않습니다. 처음부터 다시 찾아 주세요."
+
+# 찾기 주소의 쪽 나누기(커서). limit 은 한 번에 받을 줄 수.
+Cursor = Query(default=None, max_length=200)
+Limit = Query(default=20, ge=1, le=100)
+
+
+def _page(action):
+    try:
+        return action()
+    except BadCursor:
+        raise HTTPException(status_code=400, detail=BAD_CURSOR)
 
 
 def _run(action):
@@ -49,10 +62,11 @@ def list_sools(
     q: str = Query(default="", max_length=60),
     group: SoolGroup | None = None,
     status_: Literal["all", "visible", "hidden"] = Query(default="all", alias="status"),
+    cursor: str | None = Cursor,
+    limit: int = Limit,
     repo=Depends(get_repo),
 ):
-    items = sool_admin.list_for_admin(repo, q, group.value if group else None, status_)
-    return {"items": items, "total": len(items)}
+    return _page(lambda: sool_admin.page_for_admin(repo, q, group.value if group else None, status_, cursor, limit))
 
 
 @router.post("/sools", response_model=AdminSool, status_code=status.HTTP_201_CREATED)
@@ -98,10 +112,11 @@ def _run_place(action):
 def list_experiences(
     q: str = Query(default="", max_length=60),
     status_: Literal["all", "visible", "hidden"] = Query(default="all", alias="status"),
+    cursor: str | None = Cursor,
+    limit: int = Limit,
     repo=Depends(get_repo),
 ):
-    items = experiences.list_for_admin(repo, q, status_)
-    return {"items": items, "total": len(items)}
+    return _page(lambda: experiences.page_for_admin(repo, q, status_, cursor, limit))
 
 
 @router.post("/experiences", response_model=AdminExperience, status_code=status.HTTP_201_CREATED)

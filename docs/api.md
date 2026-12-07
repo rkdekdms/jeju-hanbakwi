@@ -104,12 +104,12 @@
 | GET | `/experiences` | - | 경험하기: 술 빚기 · 증류 체험을 하는 곳 목록 |
 | GET | `/experiences/{slug}` | - | 체험하는 곳 하나 (없거나 숨겼으면 404) |
 | GET | `/admin/check` | 관리자 | 관리자 비밀번호 확인 |
-| GET | `/admin/sools?q=&group=&status=` | 관리자 | 술 찾기(숨긴 술 포함) |
+| GET | `/admin/sools?q=&group=&status=&cursor=&limit=` | 관리자 | 술 찾기(숨긴 술 포함) |
 | POST | `/admin/sools` | 관리자 | 술 넣기 |
 | PUT | `/admin/sools/{id}` | 관리자 | 술 고치기 |
 | DELETE | `/admin/sools/{id}` | 관리자 | 술 숨기기(지우지 않음) |
 | POST | `/admin/sools/{id}/restore` | 관리자 | 숨긴 술 되살리기 |
-| GET | `/admin/experiences?q=&status=` | 관리자 | 체험하는 곳 찾기(숨긴 곳 포함) |
+| GET | `/admin/experiences?q=&status=&cursor=&limit=` | 관리자 | 체험하는 곳 찾기(숨긴 곳 포함) |
 | POST | `/admin/experiences` | 관리자 | 체험하는 곳 넣기 |
 | PUT | `/admin/experiences/{slug}` | 관리자 | 체험하는 곳 고치기 |
 | DELETE | `/admin/experiences/{slug}` | 관리자 | 체험하는 곳 숨기기(지우지 않음) |
@@ -360,8 +360,12 @@
 | `q` | 이름 · 양조장 · 주종 · 주소에 들어간 글(60자까지). 띄어쓰기 · 대소문자 무시 |
 | `group` | `/sools` 의 갈래와 같음 |
 | `status` | `all`(기본) · `visible` · `hidden` |
+| `cursor` | 앞 응답의 `next_cursor` 를 그대로(처음 쪽은 비움). 망가졌으면 `400` |
+| `limit` | 한 번에 받을 수(1~100, 기본 20) |
 
-응답: `{ "items": [AdminSool], "total": 3 }`. `AdminSool` = `Sool` + `"hidden": false`.
+응답: `{ "items": [AdminSool], "total": 3, "next_cursor": "WzMsImpl..." }`. `AdminSool` = `Sool` + `"hidden": false`.
+
+**쪽 나누기(커서)**: 찾은 결과를 화면 순서(`sort_order`, 같으면 `id`)로 줄 세워 `limit` 개씩 줍니다. `total` 은 찾은 전체 수, `next_cursor` 는 다음 쪽을 부를 글이고 마지막 쪽이면 `null` 입니다. 화면은 커서 뜻을 몰라도 되고 받은 그대로 다시 보내면 됩니다. 쪽 번호가 아니라 "마지막으로 본 줄 다음부터"라서, 보는 사이에 숨기거나 넣어도 같은 줄이 두 번 나오거나 빠지지 않습니다. 찾는 글 · 갈래 · 상태를 바꾸면 커서 없이 처음부터 부릅니다.
 
 `POST /admin/sools`(→ `201`) · `PUT /admin/sools/{id}` 본문(`SoolInput`, 어기면 `422`):
 
@@ -383,7 +387,7 @@
 
 비밀번호 · `401` · `429` · `503`(꺼짐) 규칙은 위와 같습니다. DB 에 `007_experiences.sql` 이 없으면 찾기는 기본 4곳을 보여 주고, 쓰기 주소는 `503` 과 할 일을 돌려줍니다.
 
-- `GET /admin/experiences?q=&status=`: `q` 는 곳 이름 · 지역 · 꼬리표 · 프로그램 이름에서 찾기(띄어쓰기 · 대소문자 무시), `status` 는 `all` · `visible` · `hidden`. 응답 `{ "items": [AdminExperience], "total": 4 }`, `AdminExperience` = `ExperiencePlace` + `"hidden": false`.
+- `GET /admin/experiences?q=&status=`: `q` 는 곳 이름 · 지역 · 꼬리표 · 프로그램 이름에서 찾기(띄어쓰기 · 대소문자 무시), `status` 는 `all` · `visible` · `hidden`. `cursor` · `limit` 은 술과 같습니다(같으면 `slug` 로 줄 세움). 응답 `{ "items": [AdminExperience], "total": 4, "next_cursor": null }`, `AdminExperience` = `ExperiencePlace` + `"hidden": false`.
 - `POST /admin/experiences`(→ `201`, 본문 `ExperienceCreate` = `ExperienceInput` + `slug`) · `PUT /admin/experiences/{slug}`(본문 `ExperienceInput`):
 
 ```json

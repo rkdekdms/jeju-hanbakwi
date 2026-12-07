@@ -73,7 +73,7 @@ SOOLS = [
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
-        self.sools = [dict(sool) for sool in SOOLS]
+        self.sools = [{**sool, "sort_order": i + 1} for i, sool in enumerate(SOOLS)]
         self.ai_usage: dict[str, int] = {}
 
     def list_spots(self, page=1, size=20):
@@ -100,7 +100,8 @@ class FakeRepo:
         return next((s for s in self.sools if s["id"] == sool_id), None)
 
     def create_sool(self, sool):
-        row = {"hidden": False, "image_url": None, "image_source_url": None, "location_precision": "", **sool}
+        order = max((s.get("sort_order", 0) for s in self.sools), default=0) + 1
+        row = {"hidden": False, "image_url": None, "image_source_url": None, "location_precision": "", "sort_order": order, **sool}
         self.sools.append(row)
         return row
 
@@ -120,7 +121,7 @@ class FakeRepo:
         if not hasattr(self, "experiences"):
             from services.experiences import seed_places
 
-            self.experiences = [{**p, "hidden": False} for p in seed_places()]
+            self.experiences = [{**p, "hidden": False, "sort_order": i + 1} for i, p in enumerate(seed_places())]
         return self.experiences
 
     def list_experiences(self):
@@ -130,7 +131,9 @@ class FakeRepo:
         return next((p for p in self._experience_rows() if p["slug"] == slug), None)
 
     def create_experience(self, place):
-        self._experience_rows().append(place)
+        rows = self._experience_rows()
+        place = {**place, "sort_order": max((p["sort_order"] for p in rows), default=0) + 1}
+        rows.append(place)
         return place
 
     def update_experience(self, slug, fields):

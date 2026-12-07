@@ -6,6 +6,7 @@ DB 는 repo 함수로만 다룹니다. 화면에 보내기 전 전화번호를 �
 
 import re
 
+from services.paging import paginate
 from services.sool_phone import with_phone, with_phones
 
 STATUSES = ("all", "visible", "hidden")
@@ -60,6 +61,11 @@ def admin_view(sool: dict) -> dict:
 
 def list_for_admin(repo, q: str = "", group: str | None = None, status: str = "all") -> list[dict]:
     return [admin_view(s) for s in search(with_phones(repo.list_all_sools(group)), q, status)]
+
+
+def page_for_admin(repo, q: str = "", group: str | None = None, status: str = "all", cursor: str | None = None, limit: int = 20) -> dict:
+    """찾은 술을 limit 개씩(services/paging.py). 커서가 망가졌으면 BadCursor."""
+    return paginate(list_for_admin(repo, q, group, status), "id", cursor, limit)
 
 
 def create(repo, fields: dict) -> dict:

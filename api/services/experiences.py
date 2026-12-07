@@ -11,6 +11,8 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from services.paging import paginate
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 SEED_FILE = DATA / "experiences.json"
 EN_FILE = DATA / "experiences_en.json"
@@ -52,7 +54,7 @@ def all_places(repo) -> list[dict]:
         return repo.list_experiences()
     except Exception as error:
         if _no_table(error):
-            return [dict(p) for p in seed_places()]
+            return [{**p, "sort_order": i + 1} for i, p in enumerate(seed_places())]
         raise
 
 
@@ -103,6 +105,11 @@ def search(places: list[dict], q: str = "", status: str = "all") -> list[dict]:
 
 def list_for_admin(repo, q: str = "", status: str = "all") -> list[dict]:
     return search(all_places(repo), q, status)
+
+
+def page_for_admin(repo, q: str = "", status: str = "all", cursor: str | None = None, limit: int = 20) -> dict:
+    """찾은 곳을 limit 개씩(services/paging.py). 커서가 망가졌으면 BadCursor."""
+    return paginate(list_for_admin(repo, q, status), "slug", cursor, limit)
 
 
 def _write(action):
