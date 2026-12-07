@@ -28,8 +28,8 @@ class _RecommendScreenState extends State<RecommendScreen> {
   TasteController? _taste;
   PairingController? _gift; // 선물 고르기(같은 상태 흐름, 다른 주소)
   RouletteController? _roulette; // 아무거나(룰렛)
-  // food · taste · gift · cocktail · roulette. 처음엔 null(아무것도 안 고름: 타일만 보임), 고른 방법 하나만 보여 줍니다.
-  String? _method;
+  // food · taste · gift · cocktail · roulette. 처음엔 음식으로가 열려 있어 허전하지 않게, 고른 방법 하나만 보여 줍니다.
+  String? _method = 'food';
 
   @override
   void didChangeDependencies() {

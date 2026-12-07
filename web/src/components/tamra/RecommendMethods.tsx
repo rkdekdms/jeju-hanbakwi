@@ -46,7 +46,7 @@ const ICONS: Record<Exclude<Method, "roulette">, ReactNode> = {
 
 export function RecommendMethods() {
   const t = useText();
-  const [method, setMethod] = useState<Method | null>(null); // 처음엔 아무것도 고르지 않아 타일만 보입니다
+  const [method, setMethod] = useState<Method | null>("food"); // 처음엔 음식으로가 열려 있어 허전하지 않게
   const methods: { key: Exclude<Method, "roulette">; label: string; hint: string }[] = [
     { key: "food", label: t.recommendByFood, hint: t.recommendHintFood },
     { key: "taste", label: t.recommendByTaste, hint: t.recommendHintTaste },
@@ -54,7 +54,7 @@ export function RecommendMethods() {
     { key: "cocktail", label: t.recommendByCocktail, hint: t.recommendHintCocktail },
   ];
   return (
-    <div className="space-y-6 md:min-h-[70vh]">
+    <div className="space-y-6">
       <RecommendIntro />
       <div role="tablist" className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {methods.map((m) => {
