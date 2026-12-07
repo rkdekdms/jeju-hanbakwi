@@ -123,7 +123,14 @@ body {
 .tamra-bottle-stage {
   background: radial-gradient(ellipse 55% 60% at 50% 55%, color-mix(in srgb, var(--color-ivory) 14%, transparent), transparent 72%);
 }
-.tamra-bottle-stage img {
+/* 휴대폰 진열장 작은 카드: 칸이 작아 기본 빛이 거의 안 보여서, 더 넓고 진하게 깔고 카드 바탕을 함께 둡니다. */
+.tamra-bottle-stage-mini {
+  background:
+    radial-gradient(ellipse 80% 68% at 50% 54%, color-mix(in srgb, var(--color-ivory) 26%, transparent), transparent 78%),
+    var(--color-night-card);
+}
+.tamra-bottle-stage img,
+.tamra-bottle-stage-mini img {
   filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.55));
 }
 

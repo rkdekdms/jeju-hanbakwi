@@ -46,7 +46,7 @@ const ICONS: Record<Exclude<Method, "roulette">, ReactNode> = {
 
 export function RecommendMethods() {
   const t = useText();
-  const [method, setMethod] = useState<Method>("food");
+  const [method, setMethod] = useState<Method | null>(null); // 처음엔 아무것도 고르지 않아 타일만 보입니다
   const methods: { key: Exclude<Method, "roulette">; label: string; hint: string }[] = [
     { key: "food", label: t.recommendByFood, hint: t.recommendHintFood },
     { key: "taste", label: t.recommendByTaste, hint: t.recommendHintTaste },
@@ -91,13 +91,15 @@ export function RecommendMethods() {
           🎲 {t.recommendByRoulette}
         </button>
       </p>
-      <div className="pt-6">
-        {method === "food" && <PairingSearch />}
-        {method === "taste" && <TasteQuiz />}
-        {method === "gift" && <GiftPicker />}
-        {method === "cocktail" && <CocktailRecipes />}
-        {method === "roulette" && <RoulettePicker />}
-      </div>
+      {method && (
+        <div className="pt-6">
+          {method === "food" && <PairingSearch />}
+          {method === "taste" && <TasteQuiz />}
+          {method === "gift" && <GiftPicker />}
+          {method === "cocktail" && <CocktailRecipes />}
+          {method === "roulette" && <RoulettePicker />}
+        </div>
+      )}
     </div>
   );
 }

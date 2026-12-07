@@ -26,7 +26,7 @@ class MethodTiles extends StatelessWidget {
     required this.onSelect,
   });
   final List<MethodTile> tiles;
-  final String selected;
+  final String? selected; // 아무것도 안 골랐으면 null
   final ValueChanged<String> onSelect;
 
   static const _gap = 8.0;

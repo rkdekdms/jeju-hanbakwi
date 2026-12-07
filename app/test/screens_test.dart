@@ -13,7 +13,11 @@ import 'package:jeju_hanbakwi/widgets/night_chip.dart';
 import 'support.dart';
 
 /// 휴대폰 크기(390 × 844)로 앱을 띄웁니다.
-Future<void> pumpApp(WidgetTester tester, FakeApi api, {Size size = const Size(390, 844)}) async {
+Future<void> pumpApp(
+  WidgetTester tester,
+  FakeApi api, {
+  Size size = const Size(390, 844),
+}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -39,7 +43,8 @@ Future<void> chooseLang(WidgetTester tester, AppLang lang) async {
 }
 
 /// 아래 탭 줄 안의 글. 지도 탭 출처 표에도 "지도" 가 있어 탭 이름은 탭 줄 안에서만 찾습니다.
-Finder inNavBar(String text) => find.descendant(of: find.byType(NavigationBar), matching: find.text(text));
+Finder inNavBar(String text) =>
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(text));
 
 /// 로고 그림: 화면 읽기 프로그램에 [name] 으로 읽히는 것.
 Finder logoNamed(String name) => find.byElementPredicate((element) {
@@ -82,7 +87,11 @@ void main() {
     await tester.scrollUntilVisible(find.text('감귤 막걸리'), 300, scrollable: page);
     expect(find.text('오메기술'), findsOneWidget);
 
-    await tester.scrollUntilVisible(find.text('${ko.groupName('탁주')} 1'), -300, scrollable: page);
+    await tester.scrollUntilVisible(
+      find.text('${ko.groupName('탁주')} 1'),
+      -300,
+      scrollable: page,
+    );
     await tester.tap(find.text('${ko.groupName('탁주')} 1'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('감귤 막걸리'), 300, scrollable: page);
@@ -91,7 +100,11 @@ void main() {
     await tester.scrollUntilVisible(find.text('리큐르 0'), -300, scrollable: page);
     await tester.tap(find.text('리큐르 0'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text(ko.soolEmpty), 300, scrollable: page);
+    await tester.scrollUntilVisible(
+      find.text(ko.soolEmpty),
+      300,
+      scrollable: page,
+    );
     expect(find.text(ko.soolEmpty), findsOneWidget);
   });
 
@@ -137,14 +150,19 @@ void main() {
     expect(find.text('증류주 · 25도 · 350ml'), findsNothing); // 귀감 창은 닫힘
   });
 
-  testWidgets('지도: 검색창에 술 이름을 치면 그 술만, 맞는 것이 없으면 안내, ✕ 로 지우면 전부', (tester) async {
+  testWidgets('지도: 검색창에 술 이름을 치면 그 술만, 맞는 것이 없으면 안내, ✕ 로 지우면 전부', (
+    tester,
+  ) async {
     await pumpApp(tester, FakeApi());
     await passAgeGate(tester);
 
     await tester.enterText(find.byType(TextField), '귀감');
     await tester.pumpAndSettle();
     expect(find.text(ko.searchFound(1)), findsOneWidget);
-    expect(find.text('귀감'), findsNWidgets(2)); // 검색창 글 + 목록의 술(목록은 한 덩어리라 화면 밖이어도 만들어져 있음)
+    expect(
+      find.text('귀감'),
+      findsNWidgets(2),
+    ); // 검색창 글 + 목록의 술(목록은 한 덩어리라 화면 밖이어도 만들어져 있음)
     expect(find.text('감귤 막걸리'), findsNothing);
 
     await tester.enterText(find.byType(TextField), '없는술');
@@ -173,7 +191,11 @@ void main() {
     await tester.tap(find.text(ko.sheetClose));
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(find.text(ko.favoriteChip(1)), -300, scrollable: page);
+    await tester.scrollUntilVisible(
+      find.text(ko.favoriteChip(1)),
+      -300,
+      scrollable: page,
+    );
     await tester.ensureVisible(find.text(ko.favoriteChip(1)));
     await tester.pumpAndSettle();
     await tester.tap(find.text(ko.favoriteChip(1)));
@@ -189,11 +211,17 @@ void main() {
     await tester.tap(find.byTooltip(ko.favoriteRemove('귀감')));
     await tester.tap(find.text(ko.sheetClose));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text(ko.favoriteEmpty), 300, scrollable: page);
+    await tester.scrollUntilVisible(
+      find.text(ko.favoriteEmpty),
+      300,
+      scrollable: page,
+    );
     expect(find.text(ko.favoriteEmpty), findsOneWidget);
   });
 
-  testWidgets('내 별점: 창에서 별을 매기면 "내 별점 높은 순" 칩에 모이고, 같은 별을 다시 누르면 빈 안내', (tester) async {
+  testWidgets('내 별점: 창에서 별을 매기면 "내 별점 높은 순" 칩에 모이고, 같은 별을 다시 누르면 빈 안내', (
+    tester,
+  ) async {
     await pumpApp(tester, FakeApi());
     await passAgeGate(tester);
     expect(find.text(ko.ratingChip(0)), findsOneWidget);
@@ -209,7 +237,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('★4'), findsOneWidget); // 진열장 작은 카드의 표시
 
-    await tester.scrollUntilVisible(find.text(ko.ratingChip(1)), -300, scrollable: page);
+    await tester.scrollUntilVisible(
+      find.text(ko.ratingChip(1)),
+      -300,
+      scrollable: page,
+    );
     await tester.ensureVisible(find.text(ko.ratingChip(1)));
     await tester.pumpAndSettle();
     await tester.tap(find.text(ko.ratingChip(1)));
@@ -225,7 +257,11 @@ void main() {
     await tester.tap(find.byTooltip(ko.ratingStar(4)));
     await tester.tap(find.text(ko.sheetClose));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text(ko.ratingEmpty), 300, scrollable: page);
+    await tester.scrollUntilVisible(
+      find.text(ko.ratingEmpty),
+      300,
+      scrollable: page,
+    );
     expect(find.text(ko.ratingEmpty), findsOneWidget);
   });
 
@@ -242,7 +278,9 @@ void main() {
     expect(find.text(ko.heroSools(3)), findsOneWidget);
   });
 
-  testWidgets('관리자: ⓘ → 관리자 → 틀린 비밀번호 안내 → 맞으면 목록, 숨기기 → 숨김 표시', (tester) async {
+  testWidgets('관리자: ⓘ → 관리자 → 틀린 비밀번호 안내 → 맞으면 목록, 숨기기 → 숨김 표시', (
+    tester,
+  ) async {
     await pumpApp(tester, FakeApi());
     await passAgeGate(tester);
 
@@ -286,11 +324,17 @@ void main() {
 
     await tester.tap(find.text(AdminText.tabs['ai']!));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('ai-text')), '오메기술 소개 다듬어 줘');
+    await tester.enterText(
+      find.byKey(const ValueKey('ai-text')),
+      '오메기술 소개 다듬어 줘',
+    );
     await tester.tap(find.text(AdminAiText.send));
     await tester.pumpAndSettle();
     expect(find.text('오메기술 소개 다듬기'), findsOneWidget);
-    expect(find.textContaining('없는 술입니다.'), findsOneWidget); // 오류 있는 일은 반영하지 않음 표시
+    expect(
+      find.textContaining('없는 술입니다.'),
+      findsOneWidget,
+    ); // 오류 있는 일은 반영하지 않음 표시
     expect(find.text(AdminAiText.apply(1)), findsOneWidget);
 
     await tester.tap(find.text(AdminAiText.apply(1)));
@@ -322,9 +366,16 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('exp-name')), '고소리 체험관');
     // 편집 화면의 목록(입력칸 안의 가로 스크롤이 아니라)을 내려 저장 단추를 만들게 합니다.
     final editList = find
-        .descendant(of: find.byType(AdminExperienceEditScreen), matching: find.byType(Scrollable))
+        .descendant(
+          of: find.byType(AdminExperienceEditScreen),
+          matching: find.byType(Scrollable),
+        )
         .first;
-    await tester.scrollUntilVisible(find.text(AdminText.save), 300, scrollable: editList);
+    await tester.scrollUntilVisible(
+      find.text(AdminText.save),
+      300,
+      scrollable: editList,
+    );
     await tester.tap(find.text(AdminText.save));
     await tester.pumpAndSettle();
     expect(api.experienceSaves.single.slug, 'gosori');
@@ -368,6 +419,8 @@ void main() {
     await passAgeGate(tester);
     await tester.tap(find.text(ko.pairingNav));
     await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.recommendByFood));
+    await tester.pumpAndSettle();
     expect(find.text(ko.pairingIdle), findsOneWidget);
 
     await tester.tap(find.text('치킨'));
@@ -381,6 +434,8 @@ void main() {
     await pumpApp(tester, FakeApi());
     await passAgeGate(tester);
     await tester.tap(find.text(ko.pairingNav));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ko.recommendByFood));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '아이스크림');
     await tester.testTextInput.receiveAction(TextInputAction.search);
@@ -407,7 +462,9 @@ void main() {
     expect(find.text(ko.rouletteAgain), findsOneWidget);
   });
 
-  testWidgets('추천: 홈 칵테일 칩을 누르면 제주 술 홈 칵테일(처음 3장, 더 보기로 6장)과 학습용 배합 안내', (tester) async {
+  testWidgets('추천: 홈 칵테일 칩을 누르면 제주 술 홈 칵테일(처음 3장, 더 보기로 6장)과 학습용 배합 안내', (
+    tester,
+  ) async {
     await pumpApp(tester, FakeApi());
     await passAgeGate(tester);
     await tester.tap(find.text(ko.pairingNav));
@@ -418,18 +475,28 @@ void main() {
     expect(find.text(ko.cocktailLead), findsOneWidget);
     expect(find.text('고소리술 1 · 토닉워터 3 · 얼음 · 레몬 슬라이스'), findsOneWidget);
     // 처음엔 3장만, "더 보기"를 누르면 6장 모두
-    await tester.scrollUntilVisible(find.text(ko.cocktailNote), 300, scrollable: page);
+    await tester.scrollUntilVisible(
+      find.text(ko.cocktailNote),
+      300,
+      scrollable: page,
+    );
     expect(find.text('연하 막걸리 라떼'), findsNothing);
     await tester.ensureVisible(find.text(ko.shelfMore(3, 6)));
     await tester.pumpAndSettle();
     await tester.tap(find.text(ko.shelfMore(3, 6)));
     await tester.pumpAndSettle();
     expect(find.text(ko.shelfMore(3, 6)), findsNothing);
-    await tester.scrollUntilVisible(find.text('연하 막걸리 라떼'), 300, scrollable: page);
+    await tester.scrollUntilVisible(
+      find.text('연하 막걸리 라떼'),
+      300,
+      scrollable: page,
+    );
     expect(find.text('연하 막걸리 라떼'), findsOneWidget);
   });
 
-  testWidgets('추천: 내 칵테일 노트 — 빈 칸이면 저장하지 않고, 저장된 노트는 카드로 보이며 지울 수 있다', (tester) async {
+  testWidgets('추천: 내 칵테일 노트 — 빈 칸이면 저장하지 않고, 저장된 노트는 카드로 보이며 지울 수 있다', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -464,14 +531,21 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(ko.notesDelete));
     await tester.pumpAndSettle();
-    await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text(ko.notesDelete)));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text(ko.notesDelete),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text('나의 토닉'), findsNothing);
     expect(find.text(ko.notesEmpty), findsOneWidget);
     expect(await storage.read(), '[]');
   });
 
-  testWidgets('추천: 선물 고르기 칩 → 받는 사람이 있어야 켜지고, 예시를 누르면 칸이 채워지고 결과가 보인다', (tester) async {
+  testWidgets('추천: 선물 고르기 칩 → 받는 사람이 있어야 켜지고, 예시를 누르면 칸이 채워지고 결과가 보인다', (
+    tester,
+  ) async {
     final api = FakeApi();
     await pumpApp(tester, api);
     await passAgeGate(tester);
@@ -482,7 +556,10 @@ void main() {
 
     expect(find.text(ko.giftIdle), findsOneWidget);
     final button = find.widgetWithText(FilledButton, ko.giftButton);
-    expect(tester.widget<FilledButton>(button).onPressed, isNull); // 받는 사람이 비어 있음
+    expect(
+      tester.widget<FilledButton>(button).onPressed,
+      isNull,
+    ); // 받는 사람이 비어 있음
 
     await tester.enterText(find.widgetWithText(TextField, ko.giftWho), '직장 상사');
     await tester.pumpAndSettle();
@@ -521,8 +598,16 @@ void main() {
     expect(tester.widget<FilledButton>(button).onPressed, isNotNull);
     await tester.tap(button);
     await tester.pumpAndSettle();
-    expect(api.tasteCalls.single.toQuery(), {'strength': 'strong', 'taste': 'clean', 'scent': 'grain'});
-    await tester.scrollUntilVisible(find.text(ko.tasteResult(1)), 300, scrollable: page);
+    expect(api.tasteCalls.single.toQuery(), {
+      'strength': 'strong',
+      'taste': 'clean',
+      'scent': 'grain',
+    });
+    await tester.scrollUntilVisible(
+      find.text(ko.tasteResult(1)),
+      300,
+      scrollable: page,
+    );
     expect(find.text("도수 25도(진하게) · 소개 글에 '깔끔'"), findsOneWidget);
   });
 
@@ -531,7 +616,10 @@ void main() {
     await passAgeGate(tester);
     await tester.tap(find.text(ko.visitTitle).last);
     await tester.pumpAndSettle();
-    expect(find.text('${ko.visitCount(8, 4)} · ${ko.visitChecked('2026-12-03')}'), findsOneWidget);
+    expect(
+      find.text('${ko.visitCount(8, 4)} · ${ko.visitChecked('2026-12-03')}'),
+      findsOneWidget,
+    );
     expect(find.text('성읍민속마을 체험공방'), findsWidgets); // 사진 자리(대체 그림)에도 이름이 있음
     // 목록에는 체험 종류 한 줄만 있고 프로그램 설명 · 로고는 없습니다.
     expect(find.textContaining('오메기술 빚기'), findsOneWidget);
@@ -545,10 +633,26 @@ void main() {
     await tester.tap(open);
     await tester.pumpAndSettle();
     // 자세히 보기: 제주샘주
-    final detail = find.descendant(of: find.byType(VisitPlaceScreen), matching: find.byType(Scrollable)).first;
-    await tester.scrollUntilVisible(find.text('칵테일 만들기'), 300, scrollable: detail);
-    await tester.scrollUntilVisible(find.text('지원 불가(통역사와 함께 오면 가능)'), 300, scrollable: detail);
-    expect(find.bySemanticsLabel(ko.visitInstagram), findsOneWidget); // 글자 대신 로고
+    final detail = find
+        .descendant(
+          of: find.byType(VisitPlaceScreen),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.scrollUntilVisible(
+      find.text('칵테일 만들기'),
+      300,
+      scrollable: detail,
+    );
+    await tester.scrollUntilVisible(
+      find.text('지원 불가(통역사와 함께 오면 가능)'),
+      300,
+      scrollable: detail,
+    );
+    expect(
+      find.bySemanticsLabel(ko.visitInstagram),
+      findsOneWidget,
+    ); // 글자 대신 로고
     expect(find.text(ko.visitInstagram), findsNothing);
     await tester.pageBack();
     await tester.pumpAndSettle();
@@ -559,7 +663,11 @@ void main() {
     await pumpApp(tester, FakeApi(), size: const Size(1280, 900));
     await passAgeGate(tester);
     expect(find.byType(NavigationRail), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('제품 소개 글').first, 300, scrollable: page);
+    await tester.scrollUntilVisible(
+      find.text('제품 소개 글').first,
+      300,
+      scrollable: page,
+    );
     expect(find.text(ko.soolMore), findsNWidgets(3)); // 큰 카드에만 있는 "자세히 보기"
     // 자세히 보기 → 화면 가운데 창에 같은 술의 자세한 카드
     await tester.ensureVisible(find.text(ko.soolMore).first);
@@ -567,13 +675,21 @@ void main() {
     await tester.tap(find.text(ko.soolMore).first);
     await tester.pumpAndSettle();
     expect(find.byType(Dialog), findsOneWidget);
-    expect(find.descendant(of: find.byType(Dialog), matching: find.text('특징 · 어울리는 음식')), findsWidgets);
+    expect(
+      find.descendant(
+        of: find.byType(Dialog),
+        matching: find.text('특징 · 어울리는 음식'),
+      ),
+      findsWidgets,
+    );
     await tester.tap(find.text(ko.sheetClose));
     await tester.pumpAndSettle();
     expect(find.byType(Dialog), findsNothing);
   });
 
-  testWidgets('언어: 나이 확인에서 EN 을 누르면 영어 질문, 들어가면 영어 탭 이름 · 영어로 받은 술', (tester) async {
+  testWidgets('언어: 나이 확인에서 EN 을 누르면 영어 질문, 들어가면 영어 탭 이름 · 영어로 받은 술', (
+    tester,
+  ) async {
     final api = FakeApi();
     await pumpApp(tester, api);
     expect(find.byTooltip(Strings.langLabel), findsOneWidget);
@@ -585,7 +701,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(inNavBar(en.mapNav), findsOneWidget); // 아래 탭 이름
     expect(find.text(en.title), findsOneWidget);
-    expect(find.text('${en.groupName('탁주')} 1'), findsOneWidget); // 칩은 영어, 거르기 값은 한국어
+    expect(
+      find.text('${en.groupName('탁주')} 1'),
+      findsOneWidget,
+    ); // 칩은 영어, 거르기 값은 한국어
     expect(api.langCalls, [AppLang.en]); // 처음부터 영어로 받음
   });
 
@@ -615,6 +734,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(en.pairingNav));
     await tester.pumpAndSettle();
+    await tester.tap(find.text(en.recommendByFood));
+    await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('Fried chicken')); // 영어 설명이 길어 아래로 밀림
     await tester.pumpAndSettle();
@@ -630,12 +751,20 @@ void main() {
   testWidgets('언어: 메뉴에는 지금 언어에 체크, 아주 좁은 화면은 지구본만 보인다', (tester) async {
     await pumpApp(tester, FakeApi(), size: const Size(320, 700));
     expect(find.byTooltip(Strings.langLabel), findsOneWidget);
-    expect(find.text(Strings.langName(AppLang.ko)), findsNothing); // 이름 줄이 넘치지 않게 글은 숨김
+    expect(
+      find.text(Strings.langName(AppLang.ko)),
+      findsNothing,
+    ); // 이름 줄이 넘치지 않게 글은 숨김
 
     await tester.tap(find.byTooltip(Strings.langLabel));
     await tester.pumpAndSettle();
-    final items = tester.widgetList<CheckedPopupMenuItem<AppLang>>(find.byType(CheckedPopupMenuItem<AppLang>));
-    expect({for (final i in items) i.value: i.checked}, {AppLang.ko: true, AppLang.en: false});
+    final items = tester.widgetList<CheckedPopupMenuItem<AppLang>>(
+      find.byType(CheckedPopupMenuItem<AppLang>),
+    );
+    expect(
+      {for (final i in items) i.value: i.checked},
+      {AppLang.ko: true, AppLang.en: false},
+    );
   });
 
   group('회사 소개: 탭마다 붙이지 않고 맨 위 ⓘ 로 여는 창, 음주 경고는 나이 확인 화면', () {
@@ -667,10 +796,16 @@ void main() {
       }
       expect(find.text(ko.sourceTitle), findsOneWidget);
       // 이름표와 내용이 같은 줄(위쪽이 같음)에 나란히
-      for (final (label, value) in [(ko.sourceMapLabel, ko.sourceMap), (ko.sourcePhotoLabel, ko.sourcePhoto)]) {
+      for (final (label, value) in [
+        (ko.sourceMapLabel, ko.sourceMap),
+        (ko.sourcePhotoLabel, ko.sourcePhoto),
+      ]) {
         final l = find.descendant(of: page, matching: find.text(label));
         expect(tester.getTopLeft(l).dy, tester.getTopLeft(find.text(value)).dy);
-        expect(tester.getTopLeft(l).dx, lessThan(tester.getTopLeft(find.text(value)).dx));
+        expect(
+          tester.getTopLeft(l).dx,
+          lessThan(tester.getTopLeft(find.text(value)).dx),
+        );
       }
       expect(find.text(ko.sourceVersionLabel), findsOneWidget);
       expect(find.text(ko.sourceLicenseLabel), findsOneWidget);
@@ -692,12 +827,18 @@ void main() {
       }
       // 자료 출처는 지도 탭 맨 아래 표에만: 창 안에는 겹쳐 적지 않는다
       expect(
-        find.descendant(of: find.byType(BottomSheet), matching: find.textContaining('OpenStreetMap')),
+        find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.textContaining('OpenStreetMap'),
+        ),
         findsNothing,
       );
       // 차례: 회사 정보 → 경고 → ©
       for (var i = 1; i < lines.length; i++) {
-        expect(tester.getTopLeft(find.text(lines[i])).dy, greaterThan(tester.getTopLeft(find.text(lines[i - 1])).dy));
+        expect(
+          tester.getTopLeft(find.text(lines[i])).dy,
+          greaterThan(tester.getTopLeft(find.text(lines[i - 1])).dy),
+        );
       }
       // 아래로 밀거나 바깥을 누르면 닫힌다
       await tester.tapAt(const Offset(195, 20));

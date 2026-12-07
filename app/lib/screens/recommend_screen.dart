@@ -28,8 +28,8 @@ class _RecommendScreenState extends State<RecommendScreen> {
   TasteController? _taste;
   PairingController? _gift; // 선물 고르기(같은 상태 흐름, 다른 주소)
   RouletteController? _roulette; // 아무거나(룰렛)
-  String _method =
-      'food'; // food · taste · gift · cocktail · roulette (고른 방법 하나만 보여 줍니다)
+  // food · taste · gift · cocktail · roulette. 처음엔 null(아무것도 안 고름: 타일만 보임), 고른 방법 하나만 보여 줍니다.
+  String? _method;
 
   @override
   void didChangeDependencies() {
@@ -104,14 +104,16 @@ class _RecommendScreenState extends State<RecommendScreen> {
                 selected: _method == 'roulette',
                 onTap: () => setState(() => _method = 'roulette'),
               ),
-              const SizedBox(height: 40),
-              switch (_method) {
-                'taste' => TasteSection(controller: _taste!),
-                'gift' => GiftSection(controller: _gift!),
-                'cocktail' => const CocktailSection(),
-                'roulette' => RouletteSection(controller: _roulette!),
-                _ => PairingSection(controller: _pairing!),
-              },
+              if (_method != null) ...[
+                const SizedBox(height: 40),
+                switch (_method) {
+                  'taste' => TasteSection(controller: _taste!),
+                  'gift' => GiftSection(controller: _gift!),
+                  'cocktail' => const CocktailSection(),
+                  'roulette' => RouletteSection(controller: _roulette!),
+                  _ => PairingSection(controller: _pairing!),
+                },
+              ],
             ],
           ),
         ),

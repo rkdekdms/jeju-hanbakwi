@@ -30,7 +30,7 @@ class _HomeShellState extends State<HomeShell> {
     // 탭 이름은 언어에 따라 바뀌므로 그릴 때마다 만듭니다.
     final tabs = [
       (icon: Icons.map_outlined, selected: Icons.map, label: s.mapNav),
-      (icon: Icons.restaurant_outlined, selected: Icons.restaurant, label: s.pairingNav),
+      (icon: Icons.local_bar_outlined, selected: Icons.local_bar, label: s.pairingNav),
       (icon: Icons.local_activity_outlined, selected: Icons.local_activity, label: s.visitTitle),
     ];
     // IndexedStack: 탭을 바꿔도 각 화면이 상태(고른 갈래, 찾은 결과)를 그대로 가집니다.

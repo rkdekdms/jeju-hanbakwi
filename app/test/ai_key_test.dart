@@ -16,8 +16,18 @@ const ko = Strings.ko;
 const quota = AiQuota(freeTotal: 3, freeLeft: 2, ownKey: false);
 final key = 'AIza${'x' * 35}';
 
-AiQuota quotaWith({int freeLeft = 2, bool ownKey = false, bool keyError = false, bool limited = false}) =>
-    AiQuota(freeTotal: 3, freeLeft: freeLeft, ownKey: ownKey, keyError: keyError, limited: limited);
+AiQuota quotaWith({
+  int freeLeft = 2,
+  bool ownKey = false,
+  bool keyError = false,
+  bool limited = false,
+}) => AiQuota(
+  freeTotal: 3,
+  freeLeft: freeLeft,
+  ownKey: ownKey,
+  keyError: keyError,
+  limited: limited,
+);
 
 void main() {
   group('ai_key.dart', () {
@@ -44,8 +54,14 @@ void main() {
       expect(quotaState(quota), QuotaState.free);
       expect(quotaState(quotaWith(freeLeft: 0)), QuotaState.used);
       expect(quotaState(quotaWith(limited: true)), QuotaState.limited);
-      expect(quotaState(quotaWith(freeLeft: 0, ownKey: true)), QuotaState.ownKey);
-      expect(quotaState(quotaWith(ownKey: true, keyError: true)), QuotaState.keyError);
+      expect(
+        quotaState(quotaWith(freeLeft: 0, ownKey: true)),
+        QuotaState.ownKey,
+      );
+      expect(
+        quotaState(quotaWith(ownKey: true, keyError: true)),
+        QuotaState.keyError,
+      );
     });
 
     test('AiQuota.fromJson: 서버 응답 모양', () {
@@ -87,23 +103,37 @@ void main() {
   });
 
   group('추천 탭', () {
-    Future<FakeApi> openPairing(WidgetTester tester, {Map<String, dynamic>? quotaJson}) async {
+    Future<FakeApi> openPairing(
+      WidgetTester tester, {
+      Map<String, dynamic>? quotaJson,
+    }) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       final api = FakeApi()..quota = quotaJson;
-      await tester.pumpWidget(TamraApp(api: api, aiKeyStorage: MemoryAiKeyStorage({'tamra_device_id': 'device-0001'})));
+      await tester.pumpWidget(
+        TamraApp(
+          api: api,
+          aiKeyStorage: MemoryAiKeyStorage({'tamra_device_id': 'device-0001'}),
+        ),
+      );
       await tester.pump();
       await tester.tap(find.text(ko.ageYes));
       await tester.pumpAndSettle();
       await tester.tap(find.text(ko.pairingNav));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(ko.recommendByFood)); // 처음엔 아무 방법도 안 열려 있음
       await tester.pumpAndSettle();
       await tester.tap(find.text('치킨'));
       await tester.pumpAndSettle();
       return api;
     }
 
-    Map<String, dynamic> json({int left = 2, bool own = false, bool keyError = false}) => {
+    Map<String, dynamic> json({
+      int left = 2,
+      bool own = false,
+      bool keyError = false,
+    }) => {
       'free_total': 3,
       'free_left': left,
       'own_key': own,
@@ -114,14 +144,23 @@ void main() {
     testWidgets('기기 번호를 함께 보내고, 무료가 남으면 남은 수만(키 칸은 숨김)', (tester) async {
       final api = await openPairing(tester, quotaJson: json());
       expect(api.pairingAuth.single, (deviceId: 'device-0001', apiKey: null));
-      expect(find.text(ko.aiFreeLeft(2, 3), skipOffstage: false), findsOneWidget);
+      expect(
+        find.text(ko.aiFreeLeft(2, 3), skipOffstage: false),
+        findsOneWidget,
+      );
       expect(find.text(ko.aiKeyTitle, skipOffstage: false), findsNothing);
     });
 
-    testWidgets('무료를 다 쓰면 키 칸 → 틀린 모양은 거절, 맞는 키를 저장하면 그 키로 다시 찾는다', (tester) async {
+    testWidgets('무료를 다 쓰면 키 칸 → 틀린 모양은 거절, 맞는 키를 저장하면 그 키로 다시 찾는다', (
+      tester,
+    ) async {
       final api = await openPairing(tester, quotaJson: json(left: 0));
       final field = find.widgetWithText(TextField, ko.aiKeyLabel);
-      await tester.scrollUntilVisible(field, 300, scrollable: find.byType(Scrollable).first);
+      await tester.scrollUntilVisible(
+        field,
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.pumpAndSettle();
       expect(find.text(ko.aiUsed), findsOneWidget);
 
@@ -138,11 +177,17 @@ void main() {
       expect(api.pairingCalls, ['치킨', '치킨']);
       expect(api.pairingAuth.last.apiKey, key);
       expect(find.text(ko.aiOwnKey, skipOffstage: false), findsOneWidget);
-      expect(find.text(ko.aiKeySaved(maskKey(key)), skipOffstage: false), findsOneWidget);
+      expect(
+        find.text(ko.aiKeySaved(maskKey(key)), skipOffstage: false),
+        findsOneWidget,
+      );
     });
 
     testWidgets('내 키가 틀리면 "키를 확인해 주세요"', (tester) async {
-      await openPairing(tester, quotaJson: json(left: 0, own: true, keyError: true));
+      await openPairing(
+        tester,
+        quotaJson: json(left: 0, own: true, keyError: true),
+      );
       expect(find.text(ko.aiKeyError, skipOffstage: false), findsOneWidget);
     });
 

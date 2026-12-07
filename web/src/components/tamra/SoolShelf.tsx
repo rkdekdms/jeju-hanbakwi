@@ -47,7 +47,7 @@ function MiniCard({ sool, onOpen }: { sool: Sool; onOpen: () => void }) {
   const t = textFor(lang);
   return (
     <button type="button" onClick={onOpen} className="group block w-full space-y-2 text-center">
-      <div className={`relative h-36 overflow-hidden rounded-soft ${product ? "tamra-bottle-stage" : "bg-night-raised"}`}>
+      <div className={`relative h-36 overflow-hidden rounded-soft ${product ? "tamra-bottle-stage-mini" : "bg-night-raised"}`}>
         {product ? (
           <Image
             src={sool.image_url!}

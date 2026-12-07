@@ -12,6 +12,15 @@ export function nightChip(selected: boolean) {
   }`;
 }
 
+/** 지도 위 거르기 칩. 휴대폰: 테두리 없는 글자 탭(고르면 감귤빛 글자 + 밑줄) / 넓은 화면: nightChip 과 같은 알약. */
+export function filterChip(selected: boolean) {
+  return `inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap border-b-2 px-1 text-[15px] font-semibold transition-colors sm:rounded-pill sm:border sm:px-5 sm:text-sm sm:font-normal ${
+    selected
+      ? "border-amber text-amber sm:bg-amber sm:text-night"
+      : "border-transparent text-ash hover:text-ivory sm:border-night-line sm:text-ivory sm:hover:border-amber"
+  }`;
+}
+
 /** 불러오는 중 · 오류 · 결과 없음 안내 상자 */
 export const notice = "rounded-soft border border-night-line px-6 py-12 text-center text-ash";
 

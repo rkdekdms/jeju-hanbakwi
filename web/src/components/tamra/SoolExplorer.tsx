@@ -28,7 +28,7 @@ import { CopyAddressButton } from "./CopyAddressButton";
 import { DirectionsButtons } from "./DirectionsButtons";
 import { SoolGrid } from "./SoolGrid";
 import { SoolShelf } from "./SoolShelf";
-import { nightChip, notice } from "./ui";
+import { filterChip, nightChip, notice } from "./ui";
 
 // Leaflet 은 window 가 있어야 동작해서, 브라우저에서만 불러옵니다.
 const BreweryMap = dynamic(() => import("./BreweryMap"), {
@@ -185,27 +185,27 @@ function Explorer({ data }: { data: SoolList }) {
         {/* 휴대폰: 칩이 세 줄로 쌓여 지도가 밀려나서, 한 줄로 두고 옆으로 밀어 보게 합니다(화면 끝까지 닿게 좌우 여백을 넘김).
             넓은 화면은 그대로 여러 줄. */}
         <div
-          className="-mx-4 flex w-[calc(100%+2rem)] gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0"
+          className="-mx-4 flex w-[calc(100%+2rem)] gap-5 overflow-x-auto border-b border-night-line px-4 [scrollbar-width:none] sm:mx-0 sm:w-auto sm:flex-wrap sm:gap-2 sm:overflow-visible sm:border-0 sm:px-0"
           role="group"
           aria-label={t.filterLabel}
         >
           <button
             type="button"
-            className={nightChip(group === null && !onlyFavorites && !onlyRated)}
+            className={filterChip(group === null && !onlyFavorites && !onlyRated)}
             aria-pressed={group === null && !onlyFavorites && !onlyRated}
             onClick={() => chooseGroup(null)}
           >
             {t.filterAll(sools.length)}
           </button>
           {SOOL_GROUPS.map((g) => (
-            <button key={g} type="button" className={nightChip(group === g)} aria-pressed={group === g} onClick={() => chooseGroup(g)}>
+            <button key={g} type="button" className={filterChip(group === g)} aria-pressed={group === g} onClick={() => chooseGroup(g)}>
               {groupLabel(g, lang)} {filterByGroup(sools, g).length}
             </button>
           ))}
-          <button type="button" className={nightChip(onlyFavorites)} aria-pressed={onlyFavorites} onClick={chooseFavorites}>
+          <button type="button" className={filterChip(onlyFavorites)} aria-pressed={onlyFavorites} onClick={chooseFavorites}>
             {t.favoriteChip(favoriteSools.length)}
           </button>
-          <button type="button" className={nightChip(onlyRated)} aria-pressed={onlyRated} onClick={chooseRated}>
+          <button type="button" className={filterChip(onlyRated)} aria-pressed={onlyRated} onClick={chooseRated}>
             {t.ratingChip(ratedSools.length)}
           </button>
         </div>
