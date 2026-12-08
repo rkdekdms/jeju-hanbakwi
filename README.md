@@ -23,7 +23,7 @@
 - 웹: https://jeju-hanbakwi-web-nu.vercel.app/
 - 서버(API): https://jeju-hanbakwi-api-six.vercel.app/health
 - 기능 소개 영상: [portfolio/video/탐라아라길_기능소개.mp4](portfolio/video/탐라아라길_기능소개.mp4)
-- 포트폴리오: [portfolio/Tamraaragil_Portfolio_KangDaeun.pptx](portfolio/Tamraaragil_Portfolio_KangDaeun.pptx)
+- 포트폴리오: [portfolio/탐라아라길_포트폴리오_강다은.pptx](portfolio/탐라아라길_포트폴리오_강다은.pptx)
 
 ## 4. 구조 그림
 화면(웹·앱)은 서버(FastAPI)만 부르고, 서버가 DB(Supabase)·AI(Gemini)·공공데이터를 다룹니다. 자세한 구조는 [docs/architecture.md](docs/architecture.md), 공공데이터 연결은 포트폴리오 pptx 에 그림으로 있습니다.
